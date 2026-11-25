@@ -9,7 +9,7 @@ C1541?=c1541
 #
 #   variant=<release>   Build the specified variant:
 #
-#                         gma86-ntsc (default)
+#                         gma86 (default)
 #
 #   verify=no           Disable crc32 verification of the game binaries
 #
@@ -20,8 +20,8 @@ C1541?=c1541
 # will build the GMA86 variant with no crc32 verification
 
 variant-number_c64=1
-folder_c64=gma86-ntsc
-suffix_c64=-gma86-ntsc
+folder_c64=gma86
+suffix_c64=-gma86
 
 .PHONY:c64
 c64: c64-build c64-disk
