@@ -1,0 +1,55 @@
+     02A5   A7 02
+.basicBootstrap
+     02A7   0B 08
+     02A9   01 00
+     02AB   9E
+     02AC   32 30 36 ...
+     02B0   00
+     02B1   00 00
+.RelocateLoader
+     02B3   A2 65      LDX #&65
+.relo1
+     02B5   BD 01 08   LDA &0801,X
+     02B8   9D A7 02   STA &02A7,X
+     02BB   CA         DEX
+     02BC   10 F7      BPL &02B5
+     02BE   4C C4 02   JMP &02C4
+.filename
+     02C1   47 4D 31 
+.RunGMA
+     02C4   A9 00      LDA #&00
+     02C6   20 90 FF   JSR &FF90
+     02C9   A9 02      LDA #&02
+     02CB   A2 08      LDX #&08
+     02CD   A0 FF      LDY #&FF
+     02CF   20 BA FF   JSR &FFBA
+     02D2   A9 03      LDA #&03
+     02D4   A2 C1      LDX #&C1
+     02D6   A0 02      LDY #&02
+     02D8   20 BD FF   JSR &FFBD
+     02DB   A2 00      LDX #&00
+.rgma1
+     02DD   AD 21 D0   LDA &D021
+     02E0   9D 00 D8   STA &D800,X
+     02E3   9D 00 D9   STA &D900,X
+     02E6   9D 00 DA   STA &DA00,X
+     02E9   9D 00 DB   STA &DB00,X
+     02EC   E8         INX
+     02ED   D0 EE      BNE &02DD
+     02EF   A9 00      LDA #&00
+     02F1   20 D5 FF   JSR &FFD5
+     02F4   A9 FF      LDA #&FF
+     02F6   8D 29 03   STA &0329
+     02F9   EA         NOP
+     02FA   EA         NOP
+     02FB   EA         NOP
+     02FC   EA         NOP
+     02FD   4C 00 C0   JMP &C000
+.basicVectors
+     0300   C4 02
+     0302   C4 02
+     0304   C4 02
+     0306   C4 02
+     0308   C4 02
+     030A   C4 02
+Saving file 'versions/c64/3-assembled-output/b.bin'
