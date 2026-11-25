@@ -1,0 +1,148 @@
+\ ******************************************************************************
+\
+\       Name: screenBufferRow0
+\       Type: Variable
+\   Category: Screen buffer
+\    Summary: The screen buffer for character row 0
+\  Deep dive: Screen buffers
+\
+\ ------------------------------------------------------------------------------
+\
+\ The screen buffer is split up into 24 parts, one for each of the character
+\ rows in the player's scrolling landscape view. The lookup tables contain an
+\ additional address for a 25th character row, but this clashes with the object
+\ data and is unused.
+\
+\ The buffer rows wrap around in memory after the 16th row, so they can fit into
+\ the program space without overlapping with screen memory or game code. The
+\ addresses are as follows:
+\
+\   &3F00 (screenBufferRow0)
+\   &4040 (screenBufferRow1)
+\   &4180 (screenBufferRow2)
+\   &42C0 (screenBufferRow3)
+\   &4400 (screenBufferRow4)
+\   &4540 (screenBufferRow5)
+\   &4680 (screenBufferRow6)
+\   &47C0 (screenBufferRow7)
+\   &4900 (screenBufferRow8)
+\   &4A40 (screenBufferRow9)
+\   &4B80 (screenBufferRow10)
+\   &4CC0 (screenBufferRow11)
+\   &4E00 (screenBufferRow12)
+\   &4F40 (screenBufferRow13)
+\   &5080 (screenBufferRow14)
+\   &51C0 (screenBufferRow15)
+\
+\ and then they wrap around to the following locations for rows 16 to 24:
+\
+\   &3FA0 (screenBufferRow16)
+\   &40E0 (screenBufferRow17)
+\   &4220 (screenBufferRow18)
+\   &4360 (screenBufferRow19)
+\   &44A0 (screenBufferRow20)
+\   &45E0 (screenBufferRow21)
+\   &4720 (screenBufferRow22)
+\   &4860 (screenBufferRow23)
+\
+\ The first eight locations need to be able to store an entire screen row of
+\ 320 bytes, so they can be used to store the screen buffer when scrolling in
+\ the up and down direction, as then we need to be able to store eight full
+\ character rows in the buffer.
+\
+\ We only need to use the other locations when we are drawing into the left or
+\ right buffers when scrolling sideways, or when updating an object on-screen
+\ via the screen buffer, as we then need to fit all 24 character rows into the
+\ buffer. We can fit the first 16 rows into the first batch of buffer rows, but
+\ we need more.
+\
+\ Luckily, when scrolling sideways, each row is only 16 character blocks
+\ wide, so each buffer row only needs to be 128 bytes long rather than the 320
+\ bytes needed when scrolling up or down. This means that we are only using the
+\ first 128 bytes of each buffer, so we can stick a second batch of buffers in
+\ the latter part of each of the first batch.
+\
+\ However, when using the screen buffer to update an on-screen object, we can't
+\ necessarily fit the entire object into the screen buffer in one go, as it
+\ could be as wide as the screen. In this case we use the full 160 bytes of each
+\ row in the screen buffer, which can contain half a screen (as half a screen is
+\ 20 character rows that takes up 160 bytes). We therefore do the object update
+\ in two stages.
+\
+\ In other words, when the player pans up or down, we need to draw eight
+\ full-width character rows of new screen content into the screen buffers, each
+\ of which is 320 bytes. So we use the screen buffer space as follows:
+\
+\   &3F00 to &403F for character row 0 (all 320 bytes of screenBufferRow0)
+\   &4040 to &417F for character row 1 (all 320 bytes of screenBufferRow1)
+\   &4180 to &42BF for character row 2 (all 320 bytes of screenBufferRow2)
+\   &42C0 to &43FF for character row 3 (all 320 bytes of screenBufferRow3)
+\   &4400 to &453F for character row 4 (all 320 bytes of screenBufferRow4)
+\   &4540 to &467F for character row 5 (all 320 bytes of screenBufferRow5)
+\   &4680 to &47BF for character row 6 (all 320 bytes of screenBufferRow6)
+\   &47C0 to &48FF for character row 7 (all 320 bytes of screenBufferRow7)
+\
+\ And when the player pans left or right, the new screen content that we need to
+\ draw into the screen buffers is a strip down the side of the screen that's 24
+\ character rows tall and 16 character columns wide, so each row is 128 bytes
+\ long. So we use the screen buffer space as follows:
+\
+\   &3F00 to &3F7F for character row 0  (first 128 bytes of screenBufferRow0)
+\   &4040 to &40BF for character row 1  (first 128 bytes of screenBufferRow1)
+\   &4180 to &42FF for character row 2  (first 128 bytes of screenBufferRow2)
+\   &42C0 to &433F for character row 3  (first 128 bytes of screenBufferRow3)
+\   &4400 to &447F for character row 4  (first 128 bytes of screenBufferRow4)
+\   &4540 to &45BF for character row 5  (first 128 bytes of screenBufferRow5)
+\   &4680 to &46FF for character row 6  (first 128 bytes of screenBufferRow6)
+\   &47C0 to &483F for character row 7  (first 128 bytes of screenBufferRow7)
+\   &4900 to &497F for character row 8  (first 128 bytes of screenBufferRow8)
+\   &4A40 to &4ABF for character row 9  (first 128 bytes of screenBufferRow9)
+\   &4B80 to &4BFF for character row 10 (first 128 bytes of screenBufferRow10)
+\   &4CC0 to &4D3F for character row 11 (first 128 bytes of screenBufferRow11)
+\   &4E00 to &4E7F for character row 12 (first 128 bytes of screenBufferRow12)
+\   &4F40 to &4FBF for character row 13 (first 128 bytes of screenBufferRow13)
+\   &5080 to &50FF for character row 14 (first 128 bytes of screenBufferRow14)
+\   &51C0 to &523F for character row 15 (first 128 bytes of screenBufferRow15)
+\   &3FA0 to &401F for character row 16 (first 128 bytes of screenBufferRow16)
+\   &40E0 to &415F for character row 17 (first 128 bytes of screenBufferRow17)
+\   &4220 to &429F for character row 18 (first 128 bytes of screenBufferRow18)
+\   &4360 to &43DF for character row 19 (first 128 bytes of screenBufferRow19)
+\   &44A0 to &451F for character row 20 (first 128 bytes of screenBufferRow20)
+\   &45E0 to &465F for character row 21 (first 128 bytes of screenBufferRow21)
+\   &4720 to &479F for character row 22 (first 128 bytes of screenBufferRow22)
+\   &4860 to &48DF for character row 23 (first 128 bytes of screenBufferRow23)
+\
+\ And when we update an object on-screen that is wider than half a screen, we
+\ use 160 bytes in all 24 row buffers to draw the first 20 character columns of
+\ the object, and then we repeat the process to finish off drawing the remainder
+\ of the object.
+\
+\ This structure ensures that the screen buffer always fits into the collection
+\ of screenBufferRow blocks, irrespective of the scrolling direction or the size
+\ of the object we're drawing.
+\
+\ ******************************************************************************
+
+.screenBufferRow0
+
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+

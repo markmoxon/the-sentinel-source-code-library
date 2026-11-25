@@ -1,0 +1,18 @@
+\ ******************************************************************************
+\
+\       Name: buffersOffsetLo
+\       Type: Variable
+\   Category: Screen buffer
+\    Summary: An offset to add to the address of the right column screen buffer
+\             (low byte)
+\
+\ ******************************************************************************
+
+.buffersOffsetLo
+
+ EQUB LO(0)             \ Left row buffer
+
+ EQUB LO(96)            \ Right row buffer
+
+ EQUB LO(0)             \ Column buffer
+
