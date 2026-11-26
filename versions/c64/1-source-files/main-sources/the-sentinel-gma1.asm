@@ -27,7 +27,7 @@
 \
 \ This source file produces the following binary file:
 \
-\   * gm1.bin
+\   * gma1.bin
 \
 \ ******************************************************************************
 
@@ -980,4 +980,4 @@ LC0B1 = sub_CC0AF+2
 \
 \ ******************************************************************************
 
- SAVE "versions/c64/3-assembled-output/gm1.bin", CODE%-2, P%, LOAD%
+ SAVE "versions/c64/3-assembled-output/gma1.bin", CODE%-2, P%, LOAD%

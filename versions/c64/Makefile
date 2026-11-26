@@ -41,8 +41,8 @@ c64-disk:
             d64 \
             versions/c64/5-compiled-game-disks/the-sentinel$(suffix_c64).d64 \
     -attach versions/c64/5-compiled-game-disks/the-sentinel$(suffix_c64).d64 \
-    -write versions/c64/3-assembled-output/b.bin b \
+    -write versions/c64/3-assembled-output/firebird.bin b \
     -write versions/c64/3-assembled-output/gma2.bin gma2 \
     -write versions/c64/3-assembled-output/gma3.bin gma3 \
     -write versions/c64/3-assembled-output/gma4.bin gma4 \
-    -write versions/c64/3-assembled-output/gm1.bin gm1
+    -write versions/c64/3-assembled-output/gma1.bin gm1

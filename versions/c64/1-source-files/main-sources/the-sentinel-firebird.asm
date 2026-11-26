@@ -26,7 +26,7 @@
 \
 \ This source file produces the following binary file:
 \
-\   * b.bin
+\   * firebird.bin
 \
 \ ******************************************************************************
 
@@ -248,4 +248,4 @@
 \
 \ ******************************************************************************
 
- SAVE "versions/c64/3-assembled-output/b.bin", CODE%-2, P%, LOAD%
+ SAVE "versions/c64/3-assembled-output/firebird.bin", CODE%-2, P%, LOAD%

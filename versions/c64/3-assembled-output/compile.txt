@@ -52,7 +52,7 @@
      0306   C4 02
      0308   C4 02
      030A   C4 02
-Saving file 'versions/c64/3-assembled-output/b.bin'
+Saving file 'versions/c64/3-assembled-output/firebird.bin'
 .ZP
      0000
 .P
@@ -613,4 +613,4 @@ Saving file 'versions/c64/3-assembled-output/b.bin'
      C487   0D
      C488   0D
      C489   00
-Saving file 'versions/c64/3-assembled-output/gm1.bin'
+Saving file 'versions/c64/3-assembled-output/gma1.bin'
