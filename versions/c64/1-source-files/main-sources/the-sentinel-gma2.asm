@@ -27,7 +27,6 @@
 \
 \   * gma2.bin
 \
-
 \ ******************************************************************************
 
  INCLUDE "versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm"
@@ -46,7 +45,6 @@
 
  L0 = &0000             \ The 6510 processor port data direction register (see
                         \ page 260 of the Programmer's Reference Guide)
-
 
  KERNALSETLFS = &FFBA   \ The Kernal function to set the logical, first, and
                         \ second addresses for file access

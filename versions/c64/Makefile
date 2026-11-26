@@ -19,6 +19,12 @@ C1541?=c1541
 #
 # will build the GMA86 variant with no crc32 verification
 
+ifeq ($(encrypt), no)
+  unencrypt=-u
+else
+  unencrypt=
+endif
+
 variant-number_c64=1
 folder_c64=gma86
 suffix_c64=-gma86
@@ -31,7 +37,8 @@ c64-build:
 	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-firebird.asm -v > versions/c64/3-assembled-output/compile.txt
 	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-gma1.asm -v >> versions/c64/3-assembled-output/compile.txt
 	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-gma2.asm -v >> versions/c64/3-assembled-output/compile.txt
-
+	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-source.asm -v >> versions/c64/3-assembled-output/compile.txt
+	$(PYTHON) versions/c64/2-build-files/the-sentinel-checksum.py $(unencrypt)
 ifneq ($(verify), no)
 	@$(PYTHON) versions/c64/2-build-files/crc32.py versions/c64/4-reference-binaries/$(folder_c64) versions/c64/3-assembled-output
 endif
