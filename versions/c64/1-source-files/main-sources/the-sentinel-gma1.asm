@@ -178,9 +178,9 @@
                         \ do, configure it to intercept the Kernal functions for
                         \ loading files
 
- JSR SetGetInVector     \ Call the fast loader code to set the GETIN vector
+ JSR fast32             \ Call the fast loader code to set the GETIN vector
 
- JSR CopyCodeToPageOne  \ Copy the fast loader code into page 1
+ JSR fast34             \ Call the fast loader code to copy it into page 1
 
  LDA #2                 \ Call LoadGMAFile to load the GMA2 file, which contains
  JSR LoadGMAFile        \ the disk copy protection
@@ -482,95 +482,93 @@
 
 .SetUpFastLoader
 
- JSR CopyCodeToPageOne
- JSR SetLoaderVectors
+ JSR fast34
+ JSR fast31
 
  RTS
 
-\ ******************************************************************************
-\
-\       Name: CC0DA
-\       Type: Subroutine
-\   Category: Loader
-\    Summary: Part of the fast loader code
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine implements a fast loader that intercepts the Kernal's file
-\ functions to provide a faster load experience than the default system does.
-\
-\ As this code isn't really game-specific and is only run if you choose the
-\ optional fast loader, I haven't added any commentary.
-\
-\ ******************************************************************************
-
-.CC0DA
+.fast1
 
  LDA #6
  STA &0031
  JSR &F50A
-.CC0E1
- BVC CC0E1
+
+.fast2
+
+ BVC fast2
  CLV
  LDA &1C01
  STA &0600,Y
  INY
- BNE CC0E1
+ BNE fast2
  LDY #&BA
-.CC0EF
- BVC CC0EF
+
+.fast3
+
+ BVC fast3
  CLV
  LDA &1C01
  STA &0100,Y
  INY
- BNE CC0EF
+ BNE fast3
  JSR &F8E0
  LDA &0038
  CMP &0047
- BEQ CC108
+ BEQ fast4
  LDA #4
- BNE CC147
+ BNE fast9
 
-.CC108
+.fast4
+
  JSR &F5E9
  CMP &003A
- BEQ CC113
+ BEQ fast5
  LDA #5
- BNE CC147
+ BNE fast9
 
-.CC113
+.fast5
  LDA &0601
  STA &0007
  LDY #2
  LDX #&FF
  LDA &0600
- BEQ CC124
+ BEQ fast6
  STX &0601
-.CC124
+
+.fast6
+
  INC &0601
-.loop_CC127
+
+.fast7
+
  LDX &0600,Y
  CPX #1
- BNE CC131
+ BNE fast8
  JSR &0382
-.CC131
+
+.fast8
+
  JSR &0382
  INY
  CPY &0601
- BNE loop_CC127
+ BNE fast7
  LDA &0600
- BEQ CC14D
+ BEQ fast11
  CMP &0006
  STA &0006
- BEQ CC14A
+ BEQ fast10
  LDA #1
-.CC147
+
+.fast9
+
  JMP &F969
 
-.CC14A
+.fast10
+
  JMP &0304
 
-.CC14D
+.fast11
+
  LDX #1
  JSR &0382
  LDX #2
@@ -578,14 +576,17 @@
  LDA #&7F
  JMP &F969
 
-.loop_CC15C
+.fast12
+
  BIT &1800
- BPL loop_CC15C
+ BPL fast12
  LDA #&10
  STA &1800
-.loop_CC166
+
+.fast13
+
  BIT &1800
- BMI loop_CC166
+ BMI fast13
  TXA
  LSR A
  LSR A
@@ -611,38 +612,55 @@
  RTS
 
  JSR &D042
+
 .mod3
+
  LDA #&FF
  STA &0006
+
 .mod4
+
  LDA #&FF
  STA &0007
-.loop_CC19B
+
+.fast14
+
  LDA #&E0
  STA L0
-.loop_CC19F
+
+.fast15
+
  LDA L0
- BMI loop_CC19F
+ BMI fast15
  CMP #&7F
- BEQ CC1A9
- BCC loop_CC19B
-.CC1A9
+ BEQ fast16
+ BCC fast14
+
+.fast16
+
  JMP &D048
 
-.fast21
+.fast17
+
  LDA #&0F
  STA &DD00
-.loop_CC1B1
+
+.fast18
+
  LDA &DD00
- BPL loop_CC1B1
-.loop_CC1B6
+ BPL fast18
+
+.fast19
+
  LDA &D012
  CMP #&31
- BCC CC1C3
+ BCC fast20
  AND #6
  CMP #2
- BEQ loop_CC1B6
-.CC1C3
+ BEQ fast19
+
+.fast20
+
  LDA #7
  STA &DD00
  NOP
@@ -669,29 +687,14 @@
  ORA &0118,X
  RTS
 
-\ ******************************************************************************
-\
-\       Name: LoadRoutine
-\       Type: Subroutine
-\   Category: Loader
-\    Summary: The routine for the LOAD vector in the fast loader code
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine implements a fast loader that intercepts the Kernal's file
-\ functions to provide a faster load experience than the default system does.
-\
-\ As this code isn't really game-specific and is only run if you choose the
-\ optional fast loader, I haven't added any commentary.
-\
-\ ******************************************************************************
-
-.LoadRoutine
+.fast21
 
  LDA #0
  STA &0043
-.CC1F3
- JSR fast43
+
+.fast22
+
+ JSR fast28
  LDA #&57
  JSR &EDDD
  LDA &0043
@@ -705,17 +708,19 @@
  LDA &0043
  ADC #&20
  STA &0043
-.loop_CC213
- LDA CC0DA,Y
+
+.fast23
+
+ LDA fast1,Y
  JSR &EDDD
  INY
  CPY &0043
- BNE loop_CC213
+ BNE fast23
  JSR &FFCC
  LDA &0043
  CMP #&D2
- BCC CC1F3
- JSR fast43
+ BCC fast22
+ JSR fast28
  LDA #&45
  JSR &EDDD
  LDA #&B6
@@ -733,31 +738,39 @@
  PHA
  AND #&FD
  STA L1
- JSR fast44
+ JSR fast29
  LDY #0
-.CC254
- JSR SetBorderColour
- JSR fast21
+
+.fast24
+
+ JSR fast37
+ JSR fast17
  CMP #1
- BNE CC265
- JSR fast21
+ BNE fast25
+ JSR fast17
  CMP #1
- BNE CC26E
-.CC265
+ BNE fast26
+
+.fast25
+
  STA (&00AE),Y
  INY
- BNE CC254
+ BNE fast24
  INC &00AF
- BNE CC254
-.CC26E
+ BNE fast24
+
+.fast26
+
  LDA &0044
  STA &C32F
  PLA
  STA L1
  JSR &F646
-.loop_CC279
+
+.fast27
+
  LDA &D011
- BPL loop_CC279
+ BPL fast27
  JSR &FDA3
  LDA &DD00
  AND #&FF
@@ -765,7 +778,8 @@
  STA &DD00
  RTS
 
-.fast43
+.fast28
+
  LDA #0
  JSR KERNALSETNAM
  LDA #&0F
@@ -781,86 +795,38 @@
  JSR KERNALCHROUT
  RTS
 
-.fast44
- JSR fast21
+.fast29
+
+ JSR fast17
  STA &00AE
  STA &032C
  CMP #1
- BNE CC2BC
- JSR fast21
-.CC2BC
- JSR fast21
+ BNE fast30
+ JSR fast17
+
+.fast30
+
+ JSR fast17
  STA &00AF
  STA &032D
  RTS
 
-\ ******************************************************************************
-\
-\       Name: SetLoaderVectors
-\       Type: Subroutine
-\   Category: Loader
-\    Summary: Set up the LOAD and GETIN vectors as part of the fast loader code
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine implements a fast loader that intercepts the Kernal's file
-\ functions to provide a faster load experience than the default system does.
-\
-\ As this code isn't really game-specific and is only run if you choose the
-\ optional fast loader, I haven't added any commentary.
-\
-\ ******************************************************************************
+.fast31
 
-.SetLoaderVectors
-
- LDA #LO(LoadRoutine)
+ LDA #LO(fast21)
  STA &0330
- LDA #HI(LoadRoutine)
+ LDA #HI(fast21)
  STA &0331
 
-\ ******************************************************************************
-\
-\       Name: SetGetInVector
-\       Type: Subroutine
-\   Category: Loader
-\    Summary: Set up the GETIN vector as part of the fast loader code
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine implements a fast loader that intercepts the Kernal's file
-\ functions to provide a faster load experience than the default system does.
-\
-\ As this code isn't really game-specific and is only run if you choose the
-\ optional fast loader, I haven't added any commentary.
-\
-\ ******************************************************************************
+.fast32
 
-.SetGetInVector
-
- LDA #LO(GetInRoutine)
+ LDA #LO(fast33)
  STA &032A
- LDA #HI(GetInRoutine)
+ LDA #HI(fast33)
  STA &032B
  RTS
 
-\ ******************************************************************************
-\
-\       Name: GetInRoutine
-\       Type: Subroutine
-\   Category: Loader
-\    Summary: The routine for the GETIN vector in the fast loader code
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine implements a fast loader that intercepts the Kernal's file
-\ functions to provide a faster load experience than the default system does.
-\
-\ As this code isn't really game-specific and is only run if you choose the
-\ optional fast loader, I haven't added any commentary.
-\
-\ ******************************************************************************
-
-.GetInRoutine
+.fast33
 
  PHP
  SEI
@@ -869,7 +835,7 @@
  AND #&FD
  ORA #5
  STA L1
- JSR fast21
+ JSR fast17
  TAY
  PLA
  STA L1
@@ -877,36 +843,19 @@
  PLP
  RTS
 
-\ ******************************************************************************
-\
-\       Name: CopyCodeToPageOne
-\       Type: Subroutine
-\   Category: Loader
-\    Summary: Copy the fast loader code into page 1
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine implements a fast loader that intercepts the Kernal's file
-\ functions to provide a faster load experience than the default system does.
-\
-\ As this code isn't really game-specific and is only run if you choose the
-\ optional fast loader, I haven't added any commentary.
-\
-\ ******************************************************************************
-
-.CopyCodeToPageOne
+.fast34
 
  LDX #0
  LDY #0
 
-.copy1
+.fast35
 
  LDA #8
  STA &C32F
 
  LDA fastTrackSector,X
 
-.copy2
+.fast36
 
  STA &0100,Y
 
@@ -914,33 +863,16 @@
 
  DEC &C32F
 
- BNE copy2
+ BNE fast36
 
  INX
 
  CPX #&1C
- BCC copy1
+ BCC fast35
 
  RTS
 
-\ ******************************************************************************
-\
-\       Name: SetBorderColour
-\       Type: Subroutine
-\   Category: Loader
-\    Summary: Set the border colour while the fast loader is running
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine implements a fast loader that intercepts the Kernal's file
-\ functions to provide a faster load experience than the default system does.
-\
-\ As this code isn't really game-specific and is only run if you choose the
-\ optional fast loader, I haven't added any commentary.
-\
-\ ******************************************************************************
-
-.SetBorderColour
+.fast37
 
  LDA VIC+&12
  AND #8
