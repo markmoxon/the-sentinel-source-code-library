@@ -3,7 +3,7 @@ import acorn
 
 load(0xc800-2, "../../4-reference-binaries/gma86/gma2.bin")
 
-set_output_filename("null.bin")
+set_output_filename("gma2.bin")
 acorn.bbc()
 config.set_lower_case(False)
 config.set_label_references(False)

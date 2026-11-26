@@ -53,10 +53,10 @@
      0308   C4 02
      030A   C4 02
 Saving file 'versions/c64/3-assembled-output/firebird.bin'
-.ZP
-     0000
 .P
-     0002
+     0003
+.Q
+     00C3
      BFFE   00 C0
      C000   4C 0E C0   JMP &C00E
 .trackSector
@@ -142,16 +142,16 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
 .fileNumber
      C092   20 
      C093   20 57 41 ...
-.SetUpFastLoader
+.DecryptGameCode
      C0A4   A5 01      LDA &01
      C0A6   48         PHA
      C0A7   29 FE      AND #&FE
      C0A9   85 01      STA &01
-.CC0AB
+.decr1
      C0AB   8A         TXA
-.sub_CC0AC
+.mod1
      C0AC   4D 00 0D   EOR &0D00
-.sub_CC0AF
+.mod2
      C0AF   8D 00 0D   STA &0D00
      C0B2   EE AD C0   INC &C0AD
      C0B5   EE B0 C0   INC &C0B0
@@ -164,11 +164,11 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C0C7   68         PLA
      C0C8   85 01      STA &01
      C0CA   60         RTS
-.CC0CB
+.RunGame
      C0CB   A9 04      LDA #&04
      C0CD   8D 88 02   STA &0288
      C0D0   4C 00 3F   JMP &3F00
-.sub_CC0D3
+.SetUpFastLoader
      C0D3   20 EF C2   JSR &C2EF
      C0D6   20 C5 C2   JSR &C2C5
      C0D9   60         RTS
@@ -272,10 +272,10 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C18C   8D 00 18   STA &1800
      C18F   60         RTS
      C190   20 42 D0   JSR &D042
-.mod1
+.mod3
      C193   A9 FF      LDA #&FF
      C195   85 06      STA &06
-.mod2
+.mod4
      C197   A9 FF      LDA #&FF
      C199   85 07      STA &07
 .loop_CC19B
@@ -328,6 +328,7 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C1E8   AE 00 DD   LDX &DD00
      C1EB   1D 18 01   ORA &0118,X
      C1EE   60         RTS
+.LoadRoutine
      C1EF   A9 00      LDA #&00
      C1F1   85 43      STA &43
 .CC1F3
@@ -431,17 +432,18 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C2BF   85 AF      STA &AF
      C2C1   8D 2D 03   STA &032D
      C2C4   60         RTS
-.fast46
+.SetLoaderVectors
      C2C5   A9 EF      LDA #&EF
      C2C7   8D 30 03   STA &0330
      C2CA   A9 C1      LDA #&C1
      C2CC   8D 31 03   STA &0331
-.fast46a
+.SetGetInVector
      C2CF   A9 DA      LDA #&DA
      C2D1   8D 2A 03   STA &032A
      C2D4   A9 C2      LDA #&C2
      C2D6   8D 2B 03   STA &032B
      C2D9   60         RTS
+.GetInRoutine
      C2DA   08         PHP
      C2DB   78         SEI
      C2DC   A5 01      LDA &01
@@ -456,14 +458,14 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C2EC   98         TYA
      C2ED   28         PLP
      C2EE   60         RTS
-.fast47
+.CopyCodeToPageOne
      C2EF   A2 00      LDX #&00
      C2F1   A0 00      LDY #&00
-.loop_CC2F3
+.copy1
      C2F3   A9 08      LDA #&08
      C2F5   8D 2F C3   STA &C32F
      C2F8   BD 13 C3   LDA &C313,X
-.loop_CC2FB
+.copy2
      C2FB   99 00 01   STA &0100,Y
      C2FE   C8         INY
      C2FF   CE 2F C3   DEC &C32F
@@ -472,7 +474,7 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C305   E0 1C      CPX #&1C
      C307   90 EA      BCC &C2F3
      C309   60         RTS
-.sub_CC30A
+.SetBorderColour
      C30A   AD 12 D0   LDA &D012
      C30D   29 08      AND #&08
      C30F   8D 20 D0   STA &D020
@@ -506,7 +508,6 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C32C   00
      C32D   00
      C32E   00
-.LC32F
      C32F   FF
 .OfferFastLoader
      C330   AD 11 D0   LDA &D011
@@ -546,7 +547,7 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C372   60         RTS
 .fastLoaderOffered
      C373   00
-.loaderScreens
+.loaderScreen1
      C374   93
      C375   96
      C376   8E

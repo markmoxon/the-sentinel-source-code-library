@@ -19,9 +19,9 @@
 \ ------------------------------------------------------------------------------
 \
 \ This source file contains the second of two disk loaders for the Commodore 64
-\ version of The Sentinel. It loads the disk protection code in GMA3 (which gets
-\ disabled in this version). Then it runs the game loader to load the game data,
-\ before loading the two game binaries and starting the game. ???
+\ version of The Sentinel. It loads the disk protection code in GMA2 (which gets
+\ disabled in this version). Then it loads the two game binaries in GMA3 and
+\ GMA4 and starts the game.
 \
 \ ------------------------------------------------------------------------------
 \
@@ -45,7 +45,10 @@
 
  LOAD% = &C000          \ The address where the code will be loaded
 
- S% = &C0CB             \ The entry point in the LOCODE file (GMA5) ???
+ S% = &3F00             \ The entry point in the first code file (GMA3)
+
+ L0 = &0000             \ The 6510 processor port data direction register (see
+                        \ page 260 of the Programmer's Reference Guide)
 
  L1 = &0001             \ The 6510 input/output port register, which we can use
                         \ to configure the Commodore 64 memory layout (see page
@@ -78,22 +81,24 @@
 
 \ ******************************************************************************
 \
-\       Name: ZP
+\       Name: Zero page workspace
 \       Type: Workspace
-\    Address: &0000 to &0003
+\    Address: &0003 to &0004 and &00C3 to &00C4
 \   Category: Workspaces
 \    Summary: Lots of important variables are stored in the zero page workspace
 \             as it is quicker and more space-efficient to access memory here
 \
 \ ******************************************************************************
 
- ORG &0000              \ Set the assembly address to &0000
-
-.ZP
-
- SKIP 2                 \ These two bytes control the 6510 processor port
+ ORG &0003              \ Set the assembly address to &0003
 
 .P
+
+ SKIP 2                 \ Temporary storage, used in a number of places
+
+ ORG &00C3
+
+.Q
 
  SKIP 2                 \ Temporary storage, used in a number of places
 
@@ -173,16 +178,26 @@
                         \ do, configure it to intercept the Kernal functions for
                         \ loading files
 
- JSR fast46a            \ ???
+ JSR SetGetInVector     \ Call the fast loader code to set the GETIN vector
 
- JSR fast47             \ ???
+ JSR CopyCodeToPageOne  \ Copy the fast loader code into page 1
 
  LDA #2                 \ Call LoadGMAFile to load the GMA2 file, which contains
  JSR LoadGMAFile        \ the disk copy protection
 
- LDA #&7B               \ Store the value of &7B on the stack ???
- NOP
- PHA
+ LDA #&7B               \ Store the value of &7B on the stack
+ NOP                    \
+                        \ This is where the copy protection has been disabled,
+                        \ with the LDA and NOP instructions replacing a JSR to
+                        \ the copy protection code in GMA2
+                        \
+                        \ The copy protection code returns a value of &7B if
+                        \ all is well, which is used in part 3 to decrypt the
+                        \ game code, so we just hard-code this value to skip
+                        \ the protection checks
+
+ PHA                    \ Push the result of the copy protection call onto the
+                        \ stack
 
 \ ******************************************************************************
 \
@@ -199,41 +214,41 @@
  LDA #4                 \ Call LoadGMAFile to load the GMA4 file, which contains
  JSR LoadGMAFile        \ the second block of game code
 
- PLA                    \ Retrieve the value of X from the stack ???
- TAX
+ PLA                    \ Retrieve the value from the stack into X, so this sets
+ TAX                    \ X to &7B, which is the result from the call to the
+                        \ copy protection code in part 2
 
- JSR SetUpFastLoader    \ Call SetUpFastLoader to set up the fast loader, so
-                        \ that calls to the Kernal's file functions use the fast
-                        \ loader routines instead of the built-in functions
+ JSR DecryptGameCode    \ Call DecryptGameCode to decrypt the game code in GMA3
+                        \ at &0D00, using the seed value in X
 
- LDX #&30               \ ???
- LDY #&FD
- CLC
- STX &00C3
- STY &00C4
+ LDX #&30               \ Clear the C flag and set Q(1 0) = &FD30
+ LDY #&FD               \
+ CLC                    \ This makes the following loop copy 32 bytes from the
+ STX Q                  \ default vectors in ROM at &FD30 into &0314, which sets
+ STY Q+1                \ the vectors to their default values
 
- LDY #&1F
+ LDY #31                \ We are about to set the vectors at &0314, so set a
+                        \ byte counter in Y for 32 bytes
 
 .load2
 
- LDA &0314,Y
+ LDA &0314,Y            \ Set A to the Y-th byte from &0314
 
- BCS load3
-
- LDA (&00C3),Y
+ BCS load3              \ If the C flag is clear then set A to the Y-th byte
+ LDA (Q),Y              \ from Q(1 0)
 
 .load3
 
- STA &0314,Y
+ STA &0314,Y            \ Store A in the Y-th byte of &0314
 
- DEY
+ DEY                    \ Decrement the byte counter in Y
 
- BPL load2
+ BPL load2              \ Loop back until we have copied all 32 bytes
 
  JSR KERNALCLALL        \ Call the Kernal's CLALL function to clear the file
                         \ table and close any open files
 
- JMP S%                 \ Jump to S% in the GMA5 game binary we just loaded, to
+ JMP RunGame            \ Jump to S% in the GMA4 game binary we just loaded, to
                         \ finally start the game
 
 \ ******************************************************************************
@@ -289,11 +304,7 @@
 \
 \ Arguments:
 \
-\   A                   The number of the GMA file to load
-\
-\                         * For the GMA85 NTSC variant: as an ASCII character
-\
-\                         * For the GMA86 PAL variant: as an integer
+\   A                   The number of the GMA file to load as an integer
 \
 \ ******************************************************************************
 
@@ -301,27 +312,29 @@
 
  TAX                    \ Copy the number of the GMA file into X
 
- CMP #10                \ ???
- BCC setp1
- ADC #'7'
+ CMP #10                \ If A >= 10 then add 56 to A (as the C flag is set),
+ BCC setp1              \ so the value of fileNumber ends up being set to
+ ADC #55                \ A + 56 + ASCII '0', so if A = 10 then the fileNumber
+                        \ is the lower-case character "r" (this logic is not
+                        \ used in this loader)
 
 .setp1
 
- CLC                    \ Add X to the ASCII for '0' to turn 3, 4 or 5 into
- ADC #'0'               \ ASCII characters "3", "4" or "5"
+ CLC                    \ Add A to the ASCII for '0' to turn 2, 3 or 4 into
+ ADC #'0'               \ ASCII characters "2", "3" or "4"
 
  STA fileNumber         \ Store the ASCII file number in fileNumber so the
-                        \ filename gets set to GMA3, GMA4 or GMA5
+                        \ filename gets set to GMA2, GMA3 or GMA4
 
  TXA                    \ Set X = X * 2
  ASL A                  \
  TAX                    \ so we can use X as an index into the trackSector
                         \ table, which has two bytes per entry
 
- LDA trackSector,X      \ Modify the code at mod1 and mod2 with the track
- STA mod1+1             \ and sector numbers for file X, so the fast loader
+ LDA trackSector,X      \ Modify the code at mod3 and mod4 with the track
+ STA mod3+1             \ and sector numbers for file X, so the fast loader
  LDA trackSector+1,X    \ knows where to find the file on disk
- STA mod2+1
+ STA mod4+1
 
  LDX #LO(filename)      \ Call SETNAM to set the filename parameters as follows:
  LDY #HI(filename)      \
@@ -356,11 +369,106 @@
 
 \ ******************************************************************************
 \
+\       Name: DecryptGameCode
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: Decrypt the game code at &0D00 using the seed value in X (which is
+\             set to &7B by the copy protection code in GMA2)
+\
+\ ******************************************************************************
+
+.DecryptGameCode
+
+ LDA L1                 \ Set A to the current value of the 6510 port register
+                        \ at location L1
+
+ PHA                    \ Store A on the stack so we can restore the original
+                        \ memory layout at the end of this routine
+
+ AND #%11111110         \ Clear bit 0 of the 6510 port register at location L1
+ STA L1                 \ to set the input/output port to the following:
+                        \
+                        \   * LORAM = 0
+                        \
+                        \ This pages out the BASIC ROM and sets $A000-$BFFF to
+                        \ RAM
+                        \
+                        \ See the memory map at the bottom of page 264 in the
+                        \ "Commodore 64 Programmer's Reference Guide", published
+                        \ by Commodore
+
+.decr1
+
+ TXA                    \ Set A to the seed value in X (which is set to &7B by
+                        \ the copy protection code in GMA2)
+
+.mod1
+
+ EOR &0D00              \ EOR the value in A with the next memory location to
+                        \ decrypt, leaving the decrypted value in A
+                        \
+                        \ This address is modified by the loop code below to
+                        \ cycle through memory from &0D00 to &3FFF
+
+.mod2
+
+ STA &0D00              \ Store the decrypted value in memory
+                        \
+                        \ This address is modified by the loop code below to
+                        \ cycle through memory from &0D00 to &3FFF
+
+ INC mod1+1             \ Increment the low byte of the address in the EOR
+                        \ instruction above to move on to the next byte in
+                        \ memory
+
+ INC mod2+1             \ Increment the low byte of the address in the STA
+                        \ instruction above to move on to the next byte in
+                        \ memory
+
+ BNE decr1              \ Loop back to decrypt the next byte until we have done
+                        \ a whole page of 256 bytes
+
+ INC mod1+2             \ Increment the high byte of the address in the EOR
+                        \ instruction above to move on to the next page in
+                        \ memory
+
+ INC mod2+2             \ Increment the high byte of the address in the STA
+                        \ instruction above to move on to the next page in
+                        \ memory
+
+ LDA mod1+2             \ Loop back tgo drceypt the next page until we have
+ CMP #&40               \ decrypted page &3F all the way to &3FFF
+ BNE decr1
+
+ PLA                    \ Set L1 to the value we stored on the stack to restore
+ STA L1                 \ the original memory layout from when we called this
+                        \ routine
+
+ RTS                    \ Return from the subroutine
+
+\ ******************************************************************************
+\
+\       Name: RunGame
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: Run the game after all the binaries are loaded
+\
+\ ******************************************************************************
+
+.RunGame
+
+ LDA #&04               \ Set the high byte of the pointer to screen memory to
+ STA &0288              \ &08, so screen memory gets set to &0400
+
+ JMP S%                 \ Jump to S% in the GMA3 game binary we just loaded, to
+                        \ finally start the game
+
+\ ******************************************************************************
+\
 \       Name: SetUpFastLoader
 \       Type: Subroutine
 \   Category: Loader
-\    Summary: Set up the fast loader so that calls to the Kernal's file
-\             functions use the fast loader routines instead
+\    Summary: Set up the fast loader
 \
 \ ------------------------------------------------------------------------------
 \
@@ -374,43 +482,30 @@
 
 .SetUpFastLoader
 
- LDA ZP+1
- PHA
- AND #&FE
- STA ZP+1
-.CC0AB
- TXA
-.sub_CC0AC
-LC0AD = sub_CC0AC+1
-LC0AE = sub_CC0AC+2
- EOR &0D00
-.sub_CC0AF
-LC0B0 = sub_CC0AF+1
-LC0B1 = sub_CC0AF+2
- STA &0D00
- INC LC0AD
- INC LC0B0
- BNE CC0AB
- INC LC0AE
- INC LC0B1
- LDA LC0AE
- CMP #&40
- BNE CC0AB
- PLA
- STA ZP+1
+ JSR CopyCodeToPageOne
+ JSR SetLoaderVectors
+
  RTS
 
-.CC0CB
- LDA #4
- STA &0288
- JMP &3F00
-
-.sub_CC0D3
- JSR fast47
- JSR fast46
- RTS
+\ ******************************************************************************
+\
+\       Name: CC0DA
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: Part of the fast loader code
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine implements a fast loader that intercepts the Kernal's file
+\ functions to provide a faster load experience than the default system does.
+\
+\ As this code isn't really game-specific and is only run if you choose the
+\ optional fast loader, I haven't added any commentary.
+\
+\ ******************************************************************************
 
 .CC0DA
+
  LDA #6
  STA &0031
  JSR &F50A
@@ -516,17 +611,17 @@ LC0B1 = sub_CC0AF+2
  RTS
 
  JSR &D042
-.mod1
+.mod3
  LDA #&FF
  STA &0006
-.mod2
+.mod4
  LDA #&FF
  STA &0007
 .loop_CC19B
  LDA #&E0
- STA ZP
+ STA L0
 .loop_CC19F
- LDA ZP
+ LDA L0
  BMI loop_CC19F
  CMP #&7F
  BEQ CC1A9
@@ -574,6 +669,25 @@ LC0B1 = sub_CC0AF+2
  ORA &0118,X
  RTS
 
+\ ******************************************************************************
+\
+\       Name: LoadRoutine
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: The routine for the LOAD vector in the fast loader code
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine implements a fast loader that intercepts the Kernal's file
+\ functions to provide a faster load experience than the default system does.
+\
+\ As this code isn't really game-specific and is only run if you choose the
+\ optional fast loader, I haven't added any commentary.
+\
+\ ******************************************************************************
+
+.LoadRoutine
+
  LDA #0
  STA &0043
 .CC1F3
@@ -615,14 +729,14 @@ LC0B1 = sub_CC0AF+2
  ORA #8
  STA &0043
  SEI
- LDA ZP+1
+ LDA L1
  PHA
  AND #&FD
- STA ZP+1
+ STA L1
  JSR fast44
  LDY #0
 .CC254
- JSR sub_CC30A
+ JSR SetBorderColour
  JSR fast21
  CMP #1
  BNE CC265
@@ -637,9 +751,9 @@ LC0B1 = sub_CC0AF+2
  BNE CC254
 .CC26E
  LDA &0044
- STA LC32F
+ STA &C32F
  PLA
- STA ZP+1
+ STA L1
  JSR &F646
 .loop_CC279
  LDA &D011
@@ -647,7 +761,7 @@ LC0B1 = sub_CC0AF+2
  JSR &FDA3
  LDA &DD00
  AND #&FF
- ORA LC32F
+ ORA &C32F
  STA &DD00
  RTS
 
@@ -680,54 +794,158 @@ LC0B1 = sub_CC0AF+2
  STA &032D
  RTS
 
-.fast46
- LDA #&EF
+\ ******************************************************************************
+\
+\       Name: SetLoaderVectors
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: Set up the LOAD and GETIN vectors as part of the fast loader code
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine implements a fast loader that intercepts the Kernal's file
+\ functions to provide a faster load experience than the default system does.
+\
+\ As this code isn't really game-specific and is only run if you choose the
+\ optional fast loader, I haven't added any commentary.
+\
+\ ******************************************************************************
+
+.SetLoaderVectors
+
+ LDA #LO(LoadRoutine)
  STA &0330
- LDA #&C1
+ LDA #HI(LoadRoutine)
  STA &0331
-.fast46a
- LDA #&DA
+
+\ ******************************************************************************
+\
+\       Name: SetGetInVector
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: Set up the GETIN vector as part of the fast loader code
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine implements a fast loader that intercepts the Kernal's file
+\ functions to provide a faster load experience than the default system does.
+\
+\ As this code isn't really game-specific and is only run if you choose the
+\ optional fast loader, I haven't added any commentary.
+\
+\ ******************************************************************************
+
+.SetGetInVector
+
+ LDA #LO(GetInRoutine)
  STA &032A
- LDA #&C2
+ LDA #HI(GetInRoutine)
  STA &032B
  RTS
 
+\ ******************************************************************************
+\
+\       Name: GetInRoutine
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: The routine for the GETIN vector in the fast loader code
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine implements a fast loader that intercepts the Kernal's file
+\ functions to provide a faster load experience than the default system does.
+\
+\ As this code isn't really game-specific and is only run if you choose the
+\ optional fast loader, I haven't added any commentary.
+\
+\ ******************************************************************************
+
+.GetInRoutine
+
  PHP
  SEI
- LDA ZP+1
+ LDA L1
  PHA
  AND #&FD
  ORA #5
- STA ZP+1
+ STA L1
  JSR fast21
  TAY
  PLA
- STA ZP+1
+ STA L1
  TYA
  PLP
  RTS
 
-.fast47
+\ ******************************************************************************
+\
+\       Name: CopyCodeToPageOne
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: Copy the fast loader code into page 1
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine implements a fast loader that intercepts the Kernal's file
+\ functions to provide a faster load experience than the default system does.
+\
+\ As this code isn't really game-specific and is only run if you choose the
+\ optional fast loader, I haven't added any commentary.
+\
+\ ******************************************************************************
+
+.CopyCodeToPageOne
+
  LDX #0
  LDY #0
-.loop_CC2F3
+
+.copy1
+
  LDA #8
- STA LC32F
+ STA &C32F
+
  LDA fastTrackSector,X
-.loop_CC2FB
+
+.copy2
+
  STA &0100,Y
+
  INY
- DEC LC32F
- BNE loop_CC2FB
+
+ DEC &C32F
+
+ BNE copy2
+
  INX
+
  CPX #&1C
- BCC loop_CC2F3
+ BCC copy1
+
  RTS
 
-.sub_CC30A
- LDA &D012
+\ ******************************************************************************
+\
+\       Name: SetBorderColour
+\       Type: Subroutine
+\   Category: Loader
+\    Summary: Set the border colour while the fast loader is running
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine implements a fast loader that intercepts the Kernal's file
+\ functions to provide a faster load experience than the default system does.
+\
+\ As this code isn't really game-specific and is only run if you choose the
+\ optional fast loader, I haven't added any commentary.
+\
+\ ******************************************************************************
+
+.SetBorderColour
+
+ LDA VIC+&12
  AND #8
- STA &D020
+ STA VIC+&20
+
  RTS
 
 \ ******************************************************************************
@@ -764,9 +982,6 @@ LC0B1 = sub_CC0AF+2
  EQUB &00
  EQUB &00
  EQUB &00
-
-.LC32F
-
  EQUB &FF
 
 \ ******************************************************************************
@@ -802,14 +1017,13 @@ LC0B1 = sub_CC0AF+2
  INC fastLoaderOffered  \ Set fastLoaderOffered to 1 to record that we have
                         \ asked about the fast loader
 
- LDA #LO(loaderScreens) \ Set P(1 0) = loaderScreens
- STA &0003
- LDA #HI(loaderScreens)
- STA &0004
+ LDA #LO(loaderScreen1) \ Set P(1 0) = loaderScreen1
+ STA P
+ LDA #HI(loaderScreen1)
+ STA P+1
 
- JSR PrintString        \ Print the first string from loaderScreens, which
-                        \ clears the screen and prints the "FAST LOADER? (Y/N)"
-                        \ prompt
+ JSR PrintString        \ Print the string from loaderScreen1, which clears the
+                        \ screen and prints the "FAST LOADER? (Y/N)" prompt
 
 .setf1
 
@@ -825,34 +1039,38 @@ LC0B1 = sub_CC0AF+2
                         \ If we get here then "Y" was pressed, so we need to set
                         \ up the fast loader
 
- JSR sub_CC0D3          \ ???
+ JSR SetUpFastLoader    \ Call SetUpFastLoader to set up the fast loader, so
+                        \ that calls to the Kernal's file functions use the fast
+                        \ loader routines instead of the built-in functions
 
 .setf2
 
- LDA #&23               \ ???
- STA &0003
- LDA #&C4
- STA &0004
+ LDA #LO(loaderScreen2) \ Set P(1 0) = loaderScreen2
+ STA P
+ LDA #HI(loaderScreen2)
+ STA P+1
 
                         \ Fall through into PrintString to display the "LOADING
-                        \ SENTRY" screen ???
+                        \ SENTRY" screen and return from the subroutine using a
+                        \ tail call
 
 \ ******************************************************************************
 \
 \       Name: PrintString
 \       Type: Subroutine
 \   Category: Loader
-\    Summary: Print the null-terminated string at ??? in loaderScreens
+\    Summary: Print the null-terminated string at P(1 0)
 \
 \ ******************************************************************************
 
 .PrintString
 
- LDY #0                 \ ???
+ LDY #0                 \ Set Y to use as a character counter as we print the
+                        \ string at P(1 0)
 
 .prin1
 
- LDA (&0003),Y          \ ???
+ LDA (P),Y              \ Set A to the Y-th character from P(1 0)
 
  BEQ prin2              \ If it is zero then we have reached the end of the
                         \ string, so jump to prin2
@@ -889,15 +1107,15 @@ LC0B1 = sub_CC0AF+2
 
 \ ******************************************************************************
 \
-\       Name: loaderScreens
+\       Name: loaderScreen1
 \       Type: Variable
 \   Category: Loader
 \    Summary: PETSCII codes for clearing the screen and displaying the fast
-\             loader prompt and loading screens
+\             loader prompt
 \
 \ ******************************************************************************
 
-.loaderScreens
+.loaderScreen1
 
  EQUB &93               \ Clear screen
 
@@ -936,6 +1154,16 @@ LC0B1 = sub_CC0AF+2
  EQUS " ALIGNED DISK DRIVES."
 
  EQUB 0                 \ Terminate string 1 for PrintString
+
+\ ******************************************************************************
+\
+\       Name: loaderScreen2
+\       Type: Variable
+\   Category: Loader
+\    Summary: PETSCII codes for clearing the screen and displaying the loading
+\             screen
+\
+\ ******************************************************************************
 
 .loaderScreen2
 
