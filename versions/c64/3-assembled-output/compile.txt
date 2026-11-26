@@ -615,3 +615,170 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C488   0D
      C489   00
 Saving file 'versions/c64/3-assembled-output/gma1.bin'
+     C7FE   00 C8
+     C800   A9 00      LDA #&00
+     C802   85 FB      STA &FB
+     C804   A9 03      LDA #&03
+     C806   85 FC      STA &FC
+     C808   A9 8C      LDA #&8C
+     C80A   85 FD      STA &FD
+     C80C   A9 C8      LDA #&C8
+     C80E   85 FE      STA &FE
+.prot1
+     C810   20 6C C8   JSR &C86C
+     C813   A9 57      LDA #&57
+     C815   20 D2 FF   JSR &FFD2
+     C818   A5 FB      LDA &FB
+     C81A   20 D2 FF   JSR &FFD2
+     C81D   A5 FC      LDA &FC
+     C81F   20 D2 FF   JSR &FFD2
+     C822   A9 20      LDA #&20
+     C824   20 D2 FF   JSR &FFD2
+     C827   A2 20      LDX #&20
+     C829   A0 00      LDY #&00
+     C82B   18         CLC
+     C82C   A5 FB      LDA &FB
+     C82E   69 20      ADC #&20
+     C830   85 FB      STA &FB
+     C832   A9 00      LDA #&00
+     C834   65 FC      ADC &FC
+     C836   85 FC      STA &FC
+.prot2
+     C838   B1 FD      LDA (&FD),Y
+     C83A   20 D2 FF   JSR &FFD2
+     C83D   E6 FD      INC &FD
+     C83F   D0 02      BNE &C843
+     C841   E6 FE      INC &FE
+.prot3
+     C843   CA         DEX
+     C844   D0 F2      BNE &C838
+     C846   20 CC FF   JSR &FFCC
+     C849   A5 FB      LDA &FB
+     C84B   C9 B5      CMP #&B5
+     C84D   A5 FC      LDA &FC
+     C84F   E9 03      SBC #&03
+     C851   90 BD      BCC &C810
+     C853   20 6C C8   JSR &C86C
+     C856   A9 45      LDA #&45
+     C858   20 D2 FF   JSR &FFD2
+     C85B   A9 97      LDA #&97
+     C85D   20 D2 FF   JSR &FFD2
+     C860   A9 03      LDA #&03
+     C862   20 D2 FF   JSR &FFD2
+     C865   20 CC FF   JSR &FFCC
+     C868   20 E4 FF   JSR &FFE4
+     C86B   60         RTS
+.prot4
+     C86C   A9 00      LDA #&00
+     C86E   20 BD FF   JSR &FFBD
+     C871   A9 0F      LDA #&0F
+     C873   A8         TAY
+     C874   A2 08      LDX #&08
+     C876   20 BA FF   JSR &FFBA
+     C879   20 C0 FF   JSR &FFC0
+     C87C   A2 0F      LDX #&0F
+     C87E   20 C9 FF   JSR &FFC9
+     C881   A9 4D      LDA #&4D
+     C883   20 D2 FF   JSR &FFD2
+     C886   A9 2D      LDA #&2D
+     C888   20 D2 FF   JSR &FFD2
+     C88B   60         RTS
+     C88C   AD 00 1C   LDA &1C00
+     C88F   29 9F      AND #&9F
+     C891   8D 00 1C   STA &1C00
+     C894   A0 5A      LDY #&5A
+.prot5
+     C896   88         DEY
+     C897   D0 05      BNE &C89E
+     C899   A9 02      LDA #&02
+     C89B   4C 69 F9   JMP &F969
+.prot6
+     C89E   2C 00 1C   BIT &1C00
+     C8A1   30 FB      BMI &C89E
+     C8A3   AD 01 1C   LDA &1C01
+     C8A6   B8         CLV
+     C8A7   A2 04      LDX #&04
+.prot7
+     C8A9   50 FE      BVC &C8A9
+     C8AB   B8         CLV
+     C8AC   AD 01 1C   LDA &1C01
+     C8AF   9D 00 05   STA &0500,X
+     C8B2   CA         DEX
+     C8B3   10 F4      BPL &C8A9
+     C8B5   C9 A9      CMP #&A9
+     C8B7   D0 DD      BNE &C896
+     C8B9   AD 04 05   LDA &0504
+     C8BC   C9 69      CMP #&69
+     C8BE   D0 D6      BNE &C896
+     C8C0   A0 00      LDY #&00
+.prot8
+     C8C2   2C 00 1C   BIT &1C00
+     C8C5   30 FB      BMI &C8C2
+     C8C7   A2 00      LDX #&00
+.prot9
+     C8C9   E8         INX
+     C8CA   2C 00 1C   BIT &1C00
+     C8CD   10 FA      BPL &C8C9
+     C8CF   8A         TXA
+     C8D0   99 00 05   STA &0500,Y
+     C8D3   C8         INY
+     C8D4   C0 0A      CPY #&0A
+     C8D6   D0 EA      BNE &C8C2
+     C8D8   A2 02      LDX #&02
+.prot10
+     C8DA   BD 00 05   LDA &0500,X
+     C8DD   CD 01 05   CMP &0501
+     C8E0   2E 0A 05   ROL &050A
+     C8E3   E8         INX
+     C8E4   E0 0A      CPX #&0A
+     C8E6   D0 F2      BNE &C8DA
+     C8E8   AE 0A 05   LDX &050A
+.prot11
+     C8EB   2C 00 18   BIT &1800
+     C8EE   10 FB      BPL &C8EB
+     C8F0   A9 10      LDA #&10
+     C8F2   8D 00 18   STA &1800
+.prot12
+     C8F5   2C 00 18   BIT &1800
+     C8F8   30 FB      BMI &C8F5
+     C8FA   8A         TXA
+     C8FB   4A         LSR A
+     C8FC   4A         LSR A
+     C8FD   4A         LSR A
+     C8FE   4A         LSR A
+     C8FF   8D 00 18   STA &1800
+     C902   0A         ASL A
+     C903   29 0F      AND #&0F
+     C905   EA         NOP
+     C906   8D 00 18   STA &1800
+     C909   8A         TXA
+     C90A   29 0F      AND #&0F
+     C90C   EA         NOP
+     C90D   8D 00 18   STA &1800
+     C910   0A         ASL A
+     C911   29 0F      AND #&0F
+     C913   EA         NOP
+     C914   8D 00 18   STA &1800
+     C917   A9 0F      LDA #&0F
+     C919   EA         NOP
+     C91A   EA         NOP
+     C91B   8D 00 18   STA &1800
+     C91E   A9 01      LDA #&01
+     C920   4C 69 F9   JMP &F969
+     C923   A9 26      LDA #&26
+     C925   85 06      STA &06
+     C927   A9 01      LDA #&01
+     C929   85 07      STA &07
+     C92B   20 18 C1   JSR &C118
+     C92E   A9 E0      LDA #&E0
+     C930   85 00      STA &00
+.prot13
+     C932   A5 00      LDA &00
+     C934   30 FC      BMI &C932
+     C936   C9 02      CMP #&02
+     C938   90 06      BCC &C940
+     C93A   4C AE 03   JMP &03AE
+     C93D   20 2C C1   JSR &C12C
+.prot14
+     C940   60         RTS
+Saving file 'versions/c64/3-assembled-output/gma2.bin'

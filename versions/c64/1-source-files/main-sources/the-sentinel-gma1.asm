@@ -58,11 +58,6 @@
                         \ are memory-mapped to the 46 bytes from &D000 to &D02E
                         \ (see page 454 of the Programmer's Reference Guide)
 
- KERNALSCINIT = &FF81   \ The Kernal function to initialise the VIC-II
-
- KERNALRESTOR = &FF8A   \ The Kernal function to restore the vector table at
-                        \ &0314 to &0333 with the default values
-
  KERNALSETLFS = &FFBA   \ The Kernal function to set the logical, first, and
                         \ second addresses for file access
 
