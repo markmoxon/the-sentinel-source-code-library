@@ -1,7 +1,7 @@
 from commands import *
 import acorn
 
-load(0x0d00-2, "../../4-reference-binaries/gma86/gma3.bin")
+load(0x0d00-2, "../../4-reference-binaries/gma86/gma3.unprot.bin")
 load(0x8100-2, "../../4-reference-binaries/gma86/gma4.bin")
 
 set_output_filename("null.bin")
@@ -14,7 +14,7 @@ config.set_show_all_labels(False)
 config.set_indent_string(" ")
 config.set_show_stats(False)
 
-entry(0x0d00, "Entry3")
-entry(0x8100, "Entry4")
+entry(0x0d00)
+entry(0x8100)
 
 go()
