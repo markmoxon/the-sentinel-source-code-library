@@ -1,3 +1,4 @@
+.ZP
 .enemyObject
      0000
 .currentObject

@@ -12,12 +12,8 @@ L0002                = &0002
 L0003                = &0003
 L0004                = &0004
 L0005                = &0005
-L0006                = &0006
 L0007                = &0007
-L0008                = &0008
-L0009                = &0009
 L000A                = &000A
-L000B                = &000B
 L000C                = &000C
 L000D                = &000D
 L000E                = &000E
@@ -27,7 +23,6 @@ L0011                = &0011
 L0012                = &0012
 L0013                = &0013
 L0014                = &0014
-L0015                = &0015
 L0016                = &0016
 L0017                = &0017
 L0018                = &0018
@@ -101,36 +96,23 @@ L005C                = &005C
 L005D                = &005D
 L005E                = &005E
 L005F                = &005F
-L0060                = &0060
 L0061                = &0061
 L0062                = &0062
 L0063                = &0063
 L0064                = &0064
 L0065                = &0065
 L0066                = &0066
-L0067                = &0067
-L0068                = &0068
-L0069                = &0069
-L006A                = &006A
-L006B                = &006B
 L006C                = &006C
-L006E                = &006E
 L006F                = &006F
 L0070                = &0070
 L0071                = &0071
 L0072                = &0072
 L0073                = &0073
-L0074                = &0074
-L0075                = &0075
-L0076                = &0076
-L0077                = &0077
-L0078                = &0078
 L0079                = &0079
 L007A                = &007A
 L007B                = &007B
 L007C                = &007C
 L007D                = &007D
-L007E                = &007E
 L007F                = &007F
 L0080                = &0080
 L0081                = &0081
@@ -141,11 +123,7 @@ L0085                = &0085
 L0086                = &0086
 L0087                = &0087
 L0088                = &0088
-L008A                = &008A
-L008B                = &008B
 L008D                = &008D
-L008E                = &008E
-L008F                = &008F
 L0090                = &0090
 L0091                = &0091
 L0092                = &0092
@@ -183,12 +161,10 @@ L00B2                = &00B2
 L00B3                = &00B3
 L00BC                = &00BC
 L00F0                = &00F0
-os_text_ptr          = &00F2
+L00F2                = &00F2
 L00F3                = &00F3
-romsel_copy          = &00F4
+L00F4                = &00F4
 L00F5                = &00F5
-L0100                = &0100
-L0140                = &0140
 L0142                = &0142
 L0150                = &0150
 L0180                = &0180
@@ -198,7 +174,6 @@ L01A1                = &01A1
 L01FD                = &01FD
 userv                = &0200
 L05FF                = &05FF
-L0900                = &0900
 L0901                = &0901
 L0902                = &0902
 L0910                = &0910
@@ -213,12 +188,10 @@ L0981                = &0981
 L0982                = &0982
 L0990                = &0990
 L09BF                = &09BF
-L09C0                = &09C0
 L09C1                = &09C1
 L09C2                = &09C2
 L09D0                = &09D0
 L09FF                = &09FF
-L0A00                = &0A00
 L0A01                = &0A01
 L0A02                = &0A02
 L0A3F                = &0A3F
@@ -235,9 +208,6 @@ L0B40                = &0B40
 L0B56                = &0B56
 L0BA0                = &0BA0
 L0BAB                = &0BAB
-L0C00                = &0C00
-L0C01                = &0C01
-L0C02                = &0C02
 L0C04                = &0C04
 L0C05                = &0C05
 L0C06                = &0C06
@@ -245,7 +215,6 @@ L0C07                = &0C07
 L0C08                = &0C08
 L0C09                = &0C09
 L0C0A                = &0C0A
-L0C0C                = &0C0C
 L0C0D                = &0C0D
 L0C0E                = &0C0E
 L0C0F                = &0C0F
@@ -254,8 +223,6 @@ L0C19                = &0C19
 L0C1A                = &0C1A
 L0C1B                = &0C1B
 L0C1C                = &0C1C
-L0C1D                = &0C1D
-L0C1E                = &0C1E
 L0C1F                = &0C1F
 L0C20                = &0C20
 L0C28                = &0C28
@@ -270,15 +237,10 @@ L0C48                = &0C48
 L0C49                = &0C49
 L0C4A                = &0C4A
 L0C4B                = &0C4B
-L0C4C                = &0C4C
 L0C4D                = &0C4D
 L0C4E                = &0C4E
 L0C4F                = &0C4F
 L0C50                = &0C50
-L0C51                = &0C51
-L0C52                = &0C52
-L0C53                = &0C53
-L0C54                = &0C54
 L0C56                = &0C56
 L0C57                = &0C57
 L0C58                = &0C58
@@ -287,12 +249,10 @@ L0C5B                = &0C5B
 L0C5C                = &0C5C
 L0C5D                = &0C5D
 L0C5E                = &0C5E
-L0C5F                = &0C5F
 L0C60                = &0C60
 L0C61                = &0C61
 L0C62                = &0C62
 L0C63                = &0C63
-L0C64                = &0C64
 L0C65                = &0C65
 L0C67                = &0C67
 L0C68                = &0C68
@@ -312,11 +272,6 @@ L0C75                = &0C75
 L0C76                = &0C76
 L0C78                = &0C78
 L0C7A                = &0C7A
-L0C7B                = &0C7B
-L0C7C                = &0C7C
-L0C7D                = &0C7D
-L0C7E                = &0C7E
-L0C7F                = &0C7F
 L0C80                = &0C80
 L0C88                = &0C88
 L0C90                = &0C90
@@ -330,7 +285,6 @@ L0CC2                = &0CC2
 L0CC3                = &0CC3
 L0CC6                = &0CC6
 L0CC7                = &0CC7
-L0CC8                = &0CC8
 L0CC9                = &0CC9
 L0CCE                = &0CCE
 L0CCF                = &0CCF
@@ -341,24 +295,17 @@ L0CD3                = &0CD3
 L0CD4                = &0CD4
 L0CD7                = &0CD7
 L0CD8                = &0CD8
-L0CDC                = &0CDC
 L0CDD                = &0CDD
 L0CDE                = &0CDE
 L0CDF                = &0CDF
-L0CE4                = &0CE4
 L0CE5                = &0CE5
 L0CE6                = &0CE6
 L0CE7                = &0CE7
-L0CE8                = &0CE8
-L0CE9                = &0CE9
-L0CEA                = &0CEA
-L0CEB                = &0CEB
-L0CF0                = &0CF0
-L0CF1                = &0CF1
 L0CF7                = &0CF7
-L0CFC                = &0CFC
 L0CFD                = &0CFD
 L0CFE                = &0CFE
+L0F1D                = &0F1D
+L0F36                = &0F36
 sub_C0E4C            = &0E4C
 sub_C1595            = &1595
 L4433                = &4433
@@ -680,7 +627,7 @@ LF900                = &F900
 LFA40                = &FA40
 LFB80                = &FB80
 LFCC0                = &FCC0
-crtc_address_register = &FE00
+LFE00 = &FE00
 gsinit               = &FFC2
 LFFC3                = &FFC3
 LFFC4                = &FFC4
@@ -794,6 +741,8 @@ LFFFF                = &FFFF
 
  KERNALLOAD = &FFD5     \ The Kernal function to load a file from a device
 
+ OSBYTE = &FFF4         \ The address for the OSBYTE routine
+
 INCLUDE "library/common/main/workspace/zero_page.asm"
 INCLUDE "library/common/main/workspace/stack_variables.asm"
 
@@ -838,802 +787,49 @@ INCLUDE "library/common/main/workspace/main_variable_workspace.asm"
 
 INCLUDE "library/common/main/subroutine/nmihandler.asm"
 INCLUDE "library/common/main/variable/irq1address.asm"
+INCLUDE "library/common/main/subroutine/multiply8x8.asm"
+INCLUDE "library/common/main/subroutine/getanglefromcoords_part_1_of_3.asm"
+INCLUDE "library/common/main/subroutine/getanglefromcoords_part_2_of_3.asm"
+INCLUDE "library/common/main/subroutine/getanglefromcoords_part_3_of_3.asm"
+INCLUDE "library/common/main/subroutine/getrotationmatrix_part_1_of_5.asm"
+INCLUDE "library/common/main/subroutine/getrotationmatrix_part_2_of_5.asm"
+INCLUDE "library/common/main/subroutine/getrotationmatrix_part_3_of_5.asm"
+INCLUDE "library/common/main/subroutine/getrotationmatrix_part_4_of_5.asm"
+INCLUDE "library/common/main/subroutine/getrotationmatrix_part_5_of_5.asm"
+INCLUDE "library/common/main/variable/xstorematrix.asm"
+INCLUDE "library/common/main/subroutine/crackerseed.asm"
+INCLUDE "library/common/main/subroutine/getangleinradians.asm"
+INCLUDE "library/common/main/subroutine/multiply8x16.asm"
+INCLUDE "library/common/main/subroutine/scankeyboard.asm"
+INCLUDE "library/common/main/subroutine/getsineandcosine.asm"
+INCLUDE "library/common/main/subroutine/multiply16x16.asm"
+INCLUDE "library/common/main/subroutine/absolute16bit.asm"
+INCLUDE "library/common/main/subroutine/negate16bit.asm"
+INCLUDE "library/common/main/subroutine/maintitleloop.asm"
+INCLUDE "library/common/main/subroutine/secretcodeerror.asm"
+INCLUDE "library/common/main/variable/secretcode0000.asm"
+INCLUDE "library/common/main/subroutine/clearscreen.asm"
+INCLUDE "library/common/main/subroutine/panlandscapeview.asm"
+INCLUDE "library/common/main/variable/highestpitchangle.asm"
+INCLUDE "library/common/main/variable/lowestpitchangle.asm"
+INCLUDE "library/common/main/subroutine/resetvariables.asm"
+INCLUDE "library/common/main/subroutine/resettilesobjects.asm"
+INCLUDE "library/common/main/subroutine/checkforkeypresses.asm"
+INCLUDE "library/common/main/subroutine/focusonkeyaction.asm"
+INCLUDE "library/common/main/subroutine/checkforsamepankey.asm"
+INCLUDE "library/common/main/variable/spacekeydebounce.asm"
 
-.sub_C0D03
- STA L0074                              ; 0D03: 85 74       .t
-.sub_C0D05
- LDA #0                                 ; 0D05: A9 00       ..
- LSR L0074                              ; 0D07: 46 74       Ft
- BCC C0D0E                              ; 0D09: 90 03       ..
- CLC                                    ; 0D0B: 18          .
- ADC L0075                              ; 0D0C: 65 75       eu
-.C0D0E
- ROR A                                  ; 0D0E: 6A          j
- ROR L0074                              ; 0D0F: 66 74       ft
- BCC C0D16                              ; 0D11: 90 03       ..
- CLC                                    ; 0D13: 18          .
- ADC L0075                              ; 0D14: 65 75       eu
-.C0D16
- ROR A                                  ; 0D16: 6A          j
- ROR L0074                              ; 0D17: 66 74       ft
- BCC C0D1E                              ; 0D19: 90 03       ..
- CLC                                    ; 0D1B: 18          .
- ADC L0075                              ; 0D1C: 65 75       eu
-.C0D1E
- ROR A                                  ; 0D1E: 6A          j
- ROR L0074                              ; 0D1F: 66 74       ft
- BCC C0D26                              ; 0D21: 90 03       ..
- CLC                                    ; 0D23: 18          .
- ADC L0075                              ; 0D24: 65 75       eu
-.C0D26
- ROR A                                  ; 0D26: 6A          j
- ROR L0074                              ; 0D27: 66 74       ft
- BCC C0D2E                              ; 0D29: 90 03       ..
- CLC                                    ; 0D2B: 18          .
- ADC L0075                              ; 0D2C: 65 75       eu
-.C0D2E
- ROR A                                  ; 0D2E: 6A          j
- ROR L0074                              ; 0D2F: 66 74       ft
- BCC C0D36                              ; 0D31: 90 03       ..
- CLC                                    ; 0D33: 18          .
- ADC L0075                              ; 0D34: 65 75       eu
-.C0D36
- ROR A                                  ; 0D36: 6A          j
- ROR L0074                              ; 0D37: 66 74       ft
- BCC C0D3E                              ; 0D39: 90 03       ..
- CLC                                    ; 0D3B: 18          .
- ADC L0075                              ; 0D3C: 65 75       eu
-.C0D3E
- ROR A                                  ; 0D3E: 6A          j
- ROR L0074                              ; 0D3F: 66 74       ft
- BCC C0D46                              ; 0D41: 90 03       ..
- CLC                                    ; 0D43: 18          .
- ADC L0075                              ; 0D44: 65 75       eu
-.C0D46
- ROR A                                  ; 0D46: 6A          j
- ROR L0074                              ; 0D47: 66 74       ft
- RTS                                    ; 0D49: 60          `
+ EQUB &00               \ This byte appears to be unused
 
-.sub_C0D4A
- ASL L0074                              ; 0D4A: 06 74       .t
- ROL A                                  ; 0D4C: 2A          *
- BCS C0D5B                              ; 0D4D: B0 0C       ..
- CMP L0076                              ; 0D4F: C5 76       .v
- BCC C0D68                              ; 0D51: 90 15       ..
- BNE C0D5B                              ; 0D53: D0 06       ..
- LDY L0074                              ; 0D55: A4 74       .t
- CPY L0077                              ; 0D57: C4 77       .w
- BCC C0D68                              ; 0D59: 90 0D       ..
-.C0D5B
- STA L0075                              ; 0D5B: 85 75       .u
- LDA L0074                              ; 0D5D: A5 74       .t
- SBC L0077                              ; 0D5F: E5 77       .w
- STA L0074                              ; 0D61: 85 74       .t
- LDA L0075                              ; 0D63: A5 75       .u
- SBC L0076                              ; 0D65: E5 76       .v
- SEC                                    ; 0D67: 38          8
-.C0D68
- ROL L0074                              ; 0D68: 26 74       &t
- ROL A                                  ; 0D6A: 2A          *
- BCS C0D79                              ; 0D6B: B0 0C       ..
- CMP L0076                              ; 0D6D: C5 76       .v
- BCC C0D86                              ; 0D6F: 90 15       ..
- BNE C0D79                              ; 0D71: D0 06       ..
- LDY L0074                              ; 0D73: A4 74       .t
- CPY L0077                              ; 0D75: C4 77       .w
- BCC C0D86                              ; 0D77: 90 0D       ..
-.C0D79
- STA L0075                              ; 0D79: 85 75       .u
- LDA L0074                              ; 0D7B: A5 74       .t
- SBC L0077                              ; 0D7D: E5 77       .w
- STA L0074                              ; 0D7F: 85 74       .t
- LDA L0075                              ; 0D81: A5 75       .u
- SBC L0076                              ; 0D83: E5 76       .v
- SEC                                    ; 0D85: 38          8
-.C0D86
- ROL L0074                              ; 0D86: 26 74       &t
- ROL A                                  ; 0D88: 2A          *
- BCS C0D97                              ; 0D89: B0 0C       ..
- CMP L0076                              ; 0D8B: C5 76       .v
- BCC C0DA4                              ; 0D8D: 90 15       ..
- BNE C0D97                              ; 0D8F: D0 06       ..
- LDY L0074                              ; 0D91: A4 74       .t
- CPY L0077                              ; 0D93: C4 77       .w
- BCC C0DA4                              ; 0D95: 90 0D       ..
-.C0D97
- STA L0075                              ; 0D97: 85 75       .u
- LDA L0074                              ; 0D99: A5 74       .t
- SBC L0077                              ; 0D9B: E5 77       .w
- STA L0074                              ; 0D9D: 85 74       .t
- LDA L0075                              ; 0D9F: A5 75       .u
- SBC L0076                              ; 0DA1: E5 76       .v
- SEC                                    ; 0DA3: 38          8
-.C0DA4
- PHP                                    ; 0DA4: 08          .
- CMP L0076                              ; 0DA5: C5 76       .v
- BEQ C0E10                              ; 0DA7: F0 67       .g
- ASL L0074                              ; 0DA9: 06 74       .t
- ROL A                                  ; 0DAB: 2A          *
- BCS C0DB2                              ; 0DAC: B0 04       ..
- CMP L0076                              ; 0DAE: C5 76       .v
- BCC C0DB5                              ; 0DB0: 90 03       ..
-.C0DB2
- SBC L0076                              ; 0DB2: E5 76       .v
- SEC                                    ; 0DB4: 38          8
-.C0DB5
- ROL L0074                              ; 0DB5: 26 74       &t
- ROL A                                  ; 0DB7: 2A          *
- BCS C0DBE                              ; 0DB8: B0 04       ..
- CMP L0076                              ; 0DBA: C5 76       .v
- BCC C0DC1                              ; 0DBC: 90 03       ..
-.C0DBE
- SBC L0076                              ; 0DBE: E5 76       .v
- SEC                                    ; 0DC0: 38          8
-.C0DC1
- ROL L0074                              ; 0DC1: 26 74       &t
- ROL A                                  ; 0DC3: 2A          *
- BCS C0DCA                              ; 0DC4: B0 04       ..
- CMP L0076                              ; 0DC6: C5 76       .v
- BCC C0DCD                              ; 0DC8: 90 03       ..
-.C0DCA
- SBC L0076                              ; 0DCA: E5 76       .v
- SEC                                    ; 0DCC: 38          8
-.C0DCD
- ROL L0074                              ; 0DCD: 26 74       &t
- ROL A                                  ; 0DCF: 2A          *
- BCS C0DD6                              ; 0DD0: B0 04       ..
- CMP L0076                              ; 0DD2: C5 76       .v
- BCC C0DD9                              ; 0DD4: 90 03       ..
-.C0DD6
- SBC L0076                              ; 0DD6: E5 76       .v
- SEC                                    ; 0DD8: 38          8
-.C0DD9
- ROL L0074                              ; 0DD9: 26 74       &t
- ROL A                                  ; 0DDB: 2A          *
- BCS C0DE2                              ; 0DDC: B0 04       ..
- CMP L0076                              ; 0DDE: C5 76       .v
- BCC C0DE5                              ; 0DE0: 90 03       ..
-.C0DE2
- SBC L0076                              ; 0DE2: E5 76       .v
- SEC                                    ; 0DE4: 38          8
-.C0DE5
- ROL L0074                              ; 0DE5: 26 74       &t
- ROL A                                  ; 0DE7: 2A          *
- BCS C0DEE                              ; 0DE8: B0 04       ..
- CMP L0076                              ; 0DEA: C5 76       .v
- BCC C0DF1                              ; 0DEC: 90 03       ..
-.C0DEE
- SBC L0076                              ; 0DEE: E5 76       .v
- SEC                                    ; 0DF0: 38          8
-.C0DF1
- ROR L0078                              ; 0DF1: 66 78       fx
- ROL A                                  ; 0DF3: 2A          *
- BCS C0DF8                              ; 0DF4: B0 02       ..
- CMP L0076                              ; 0DF6: C5 76       .v
-.C0DF8
- ROR L0078                              ; 0DF8: 66 78       fx
- LDA L0074                              ; 0DFA: A5 74       .t
-.C0DFC
- PLP                                    ; 0DFC: 28          (
- BCC C0E01                              ; 0DFD: 90 02       ..
- ADC #&1F                               ; 0DFF: 69 1F       i.
-.C0E01
- BCC C0E1F                              ; 0E01: 90 1C       ..
- LDA #&FF                               ; 0E03: A9 FF       ..
- STA L007E                              ; 0E05: 85 7E       .~
- LDA #0                                 ; 0E07: A9 00       ..
- STA L008A                              ; 0E09: 85 8A       ..
- LDA #&20 ; ' '                         ; 0E0B: A9 20       .
- STA L008B                              ; 0E0D: 85 8B       ..
- RTS                                    ; 0E0F: 60          `
-
-.C0E10
- LDA #0                                 ; 0E10: A9 00       ..
- STA L0078                              ; 0E12: 85 78       .x
- ROR L0074                              ; 0E14: 66 74       ft
- ROR A                                  ; 0E16: 6A          j
- ROR L0074                              ; 0E17: 66 74       ft
- ROR A                                  ; 0E19: 6A          j
- ORA #&20 ; ' '                         ; 0E1A: 09 20       .
- JMP C0DFC                              ; 0E1C: 4C FC 0D    L..
-
-.C0E1F
- TAY                                    ; 0E1F: A8          .
- STA L007E                              ; 0E20: 85 7E       .~
- LDA L3B00,Y                            ; 0E22: B9 00 3B    ..;
- STA L008A                              ; 0E25: 85 8A       ..
- LDA L3C01,Y                            ; 0E27: B9 01 3C    ..<
- STA L008B                              ; 0E2A: 85 8B       ..
- BIT L0078                              ; 0E2C: 24 78       $x
- BMI C0E35                              ; 0E2E: 30 05       0.
- BVS C0E50                              ; 0E30: 70 1E       p.
- JMP return_1                           ; 0E32: 4C 74 0E    Lt.
-
-.C0E35
- LDA L008A                              ; 0E35: A5 8A       ..
- SEC                                    ; 0E37: 38          8
- SBC L3B01,Y                            ; 0E38: F9 01 3B    ..;
- STA L0074                              ; 0E3B: 85 74       .t
- LDA L008B                              ; 0E3D: A5 8B       ..
- SBC L3C02,Y                            ; 0E3F: F9 02 3C    ..<
- BIT L0078                              ; 0E42: 24 78       $x
- BVC C0E49                              ; 0E44: 50 03       P.
- JSR sub_C1009                          ; 0E46: 20 09 10     ..
-.C0E49
- STA L0075                              ; 0E49: 85 75       .u
- ROL A                                  ; 0E4B: 2A          *
- ROR L0075                              ; 0E4C: 66 75       fu
- ROR L0074                              ; 0E4E: 66 74       ft
-.C0E50
- LDA L008A                              ; 0E50: A5 8A       ..
- CLC                                    ; 0E52: 18          .
- ADC L3B01,Y                            ; 0E53: 79 01 3B    y.;
- STA L008A                              ; 0E56: 85 8A       ..
- LDA L008B                              ; 0E58: A5 8B       ..
- ADC L3C02,Y                            ; 0E5A: 79 02 3C    y.<
- STA L008B                              ; 0E5D: 85 8B       ..
- BIT L0078                              ; 0E5F: 24 78       $x
- BPL C0E70                              ; 0E61: 10 0D       ..
- LDA L008A                              ; 0E63: A5 8A       ..
- CLC                                    ; 0E65: 18          .
- ADC L0074                              ; 0E66: 65 74       et
- STA L008A                              ; 0E68: 85 8A       ..
- LDA L008B                              ; 0E6A: A5 8B       ..
- ADC L0075                              ; 0E6C: 65 75       eu
- STA L008B                              ; 0E6E: 85 8B       ..
-.C0E70
- LSR L008B                              ; 0E70: 46 8B       F.
- ROR L008A                              ; 0E72: 66 8A       f.
-.return_1
- RTS                                    ; 0E74: 60          `
-
-.sub_C0E75
- STA L0C0C                              ; 0E75: 8D 0C 0C    ...
- STX L0F3B                              ; 0E78: 8E 3B 0F    .;.
- JSR sub_C0F3E                          ; 0E7B: 20 3E 0F     >.
- STA L0C53                              ; 0E7E: 8D 53 0C    .S.
- LDA L0075                              ; 0E81: A5 75       .u
- STA L0C54                              ; 0E83: 8D 54 0C    .T.
- LDX #1                                 ; 0E86: A2 01       ..
- STX L0060                              ; 0E88: 86 60       .`
- LDX #0                                 ; 0E8A: A2 00       ..
- BIT L0C0C                              ; 0E8C: 2C 0C 0C    ,..
- BVC C0E94                              ; 0E8F: 50 03       P.
- INX                                    ; 0E91: E8          .              ; X=&01
- DEC L0060                              ; 0E92: C6 60       .`
-.C0E94
- CMP #&7A ; 'z'                         ; 0E94: C9 7A       .z
- BCC C0EA1                              ; 0E96: 90 09       ..
- BCS C0ECB                              ; 0E98: B0 31       .1             ; ALWAYS branch
-
- LDA L0C53                              ; 0E9A: AD 53 0C    .S.
- CMP #&F0                               ; 0E9D: C9 F0       ..
- BCS C0ECB                              ; 0E9F: B0 2A       .*
-.C0EA1
- LDA #&AB                               ; 0EA1: A9 AB       ..
- JSR sub_C0D03                          ; 0EA3: 20 03 0D     ..
- JSR sub_C0D03                          ; 0EA6: 20 03 0D     ..
- STA L0076                              ; 0EA9: 85 76       .v
- JSR sub_C0F4A                          ; 0EAB: 20 4A 0F     J.
- LDA L0C53                              ; 0EAE: AD 53 0C    .S.
- SEC                                    ; 0EB1: 38          8
- SBC L0074                              ; 0EB2: E5 74       .t
- STA L0074                              ; 0EB4: 85 74       .t
- LDA L0C54                              ; 0EB6: AD 54 0C    .T.
- SBC L0075                              ; 0EB9: E5 75       .u
- ASL L0074                              ; 0EBB: 06 74       .t
- ROL A                                  ; 0EBD: 2A          *
- STA L0C02,X                            ; 0EBE: 9D 02 0C    ...
- LDA L0074                              ; 0EC1: A5 74       .t
- AND #&FE                               ; 0EC3: 29 FE       ).
- STA L0C00,X                            ; 0EC5: 9D 00 0C    ...
- JMP C0EFD                              ; 0EC8: 4C FD 0E    L..
-
-.C0ECB
- LDA #0                                 ; 0ECB: A9 00       ..
- SEC                                    ; 0ECD: 38          8
- SBC L0C53                              ; 0ECE: ED 53 0C    .S.
- STA L0074                              ; 0ED1: 85 74       .t
- LDA #&C9                               ; 0ED3: A9 C9       ..
- SBC L0C54                              ; 0ED5: ED 54 0C    .T.
- STA L0075                              ; 0ED8: 85 75       .u
- STA L0076                              ; 0EDA: 85 76       .v
- JSR sub_C0F4A                          ; 0EDC: 20 4A 0F     J.
- ASL L0074                              ; 0EDF: 06 74       .t
- ROL L0075                              ; 0EE1: 26 75       &u
- LDA #0                                 ; 0EE3: A9 00       ..
- SEC                                    ; 0EE5: 38          8
- SBC L0074                              ; 0EE6: E5 74       .t
- AND #&FE                               ; 0EE8: 29 FE       ).
- STA L0C00,X                            ; 0EEA: 9D 00 0C    ...
- LDA #0                                 ; 0EED: A9 00       ..
- SBC L0075                              ; 0EEF: E5 75       .u
- BCC C0EFA                              ; 0EF1: 90 07       ..
- LDA #&FE                               ; 0EF3: A9 FE       ..
- STA L0C00,X                            ; 0EF5: 9D 00 0C    ...
- LDA #&FF                               ; 0EF8: A9 FF       ..
-.C0EFA
- STA L0C02,X                            ; 0EFA: 9D 02 0C    ...
-.C0EFD
- CPX L0060                              ; 0EFD: E4 60       .`
- BEQ C0F19                              ; 0EFF: F0 18       ..
- LDX L0060                              ; 0F01: A6 60       .`
- LDA #0                                 ; 0F03: A9 00       ..
- SEC                                    ; 0F05: 38          8
- SBC L0C53                              ; 0F06: ED 53 0C    .S.
- STA L0C53                              ; 0F09: 8D 53 0C    .S.
- LDA #&C9                               ; 0F0C: A9 C9       ..
- SBC L0C54                              ; 0F0E: ED 54 0C    .T.
- STA L0C54                              ; 0F11: 8D 54 0C    .T.
- STA L0075                              ; 0F14: 85 75       .u
- JMP C0E94                              ; 0F16: 4C 94 0E    L..
-
-.C0F19
- LDA L0C0C                              ; 0F19: AD 0C 0C    ...
-.sub_C0F1C
-L0F1D = sub_C0F1C+1
- BPL C0F26                              ; 0F1C: 10 08       ..
- LDA #1                                 ; 0F1E: A9 01       ..
- ORA L0C00                              ; 0F20: 0D 00 0C    ...
- STA L0C00                              ; 0F23: 8D 00 0C    ...
-.C0F26
- LDA L0C0C                              ; 0F26: AD 0C 0C    ...
- ASL A                                  ; 0F29: 0A          .
- EOR L0C0C                              ; 0F2A: 4D 0C 0C    M..
- BPL C0F37                              ; 0F2D: 10 08       ..
- LDA #1                                 ; 0F2F: A9 01       ..
- ORA L0C01                              ; 0F31: 0D 01 0C    ...
-.sub_C0F34
-L0F36 = sub_C0F34+2
- STA L0C01                              ; 0F34: 8D 01 0C    ...
-.C0F37
- LDX L0F3B                              ; 0F37: AE 3B 0F    .;.
- RTS                                    ; 0F3A: 60          `
-
-.L0F3B
- EQUB 0, &A9, 0                         ; 0F3B: 00 A9 00    ...
-
-.sub_C0F3E
- ASL L0074                              ; 0F3E: 06 74       .t
- ROL A                                  ; 0F40: 2A          *
- ASL L0074                              ; 0F41: 06 74       .t
- ROL A                                  ; 0F43: 2A          *
- STA L0076                              ; 0F44: 85 76       .v
- LDA #&C9                               ; 0F46: A9 C9       ..
- STA L0075                              ; 0F48: 85 75       .u
-.sub_C0F4A
- JSR sub_C0D05                          ; 0F4A: 20 05 0D     ..
- STA L0077                              ; 0F4D: 85 77       .w
- LDA L0076                              ; 0F4F: A5 76       .v
- JSR sub_C0D03                          ; 0F51: 20 03 0D     ..
- STA L0075                              ; 0F54: 85 75       .u
- LDA L0077                              ; 0F56: A5 77       .w
- CLC                                    ; 0F58: 18          .
- ADC L0074                              ; 0F59: 65 74       et
- STA L0074                              ; 0F5B: 85 74       .t
- BCC return_2                           ; 0F5D: 90 02       ..
- INC L0075                              ; 0F5F: E6 75       .u
-.return_2
- RTS                                    ; 0F61: 60          `
-
-.sub_C0F62
- TYA                                    ; 0F62: 98          .
- PHA                                    ; 0F63: 48          H
- LDA #osbyte_inkey                      ; 0F64: A9 81       ..
- LDY #&FF                               ; 0F66: A0 FF       ..
- JSR osbyte                             ; 0F68: 20 F4 FF     ..            ; Read a specific key (or read machine type)
- PLA                                    ; 0F6B: 68          h
- TAY                                    ; 0F6C: A8          .
- CPX #&FF                               ; 0F6D: E0 FF       ..
- RTS                                    ; 0F6F: 60          `
-
-.sub_C0F70
- BPL C0F74                              ; 0F70: 10 02       ..
- EOR #&40 ; '@'                         ; 0F72: 49 40       I@
-.C0F74
- STA L0067                              ; 0F74: 85 67       .g
- ASL L0074                              ; 0F76: 06 74       .t
- ROL A                                  ; 0F78: 2A          *
- AND #&7F                               ; 0F79: 29 7F       ).
- TAX                                    ; 0F7B: AA          .
- EOR #&7F                               ; 0F7C: 49 7F       I.
- CLC                                    ; 0F7E: 18          .
- ADC #1                                 ; 0F7F: 69 01       i.
- BPL C0F85                              ; 0F81: 10 02       ..
- LDA #&7F                               ; 0F83: A9 7F       ..
-.C0F85
- TAY                                    ; 0F85: A8          .
- LDA LAC80,X                            ; 0F86: BD 80 AC    ...
- LDX LAC80,Y                            ; 0F89: BE 80 AC    ...
- BIT L0067                              ; 0F8C: 24 67       $g
- BMI C0F97                              ; 0F8E: 30 07       0.
- BVS C0F99                              ; 0F90: 70 07       p.
-.loop_C0F92
- STA L008E                              ; 0F92: 85 8E       ..
- STX L008F                              ; 0F94: 86 8F       ..
- RTS                                    ; 0F96: 60          `
-
-.C0F97
- BVS loop_C0F92                         ; 0F97: 70 F9       p.
-.C0F99
- STA L008F                              ; 0F99: 85 8F       ..
- STX L008E                              ; 0F9B: 86 8E       ..
- RTS                                    ; 0F9D: 60          `
-
-.sub_C0F9E
- LDA L006B                              ; 0F9E: A5 6B       .k
- BPL C0FB5                              ; 0FA0: 10 13       ..
- LDA #0                                 ; 0FA2: A9 00       ..
- SEC                                    ; 0FA4: 38          8
- SBC L006A                              ; 0FA5: E5 6A       .j
- STA L006A                              ; 0FA7: 85 6A       .j
- LDA #0                                 ; 0FA9: A9 00       ..
- SBC L006B                              ; 0FAB: E5 6B       .k
- STA L006B                              ; 0FAD: 85 6B       .k
- LDA L0067                              ; 0FAF: A5 67       .g
- EOR #&80                               ; 0FB1: 49 80       I.
- STA L0067                              ; 0FB3: 85 67       .g
-.C0FB5
- LDA L0068                              ; 0FB5: A5 68       .h
- AND #1                                 ; 0FB7: 29 01       ).
- BEQ C0FC1                              ; 0FB9: F0 06       ..
- LDA L0067                              ; 0FBB: A5 67       .g
- EOR #&80                               ; 0FBD: 49 80       I.
- STA L0067                              ; 0FBF: 85 67       .g
-.C0FC1
- LDA L006B                              ; 0FC1: A5 6B       .k
- STA L0075                              ; 0FC3: 85 75       .u
- LDA L0068                              ; 0FC5: A5 68       .h
- JSR sub_C0D03                          ; 0FC7: 20 03 0D     ..
- STA L0077                              ; 0FCA: 85 77       .w
- LDA L0074                              ; 0FCC: A5 74       .t
- CLC                                    ; 0FCE: 18          .
- ADC #&80                               ; 0FCF: 69 80       i.
- STA L0076                              ; 0FD1: 85 76       .v
- BCC C0FD7                              ; 0FD3: 90 02       ..
- INC L0077                              ; 0FD5: E6 77       .w
-.C0FD7
- LDA L0069                              ; 0FD7: A5 69       .i
- JSR sub_C0D03                          ; 0FD9: 20 03 0D     ..
- STA L0078                              ; 0FDC: 85 78       .x
- LDA L0074                              ; 0FDE: A5 74       .t
- CLC                                    ; 0FE0: 18          .
- ADC L0077                              ; 0FE1: 65 77       ew
- STA L0077                              ; 0FE3: 85 77       .w
- BCC C0FE9                              ; 0FE5: 90 02       ..
- INC L0078                              ; 0FE7: E6 78       .x
-.C0FE9
- LDA L006A                              ; 0FE9: A5 6A       .j
- STA L0075                              ; 0FEB: 85 75       .u
- LDA L0069                              ; 0FED: A5 69       .i
- JSR sub_C0D03                          ; 0FEF: 20 03 0D     ..
- STA L0075                              ; 0FF2: 85 75       .u
- LDA L0074                              ; 0FF4: A5 74       .t
- CLC                                    ; 0FF6: 18          .
- ADC L0076                              ; 0FF7: 65 76       ev
- LDA L0075                              ; 0FF9: A5 75       .u
- ADC L0077                              ; 0FFB: 65 77       ew
- STA L0074                              ; 0FFD: 85 74       .t
- BCC C1003                              ; 0FFF: 90 02       ..
- INC L0078                              ; 1001: E6 78       .x
-.C1003
- LDA L0078                              ; 1003: A5 78       .x
- BIT L0067                              ; 1005: 24 67       $g
-.sub_C1007
- BPL return_3                           ; 1007: 10 0D       ..
-.sub_C1009
- STA L0075                              ; 1009: 85 75       .u
- LDA #0                                 ; 100B: A9 00       ..
- SEC                                    ; 100D: 38          8
- SBC L0074                              ; 100E: E5 74       .t
- STA L0074                              ; 1010: 85 74       .t
- LDA #0                                 ; 1012: A9 00       ..
- SBC L0075                              ; 1014: E5 75       .u
-.return_3
- RTS                                    ; 1016: 60          `
-
-.C1017
- LDX #&FF                               ; 1017: A2 FF       ..
- TXS                                    ; 1019: 9A          .
- LDA #6                                 ; 101A: A9 06       ..
- JSR sub_C8643                          ; 101C: 20 43 86     C.
- JSR sub_C114D                          ; 101F: 20 4D 11     M.
- LDA #0                                 ; 1022: A9 00       ..
- JSR sub_C3282                          ; 1024: 20 82 32     .2
- LDX #0                                 ; 1027: A2 00       ..
- JSR sub_C8617                          ; 1029: 20 17 86     ..
- LDA #&87                               ; 102C: A9 87       ..
- JSR sub_C8643                          ; 102E: 20 43 86     C.
- JSR sub_C8629                          ; 1031: 20 29 86     ).
-.C1034
- JSR sub_C114D                          ; 1034: 20 4D 11     M.
- LDX #1                                 ; 1037: A2 01       ..
- JSR sub_C8617                          ; 1039: 20 17 86     ..
- LDA #4                                 ; 103C: A9 04       ..
- JSR sub_C32D5                          ; 103E: 20 D5 32     .2
- JSR sub_C3357                          ; 1041: 20 57 33     W3
- LDY L0CF1                              ; 1044: AC F1 0C    ...
- LDX L0CF0                              ; 1047: AE F0 0C    ...
- JSR sub_C33ED                          ; 104A: 20 ED 33     .3
- LDA L0C52                              ; 104D: AD 52 0C    .R.
- BNE C105F                              ; 1050: D0 0D       ..
- LDX #3                                 ; 1052: A2 03       ..
-.loop_C1054
- LDA L108C,X                            ; 1054: BD 8C 10    ...
- STA L0CF0,X                            ; 1057: 9D F0 0C    ...
- DEX                                    ; 105A: CA          .
- BPL loop_C1054                         ; 105B: 10 F7       ..
- BMI C106C                              ; 105D: 30 0D       0.             ; ALWAYS branch
-
-.C105F
- LDX #2                                 ; 105F: A2 02       ..
- JSR sub_C8617                          ; 1061: 20 17 86     ..
- LDA #8                                 ; 1064: A9 08       ..
- JSR sub_C32D5                          ; 1066: 20 D5 32     .2
- JSR sub_C3357                          ; 1069: 20 57 33     W3
-.C106C
- LDA #6                                 ; 106C: A9 06       ..
- JSR sub_C8643                          ; 106E: 20 43 86     C.
- JSR sub_C2ACC                          ; 1071: 20 CC 2A     .*
-.C1074
- JSR sub_C114D                          ; 1074: 20 4D 11     M.
- LDA #0                                 ; 1077: A9 00       ..
- JSR sub_C3282                          ; 1079: 20 82 32     .2
- LDA #&87                               ; 107C: A9 87       ..
- JSR sub_C8643                          ; 107E: 20 43 86     C.
- LDX #3                                 ; 1081: A2 03       ..
- JSR sub_C8617                          ; 1083: 20 17 86     ..
- JSR sub_C8629                          ; 1086: 20 29 86     ).
- JMP C1034                              ; 1089: 4C 34 10    L4.
-
-.L108C
- EQUB &87, &53, 4, 6                    ; 108C: 87 53 04... .S.
-
-.sub_C1090
- JSR sub_C1336                          ; 1090: 20 36 13     6.
- JSR sub_C8607                          ; 1093: 20 07 86     ..
- LDA #0                                 ; 1096: A9 00       ..
- JSR sub_C2993                          ; 1098: 20 93 29     .)
- LDA #0                                 ; 109B: A9 00       ..
- LDY #&18                               ; 109D: A0 18       ..
- LDX #&28 ; '('                         ; 109F: A2 28       .(
- JSR sub_C2211                          ; 10A1: 20 11 22     ."
- LDA L0C4C                              ; 10A4: AD 4C 0C    .L.
- CMP #3                                 ; 10A7: C9 03       ..
- BNE return_4                           ; 10A9: D0 0B       ..
- LDA #3                                 ; 10AB: A9 03       ..
- STA L0015                              ; 10AD: 85 15       ..
-.loop_C10AF
- JSR sub_C93F5                          ; 10AF: 20 F5 93     ..
- DEC L0015                              ; 10B2: C6 15       ..
- BNE loop_C10AF                         ; 10B4: D0 F9       ..
-.return_4
- RTS                                    ; 10B6: 60          `
-
-.sub_C10B7
- LDY L0008                              ; 10B7: A4 08       ..
- LDX L006E                              ; 10B9: A6 6E       .n
- CPY #2                                 ; 10BB: C0 02       ..
- BCS C10FF                              ; 10BD: B0 40       .@
- LDA L09C0,X                            ; 10BF: BD C0 09    ...
- CLC                                    ; 10C2: 18          .
- ADC L993F,Y                            ; 10C3: 79 3F 99    y?.
- STA L09C0,X                            ; 10C6: 9D C0 09    ...
- LDX #&7F                               ; 10C9: A2 7F       ..
- LDA #&55 ; 'U'                         ; 10CB: A9 55       .U
- JSR C3912                              ; 10CD: 20 12 39     .9
- LDX #&7E ; '~'                         ; 10D0: A2 7E       .~
- LDA #0                                 ; 10D2: A9 00       ..
- JSR C3912                              ; 10D4: 20 12 39     .9
- JSR sub_C9969                          ; 10D7: 20 69 99     i.
- JSR sub_C2625                          ; 10DA: 20 25 26     %&
- LDX L006E                              ; 10DD: A6 6E       .n
- LDY L0008                              ; 10DF: A4 08       ..
- BCS C10F4                              ; 10E1: B0 11       ..
- BNE C10EE                              ; 10E3: D0 09       ..
- LDA L09C0,X                            ; 10E5: BD C0 09    ...
- SEC                                    ; 10E8: 38          8
- SBC #&0C                               ; 10E9: E9 0C       ..
- STA L09C0,X                            ; 10EB: 9D C0 09    ...
-.C10EE
- LDA #&10                               ; 10EE: A9 10       ..
- JSR sub_C9943                          ; 10F0: 20 43 99     C.
- RTS                                    ; 10F3: 60          `
-
-.C10F4
- LDA L09C0,X                            ; 10F4: BD C0 09    ...
- SEC                                    ; 10F7: 38          8
- SBC L993F,Y                            ; 10F8: F9 3F 99    .?.
- STA L09C0,X                            ; 10FB: 9D C0 09    ...
- RTS                                    ; 10FE: 60          `
-
-.C10FF
- LDA L0140,X                            ; 10FF: BD 40 01    .@.
- CMP L1149,Y                            ; 1102: D9 49 11    .I.
- BEQ return_5                           ; 1105: F0 36       .6
- CLC                                    ; 1107: 18          .
- ADC L993F,Y                            ; 1108: 79 3F 99    y?.
- STA L0140,X                            ; 110B: 9D 40 01    .@.
- LDX #&4F ; 'O'                         ; 110E: A2 4F       .O
- LDA #&55 ; 'U'                         ; 1110: A9 55       .U
- JSR C38AD                              ; 1112: 20 AD 38     .8
- LDX #&4E ; 'N'                         ; 1115: A2 4E       .N
- LDA #0                                 ; 1117: A9 00       ..
- JSR C38AD                              ; 1119: 20 AD 38     .8
- JSR sub_C9953                          ; 111C: 20 53 99     S.
- JSR sub_C2625                          ; 111F: 20 25 26     %&
- LDX L000B                              ; 1122: A6 0B       ..
- LDY L0008                              ; 1124: A4 08       ..
- BCS C113E                              ; 1126: B0 16       ..
- CPY #3                                 ; 1128: C0 03       ..
- BNE C1135                              ; 112A: D0 09       ..
- LDA L0140,X                            ; 112C: BD 40 01    .@.
- CLC                                    ; 112F: 18          .
- ADC #8                                 ; 1130: 69 08       i.
- STA L0140,X                            ; 1132: 9D 40 01    .@.
-.C1135
- LDA #8                                 ; 1135: A9 08       ..
- JSR sub_C9943                          ; 1137: 20 43 99     C.
-.loop_C113A
- JSR sub_C996E                          ; 113A: 20 6E 99     n.
-.return_5
- RTS                                    ; 113D: 60          `
-
-.C113E
- LDA L0140,X                            ; 113E: BD 40 01    .@.
- SEC                                    ; 1141: 38          8
- SBC L993F,Y                            ; 1142: F9 3F 99    .?.
- STA L0140,X                            ; 1145: 9D 40 01    .@.
-.sub_C1148
-L1149 = sub_C1148+1
- JMP loop_C113A                         ; 1148: 4C 3A 11    L:.
-
-.L114B
- EQUB &35                               ; 114B: 35          5
-.L114C
- EQUB &CD                               ; 114C: CD          .
-
-.sub_C114D
- SEC                                    ; 114D: 38          8
- ROR L0CFC                              ; 114E: 6E FC 0C    n..
- LDX #0                                 ; 1151: A2 00       ..
- LDX #0                                 ; 1153: A2 00       ..
-.C1155
- LDA #0                                 ; 1155: A9 00       ..
- STA L0900,X                            ; 1157: 9D 00 09    ...
- STA L0A00,X                            ; 115A: 9D 00 0A    ...
- CPX #2                                 ; 115D: E0 02       ..
- BCC C1167                              ; 115F: 90 06       ..
- CPX #&C0                               ; 1161: E0 C0       ..
- BCS C1167                              ; 1163: B0 02       ..
- STA L0000,X                            ; 1165: 95 00       ..
-.C1167
- CPX #&C0                               ; 1167: E0 C0       ..
- BCS C116E                              ; 1169: B0 03       ..
- STA L0100,X                            ; 116B: 9D 00 01    ...
-.C116E
- CPX #&E4                               ; 116E: E0 E4       ..
- BCC C1174                              ; 1170: 90 02       ..
- LDA #&80                               ; 1172: A9 80       ..
-.C1174
- STA L0C00,X                            ; 1174: 9D 00 0C    ...
- INX                                    ; 1177: E8          .
- CPX #&F0                               ; 1178: E0 F0       ..
- BCC C1155                              ; 117A: 90 D9       ..
-.sub_C117C
- LDA #0                                 ; 117C: A9 00       ..
- JSR sub_C9A6B                          ; 117E: 20 6B 9A     k.
- LDX #&3F ; '?'                         ; 1181: A2 3F       .?
-.loop_C1183
- LDA #&FF                               ; 1183: A9 FF       ..
- STA L3E80,X                            ; 1185: 9D 80 3E    ..>
- STA L3EC0,X                            ; 1188: 9D C0 3E    ..>
- LDA #&80                               ; 118B: A9 80       ..
- STA L0100,X                            ; 118D: 9D 00 01    ...
- DEX                                    ; 1190: CA          .
- BPL loop_C1183                         ; 1191: 10 F0       ..
- INC L0C7D                              ; 1193: EE 7D 0C    .}.
- JSR sub_C996E                          ; 1196: 20 6E 99     n.
- LDA #0                                 ; 1199: A9 00       ..
- STA LD015                              ; 119B: 8D 15 D0    ...
- RTS                                    ; 119E: 60          `
-
-.sub_C119F
- LDA #&80                               ; 119F: A9 80       ..
- STA L0009                              ; 11A1: 85 09       ..
- LDX #&20 ; ' '                         ; 11A3: A2 20       .
- JSR sub_C0F62                          ; 11A5: 20 62 0F     b.
- BNE C11AE                              ; 11A8: D0 04       ..
- SEC                                    ; 11AA: 38          8
- ROR L0C64                              ; 11AB: 6E 64 0C    nd.
-.C11AE
- LDX #&27 ; '''                         ; 11AE: A2 27       .'
- JSR sub_C0F62                          ; 11B0: 20 62 0F     b.
- BNE C11D4                              ; 11B3: D0 1F       ..
- LDA L1236                              ; 11B5: AD 36 12    .6.
- BNE C11D9                              ; 11B8: D0 1F       ..
- LDA L0C5F                              ; 11BA: AD 5F 0C    ._.
- EOR #&80                               ; 11BD: 49 80       I.
- STA L0C5F                              ; 11BF: 8D 5F 0C    ._.
- BPL C11CD                              ; 11C2: 10 09       ..
- JSR sub_C134C                          ; 11C4: 20 4C 13     L.
- JSR C99F6                              ; 11C7: 20 F6 99     ..
- JMP C11D0                              ; 11CA: 4C D0 11    L..
-
-.C11CD
- JSR sub_C9A56                          ; 11CD: 20 56 9A     V.
-.C11D0
- LDA #&80                               ; 11D0: A9 80       ..
- BNE C11D6                              ; 11D2: D0 02       ..             ; ALWAYS branch
-
-.C11D4
- LDA #0                                 ; 11D4: A9 00       ..
-.C11D6
- STA L1236                              ; 11D6: 8D 36 12    .6.
-.C11D9
- LDY #&0E                               ; 11D9: A0 0E       ..
- JSR sub_C1363                          ; 11DB: 20 63 13     c.
- BPL C11F1                              ; 11DE: 10 11       ..
- LDA #&6B ; 'k'                         ; 11E0: A9 6B       .k
- STA L0CC8                              ; 11E2: 8D C8 0C    ...
- LDA L0CE9                              ; 11E5: AD E9 0C    ...
- BPL C1214                              ; 11E8: 10 2A       .*
- LDA #&40 ; '@'                         ; 11EA: A9 40       .@
- STA L0C51                              ; 11EC: 8D 51 0C    .Q.
- BNE C121C                              ; 11EF: D0 2B       .+             ; ALWAYS branch
-
-.C11F1
- LDX L0C5F                              ; 11F1: AE 5F 0C    ._.
- BPL C1201                              ; 11F4: 10 0B       ..
- ASL L0CC8                              ; 11F6: 0E C8 0C    ...
- BCS C121C                              ; 11F9: B0 21       .!
- JSR sub_C9972                          ; 11FB: 20 72 99     r.
- JMP C120D                              ; 11FE: 4C 0D 12    L..
-
-.C1201
- LDA L0CE8                              ; 1201: AD E8 0C    ...
- BPL C120B                              ; 1204: 10 05       ..
- LDA L0CEA                              ; 1206: AD EA 0C    ...
- BMI C121C                              ; 1209: 30 11       0.
-.C120B
- STA L0009                              ; 120B: 85 09       ..
-.C120D
- LDA L0009                              ; 120D: A5 09       ..
- BMI C121C                              ; 120F: 30 0B       0.
- STA L0C1D                              ; 1211: 8D 1D 0C    ...
-.C1214
- LDA #&80                               ; 1214: A9 80       ..
- STA L0CE4                              ; 1216: 8D E4 0C    ...
- STA L0C1E                              ; 1219: 8D 1E 0C    ...
-.C121C
- LDA L0CE4                              ; 121C: AD E4 0C    ...
- STA L0CDC                              ; 121F: 8D DC 0C    ...
- RTS                                    ; 1222: 60          `
-
-.sub_C1223
- SEI                                    ; 1223: 78          x
- LDY #3                                 ; 1224: A0 03       ..
- JSR sub_C1363                          ; 1226: 20 63 13     c.
- LDA L0C1D                              ; 1229: AD 1D 0C    ...
- CMP L0CE8                              ; 122C: CD E8 0C    ...
- BEQ C1234                              ; 122F: F0 03       ..
- CMP L0CEA                              ; 1231: CD EA 0C    ...
-.C1234
- CLI                                    ; 1234: 58          X
- RTS                                    ; 1235: 60          `
-
-.L1236
- EQUB 0, 0                              ; 1236: 00 00       ..
-
-.sub_C1238
- STA L0006                              ; 1238: 85 06       ..
+.SpawnObjectBelow
+ STA tileAltitude                              ; 1238: 85 06       ..
  LDA #0                                 ; 123A: A9 00       ..
- STA L0015                              ; 123C: 85 15       ..
+ STA loopCounter                              ; 123C: 85 15       ..
 .C123E
- DEC L0015                              ; 123E: C6 15       ..
+ DEC loopCounter                              ; 123E: C6 15       ..
  BNE C124A                              ; 1240: D0 08       ..
- INC L0006                              ; 1242: E6 06       ..
- LDA L0006                              ; 1244: A5 06       ..
+ INC tileAltitude                              ; 1242: E6 06       ..
+ LDA tileAltitude                              ; 1244: A5 06       ..
  CMP #&0C                               ; 1246: C9 0C       ..
  BCS C1270                              ; 1248: B0 26       .&
 .C124A
@@ -1652,7 +848,7 @@ L1149 = sub_C1148+1
  LSR A                                  ; 1264: 4A          J
  LSR A                                  ; 1265: 4A          J
  LSR A                                  ; 1266: 4A          J
- CMP L0006                              ; 1267: C5 06       ..
+ CMP tileAltitude                              ; 1267: C5 06       ..
  BCS C123E                              ; 1269: B0 D3       ..
  JSR sub_C1F16                          ; 126B: 20 16 1F     ..
  CLC                                    ; 126E: 18          .
@@ -1671,17 +867,17 @@ L1149 = sub_C1148+1
 
 .C127C
  LDA #0                                 ; 127C: A9 00       ..
- STA L0CE4                              ; 127E: 8D E4 0C    ...
- STA L0C51                              ; 1281: 8D 51 0C    .Q.
+ STA focusOnKeyAction                              ; 127E: 8D E4 0C    ...
+ STA uTurnStatus                              ; 1281: 8D 51 0C    .Q.
  LDA #2                                 ; 1284: A9 02       ..
  STA L130B                              ; 1286: 8D 0B 13    ...
 .C1289
- LDA L0CE4                              ; 1289: AD E4 0C    ...
+ LDA focusOnKeyAction                              ; 1289: AD E4 0C    ...
  BMI C12CA                              ; 128C: 30 3C       0<
  LSR L0C1F                              ; 128E: 4E 1F 0C    N..
- LDA L0CDC                              ; 1291: AD DC 0C    ...
+ LDA previousFocus                              ; 1291: AD DC 0C    ...
  BPL C129F                              ; 1294: 10 09       ..
- JSR sub_C1223                          ; 1296: 20 23 12     #.
+ JSR CheckForSamePanKey                          ; 1296: 20 23 12     #.
  BNE C129F                              ; 1299: D0 04       ..
  SEC                                    ; 129B: 38          8
  ROR L0C1F                              ; 129C: 6E 1F 0C    n..
@@ -1692,14 +888,14 @@ L1149 = sub_C1148+1
  LDA #&1E                               ; 12A7: A9 1E       ..
  JSR sub_C87B1                          ; 12A9: 20 B1 87     ..
 .C12AC
- JSR C1214                              ; 12AC: 20 14 12     ..
+ JSR FocusOnKeyAction                              ; 12AC: 20 14 12     ..
  SEC                                    ; 12AF: 38          8
  RTS                                    ; 12B0: 60          `
 
 .C12B1
  ASL L0C63                              ; 12B1: 0E 63 0C    .c.
  BCS C12AC                              ; 12B4: B0 F6       ..
- BIT L0C64                              ; 12B6: 2C 64 0C    ,d.
+ BIT quitGame                              ; 12B6: 2C 64 0C    ,d.
  BMI C12AC                              ; 12B9: 30 F1       0.
  JSR sub_C191F                          ; 12BB: 20 1F 19     ..
  JSR sub_C34BA                          ; 12BE: 20 BA 34     .4
@@ -1708,17 +904,17 @@ L1149 = sub_C1148+1
  JMP C1289                              ; 12C7: 4C 89 12    L..
 
 .C12CA
- LDA L0009                              ; 12CA: A5 09       ..
+ LDA panKeyBeingPressed                              ; 12CA: A5 09       ..
  BMI C12D0                              ; 12CC: 30 02       0.
  CLC                                    ; 12CE: 18          .
  RTS                                    ; 12CF: 60          `
 
 .C12D0
- LDA L0CE9                              ; 12D0: AD E9 0C    ...
+ LDA keyLogger+1                              ; 12D0: AD E9 0C    ...
  BMI C1308                              ; 12D3: 30 33       03
  CMP #&22 ; '"'                         ; 12D5: C9 22       ."
  BCS C12DE                              ; 12D7: B0 05       ..
- BIT L0C5F                              ; 12D9: 2C 5F 0C    ,_.
+ BIT sightsAreVisible                              ; 12D9: 2C 5F 0C    ,_.
  BPL C1308                              ; 12DC: 10 2A       .*
 .C12DE
  STA L0C61                              ; 12DE: 8D 61 0C    .a.
@@ -1730,7 +926,7 @@ L1149 = sub_C1148+1
  JSR C3470                              ; 12EE: 20 70 34     p4
  LDA #&C0                               ; 12F1: A9 C0       ..
  STA L0C6D                              ; 12F3: 8D 6D 0C    .m.
- LSR L0C1E                              ; 12F6: 4E 1E 0C    N..
+ LSR doNotDitherObject                              ; 12F6: 4E 1E 0C    N..
  JSR sub_C1F9F                          ; 12F9: 20 9F 1F     ..
  JSR sub_C3525                          ; 12FC: 20 25 35     %5
  JSR sub_C9508                          ; 12FF: 20 08 95     ..
@@ -1774,7 +970,7 @@ L1149 = sub_C1148+1
 .L1335
  EQUB 0                                 ; 1335: 00          .
 
-.sub_C1336
+.ResetScreenAddress
  SEI                                    ; 1336: 78          x
  LDA #&40 ; '@'                         ; 1337: A9 40       .@
  STA L0CC2                              ; 1339: 8D C2 0C    ...
@@ -1787,7 +983,7 @@ L1149 = sub_C1148+1
  CLI                                    ; 134A: 58          X
  RTS                                    ; 134B: 60          `
 
-.sub_C134C
+.InitialiseSights
  LDA LD010                              ; 134C: AD 10 D0    ...
  AND #&FE                               ; 134F: 29 FE       ).
  STA LD010                              ; 1351: 8D 10 D0    ...
@@ -1799,16 +995,16 @@ L1149 = sub_C1148+1
  STA L009C                              ; 1360: 85 9C       ..
  RTS                                    ; 1362: 60          `
 
-.sub_C1363
+.ScanForGameKeys
  LDX #3                                 ; 1363: A2 03       ..
  LDA #&80                               ; 1365: A9 80       ..
 .loop_C1367
- STA L0CE8,X                            ; 1367: 9D E8 0C    ...
+ STA keyLogger,X                            ; 1367: 9D E8 0C    ...
  DEX                                    ; 136A: CA          .
  BPL loop_C1367                         ; 136B: 10 FA       ..
 .loop_C136D
  LDX L138D,Y                            ; 136D: BE 8D 13    ...
- JSR sub_C0F62                          ; 1370: 20 62 0F     b.
+ JSR ScanKeyboard                          ; 1370: 20 62 0F     b.
  BNE C1383                              ; 1373: D0 0E       ..
  LDA L139C,Y                            ; 1375: B9 9C 13    ...
  AND #3                                 ; 1378: 29 03       ).
@@ -1816,12 +1012,12 @@ L1149 = sub_C1148+1
  LDA L139C,Y                            ; 137B: B9 9C 13    ...
  LSR A                                  ; 137E: 4A          J
  LSR A                                  ; 137F: 4A          J
- STA L0CE8,X                            ; 1380: 9D E8 0C    ...
+ STA keyLogger,X                            ; 1380: 9D E8 0C    ...
 .C1383
  DEY                                    ; 1383: 88          .
  BPL loop_C136D                         ; 1384: 10 E7       ..
- LDA L0CE8                              ; 1386: AD E8 0C    ...
- AND L0CEA                              ; 1389: 2D EA 0C    -..
+ LDA keyLogger                              ; 1386: AD E8 0C    ...
+ AND keyLogger+2                              ; 1389: 2D EA 0C    -..
  RTS                                    ; 138C: 60          `
 
 .L138D
@@ -1835,7 +1031,7 @@ L1149 = sub_C1148+1
 
 .sub_C13AB
  STA L0C1C                              ; 13AB: 8D 1C 0C    ...
- STX L0C4C                              ; 13AE: 8E 4C 0C    .L.
+ STX screenBackground                              ; 13AE: 8E 4C 0C    .L.
  TXA                                    ; 13B1: 8A          .
  LDX #2                                 ; 13B2: A2 02       ..
  EOR #3                                 ; 13B4: 49 03       I.
@@ -1857,7 +1053,7 @@ L1149 = sub_C1148+1
  STA L09D0                              ; 13DD: 8D D0 09    ...
  LDA L1419,Y                            ; 13E0: B9 19 14    ...
  PHA                                    ; 13E3: 48          H
- JSR sub_C1090                          ; 13E4: 20 90 10     ..
+ JSR ClearScreen                          ; 13E4: 20 90 10     ..
  LDA L0C1C                              ; 13E7: AD 1C 0C    ...
  BMI C13EF                              ; 13EA: 30 03       0.
  JSR sub_C887E                          ; 13EC: 20 7E 88     ~.
@@ -1865,20 +1061,20 @@ L1149 = sub_C1148+1
  PLA                                    ; 13EF: 68          h
  STA L0C78                              ; 13F0: 8D 78 0C    .x.
  LDX #&10                               ; 13F3: A2 10       ..
- STX L006E                              ; 13F5: 86 6E       .n
- JSR sub_C2625                          ; 13F7: 20 25 26     %&
+ STX viewingObject                              ; 13F5: 86 6E       .n
+ JSR DrawLandscapeView                          ; 13F7: 20 25 26     %&
  LDA L141F                              ; 13FA: AD 1F 14    ...
  BNE C140A                              ; 13FD: D0 0B       ..
  LDX #&7F                               ; 13FF: A2 7F       ..
  STX L141F                              ; 1401: 8E 1F 14    ...
 .loop_C1404
- STA L3E80,X                            ; 1404: 9D 80 3E    ..>
+ STA tileVisibility,X                            ; 1404: 9D 80 3E    ..>
  DEX                                    ; 1407: CA          .
  BPL loop_C1404                         ; 1408: 10 FA       ..
 .C140A
  LDA #0                                 ; 140A: A9 00       ..
  STA L0C78                              ; 140C: 8D 78 0C    .x.
- STA L0C4C                              ; 140F: 8D 4C 0C    .L.
+ STA screenBackground                              ; 140F: 8D 4C 0C    .L.
  RTS                                    ; 1412: 60          `
 
 .L1413
@@ -1897,7 +1093,7 @@ L1149 = sub_C1148+1
  EQUB 1                                 ; 141F: 01          .
 
 .sub_C1420
- LDA L0C52                              ; 1420: AD 52 0C    .R.
+ LDA landscapeZero                              ; 1420: AD 52 0C    .R.
  BNE C1429                              ; 1423: D0 04       ..
  LDA #1                                 ; 1425: A9 01       ..
  BNE C1434                              ; 1427: D0 0B       ..             ; ALWAYS branch
@@ -1924,10 +1120,10 @@ L1149 = sub_C1148+1
 .sub_C1450
  LDA #0                                 ; 1450: A9 00       ..
  JSR sub_C211D                          ; 1452: 20 1D 21     .!
- STX L000B                              ; 1455: 86 0B       ..
+ STX playerObject                              ; 1455: 86 0B       ..
  LDA #&0A                               ; 1457: A9 0A       ..
  STA L0C0A                              ; 1459: 8D 0A 0C    ...
- LDA L0C52                              ; 145C: AD 52 0C    .R.
+ LDA landscapeZero                              ; 145C: AD 52 0C    .R.
  BNE C146F                              ; 145F: D0 0E       ..
  LDA #8                                 ; 1461: A9 08       ..
  STA L0024                              ; 1463: 85 24       .$
@@ -1942,7 +1138,7 @@ L1149 = sub_C1148+1
  BCC C1478                              ; 1474: 90 02       ..
  LDA #6                                 ; 1476: A9 06       ..
 .C1478
- JSR sub_C1238                          ; 1478: 20 38 12     8.
+ JSR SpawnObjectBelow                          ; 1478: 20 38 12     8.
  BCS C146F                              ; 147B: B0 F2       ..
 .C147D
  LDA #&30 ; '0'                         ; 147D: A9 30       .0
@@ -1950,20 +1146,20 @@ L1149 = sub_C1148+1
  SBC L0C6F                              ; 1480: ED 6F 0C    .o.
  SBC L0C6F                              ; 1483: ED 6F 0C    .o.
  SBC L0C6F                              ; 1486: ED 6F 0C    .o.
- STA L0075                              ; 1489: 85 75       .u
+ STA U                              ; 1489: 85 75       .u
  JSR sub_C3451                          ; 148B: 20 51 34     Q4
  CLC                                    ; 148E: 18          .
  ADC #&0A                               ; 148F: 69 0A       i.
- CMP L0075                              ; 1491: C5 75       .u
+ CMP U                              ; 1491: C5 75       .u
  BCC C1497                              ; 1493: 90 02       ..
- LDA L0075                              ; 1495: A5 75       .u
+ LDA U                              ; 1495: A5 75       .u
 .C1497
  STA L001E                              ; 1497: 85 1E       ..
 .loop_C1499
  LDA #2                                 ; 1499: A9 02       ..
  JSR sub_C211D                          ; 149B: 20 1D 21     .!
  LDA L0C06                              ; 149E: AD 06 0C    ...
- JSR sub_C1238                          ; 14A1: 20 38 12     8.
+ JSR SpawnObjectBelow                          ; 14A1: 20 38 12     8.
  BCS C14AA                              ; 14A4: B0 04       ..
  DEC L001E                              ; 14A6: C6 1E       ..
  BNE loop_C1499                         ; 14A8: D0 EF       ..
@@ -1982,7 +1178,7 @@ L1149 = sub_C1148+1
 .C14C0
  ROL L0C65                              ; 14C0: 2E 65 0C    .e.
  CLC                                    ; 14C3: 18          .
- ADC L0100                              ; 14C4: 6D 00 01    m..
+ ADC objectFlags                              ; 14C4: 6D 00 01    m..
  STA L3F00,Y                            ; 14C7: 99 00 3F    ..?
  INY                                    ; 14CA: C8          .
  DEX                                    ; 14CB: CA          .
@@ -2003,7 +1199,7 @@ L1149 = sub_C1148+1
  PLA                                    ; 14E5: 68          h
  PLA                                    ; 14E6: 68          h
  CLC                                    ; 14E7: 18          .
- LDA L0100                              ; 14E8: AD 00 01    ...
+ LDA objectFlags                              ; 14E8: AD 00 01    ...
  ADC #&B6                               ; 14EB: 69 B6       i.
  PHA                                    ; 14ED: 48          H
  CLC                                    ; 14EE: 18          .
@@ -2018,16 +1214,16 @@ L1149 = sub_C1148+1
  JSR sub_C15CC                          ; 14FB: 20 CC 15     ..
  LDX #0                                 ; 14FE: A2 00       ..
 .C1500
- STX L006E                              ; 1500: 86 6E       .n
+ STX viewingObject                              ; 1500: 86 6E       .n
  LDA #1                                 ; 1502: A9 01       ..
  STA L0A40,X                            ; 1504: 9D 40 0A    .@.
 .loop_C1507
  JSR sub_C159D                          ; 1507: 20 9D 15     ..
  BCC C151B                              ; 150A: 90 0F       ..
- LDA L0006                              ; 150C: A5 06       ..
+ LDA tileAltitude                              ; 150C: A5 06       ..
  SEC                                    ; 150E: 38          8
  SBC #&10                               ; 150F: E9 10       ..
- STA L0006                              ; 1511: 85 06       ..
+ STA tileAltitude                              ; 1511: 85 06       ..
  BNE loop_C1507                         ; 1513: D0 F2       ..
  STX L0C6F                              ; 1515: 8E 6F 0C    .o.
  JMP C1592                              ; 1518: 4C 92 15    L..
@@ -2035,7 +1231,7 @@ L1149 = sub_C1148+1
 .C151B
  JSR C31CA                              ; 151B: 20 CA 31     .1
  AND L0027                              ; 151E: 25 27       %'
- CMP L0074                              ; 1520: C5 74       .t
+ CMP T                              ; 1520: C5 74       .t
  BCS C151B                              ; 1522: B0 F7       ..
  TAY                                    ; 1524: A8          .
  LDX LAD40,Y                            ; 1525: BE 40 AD    .@.
@@ -2053,7 +1249,7 @@ L1149 = sub_C1148+1
  STA L0024                              ; 1548: 85 24       .$
  LDA LAEA0,X                            ; 154A: BD A0 AE    ...
  STA L0026                              ; 154D: 85 26       .&
- LDX L006E                              ; 154F: A6 6E       .n
+ LDX viewingObject                              ; 154F: A6 6E       .n
  BNE C156F                              ; 1551: D0 1C       ..
  STA L0C1A                              ; 1553: 8D 1A 0C    ...
  LDA L0024                              ; 1556: A5 24       .$
@@ -2064,8 +1260,8 @@ L1149 = sub_C1148+1
  JSR sub_C211D                          ; 1562: 20 1D 21     .!
  JSR sub_C1F16                          ; 1565: 20 16 1F     ..
  LDA #0                                 ; 1568: A9 00       ..
- STA L09C0,X                            ; 156A: 9D C0 09    ...
- LDX L006E                              ; 156D: A6 6E       .n
+ STA objectYawAngle,X                            ; 156A: 9D C0 09    ...
+ LDX viewingObject                              ; 156D: A6 6E       .n
 .C156F
  JSR sub_C1F16                          ; 156F: 20 16 1F     ..
  JSR sub_C1973                          ; 1572: 20 73 19     s.
@@ -2085,7 +1281,7 @@ L1149 = sub_C1148+1
  JMP C1500                              ; 158F: 4C 00 15    L..
 
 .C1592
- LDA L0006                              ; 1592: A5 06       ..
+ LDA tileAltitude                              ; 1592: A5 06       ..
  LSR A                                  ; 1594: 4A          J
  LSR A                                  ; 1595: 4A          J
  LSR A                                  ; 1596: 4A          J
@@ -2099,7 +1295,7 @@ L1149 = sub_C1148+1
  LDY #0                                 ; 159F: A0 00       ..
 .loop_C15A1
  LDA LAE10,X                            ; 15A1: BD 10 AE    ...
- CMP L0006                              ; 15A4: C5 06       ..
+ CMP tileAltitude                              ; 15A4: C5 06       ..
  BNE C15AD                              ; 15A6: D0 05       ..
  TXA                                    ; 15A8: 8A          .
  STA LAD40,Y                            ; 15A9: 99 40 AD    .@.
@@ -2109,7 +1305,7 @@ L1149 = sub_C1148+1
  BPL loop_C15A1                         ; 15AE: 10 F1       ..
  TYA                                    ; 15B0: 98          .
  BEQ C15C2                              ; 15B1: F0 0F       ..
- STA L0074                              ; 15B3: 85 74       .t
+ STA T                              ; 15B3: 85 74       .t
  LDY #&FF                               ; 15B5: A0 FF       ..
 .loop_C15B7
  ASL A                                  ; 15B7: 0A          .
@@ -2129,7 +1325,7 @@ L1149 = sub_C1148+1
 
 .sub_C15CC
  LDX #0                                 ; 15CC: A2 00       ..
- STX L0006                              ; 15CE: 86 06       ..
+ STX tileAltitude                              ; 15CE: 86 06       ..
 .C15D0
  TXA                                    ; 15D0: 8A          .
  AND #7                                 ; 15D1: 29 07       ).
@@ -2169,9 +1365,9 @@ L1149 = sub_C1148+1
 .sub_C1610
 L1612 = sub_C1610+2
  STA LAE10,X                            ; 1610: 9D 10 AE    ...
- CMP L0006                              ; 1613: C5 06       ..
+ CMP tileAltitude                              ; 1613: C5 06       ..
  BCC C1619                              ; 1615: 90 02       ..
- STA L0006                              ; 1617: 85 06       ..
+ STA tileAltitude                              ; 1617: 85 06       ..
 .C1619
  LDA L0024                              ; 1619: A5 24       .$
  STA LAE60,X                            ; 161B: 9D 60 AE    .`.
@@ -2269,7 +1465,7 @@ L1671 = sub_C1670+1
  BNE C16D6                              ; 16C4: D0 10       ..
 .C16C6
  STA L0C1C                              ; 16C6: 8D 1C 0C    ...
- LDA L0100,X                            ; 16C9: BD 00 01    ...
+ LDA objectFlags,X                            ; 16C9: BD 00 01    ...
  BPL C16E6                              ; 16CC: 10 18       ..
  JSR sub_C1A5D                          ; 16CE: 20 5D 1A     ].
  BCS C16D6                              ; 16D1: B0 03       ..
@@ -2282,8 +1478,8 @@ L1671 = sub_C1670+1
  LDA #7                                 ; 16DD: A9 07       ..
  STA L0090                              ; 16DF: 85 90       ..
 .C16E1
- LDA L000B                              ; 16E1: A5 0B       ..
- STA L006E                              ; 16E3: 85 6E       .n
+ LDA playerObject                              ; 16E1: A5 0B       ..
+ STA viewingObject                              ; 16E3: 85 6E       .n
  RTS                                    ; 16E5: 60          `
 
 .C16E6
@@ -2299,16 +1495,16 @@ L1671 = sub_C1670+1
  JMP C1773                              ; 16FC: 4C 73 17    Ls.
 
 .C16FF
- STA L006E                              ; 16FF: 85 6E       .n
+ STA viewingObject                              ; 16FF: 85 6E       .n
  LDY L0CA8,X                            ; 1701: BC A8 0C    ...
- LDA L0100,Y                            ; 1704: B9 00 01    ...
+ LDA objectFlags,Y                            ; 1704: B9 00 01    ...
  BMI C1758                              ; 1707: 30 4F       0O
  LDA #0                                 ; 1709: A9 00       ..
  JSR sub_C1887                          ; 170B: 20 87 18     ..
  LDA L0C57                              ; 170E: AD 57 0C    .W.
  CMP #&14                               ; 1711: C9 14       ..
  BCS C1728                              ; 1713: B0 13       ..
- CPY L000B                              ; 1715: C4 0B       ..
+ CPY playerObject                              ; 1715: C4 0B       ..
  BNE C1758                              ; 1717: D0 3F       .?
  LDA L0014                              ; 1719: A5 14       ..
  BEQ C175D                              ; 171B: F0 40       .@
@@ -2328,10 +1524,10 @@ L1671 = sub_C1670+1
  LDX L0CA0,Y                            ; 1736: BE A0 0C    ...
  TXA                                    ; 1739: 8A          .
  JSR sub_C1AF4                          ; 173A: 20 F4 1A     ..
- LDA L09C0,X                            ; 173D: BD C0 09    ...
+ LDA objectYawAngle,X                            ; 173D: BD C0 09    ...
  CLC                                    ; 1740: 18          .
  ADC L0C0E                              ; 1741: 6D 0E 0C    m..
- STA L09C0,X                            ; 1744: 9D C0 09    ...
+ STA objectYawAngle,X                            ; 1744: 9D C0 09    ...
  LDA #&0A                               ; 1747: A9 0A       ..
  STA L0C30,Y                            ; 1749: 99 30 0C    .0.
  TXA                                    ; 174C: 8A          .
@@ -2357,7 +1553,7 @@ L1671 = sub_C1670+1
  JMP C1876                              ; 1770: 4C 76 18    Lv.
 
 .C1773
- STX L006E                              ; 1773: 86 6E       .n
+ STX viewingObject                              ; 1773: 86 6E       .n
  JSR sub_C1A5D                          ; 1775: 20 5D 1A     ].
  BCS C177D                              ; 1778: B0 03       ..
  JMP C1876                              ; 177A: 4C 76 18    Lv.
@@ -2400,7 +1596,7 @@ L1671 = sub_C1670+1
  LDA L0014                              ; 17BE: A5 14       ..
  BEQ C17CA                              ; 17C0: F0 08       ..
  BMI C1825                              ; 17C2: 30 61       0a
- CPY L000B                              ; 17C4: C4 0B       ..
+ CPY playerObject                              ; 17C4: C4 0B       ..
  BNE C17CA                              ; 17C6: D0 02       ..
  STY L000F                              ; 17C8: 84 0F       ..
 .C17CA
@@ -2440,10 +1636,10 @@ L1671 = sub_C1670+1
 .C1805
  TXA                                    ; 1805: 8A          .
  JSR sub_C1AF4                          ; 1806: 20 F4 1A     ..
- LDA L09C0,X                            ; 1809: BD C0 09    ...
+ LDA objectYawAngle,X                            ; 1809: BD C0 09    ...
  CLC                                    ; 180C: 18          .
  ADC L9D37,X                            ; 180D: 7D 37 9D    }7.
- STA L09C0,X                            ; 1810: 9D C0 09    ...
+ STA objectYawAngle,X                            ; 1810: 9D C0 09    ...
  LDA #&C8                               ; 1813: A9 C8       ..
  STA L0C28,X                            ; 1815: 9D 28 0C    .(.
  JSR sub_C1973                          ; 1818: 20 73 19     s.
@@ -2501,27 +1697,27 @@ L1671 = sub_C1670+1
  STA L0C6D                              ; 1878: 8D 6D 0C    .m.
 .C187B
  STX L0091                              ; 187B: 86 91       ..
- LDA L000B                              ; 187D: A5 0B       ..
- STA L006E                              ; 187F: 85 6E       .n
+ LDA playerObject                              ; 187D: A5 0B       ..
+ STA viewingObject                              ; 187F: 85 6E       .n
  JSR sub_C1F9F                          ; 1881: 20 9F 1F     ..
 .C1884
  JMP C16D6                              ; 1884: 4C D6 16    L..
 
 .sub_C1887
- STA L0074                              ; 1887: 85 74       .t
+ STA T                              ; 1887: 85 74       .t
  STX L191E                              ; 1889: 8E 1E 19    ...
  STY L0C58                              ; 188C: 8C 58 0C    .X.
  LDA #0                                 ; 188F: A9 00       ..
  STA L0014                              ; 1891: 85 14       ..
- LDA L0100,Y                            ; 1893: B9 00 01    ...
+ LDA objectFlags,Y                            ; 1893: B9 00 01    ...
  BMI C1916                              ; 1896: 30 7E       0~
  LDA L0A40,Y                            ; 1898: B9 40 0A    .@.
- CMP L0074                              ; 189B: C5 74       .t
+ CMP T                              ; 189B: C5 74       .t
  BNE C1916                              ; 189D: D0 77       .w
  JSR sub_C8401                          ; 189F: 20 01 84     ..
  LDX #7                                 ; 18A2: A2 07       ..
  LDA L0F36,X                            ; 18A4: BD 36 0F    .6.
- STA L0074                              ; 18A7: 85 74       .t
+ STA T                              ; 18A7: 85 74       .t
  AND #&0F                               ; 18A9: 29 0F       ).
  CMP #9                                 ; 18AB: C9 09       ..
  BEQ C18B1                              ; 18AD: F0 02       ..
@@ -2529,21 +1725,21 @@ L1671 = sub_C1670+1
 .C18B1
  TXA                                    ; 18B1: 8A          .
  CLC                                    ; 18B2: 18          .
- ADC L0074                              ; 18B3: 65 74       et
+ ADC T                              ; 18B3: 65 74       et
  STA L0C75                              ; 18B5: 8D 75 0C    .u.
  LDA L0C68                              ; 18B8: AD 68 0C    .h.
  LSR A                                  ; 18BB: 4A          J
- STA L0074                              ; 18BC: 85 74       .t
+ STA T                              ; 18BC: 85 74       .t
  LDA L0C57                              ; 18BE: AD 57 0C    .W.
  SEC                                    ; 18C1: 38          8
  SBC #&0A                               ; 18C2: E9 0A       ..
  CLC                                    ; 18C4: 18          .
- ADC L0074                              ; 18C5: 65 74       et
+ ADC T                              ; 18C5: 65 74       et
  CMP L0C68                              ; 18C7: CD 68 0C    .h.
  BCS C1917                              ; 18CA: B0 4B       .K
- LDA L008A                              ; 18CC: A5 8A       ..
+ LDA angleLo                              ; 18CC: A5 8A       ..
  STA L003D                              ; 18CE: 85 3D       .=
- LDA L008B                              ; 18D0: A5 8B       ..
+ LDA angleHi                              ; 18D0: A5 8B       ..
  STA L003E                              ; 18D2: 85 3E       .>
  LDA #2                                 ; 18D4: A9 02       ..
  STA L001E                              ; 18D6: 85 1E       ..
@@ -2556,10 +1752,10 @@ L1671 = sub_C1670+1
  LDA L0084                              ; 18E4: A5 84       ..
 .C18E6
  JSR sub_C933D                          ; 18E6: 20 3D 93     =.
- LDA L008A                              ; 18E9: A5 8A       ..
+ LDA angleLo                              ; 18E9: A5 8A       ..
  STA L003F                              ; 18EB: 85 3F       .?
- STA L0074                              ; 18ED: 85 74       .t
- LDA L008B                              ; 18EF: A5 8B       ..
+ STA T                              ; 18ED: 85 74       .t
+ LDA angleHi                              ; 18EF: A5 8B       ..
  STA L0040                              ; 18F1: 85 40       .@
  JSR sub_C1C54                          ; 18F3: 20 54 1C     T.
  JSR sub_C1CDD                          ; 18F6: 20 DD 1C     ..
@@ -2589,10 +1785,10 @@ L1671 = sub_C1670+1
 
 .sub_C191F
  LDY #0                                 ; 191F: A0 00       ..
- STY L0074                              ; 1921: 84 74       .t
+ STY T                              ; 1921: 84 74       .t
  LDX #7                                 ; 1923: A2 07       ..
 .C1925
- LDA L0100,X                            ; 1925: BD 00 01    ...
+ LDA objectFlags,X                            ; 1925: BD 00 01    ...
  BMI C194A                              ; 1928: 30 20       0
  LDA L0A40,X                            ; 192A: BD 40 0A    .@.
  CMP #1                                 ; 192D: C9 01       ..
@@ -2601,20 +1797,20 @@ L1671 = sub_C1670+1
  BNE C194A                              ; 1933: D0 15       ..
 .C1935
  LDA L0CA8,X                            ; 1935: BD A8 0C    ...
- CMP L000B                              ; 1938: C5 0B       ..
+ CMP playerObject                              ; 1938: C5 0B       ..
  BNE C194A                              ; 193A: D0 0E       ..
  LDA L0C20,X                            ; 193C: BD 20 0C    . .
  BEQ C194A                              ; 193F: F0 09       ..
  LDY #4                                 ; 1941: A0 04       ..
  LDA L0CB0,X                            ; 1943: BD B0 0C    ...
- STA L0074                              ; 1946: 85 74       .t
+ STA T                              ; 1946: 85 74       .t
  BMI C194D                              ; 1948: 30 03       0.
 .C194A
  DEX                                    ; 194A: CA          .
  BPL C1925                              ; 194B: 10 D8       ..
 .C194D
  STY L0C04                              ; 194D: 8C 04 0C    ...
- LDA L0074                              ; 1950: A5 74       .t
+ LDA T                              ; 1950: A5 74       .t
  STA L0C4F                              ; 1952: 8D 4F 0C    .O.
  LDA L0C73                              ; 1955: AD 73 0C    .s.
  STA L1972                              ; 1958: 8D 72 19    .r.
@@ -2648,7 +1844,7 @@ L1671 = sub_C1670+1
  LDA #&28 ; '('                         ; 1986: A9 28       .(
  STA L0C68                              ; 1988: 8D 68 0C    .h.
  LDX L0090                              ; 198B: A6 90       ..
- STX L006E                              ; 198D: 86 6E       .n
+ STX viewingObject                              ; 198D: 86 6E       .n
 .C198F
  LDX L0090                              ; 198F: A6 90       ..
  LDY L0C80,X                            ; 1991: BC 80 0C    ...
@@ -2662,16 +1858,16 @@ L1671 = sub_C1670+1
 .C19A1
  DEC L0C80,X                            ; 19A1: DE 80 0C    ...
  DEY                                    ; 19A4: 88          .
- LDA L0100,Y                            ; 19A5: B9 00 01    ...
+ LDA objectFlags,Y                            ; 19A5: B9 00 01    ...
  BMI C198F                              ; 19A8: 30 E5       0.
  LDA L0A40,Y                            ; 19AA: B9 40 0A    .@.
  CMP #2                                 ; 19AD: C9 02       ..
  BNE C198F                              ; 19AF: D0 DE       ..
  LDA L0CA8,X                            ; 19B1: BD A8 0C    ...
  TAX                                    ; 19B4: AA          .
- LDA L0900,X                            ; 19B5: BD 00 09    ...
+ LDA xObject,X                            ; 19B5: BD 00 09    ...
  SEC                                    ; 19B8: 38          8
- SBC L0900,Y                            ; 19B9: F9 00 09    ...
+ SBC xObject,Y                            ; 19B9: F9 00 09    ...
  BPL C19C3                              ; 19BC: 10 05       ..
  EOR #&FF                               ; 19BE: 49 FF       I.
  CLC                                    ; 19C0: 18          .
@@ -2717,7 +1913,7 @@ L1671 = sub_C1670+1
 
 .sub_C1A08
  LDX L0C58                              ; 1A08: AE 58 0C    .X.
- CPX L000B                              ; 1A0B: E4 0B       ..
+ CPX playerObject                              ; 1A0B: E4 0B       ..
  BNE C1A26                              ; 1A0D: D0 17       ..
  LDA L0C0A                              ; 1A0F: AD 0A 0C    ...
  BEQ loop_C1A00                         ; 1A12: F0 EC       ..
@@ -2773,7 +1969,7 @@ L1671 = sub_C1670+1
  LDA #2                                 ; 1A65: A9 02       ..
  JSR sub_C211D                          ; 1A67: 20 1D 21     .!
  LDA L0C06                              ; 1A6A: AD 06 0C    ...
- JSR sub_C1238                          ; 1A6D: 20 38 12     8.
+ JSR SpawnObjectBelow                          ; 1A6D: 20 38 12     8.
  BCS return_10                          ; 1A70: B0 0E       ..
  TXA                                    ; 1A72: 8A          .
  JSR sub_C1B00                          ; 1A73: 20 00 1B     ..
@@ -2799,20 +1995,20 @@ L1671 = sub_C1670+1
  ADC #0                                 ; 1A93: 69 00       i.
  TAY                                    ; 1A95: A8          .
  CLD                                    ; 1A96: D8          .
- JSR sub_C33ED                          ; 1A97: 20 ED 33     .3
- JSR sub_C2ACC                          ; 1A9A: 20 CC 2A     .*
+ JSR InitialiseSeeds                          ; 1A97: 20 ED 33     .3
+ JSR GenerateLandscape                          ; 1A9A: 20 CC 2A     .*
  JSR sub_C1420                          ; 1A9D: 20 20 14      .
  JSR sub_C1450                          ; 1AA0: 20 50 14     P.
  LDA #&80                               ; 1AA3: A9 80       ..
- JSR sub_C3282                          ; 1AA5: 20 82 32     .2
+ JSR DrawTitleScreen                          ; 1AA5: 20 82 32     .2
  LDX #5                                 ; 1AA8: A2 05       ..
- JSR sub_C8617                          ; 1AAA: 20 17 86     ..
+ JSR PrintTextToken                          ; 1AAA: 20 17 86     ..
  JMP C33E1                              ; 1AAD: 4C E1 33    L.3
 
 .sub_C1AB0
  LDX #&3F ; '?'                         ; 1AB0: A2 3F       .?
 .C1AB2
- LDA L0100,X                            ; 1AB2: BD 00 01    ...
+ LDA objectFlags,X                            ; 1AB2: BD 00 01    ...
  BMI C1AEF                              ; 1AB5: 30 38       08
  CMP #&40 ; '@'                         ; 1AB7: C9 40       .@
  BCS C1AC2                              ; 1AB9: B0 07       ..
@@ -2820,7 +2016,7 @@ L1671 = sub_C1670+1
  CMP #3                                 ; 1ABE: C9 03       ..
  BNE C1AEF                              ; 1AC0: D0 2D       .-
 .C1AC2
- LDA L0900,X                            ; 1AC2: BD 00 09    ...
+ LDA xObject,X                            ; 1AC2: BD 00 09    ...
  STA L0024                              ; 1AC5: 85 24       .$
  LDA L0980,X                            ; 1AC7: BD 80 09    ...
  STA L0026                              ; 1ACA: 85 26       .&
@@ -2862,8 +2058,8 @@ L1671 = sub_C1670+1
  BIT L0C1F                              ; 1B01: 2C 1F 0C    ,..
  BPL return_11                          ; 1B04: 10 11       ..
  STA L0091                              ; 1B06: 85 91       ..
- LDA L000B                              ; 1B08: A5 0B       ..
- STA L006E                              ; 1B0A: 85 6E       .n
+ LDA playerObject                              ; 1B08: A5 0B       ..
+ STA viewingObject                              ; 1B0A: 85 6E       .n
  TXA                                    ; 1B0C: 8A          .
  PHA                                    ; 1B0D: 48          H
  TYA                                    ; 1B0E: 98          .
@@ -2888,14 +2084,14 @@ L1671 = sub_C1670+1
  RTS                                    ; 1B28: 60          `
 
 .C1B29
- LDX L006E                              ; 1B29: A6 6E       .n
+ LDX viewingObject                              ; 1B29: A6 6E       .n
  CMP #&23 ; '#'                         ; 1B2B: C9 23       .#
  BNE C1B40                              ; 1B2D: D0 11       ..
- ASL L0C51                              ; 1B2F: 0E 51 0C    .Q.
+ ASL uTurnStatus                              ; 1B2F: 0E 51 0C    .Q.
  BPL loop_C1B27                         ; 1B32: 10 F3       ..
- LDA L09C0,X                            ; 1B34: BD C0 09    ...
+ LDA objectYawAngle,X                            ; 1B34: BD C0 09    ...
  EOR #&80                               ; 1B37: 49 80       I.
- STA L09C0,X                            ; 1B39: 9D C0 09    ...
+ STA objectYawAngle,X                            ; 1B39: 9D C0 09    ...
  LDA #&28 ; '('                         ; 1B3C: A9 28       .(
  BNE C1B84                              ; 1B3E: D0 44       .D             ; ALWAYS branch
 
@@ -2918,10 +2114,10 @@ L1671 = sub_C1670+1
  BCC C1B8E                              ; 1B62: 90 2A       .*
  LDY L0A40,X                            ; 1B64: BC 40 0A    .@.
  BNE C1BA9                              ; 1B67: D0 40       .@
- JSR C1214                              ; 1B69: 20 14 12     ..
- STX L000B                              ; 1B6C: 86 0B       ..
+ JSR FocusOnKeyAction                              ; 1B69: 20 14 12     ..
+ STX playerObject                              ; 1B6C: 86 0B       ..
 .loop_C1B6E
- LDA L0100,X                            ; 1B6E: BD 00 01    ...
+ LDA objectFlags,X                            ; 1B6E: BD 00 01    ...
  CMP #&40 ; '@'                         ; 1B71: C9 40       .@
  BCC C1B82                              ; 1B73: 90 0D       ..
  AND #&3F ; '?'                         ; 1B75: 29 3F       )?
@@ -2940,7 +2136,7 @@ L1671 = sub_C1670+1
  RTS                                    ; 1B8D: 60          `
 
 .C1B8E
- LDA L0100                              ; 1B8E: AD 00 01    ...
+ LDA objectFlags                              ; 1B8E: AD 00 01    ...
  BMI C1BA9                              ; 1B91: 30 16       0.
  LDA L0A40,X                            ; 1B93: BD 40 0A    .@.
  CMP #4                                 ; 1B96: C9 04       ..
@@ -2985,10 +2181,10 @@ L1671 = sub_C1670+1
 .C1BDB
  LDA L0A40,X                            ; 1BDB: BD 40 0A    .@.
  BNE C1BEA                              ; 1BDE: D0 0A       ..
- LDY L000B                              ; 1BE0: A4 0B       ..
- LDA L09C0,Y                            ; 1BE2: B9 C0 09    ...
+ LDY playerObject                              ; 1BE0: A4 0B       ..
+ LDA objectYawAngle,Y                            ; 1BE2: B9 C0 09    ...
  EOR #&80                               ; 1BE5: 49 80       I.
- STA L09C0,X                            ; 1BE7: 9D C0 09    ...
+ STA objectYawAngle,X                            ; 1BE7: 9D C0 09    ...
 .C1BEA
  CLC                                    ; 1BEA: 18          .
  RTS                                    ; 1BEB: 60          `
@@ -2996,7 +2192,7 @@ L1671 = sub_C1670+1
 .C1BEC
  LDY #7                                 ; 1BEC: A0 07       ..
 .loop_C1BEE
- LDA L0100,Y                            ; 1BEE: B9 00 01    ...
+ LDA objectFlags,Y                            ; 1BEE: B9 00 01    ...
  BMI C1C0B                              ; 1BF1: 30 18       0.
  LDA L0A40,Y                            ; 1BF3: B9 40 0A    .@.
  CMP #1                                 ; 1BF6: C9 01       ..
@@ -3018,45 +2214,45 @@ L1671 = sub_C1670+1
 
 .sub_C1C10
  LDA L0CC6                              ; 1C10: AD C6 0C    ...
- STA L0075                              ; 1C13: 85 75       .u
+ STA U                              ; 1C13: 85 75       .u
  LDA #0                                 ; 1C15: A9 00       ..
- LSR L0075                              ; 1C17: 46 75       Fu
+ LSR U                              ; 1C17: 46 75       Fu
  ROR A                                  ; 1C19: 6A          j
- LSR L0075                              ; 1C1A: 46 75       Fu
+ LSR U                              ; 1C1A: 46 75       Fu
  ROR A                                  ; 1C1C: 6A          j
- LSR L0075                              ; 1C1D: 46 75       Fu
+ LSR U                              ; 1C1D: 46 75       Fu
  ROR A                                  ; 1C1F: 6A          j
  CLC                                    ; 1C20: 18          .
  STA L003D                              ; 1C21: 85 3D       .=
- LDA L0075                              ; 1C23: A5 75       .u
- ADC L09C0,X                            ; 1C25: 7D C0 09    }..
+ LDA U                              ; 1C23: A5 75       .u
+ ADC objectYawAngle,X                            ; 1C25: 7D C0 09    }..
  SEC                                    ; 1C28: 38          8
  SBC #&0A                               ; 1C29: E9 0A       ..
  STA L003E                              ; 1C2B: 85 3E       .>
  LDA L0CC7                              ; 1C2D: AD C7 0C    ...
  SEC                                    ; 1C30: 38          8
  SBC #5                                 ; 1C31: E9 05       ..
- STA L0075                              ; 1C33: 85 75       .u
+ STA U                              ; 1C33: 85 75       .u
  LDA #0                                 ; 1C35: A9 00       ..
- LSR L0075                              ; 1C37: 46 75       Fu
+ LSR U                              ; 1C37: 46 75       Fu
  ROR A                                  ; 1C39: 6A          j
- LSR L0075                              ; 1C3A: 46 75       Fu
+ LSR U                              ; 1C3A: 46 75       Fu
  ROR A                                  ; 1C3C: 6A          j
- LSR L0075                              ; 1C3D: 46 75       Fu
+ LSR U                              ; 1C3D: 46 75       Fu
  ROR A                                  ; 1C3F: 6A          j
- LSR L0075                              ; 1C40: 46 75       Fu
+ LSR U                              ; 1C40: 46 75       Fu
  ROR A                                  ; 1C42: 6A          j
  CLC                                    ; 1C43: 18          .
  ADC #&20 ; ' '                         ; 1C44: 69 20       i
  STA L003F                              ; 1C46: 85 3F       .?
- STA L0074                              ; 1C48: 85 74       .t
- LDA L0075                              ; 1C4A: A5 75       .u
- ADC L0140,X                            ; 1C4C: 7D 40 01    }@.
+ STA T                              ; 1C48: 85 74       .t
+ LDA U                              ; 1C4A: A5 75       .u
+ ADC objectPitchAngle,X                            ; 1C4C: 7D 40 01    }@.
  CLC                                    ; 1C4F: 18          .
  ADC #3                                 ; 1C50: 69 03       i.
  STA L0040                              ; 1C52: 85 40       .@
 .sub_C1C54
- JSR sub_C0E75                          ; 1C54: 20 75 0E     u.
+ JSR GetRotationMatrix                          ; 1C54: 20 75 0E     u.
  LDY #1                                 ; 1C57: A0 01       ..
  JSR sub_C1C9D                          ; 1C59: 20 9D 1C     ..
  STA L0033                              ; 1C5C: 85 33       .3
@@ -3066,9 +2262,9 @@ L1671 = sub_C1670+1
  STA L0030                              ; 1C65: 85 30       .0
  STX L002D                              ; 1C67: 86 2D       .-
  LDA L003D                              ; 1C69: A5 3D       .=
- STA L0074                              ; 1C6B: 85 74       .t
+ STA T                              ; 1C6B: 85 74       .t
  LDA L003E                              ; 1C6D: A5 3E       .>
- JSR sub_C0E75                          ; 1C6F: 20 75 0E     u.
+ JSR GetRotationMatrix                          ; 1C6F: 20 75 0E     u.
  LDY #1                                 ; 1C72: A0 01       ..
  LDX #2                                 ; 1C74: A2 02       ..
  JSR sub_C1C7D                          ; 1C76: 20 7D 1C     }.
@@ -3076,58 +2272,58 @@ L1671 = sub_C1670+1
  LDX #0                                 ; 1C7B: A2 00       ..
 .sub_C1C7D
  LDA #0                                 ; 1C7D: A9 00       ..
- STA L0067                              ; 1C7F: 85 67       .g
+ STA H                              ; 1C7F: 85 67       .g
  LDA L0032                              ; 1C81: A5 32       .2
- STA L006A                              ; 1C83: 85 6A       .j
+ STA PP                              ; 1C83: 85 6A       .j
  LDA L0033                              ; 1C85: A5 33       .3
- STA L006B                              ; 1C87: 85 6B       .k
- LDA L0C00,Y                            ; 1C89: B9 00 0C    ...
- STA L0068                              ; 1C8C: 85 68       .h
- LDA L0C02,Y                            ; 1C8E: B9 02 0C    ...
- STA L0069                              ; 1C91: 85 69       .i
- JSR sub_C0F9E                          ; 1C93: 20 9E 0F     ..
+ STA QQ                              ; 1C87: 85 6B       .k
+ LDA sinAngleLo,Y                            ; 1C89: B9 00 0C    ...
+ STA RR                              ; 1C8C: 85 68       .h
+ LDA sinAngleHi,Y                            ; 1C8E: B9 02 0C    ...
+ STA SS                              ; 1C91: 85 69       .i
+ JSR Multiply16x16                          ; 1C93: 20 9E 0F     ..
  STA L002F,X                            ; 1C96: 95 2F       ./
- LDA L0074                              ; 1C98: A5 74       .t
+ LDA T                              ; 1C98: A5 74       .t
  STA L002C,X                            ; 1C9A: 95 2C       .,
  RTS                                    ; 1C9C: 60          `
 
 .sub_C1C9D
- LDA L0C00,Y                            ; 1C9D: B9 00 0C    ...
- STA L0074                              ; 1CA0: 85 74       .t
- LDA L0C02,Y                            ; 1CA2: B9 02 0C    ...
+ LDA sinAngleLo,Y                            ; 1C9D: B9 00 0C    ...
+ STA T                              ; 1CA0: 85 74       .t
+ LDA sinAngleHi,Y                            ; 1CA2: B9 02 0C    ...
  LSR A                                  ; 1CA5: 4A          J
- ROR L0074                              ; 1CA6: 66 74       ft
+ ROR T                              ; 1CA6: 66 74       ft
  PHP                                    ; 1CA8: 08          .
  LSR A                                  ; 1CA9: 4A          J
- ROR L0074                              ; 1CAA: 66 74       ft
+ ROR T                              ; 1CAA: 66 74       ft
  LSR A                                  ; 1CAC: 4A          J
- ROR L0074                              ; 1CAD: 66 74       ft
+ ROR T                              ; 1CAD: 66 74       ft
  LSR A                                  ; 1CAF: 4A          J
- ROR L0074                              ; 1CB0: 66 74       ft
+ ROR T                              ; 1CB0: 66 74       ft
  PLP                                    ; 1CB2: 28          (
  BCC C1CB8                              ; 1CB3: 90 03       ..
- JSR sub_C1009                          ; 1CB5: 20 09 10     ..
+ JSR Negate16Bit                          ; 1CB5: 20 09 10     ..
 .C1CB8
- LDX L0074                              ; 1CB8: A6 74       .t
+ LDX T                              ; 1CB8: A6 74       .t
  RTS                                    ; 1CBA: 60          `
 
 .sub_C1CBB
  LDX #2                                 ; 1CBB: A2 02       ..
 .loop_C1CBD
  LDA #0                                 ; 1CBD: A9 00       ..
- STA L0074                              ; 1CBF: 85 74       .t
+ STA T                              ; 1CBF: 85 74       .t
  LDA L0034,X                            ; 1CC1: B5 34       .4
  CLC                                    ; 1CC3: 18          .
  ADC L002C,X                            ; 1CC4: 75 2C       u,
  STA L0034,X                            ; 1CC6: 95 34       .4
  LDA L002F,X                            ; 1CC8: B5 2F       ./
  BPL C1CCE                              ; 1CCA: 10 02       ..
- DEC L0074                              ; 1CCC: C6 74       .t
+ DEC T                              ; 1CCC: C6 74       .t
 .C1CCE
  ADC L0037,X                            ; 1CCE: 75 37       u7
  STA L0037,X                            ; 1CD0: 95 37       .7
  LDA L003A,X                            ; 1CD2: B5 3A       .:
- ADC L0074                              ; 1CD4: 65 74       et
+ ADC T                              ; 1CD4: 65 74       et
  STA L003A,X                            ; 1CD6: 95 3A       .:
  DEX                                    ; 1CD8: CA          .
  BPL loop_C1CBD                         ; 1CD9: 10 E2       ..
@@ -3136,7 +2332,7 @@ L1671 = sub_C1670+1
  EQUB 0                                 ; 1CDC: 00          .
 
 .sub_C1CDD
- LDX L006E                              ; 1CDD: A6 6E       .n
+ LDX viewingObject                              ; 1CDD: A6 6E       .n
  LSR L0C56                              ; 1CDF: 4E 56 0C    NV.
  LSR L0CDD                              ; 1CE2: 4E DD 0C    N..
  JSR sub_C1ECC                          ; 1CE5: 20 CC 1E     ..
@@ -3151,7 +2347,7 @@ L1671 = sub_C1670+1
  CMP #&1F                               ; 1CF7: C9 1F       ..
  BCS C1D44                              ; 1CF9: B0 49       .I
  LDA #&80                               ; 1CFB: A9 80       ..
- STA L0060                              ; 1CFD: 85 60       .`
+ STA secondAxis                              ; 1CFD: 85 60       .`
  STA L000C                              ; 1CFF: 85 0C       ..
  LDA #0                                 ; 1D01: A9 00       ..
  STA L0079                              ; 1D03: 85 79       .y
@@ -3170,7 +2366,7 @@ L1671 = sub_C1670+1
  LDA L0079                              ; 1D1C: A5 79       .y
  CMP L000C                              ; 1D1E: C5 0C       ..
  BCS C1D44                              ; 1D20: B0 22       ."
- BIT L0060                              ; 1D22: 24 60       $`
+ BIT secondAxis                              ; 1D22: 24 60       $`
  BVS C1D44                              ; 1D24: 70 1E       p.
  LDA L0C6E                              ; 1D26: AD 6E 0C    .n.
  ORA L0C67                              ; 1D29: 0D 67 0C    .g.
@@ -3178,9 +2374,9 @@ L1671 = sub_C1670+1
  LDA L0030                              ; 1D2E: A5 30       .0
  BPL C1D44                              ; 1D30: 10 12       ..
 .C1D32
- LDX L006E                              ; 1D32: A6 6E       .n
+ LDX viewingObject                              ; 1D32: A6 6E       .n
  LDA L0024                              ; 1D34: A5 24       .$
- CMP L0900,X                            ; 1D36: DD 00 09    ...
+ CMP xObject,X                            ; 1D36: DD 00 09    ...
  BNE C1D42                              ; 1D39: D0 07       ..
  LDA L0026                              ; 1D3B: A5 26       .&
  CMP L0980,X                            ; 1D3D: DD 80 09    ...
@@ -3195,17 +2391,17 @@ L1671 = sub_C1670+1
 
 .C1D46
  STA L0073                              ; 1D46: 85 73       .s
- STA L0077                              ; 1D48: 85 77       .w
- LSR L0060                              ; 1D4A: 46 60       F`
+ STA W                              ; 1D48: 85 77       .w
+ LSR secondAxis                              ; 1D4A: 46 60       F`
  INC L0024                              ; 1D4C: E6 24       .$
  JSR sub_C1DF9                          ; 1D4E: 20 F9 1D     ..
- STA L0076                              ; 1D51: 85 76       .v
+ STA V                              ; 1D51: 85 76       .v
  INC L0026                              ; 1D53: E6 26       .&
  JSR sub_C1DF9                          ; 1D55: 20 F9 1D     ..
- STA L0075                              ; 1D58: 85 75       .u
+ STA U                              ; 1D58: 85 75       .u
  DEC L0024                              ; 1D5A: C6 24       .$
  JSR sub_C1DF9                          ; 1D5C: 20 F9 1D     ..
- STA L0074                              ; 1D5F: 85 74       .t
+ STA T                              ; 1D5F: 85 74       .t
  DEC L0026                              ; 1D61: C6 26       .&
  JSR sub_C2BA8                          ; 1D63: 20 A8 2B     .+
  LDA (L005E),Y                          ; 1D66: B1 5E       .^
@@ -3218,11 +2414,11 @@ L1671 = sub_C1670+1
  LDA L003B                              ; 1D72: A5 3B       .;
  CMP L0073                              ; 1D74: C5 73       .s
  BCS C1D87                              ; 1D76: B0 0F       ..
- CMP L0074                              ; 1D78: C5 74       .t
+ CMP T                              ; 1D78: C5 74       .t
  BCS C1D87                              ; 1D7A: B0 0B       ..
- CMP L0075                              ; 1D7C: C5 75       .u
+ CMP U                              ; 1D7C: C5 75       .u
  BCS C1D87                              ; 1D7E: B0 07       ..
- CMP L0076                              ; 1D80: C5 76       .v
+ CMP V                              ; 1D80: C5 76       .v
  BCS C1D87                              ; 1D82: B0 03       ..
  JMP C1D44                              ; 1D84: 4C 44 1D    LD.
 
@@ -3245,14 +2441,14 @@ L1671 = sub_C1670+1
 .C1D9C
  LSR A                                  ; 1D9C: 4A          J
 .C1D9D
- STA L0078                              ; 1D9D: 85 78       .x
+ STA G                              ; 1D9D: 85 78       .x
  LSR A                                  ; 1D9F: 4A          J
  LDA L0037                              ; 1DA0: A5 37       .7
  BCC C1DA6                              ; 1DA2: 90 02       ..
  EOR #&FF                               ; 1DA4: 49 FF       I.
 .C1DA6
  CMP L0039                              ; 1DA6: C5 39       .9
- LDA L0078                              ; 1DA8: A5 78       .x
+ LDA G                              ; 1DA8: A5 78       .x
  ROL A                                  ; 1DAA: 2A          *
  TAY                                    ; 1DAB: A8          .
  LDA L1DF1,Y                            ; 1DAC: B9 F1 1D    ...
@@ -3270,8 +2466,8 @@ L1671 = sub_C1670+1
 .C1DBD
  STA L0002                              ; 1DBD: 85 02       ..
  LDA L0073,X                            ; 1DBF: B5 73       .s
- STA L0078                              ; 1DC1: 85 78       .x
- LDA L0074,X                            ; 1DC3: B5 74       .t
+ STA G                              ; 1DC1: 85 78       .x
+ LDA T,X                            ; 1DC3: B5 74       .t
  SEC                                    ; 1DC5: 38          8
  SBC L0073,X                            ; 1DC6: F5 73       .s
  PHP                                    ; 1DC8: 08          .
@@ -3280,19 +2476,19 @@ L1671 = sub_C1670+1
  CLC                                    ; 1DCD: 18          .
  ADC #1                                 ; 1DCE: 69 01       i.
 .C1DD0
- STA L0075                              ; 1DD0: 85 75       .u
+ STA U                              ; 1DD0: 85 75       .u
  LDA L0002                              ; 1DD2: A5 02       ..
- JSR sub_C0D03                          ; 1DD4: 20 03 0D     ..
+ JSR Multiply8x8                          ; 1DD4: 20 03 0D     ..
  PLP                                    ; 1DD7: 28          (
- JSR sub_C1007                          ; 1DD8: 20 07 10     ..
+ JSR Absolute16Bit                          ; 1DD8: 20 07 10     ..
  CLC                                    ; 1DDB: 18          .
- ADC L0078                              ; 1DDC: 65 78       ex
- STA L0075                              ; 1DDE: 85 75       .u
+ ADC G                              ; 1DDC: 65 78       ex
+ STA U                              ; 1DDE: 85 75       .u
  LDA L0038                              ; 1DE0: A5 38       .8
  SEC                                    ; 1DE2: 38          8
- SBC L0074                              ; 1DE3: E5 74       .t
+ SBC T                              ; 1DE3: E5 74       .t
  LDA L003B                              ; 1DE5: A5 3B       .;
- SBC L0075                              ; 1DE7: E5 75       .u
+ SBC U                              ; 1DE7: E5 75       .u
  BPL C1DEE                              ; 1DE9: 10 03       ..
  JMP C1D44                              ; 1DEB: 4C 44 1D    LD.
 
@@ -3335,7 +2531,7 @@ L1671 = sub_C1670+1
  BCS C1E99                              ; 1E2A: B0 6D       .m
  LDA #&10                               ; 1E2C: A9 10       ..
  STA L000C                              ; 1E2E: 85 0C       ..
- LDA L0A00,Y                            ; 1E30: B9 00 0A    ...
+ LDA yObjectLo,Y                            ; 1E30: B9 00 0A    ...
  CLC                                    ; 1E33: 18          .
  ADC #&20 ; ' '                         ; 1E34: 69 20       i
  STA L0079                              ; 1E36: 85 79       .y
@@ -3347,7 +2543,7 @@ L1671 = sub_C1670+1
 .C1E3F
  AND #&3F ; '?'                         ; 1E3F: 29 3F       )?
  TAY                                    ; 1E41: A8          .
- BIT L0060                              ; 1E42: 24 60       $`
+ BIT secondAxis                              ; 1E42: 24 60       $`
  BPL C1EA4                              ; 1E44: 10 5E       .^
  BMI C1E0E                              ; 1E46: 30 C6       0.             ; ALWAYS branch
 
@@ -3360,7 +2556,7 @@ L1671 = sub_C1670+1
  BEQ C1E69                              ; 1E54: F0 13       ..
  SEC                                    ; 1E56: 38          8
  ROR L0C67                              ; 1E57: 6E 67 0C    ng.
- LDA L0A00,Y                            ; 1E5A: B9 00 0A    ...
+ LDA yObjectLo,Y                            ; 1E5A: B9 00 0A    ...
  SEC                                    ; 1E5D: 38          8
  SBC #&60 ; '`'                         ; 1E5E: E9 60       .`
  STA L0079                              ; 1E60: 85 79       .y
@@ -3370,27 +2566,27 @@ L1671 = sub_C1670+1
  RTS                                    ; 1E68: 60          `
 
 .C1E69
- LDA L0A00,Y                            ; 1E69: B9 00 0A    ...
+ LDA yObjectLo,Y                            ; 1E69: B9 00 0A    ...
  SEC                                    ; 1E6C: 38          8
  SBC L0038                              ; 1E6D: E5 38       .8
- STA L0075                              ; 1E6F: 85 75       .u
+ STA U                              ; 1E6F: 85 75       .u
  LDA L0940,Y                            ; 1E71: B9 40 09    .@.
  SBC L003B                              ; 1E74: E5 3B       .;
  PHA                                    ; 1E76: 48          H
- LDA L0075                              ; 1E77: A5 75       .u
+ LDA U                              ; 1E77: A5 75       .u
  CLC                                    ; 1E79: 18          .
  ADC #&E0                               ; 1E7A: 69 E0       i.
- STA L0075                              ; 1E7C: 85 75       .u
+ STA U                              ; 1E7C: 85 75       .u
  PLA                                    ; 1E7E: 68          h
  ADC #0                                 ; 1E7F: 69 00       i.
  BMI C1E99                              ; 1E81: 30 16       0.
  LSR A                                  ; 1E83: 4A          J
- ROR L0075                              ; 1E84: 66 75       fu
+ ROR U                              ; 1E84: 66 75       fu
  LSR A                                  ; 1E86: 4A          J
  BNE C1E99                              ; 1E87: D0 10       ..
- LDA L0075                              ; 1E89: A5 75       .u
+ LDA U                              ; 1E89: A5 75       .u
  ROR A                                  ; 1E8B: 6A          j
- CMP L0074                              ; 1E8C: C5 74       .t
+ CMP T                              ; 1E8C: C5 74       .t
  BCC C1E99                              ; 1E8E: 90 09       ..
  BIT L0C56                              ; 1E90: 2C 56 0C    ,V.
  BMI C1E99                              ; 1E93: 30 04       0.
@@ -3401,9 +2597,9 @@ L1671 = sub_C1670+1
  CMP #2                                 ; 1E9C: C9 02       ..
  BEQ C1EA4                              ; 1E9E: F0 04       ..
  LDA #&C0                               ; 1EA0: A9 C0       ..
- STA L0060                              ; 1EA2: 85 60       .`
+ STA secondAxis                              ; 1EA2: 85 60       .`
 .C1EA4
- LDA L0100,Y                            ; 1EA4: B9 00 01    ...
+ LDA objectFlags,Y                            ; 1EA4: B9 00 01    ...
  CMP #&40 ; '@'                         ; 1EA7: C9 40       .@
  BCS C1E3F                              ; 1EA9: B0 94       ..
  LDA L0940,Y                            ; 1EAB: B9 40 09    .@.
@@ -3416,18 +2612,18 @@ L1671 = sub_C1670+1
  BPL C1EB8                              ; 1EB4: 10 02       ..
  EOR #&FF                               ; 1EB6: 49 FF       I.
 .C1EB8
- STA L0074                              ; 1EB8: 85 74       .t
+ STA T                              ; 1EB8: 85 74       .t
  LDA L0039                              ; 1EBA: A5 39       .9
  SEC                                    ; 1EBC: 38          8
  SBC #&80                               ; 1EBD: E9 80       ..
  BPL C1EC3                              ; 1EBF: 10 02       ..
  EOR #&FF                               ; 1EC1: 49 FF       I.
 .C1EC3
- CMP L0074                              ; 1EC3: C5 74       .t
+ CMP T                              ; 1EC3: C5 74       .t
  BCS C1EC9                              ; 1EC5: B0 02       ..
- LDA L0074                              ; 1EC7: A5 74       .t
+ LDA T                              ; 1EC7: A5 74       .t
 .C1EC9
- STA L0074                              ; 1EC9: 85 74       .t
+ STA T                              ; 1EC9: 85 74       .t
  RTS                                    ; 1ECB: 60          `
 
 .sub_C1ECC
@@ -3438,9 +2634,9 @@ L1671 = sub_C1670+1
  LDA #&80                               ; 1ED4: A9 80       ..
  STA L0037                              ; 1ED6: 85 37       .7
  STA L0039                              ; 1ED8: 85 39       .9
- LDA L0A00,X                            ; 1EDA: BD 00 0A    ...
+ LDA yObjectLo,X                            ; 1EDA: BD 00 0A    ...
  STA L0038                              ; 1EDD: 85 38       .8
- LDA L0900,X                            ; 1EDF: BD 00 09    ...
+ LDA xObject,X                            ; 1EDF: BD 00 09    ...
  STA L003A                              ; 1EE2: 85 3A       .:
  LDA L0940,X                            ; 1EE4: BD 40 09    .@.
  STA L003B                              ; 1EE7: 85 3B       .;
@@ -3449,12 +2645,12 @@ L1671 = sub_C1670+1
  RTS                                    ; 1EEE: 60          `
 
 .sub_C1EEF
- LDA L0900,X                            ; 1EEF: BD 00 09    ...
+ LDA xObject,X                            ; 1EEF: BD 00 09    ...
  STA L0024                              ; 1EF2: 85 24       .$
  LDA L0980,X                            ; 1EF4: BD 80 09    ...
  STA L0026                              ; 1EF7: 85 26       .&
  JSR sub_C2BA8                          ; 1EF9: 20 A8 2B     .+
- LDA L0100,X                            ; 1EFC: BD 00 01    ...
+ LDA objectFlags,X                            ; 1EFC: BD 00 01    ...
  CMP #&40 ; '@'                         ; 1EFF: C9 40       .@
  BCC C1F07                              ; 1F01: 90 04       ..
  ORA #&C0                               ; 1F03: 09 C0       ..
@@ -3469,12 +2665,12 @@ L1671 = sub_C1670+1
 .C1F0E
  STA (L005E),Y                          ; 1F0E: 91 5E       .^
  LDA #&80                               ; 1F10: A9 80       ..
- STA L0100,X                            ; 1F12: 9D 00 01    ...
+ STA objectFlags,X                            ; 1F12: 9D 00 01    ...
  RTS                                    ; 1F15: 60          `
 
 .sub_C1F16
  LDA L0024                              ; 1F16: A5 24       .$
- STA L0900,X                            ; 1F18: 9D 00 09    ...
+ STA xObject,X                            ; 1F18: 9D 00 09    ...
  LDA L0026                              ; 1F1B: A5 26       .&
  STA L0980,X                            ; 1F1D: 9D 80 09    ...
  JSR sub_C2BA8                          ; 1F20: 20 A8 2B     .+
@@ -3492,21 +2688,21 @@ L1671 = sub_C1670+1
 .C1F3A
  TYA                                    ; 1F3A: 98          .
  ORA #&40 ; '@'                         ; 1F3B: 09 40       .@
- STA L0100,X                            ; 1F3D: 9D 00 01    ...
+ STA objectFlags,X                            ; 1F3D: 9D 00 01    ...
  LDA L0A40,Y                            ; 1F40: B9 40 0A    .@.
  CMP #6                                 ; 1F43: C9 06       ..
  BNE C1F52                              ; 1F45: D0 0B       ..
- LDA L0A00,Y                            ; 1F47: B9 00 0A    ...
- STA L0A00,X                            ; 1F4A: 9D 00 0A    ...
+ LDA yObjectLo,Y                            ; 1F47: B9 00 0A    ...
+ STA yObjectLo,X                            ; 1F4A: 9D 00 0A    ...
  CLC                                    ; 1F4D: 18          .
  LDA #1                                 ; 1F4E: A9 01       ..
  BNE C1F5D                              ; 1F50: D0 0B       ..             ; ALWAYS branch
 
 .C1F52
- LDA L0A00,Y                            ; 1F52: B9 00 0A    ...
+ LDA yObjectLo,Y                            ; 1F52: B9 00 0A    ...
  CLC                                    ; 1F55: 18          .
  ADC #&80                               ; 1F56: 69 80       i.
- STA L0A00,X                            ; 1F58: 9D 00 0A    ...
+ STA yObjectLo,X                            ; 1F58: 9D 00 0A    ...
  LDA #0                                 ; 1F5B: A9 00       ..
 .C1F5D
  ADC L0940,Y                            ; 1F5D: 79 40 09    y@.
@@ -3516,9 +2712,9 @@ L1671 = sub_C1670+1
 .C1F66
  PHA                                    ; 1F66: 48          H
  LDA #0                                 ; 1F67: A9 00       ..
- STA L0100,X                            ; 1F69: 9D 00 01    ...
+ STA objectFlags,X                            ; 1F69: 9D 00 01    ...
  LDA #&E0                               ; 1F6C: A9 E0       ..
- STA L0A00,X                            ; 1F6E: 9D 00 0A    ...
+ STA yObjectLo,X                            ; 1F6E: 9D 00 0A    ...
  PLA                                    ; 1F71: 68          h
  LSR A                                  ; 1F72: 4A          J
  LSR A                                  ; 1F73: 4A          J
@@ -3530,12 +2726,12 @@ L1671 = sub_C1670+1
  ORA #&C0                               ; 1F7A: 09 C0       ..
  STA (L005E),Y                          ; 1F7C: 91 5E       .^
  LDA #&F5                               ; 1F7E: A9 F5       ..
- STA L0140,X                            ; 1F80: 9D 40 01    .@.
+ STA objectPitchAngle,X                            ; 1F80: 9D 40 01    .@.
  JSR C31CA                              ; 1F83: 20 CA 31     .1
  AND #&F8                               ; 1F86: 29 F8       ).
  CLC                                    ; 1F88: 18          .
  ADC #&60 ; '`'                         ; 1F89: 69 60       i`
- STA L09C0,X                            ; 1F8B: 9D C0 09    ...
+ STA objectYawAngle,X                            ; 1F8B: 9D C0 09    ...
  CLC                                    ; 1F8E: 18          .
  RTS                                    ; 1F8F: 60          `
 
@@ -3550,7 +2746,7 @@ L1671 = sub_C1670+1
  LDA #0                                 ; 1F93: A9 00       ..
  STA L0C6D                              ; 1F95: 8D 6D 0C    .m.
  STA L0C4D                              ; 1F98: 8D 4D 0C    .M.
- STA L0C1E                              ; 1F9B: 8D 1E 0C    ...
+ STA doNotDitherObject                              ; 1F9B: 8D 1E 0C    ...
  RTS                                    ; 1F9E: 60          `
 
 .sub_C1F9F
@@ -3561,29 +2757,29 @@ L1671 = sub_C1670+1
  LDA L0C6D                              ; 1FA9: AD 6D 0C    .m.
  BPL C1FB3                              ; 1FAC: 10 05       ..
  SEI                                    ; 1FAE: 78          x
- JSR sub_C9A56                          ; 1FAF: 20 56 9A     V.
+ JSR RemoveSights                          ; 1FAF: 20 56 9A     V.
  CLI                                    ; 1FB2: 58          X
 .C1FB3
  LDA #&19                               ; 1FB3: A9 19       ..
  LDY #&18                               ; 1FB5: A0 18       ..
  LDX L211B                              ; 1FB7: AE 1B 21    ..!
- JSR sub_C2211                          ; 1FBA: 20 11 22     ."
+ JSR FillScreen                          ; 1FBA: 20 11 22     ."
  LDA #0                                 ; 1FBD: A9 00       ..
  STA L2119                              ; 1FBF: 8D 19 21    ..!
 .C1FC2
- LDX L006E                              ; 1FC2: A6 6E       .n
+ LDX viewingObject                              ; 1FC2: A6 6E       .n
  LDA L0C62                              ; 1FC4: AD 62 0C    .b.
  STA L209A                              ; 1FC7: 8D 9A 20    ..
  LDA #0                                 ; 1FCA: A9 00       ..
  LSR L209A                              ; 1FCC: 4E 9A 20    N.
  ROR A                                  ; 1FCF: 6A          j
  STA L001F                              ; 1FD0: 85 1F       ..
- LDA L09C0,X                            ; 1FD2: BD C0 09    ...
+ LDA objectYawAngle,X                            ; 1FD2: BD C0 09    ...
  STA L211A                              ; 1FD5: 8D 1A 21    ..!
  ADC L209A                              ; 1FD8: 6D 9A 20    m.
- STA L09C0,X                            ; 1FDB: 9D C0 09    ...
+ STA objectYawAngle,X                            ; 1FDB: 9D C0 09    ...
  LDY #0                                 ; 1FDE: A0 00       ..
- STY L0008                              ; 1FE0: 84 08       ..
+ STY lastPanKeyPressed                              ; 1FE0: 84 08       ..
  LDA L0C69                              ; 1FE2: AD 69 0C    .i.
  JSR sub_C29C7                          ; 1FE5: 20 C7 29     .)
  LDA L2119                              ; 1FE8: AD 19 21    ..!
@@ -3597,12 +2793,12 @@ L1671 = sub_C1670+1
  JMP C202C                              ; 1FF9: 4C 2C 20    L,
 
 .C1FFC
- JSR sub_C2625                          ; 1FFC: 20 25 26     %&
- LDX L006E                              ; 1FFF: A6 6E       .n
+ JSR DrawLandscapeView                          ; 1FFC: 20 25 26     %&
+ LDX viewingObject                              ; 1FFF: A6 6E       .n
  LDA #0                                 ; 2001: A9 00       ..
  STA L001F                              ; 2003: 85 1F       ..
  LDA L211A                              ; 2005: AD 1A 21    ..!
- STA L09C0,X                            ; 2008: 9D C0 09    ...
+ STA objectYawAngle,X                            ; 2008: 9D C0 09    ...
  LDA L0C62                              ; 200B: AD 62 0C    .b.
  CLC                                    ; 200E: 18          .
  ADC L0C69                              ; 200F: 6D 69 0C    mi.
@@ -3644,12 +2840,12 @@ L1671 = sub_C1670+1
  BMI C2085                              ; 205C: 30 27       0'
 .C205E
  SEI                                    ; 205E: 78          x
- JSR sub_C9A56                          ; 205F: 20 56 9A     V.
+ JSR RemoveSights                          ; 205F: 20 56 9A     V.
  SEC                                    ; 2062: 38          8
  ROR L0CD7                              ; 2063: 6E D7 0C    n..
  CLI                                    ; 2066: 58          X
  LDA L211B                              ; 2067: AD 1B 21    ..!
- STA L0015                              ; 206A: 85 15       ..
+ STA loopCounter                              ; 206A: 85 15       ..
  JMP C207C                              ; 206C: 4C 7C 20    L|
 
 .loop_C206F
@@ -3662,16 +2858,16 @@ L1671 = sub_C1670+1
 .C207A
  STA L0096                              ; 207A: 85 96       ..
 .C207C
- LDY L0008                              ; 207C: A4 08       ..
+ LDY lastPanKeyPressed                              ; 207C: A4 08       ..
  JSR sub_C974A                          ; 207E: 20 4A 97     J.
- DEC L0015                              ; 2081: C6 15       ..
+ DEC loopCounter                              ; 2081: C6 15       ..
  BNE loop_C206F                         ; 2083: D0 EA       ..
 .C2085
  LSR L0CD7                              ; 2085: 4E D7 0C    N..
- LDA L0C5F                              ; 2088: AD 5F 0C    ._.
+ LDA sightsAreVisible                              ; 2088: AD 5F 0C    ._.
  BPL C2092                              ; 208B: 10 05       ..
  SEI                                    ; 208D: 78          x
- JSR C99F6                              ; 208E: 20 F6 99     ..
+ JSR DrawSights                              ; 208E: 20 F6 99     ..
  CLI                                    ; 2091: 58          X
 .C2092
  JMP C1F93                              ; 2092: 4C 93 1F    L..
@@ -3687,7 +2883,7 @@ L1671 = sub_C1670+1
 
 .sub_C209B
  LDY L0091                              ; 209B: A4 91       ..
- CPY L000B                              ; 209D: C4 0B       ..
+ CPY playerObject                              ; 209D: C4 0B       ..
  BEQ C2110                              ; 209F: F0 6F       .o
  JSR sub_C8401                          ; 20A1: 20 01 84     ..
  LDY L0091                              ; 20A4: A4 91       ..
@@ -3703,17 +2899,17 @@ L1671 = sub_C1670+1
  JSR sub_C933D                          ; 20BB: 20 3D 93     =.
  LDA L0C59                              ; 20BE: AD 59 0C    .Y.
  SEC                                    ; 20C1: 38          8
- SBC L008A                              ; 20C2: E5 8A       ..
- STA L0074                              ; 20C4: 85 74       .t
+ SBC angleLo                              ; 20C2: E5 8A       ..
+ STA T                              ; 20C4: 85 74       .t
  LDA L0C57                              ; 20C6: AD 57 0C    .W.
 .C20C9
- SBC L008B                              ; 20C9: E5 8B       ..
+ SBC angleHi                              ; 20C9: E5 8B       ..
  BPL C20D1                              ; 20CB: 10 04       ..
  LDA #0                                 ; 20CD: A9 00       ..
  BEQ C20D8                              ; 20CF: F0 07       ..             ; ALWAYS branch
 
 .C20D1
- ASL L0074                              ; 20D1: 06 74       .t
+ ASL T                              ; 20D1: 06 74       .t
  ROL A                                  ; 20D3: 2A          *
  CMP #&28 ; '('                         ; 20D4: C9 28       .(
  BCS C2110                              ; 20D6: B0 38       .8
@@ -3722,12 +2918,12 @@ L1671 = sub_C1670+1
  STA L211C                              ; 20DB: 8D 1C 21    ..!
  LDA L0C59                              ; 20DE: AD 59 0C    .Y.
  CLC                                    ; 20E1: 18          .
- ADC L008A                              ; 20E2: 65 8A       e.
- STA L0074                              ; 20E4: 85 74       .t
+ ADC angleLo                              ; 20E2: 65 8A       e.
+ STA T                              ; 20E4: 85 74       .t
  LDA L0C57                              ; 20E6: AD 57 0C    .W.
- ADC L008B                              ; 20E9: 65 8B       e.
+ ADC angleHi                              ; 20E9: 65 8B       e.
  BMI C2110                              ; 20EB: 30 23       0#
- ASL L0074                              ; 20ED: 06 74       .t
+ ASL T                              ; 20ED: 06 74       .t
  ROL A                                  ; 20EF: 2A          *
  CMP #&28 ; '('                         ; 20F0: C9 28       .(
  BCC C20F6                              ; 20F2: 90 02       ..
@@ -3769,7 +2965,7 @@ L1671 = sub_C1670+1
 .sub_C2120
  LDX #&3F ; '?'                         ; 2120: A2 3F       .?
 .loop_C2122
- LDA L0100,X                            ; 2122: BD 00 01    ...
+ LDA objectFlags,X                            ; 2122: BD 00 01    ...
  BMI C212C                              ; 2125: 30 05       0.
  DEX                                    ; 2127: CA          .
  BPL loop_C2122                         ; 2128: 10 F8       ..
@@ -3806,19 +3002,19 @@ L1671 = sub_C1670+1
 .sub_C2156
  LDA #0                                 ; 2156: A9 00       ..
  JSR sub_C211D                          ; 2158: 20 1D 21     .!
- LDX L000B                              ; 215B: A6 0B       ..
+ LDX playerObject                              ; 215B: A6 0B       ..
  LDA L0940,X                            ; 215D: BD 40 09    .@.
  CLC                                    ; 2160: 18          .
  ADC #1                                 ; 2161: 69 01       i.
  LDX L0091                              ; 2163: A6 91       ..
- JSR sub_C1238                          ; 2165: 20 38 12     8.
+ JSR SpawnObjectBelow                          ; 2165: 20 38 12     8.
  BCS return_12                          ; 2168: B0 43       .C
  SEC                                    ; 216A: 38          8
  JSR sub_C2136                          ; 216B: 20 36 21     6!
  BCC C217F                              ; 216E: 90 0F       ..
  JSR sub_C1EEF                          ; 2170: 20 EF 1E     ..
  LDA #3                                 ; 2173: A9 03       ..
- STA L0C4C                              ; 2175: 8D 4C 0C    .L.
+ STA screenBackground                              ; 2175: 8D 4C 0C    .L.
  LDA #&80                               ; 2178: A9 80       ..
  STA L0CDE                              ; 217A: 8D DE 0C    ...
  BNE C21A7                              ; 217D: D0 28       .(             ; ALWAYS branch
@@ -3826,8 +3022,8 @@ L1671 = sub_C1670+1
 .C217F
  LDA #0                                 ; 217F: A9 00       ..
  JSR sub_C888F                          ; 2181: 20 8F 88     ..
- LDX L000B                              ; 2184: A6 0B       ..
- LDA L0900,X                            ; 2186: BD 00 09    ...
+ LDX playerObject                              ; 2184: A6 0B       ..
+ LDA xObject,X                            ; 2186: BD 00 09    ...
  CMP L0C19                              ; 2189: CD 19 0C    ...
  BNE C21A0                              ; 218C: D0 12       ..
  LDA L0980,X                            ; 218E: BD 80 09    ...
@@ -3838,9 +3034,9 @@ L1671 = sub_C1670+1
  LDA #&80                               ; 219B: A9 80       ..
  STA L0C71                              ; 219D: 8D 71 0C    .q.
 .C21A0
- JSR C1214                              ; 21A0: 20 14 12     ..
+ JSR FocusOnKeyAction                              ; 21A0: 20 14 12     ..
  LDX L0091                              ; 21A3: A6 91       ..
- STX L000B                              ; 21A5: 86 0B       ..
+ STX playerObject                              ; 21A5: 86 0B       ..
 .C21A7
  LDA #&80                               ; 21A7: A9 80       ..
  STA L0C63                              ; 21A9: 8D 63 0C    .c.
@@ -3856,22 +3052,22 @@ L1671 = sub_C1670+1
  INX                                    ; 21B5: E8          .
  AND #&3F ; '?'                         ; 21B6: 29 3F       )?
  TAY                                    ; 21B8: A8          .
- LDA L0100,Y                            ; 21B9: B9 00 01    ...
+ LDA objectFlags,Y                            ; 21B9: B9 00 01    ...
  CMP #&40 ; '@'                         ; 21BC: C9 40       .@
  BCS loop_C21B5                         ; 21BE: B0 F5       ..
  DEX                                    ; 21C0: CA          .
  STX L0C6B                              ; 21C1: 8E 6B 0C    .k.
  BEQ C2202                              ; 21C4: F0 3C       .<
 .C21C6
- LDX L000B                              ; 21C6: A6 0B       ..
- LDA L0A00,X                            ; 21C8: BD 00 0A    ...
+ LDX playerObject                              ; 21C6: A6 0B       ..
+ LDA yObjectLo,X                            ; 21C8: BD 00 0A    ...
  SEC                                    ; 21CB: 38          8
- SBC L0A00,Y                            ; 21CC: F9 00 0A    ...
- STA L0074                              ; 21CF: 85 74       .t
+ SBC yObjectLo,Y                            ; 21CC: F9 00 0A    ...
+ STA T                              ; 21CF: 85 74       .t
  LDA L0940,X                            ; 21D1: BD 40 09    .@.
  SBC L0940,Y                            ; 21D4: F9 40 09    .@.
  BMI C21FF                              ; 21D7: 30 26       0&
- ORA L0074                              ; 21D9: 05 74       .t
+ ORA T                              ; 21D9: 05 74       .t
  BNE C21E4                              ; 21DB: D0 07       ..
  LDA L0A40,Y                            ; 21DD: B9 40 0A    .@.
  CMP #6                                 ; 21E0: C9 06       ..
@@ -3884,7 +3080,7 @@ L1671 = sub_C1670+1
  LDX L0C6B                              ; 21EF: AE 6B 0C    .k.
  BPL C21FB                              ; 21F2: 10 07       ..
 .loop_C21F4
- LDA L0100,Y                            ; 21F4: B9 00 01    ...
+ LDA objectFlags,Y                            ; 21F4: B9 00 01    ...
  AND #&3F ; '?'                         ; 21F7: 29 3F       )?
  TAY                                    ; 21F9: A8          .
  DEX                                    ; 21FA: CA          .
@@ -3896,7 +3092,7 @@ L1671 = sub_C1670+1
  LDY L0C6C                              ; 21FF: AC 6C 0C    .l.
 .C2202
  JSR C8533                              ; 2202: 20 33 85     3.
- LDA L0100,Y                            ; 2205: B9 00 01    ...
+ LDA objectFlags,Y                            ; 2205: B9 00 01    ...
  AND #&3F ; '?'                         ; 2208: 29 3F       )?
  TAY                                    ; 220A: A8          .
  DEC L0C6B                              ; 220B: CE 6B 0C    .k.
@@ -3904,7 +3100,7 @@ L1671 = sub_C1670+1
 .return_13
  RTS                                    ; 2210: 60          `
 
-.sub_C2211
+.FillScreen
  STA L0026                              ; 2211: 85 26       .&
  STY L0057                              ; 2213: 84 57       .W
  TXA                                    ; 2215: 8A          .
@@ -3918,11 +3114,11 @@ L1671 = sub_C1670+1
 .C2222
  STA L001E                              ; 2222: 85 1E       ..
  STX L0025                              ; 2224: 86 25       .%
- LDX L0C4C                              ; 2226: AE 4C 0C    .L.
+ LDX screenBackground                              ; 2226: AE 4C 0C    .L.
  LDA L2286,X                            ; 2229: BD 86 22    .."
- STA L0074                              ; 222C: 85 74       .t
+ STA T                              ; 222C: 85 74       .t
  LDA L228A,X                            ; 222E: BD 8A 22    .."
- STA L0075                              ; 2231: 85 75       .u
+ STA U                              ; 2231: 85 75       .u
 .C2233
  LDX L0026                              ; 2233: A6 26       .&
  LDA L3D83,X                            ; 2235: BD 83 3D    ..=
@@ -3931,37 +3127,37 @@ L1671 = sub_C1670+1
  STA L0071                              ; 223D: 85 71       .q
  LDX L0025                              ; 223F: A6 25       .%
  LDA #1                                 ; 2241: A9 01       ..
- STA L0015                              ; 2243: 85 15       ..
+ STA loopCounter                              ; 2243: 85 15       ..
 .C2245
  LDY #&FF                               ; 2245: A0 FF       ..
 .C2247
  INY                                    ; 2247: C8          .
- LDA L0074                              ; 2248: A5 74       .t
+ LDA T                              ; 2248: A5 74       .t
  STA (L0070),Y                          ; 224A: 91 70       .p
  INY                                    ; 224C: C8          .
- LDA L0075                              ; 224D: A5 75       .u
+ LDA U                              ; 224D: A5 75       .u
  STA (L0070),Y                          ; 224F: 91 70       .p
  INY                                    ; 2251: C8          .
- LDA L0074                              ; 2252: A5 74       .t
+ LDA T                              ; 2252: A5 74       .t
  STA (L0070),Y                          ; 2254: 91 70       .p
  INY                                    ; 2256: C8          .
- LDA L0075                              ; 2257: A5 75       .u
+ LDA U                              ; 2257: A5 75       .u
  STA (L0070),Y                          ; 2259: 91 70       .p
  INY                                    ; 225B: C8          .
- LDA L0074                              ; 225C: A5 74       .t
+ LDA T                              ; 225C: A5 74       .t
  STA (L0070),Y                          ; 225E: 91 70       .p
  INY                                    ; 2260: C8          .
- LDA L0075                              ; 2261: A5 75       .u
+ LDA U                              ; 2261: A5 75       .u
  STA (L0070),Y                          ; 2263: 91 70       .p
  INY                                    ; 2265: C8          .
- LDA L0074                              ; 2266: A5 74       .t
+ LDA T                              ; 2266: A5 74       .t
  STA (L0070),Y                          ; 2268: 91 70       .p
  INY                                    ; 226A: C8          .
- LDA L0075                              ; 226B: A5 75       .u
+ LDA U                              ; 226B: A5 75       .u
  STA (L0070),Y                          ; 226D: 91 70       .p
  DEX                                    ; 226F: CA          .
  BNE C2247                              ; 2270: D0 D5       ..
- DEC L0015                              ; 2272: C6 15       ..
+ DEC loopCounter                              ; 2272: C6 15       ..
  BMI C227F                              ; 2274: 30 09       0.
  LDX L001E                              ; 2276: A6 1E       ..
  BMI C227F                              ; 2278: 30 05       0.
@@ -3995,7 +3191,7 @@ L1671 = sub_C1670+1
  LDA #1                                 ; 22AA: A9 01       ..
  STA L002C                              ; 22AC: 85 2C       .,
  STA L002D                              ; 22AE: 85 2D       .-
- LDA L0006                              ; 22B0: A5 06       ..
+ LDA tileAltitude                              ; 22B0: A5 06       ..
  CLC                                    ; 22B2: 18          .
  ADC L0004                              ; 22B3: 65 04       e.
  ROR A                                  ; 22B5: 6A          j
@@ -4005,14 +3201,14 @@ L1671 = sub_C1670+1
  BCC return_14                          ; 22BD: 90 51       .Q
  LDA #&F0                               ; 22BF: A9 F0       ..
  CLC                                    ; 22C1: 18          .
- SBC L0006                              ; 22C2: E5 06       ..
- STA L0074                              ; 22C4: 85 74       .t
+ SBC tileAltitude                              ; 22C2: E5 06       ..
+ STA T                              ; 22C4: 85 74       .t
  LSR A                                  ; 22C6: 4A          J
  LSR A                                  ; 22C7: 4A          J
  LSR A                                  ; 22C8: 4A          J
  TAX                                    ; 22C9: AA          .
  LDY L0010                              ; 22CA: A4 10       ..
- LDA L0074                              ; 22CC: A5 74       .t
+ LDA T                              ; 22CC: A5 74       .t
  AND #7                                 ; 22CE: 29 07       ).
  ORA L3D83,X                            ; 22D0: 1D 83 3D    ..=
  CLC                                    ; 22D3: 18          .
@@ -4025,12 +3221,12 @@ L1671 = sub_C1670+1
  BIT L0C7A                              ; 22E2: 2C 7A 0C    ,z.
  BPL C22F3                              ; 22E5: 10 0C       ..
  AND #&CF                               ; 22E7: 29 CF       ).
- STA L0074                              ; 22E9: 85 74       .t
+ STA T                              ; 22E9: 85 74       .t
  LDA L0019                              ; 22EB: A5 19       ..
  ASL A                                  ; 22ED: 0A          .
  ASL A                                  ; 22EE: 0A          .
  AND #&30 ; '0'                         ; 22EF: 29 30       )0
- ORA L0074                              ; 22F1: 05 74       .t
+ ORA T                              ; 22F1: 05 74       .t
 .C22F3
  STA L23BF                              ; 22F3: 8D BF 23    ..#
  STA L235F                              ; 22F6: 8D 5F 23    ._#
@@ -4042,7 +3238,7 @@ L1671 = sub_C1670+1
  TAY                                    ; 2302: A8          .
  LDA L2292,Y                            ; 2303: B9 92 22    .."
  STA L0058                              ; 2306: 85 58       .X
- LDY L0006                              ; 2308: A4 06       ..
+ LDY tileAltitude                              ; 2308: A4 06       ..
  STY L001A                              ; 230A: 84 1A       ..
  CPY L0004                              ; 230C: C4 04       ..
  BCS C2377                              ; 230E: B0 67       .g
@@ -4103,10 +3299,10 @@ L1671 = sub_C1670+1
 L235F = sub_C235E+1
  ORA L3E00,X                            ; 235E: 1D 00 3E    ..>
  AND L229E,X                            ; 2361: 3D 9E 22    =."
- STA L0074                              ; 2364: 85 74       .t
+ STA T                              ; 2364: 85 74       .t
  LDA (L0072),Y                          ; 2366: B1 72       .r
  AND L229A,X                            ; 2368: 3D 9A 22    =."
- ORA L0074                              ; 236B: 05 74       .t
+ ORA T                              ; 236B: 05 74       .t
  STA (L0072),Y                          ; 236D: 91 72       .r
  JMP C2311                              ; 236F: 4C 11 23    L.#
 
@@ -4252,7 +3448,7 @@ L23DB = sub_C23DA+1
  STA L0005                              ; 2462: 85 05       ..
  LDX #&7F                               ; 2464: A2 7F       ..
 .loop_C2466
- STA L3E80,X                            ; 2466: 9D 80 3E    ..>
+ STA tileVisibility,X                            ; 2466: 9D 80 3E    ..>
  DEX                                    ; 2469: CA          .
  BPL loop_C2466                         ; 246A: 10 FA       ..
  JSR sub_C25C4                          ; 246C: 20 C4 25     .%
@@ -4265,9 +3461,9 @@ L23DB = sub_C23DA+1
  EOR #&20 ; ' '                         ; 247A: 49 20       I
  STA L0005                              ; 247C: 85 05       ..
  JSR sub_C24E2                          ; 247E: 20 E2 24     .$
- LDX L000B                              ; 2481: A6 0B       ..
+ LDX playerObject                              ; 2481: A6 0B       ..
  LDA L0940,X                            ; 2483: BD 40 09    .@.
- STA L0076                              ; 2486: 85 76       .v
+ STA V                              ; 2486: 85 76       .v
  LDX #&1E                               ; 2488: A2 1E       ..
 .C248A
  TXA                                    ; 248A: 8A          .
@@ -4276,12 +3472,12 @@ L23DB = sub_C23DA+1
  LDY #&FF                               ; 248E: A0 FF       ..
  LSR A                                  ; 2490: 4A          J
  BCS C249A                              ; 2491: B0 07       ..
- CMP L0076                              ; 2493: C5 76       .v
+ CMP V                              ; 2493: C5 76       .v
  BCC C249A                              ; 2495: 90 03       ..
  BEQ C249A                              ; 2497: F0 01       ..
  INY                                    ; 2499: C8          .              ; Y=&00
 .C249A
- STY L0077                              ; 249A: 84 77       .w
+ STY W                              ; 249A: 84 77       .w
  TXA                                    ; 249C: 8A          .
  ASL A                                  ; 249D: 0A          .
  ASL A                                  ; 249E: 0A          .
@@ -4289,7 +3485,7 @@ L23DB = sub_C23DA+1
  AND #&E0                               ; 24A0: 29 E0       ).
  ORA L001A                              ; 24A2: 05 1A       ..
  LSR A                                  ; 24A4: 4A          J
- STA L0074                              ; 24A5: 85 74       .t
+ STA T                              ; 24A5: 85 74       .t
  TXA                                    ; 24A7: 8A          .
  AND #3                                 ; 24A8: 29 03       ).
  ROL A                                  ; 24AA: 2A          *
@@ -4301,14 +3497,14 @@ L23DB = sub_C23DA+1
  ORA L0181,X                            ; 24B6: 1D 81 01    ...
  ORA L01A0,X                            ; 24B9: 1D A0 01    ...
  ORA L01A1,X                            ; 24BC: 1D A1 01    ...
- AND L0077                              ; 24BF: 25 77       %w
+ AND W                              ; 24BF: 25 77       %w
  AND L24DA,Y                            ; 24C1: 39 DA 24    9.$
- STA L0075                              ; 24C4: 85 75       .u
- LDY L0074                              ; 24C6: A4 74       .t
- LDA L3E80,Y                            ; 24C8: B9 80 3E    ..>
+ STA U                              ; 24C4: 85 75       .u
+ LDY T                              ; 24C6: A4 74       .t
+ LDA tileVisibility,Y                            ; 24C8: B9 80 3E    ..>
  AND L0027                              ; 24CB: 25 27       %'
- ORA L0075                              ; 24CD: 05 75       .u
- STA L3E80,Y                            ; 24CF: 99 80 3E    ..>
+ ORA U                              ; 24CD: 05 75       .u
+ STA tileVisibility,Y                            ; 24CF: 99 80 3E    ..>
  DEX                                    ; 24D2: CA          .
  BPL C248A                              ; 24D3: 10 B5       ..
  DEC L001A                              ; 24D5: C6 1A       ..
@@ -4329,14 +3525,14 @@ L23DB = sub_C23DA+1
 .C24ED
  JSR sub_C352C                          ; 24ED: 20 2C 35     ,5
  LDY #0                                 ; 24F0: A0 00       ..
- STY L0074                              ; 24F2: 84 74       .t
+ STY T                              ; 24F2: 84 74       .t
  DEY                                    ; 24F4: 88          .              ; Y=&FF
  STY L0017                              ; 24F5: 84 17       ..
  LDY L0018                              ; 24F7: A4 18       ..
  LDA (L0070),Y                          ; 24F9: B1 70       .p
  LSR A                                  ; 24FB: 4A          J
  STA L0019                              ; 24FC: 85 19       ..
- LDX L000B                              ; 24FE: A6 0B       ..
+ LDX playerObject                              ; 24FE: A6 0B       ..
  JSR sub_C1ECC                          ; 2500: 20 CC 1E     ..
  LDX #2                                 ; 2503: A2 02       ..
 .C2505
@@ -4356,13 +3552,13 @@ L23DB = sub_C23DA+1
  LDA #0                                 ; 251D: A9 00       ..
  SBC L002F,X                            ; 251F: F5 2F       ./
 .C2521
- CMP L0074                              ; 2521: C5 74       .t
+ CMP T                              ; 2521: C5 74       .t
  BCC C2527                              ; 2523: 90 02       ..
- STA L0074                              ; 2525: 85 74       .t
+ STA T                              ; 2525: 85 74       .t
 .C2527
  DEX                                    ; 2527: CA          .
  BPL C2505                              ; 2528: 10 DB       ..
- LDA L0074                              ; 252A: A5 74       .t
+ LDA T                              ; 252A: A5 74       .t
  ASL A                                  ; 252C: 0A          .
  ASL A                                  ; 252D: 0A          .
  CMP #6                                 ; 252E: C9 06       ..
@@ -4459,7 +3655,7 @@ L23DB = sub_C23DA+1
 .sub_C25C4
  LDA #0                                 ; 25C4: A9 00       ..
  STA L0070                              ; 25C6: 85 70       .p
- STA L0060                              ; 25C8: 85 60       .`
+ STA secondAxis                              ; 25C8: 85 60       .`
  LDA #&5F ; '_'                         ; 25CA: A9 5F       ._
  STA L0071                              ; 25CC: 85 71       .q
  LDA #&1F                               ; 25CE: A9 1F       ..
@@ -4522,28 +3718,28 @@ L23DB = sub_C23DA+1
  BPL C25F3                              ; 2622: 10 CF       ..
  RTS                                    ; 2624: 60          `
 
-.sub_C2625
- LDX L006E                              ; 2625: A6 6E       .n
+.DrawLandscapeView
+ LDX viewingObject                              ; 2625: A6 6E       .n
  LDA #&20 ; ' '                         ; 2627: A9 20       .
- STA L0074                              ; 2629: 85 74       .t
- LDA L0140,X                            ; 262B: BD 40 01    .@.
+ STA T                              ; 2629: 85 74       .t
+ LDA objectPitchAngle,X                            ; 262B: BD 40 01    .@.
  PHP                                    ; 262E: 08          .
  LSR A                                  ; 262F: 4A          J
- ROR L0074                              ; 2630: 66 74       ft
+ ROR T                              ; 2630: 66 74       ft
  LSR A                                  ; 2632: 4A          J
- ROR L0074                              ; 2633: 66 74       ft
+ ROR T                              ; 2633: 66 74       ft
  LSR A                                  ; 2635: 4A          J
- ROR L0074                              ; 2636: 66 74       ft
+ ROR T                              ; 2636: 66 74       ft
  LSR A                                  ; 2638: 4A          J
- ROR L0074                              ; 2639: 66 74       ft
+ ROR T                              ; 2639: 66 74       ft
  PLP                                    ; 263B: 28          (
  BPL C2640                              ; 263C: 10 02       ..
  ORA #&F0                               ; 263E: 09 F0       ..
 .C2640
  STA L00B1                              ; 2640: 85 B1       ..
- LDA L0074                              ; 2642: A5 74       .t
+ LDA T                              ; 2642: A5 74       .t
  STA L00B0                              ; 2644: 85 B0       ..
- LDA L09C0,X                            ; 2646: BD C0 09    ...
+ LDA objectYawAngle,X                            ; 2646: BD C0 09    ...
  SEC                                    ; 2649: 38          8
  SBC #&0A                               ; 264A: E9 0A       ..
  STA L00B2                              ; 264C: 85 B2       ..
@@ -4551,14 +3747,14 @@ L23DB = sub_C23DA+1
  STA L003C                              ; 2650: 85 3C       .<
  LDA #&0C                               ; 2652: A9 0C       ..
  STA L003D                              ; 2654: 85 3D       .=
- LDA L09C0,X                            ; 2656: BD C0 09    ...
+ LDA objectYawAngle,X                            ; 2656: BD C0 09    ...
  CLC                                    ; 2659: 18          .
  ADC #&20 ; ' '                         ; 265A: 69 20       i
  STA L001C                              ; 265C: 85 1C       ..
  AND #&3F ; '?'                         ; 265E: 29 3F       )?
  SEC                                    ; 2660: 38          8
  SBC #&20 ; ' '                         ; 2661: E9 20       .
- STA L0074                              ; 2663: 85 74       .t
+ STA T                              ; 2663: 85 74       .t
  LDA L001C                              ; 2665: A5 1C       ..
  ASL A                                  ; 2667: 0A          .
  ROL A                                  ; 2668: 2A          *
@@ -4575,14 +3771,14 @@ L23DB = sub_C23DA+1
  SEC                                    ; 2678: 38          8
  SBC #2                                 ; 2679: E9 02       ..
  STA L004B                              ; 267B: 85 4B       .K
- LDA L0074                              ; 267D: A5 74       .t
+ LDA T                              ; 267D: A5 74       .t
  SEC                                    ; 267F: 38          8
  SBC #&0A                               ; 2680: E9 0A       ..
  STA L0020                              ; 2682: 85 20       .
  BIT L001C                              ; 2684: 24 1C       $.
  BMI C26A7                              ; 2686: 30 1F       0.
  BVS C2697                              ; 2688: 70 0D       p.
- LDA L0900,X                            ; 268A: BD 00 09    ...
+ LDA xObject,X                            ; 268A: BD 00 09    ...
  STA L0003                              ; 268D: 85 03       ..
  LDA L0980,X                            ; 268F: BD 80 09    ...
  STA L001D                              ; 2692: 85 1D       ..
@@ -4593,7 +3789,7 @@ L23DB = sub_C23DA+1
  LDA #&1F                               ; 2698: A9 1F       ..
  SBC L0980,X                            ; 269A: FD 80 09    ...
  STA L0003                              ; 269D: 85 03       ..
- LDA L0900,X                            ; 269F: BD 00 09    ...
+ LDA xObject,X                            ; 269F: BD 00 09    ...
  STA L001D                              ; 26A2: 85 1D       ..
  JMP C26C9                              ; 26A4: 4C C9 26    L.&
 
@@ -4601,7 +3797,7 @@ L23DB = sub_C23DA+1
  BVS C26BC                              ; 26A7: 70 13       p.
  CLC                                    ; 26A9: 18          .
  LDA #&1F                               ; 26AA: A9 1F       ..
- SBC L0900,X                            ; 26AC: FD 00 09    ...
+ SBC xObject,X                            ; 26AC: FD 00 09    ...
  STA L0003                              ; 26AF: 85 03       ..
  CLC                                    ; 26B1: 18          .
  LDA #&1F                               ; 26B2: A9 1F       ..
@@ -4614,7 +3810,7 @@ L23DB = sub_C23DA+1
  STA L0003                              ; 26BF: 85 03       ..
  CLC                                    ; 26C1: 18          .
  LDA #&1F                               ; 26C2: A9 1F       ..
- SBC L0900,X                            ; 26C4: FD 00 09    ...
+ SBC xObject,X                            ; 26C4: FD 00 09    ...
  STA L001D                              ; 26C7: 85 1D       ..
 .C26C9
  LDA #&1F                               ; 26C9: A9 1F       ..
@@ -4707,7 +3903,7 @@ L23DB = sub_C23DA+1
  JSR sub_C295D                          ; 275D: 20 5D 29     ])
  BIT L0C1B                              ; 2760: 2C 1B 0C    ,..
  BPL C276A                              ; 2763: 10 05       ..
- JSR sub_C1223                          ; 2765: 20 23 12     #.
+ JSR CheckForSamePanKey                          ; 2765: 20 23 12     #.
  BNE C276D                              ; 2768: D0 03       ..
 .C276A
  JMP C26DE                              ; 276A: 4C DE 26    L.&
@@ -4852,7 +4048,7 @@ L23DB = sub_C23DA+1
  STA L0021                              ; 284C: 85 21       .!
  LDA #0                                 ; 284E: A9 00       ..
  STA L007F                              ; 2850: 85 7F       ..
- LDX L006E                              ; 2852: A6 6E       .n
+ LDX viewingObject                              ; 2852: A6 6E       .n
  LDA #&80                               ; 2854: A9 80       ..
  STA L0080                              ; 2856: 85 80       ..
  CLC                                    ; 2858: 18          .
@@ -4887,11 +4083,11 @@ L23DB = sub_C23DA+1
  STA L0085                              ; 288A: 85 85       ..
  JSR sub_C9287                          ; 288C: 20 87 92     ..
  LDY L0021                              ; 288F: A4 21       .!
- LDA L008A                              ; 2891: A5 8A       ..
+ LDA angleLo                              ; 2891: A5 8A       ..
  SEC                                    ; 2893: 38          8
  SBC L001F                              ; 2894: E5 1F       ..
  STA L0BA0,Y                            ; 2896: 99 A0 0B    ...
- LDA L008B                              ; 2899: A5 8B       ..
+ LDA angleHi                              ; 2899: A5 8B       ..
  SBC L0020                              ; 289B: E5 20       .
  STA LA800,Y                            ; 289D: 99 00 A8    ...
  JSR sub_C937F                          ; 28A0: 20 7F 93     ..
@@ -4929,17 +4125,17 @@ L23DB = sub_C23DA+1
  TAX                                    ; 28D1: AA          .
  LDY L0024                              ; 28D2: A4 24       .$
 .C28D4
- STY L0074                              ; 28D4: 84 74       .t
+ STY T                              ; 28D4: 84 74       .t
  TXA                                    ; 28D6: 8A          .
  ASL A                                  ; 28D7: 0A          .
  ASL A                                  ; 28D8: 0A          .
  ASL A                                  ; 28D9: 0A          .
  AND #&E0                               ; 28DA: 29 E0       ).
- ORA L0074                              ; 28DC: 05 74       .t
+ ORA T                              ; 28DC: 05 74       .t
  TAY                                    ; 28DE: A8          .
  TXA                                    ; 28DF: 8A          .
  AND #3                                 ; 28E0: 29 03       ).
- STA L0074                              ; 28E2: 85 74       .t
+ STA T                              ; 28E2: 85 74       .t
  CLC                                    ; 28E4: 18          .
  ADC #4                                 ; 28E5: 69 04       i.
  STA L005F                              ; 28E7: 85 5F       ._
@@ -4951,11 +4147,11 @@ L23DB = sub_C23DA+1
 .loop_C28F4
  AND #&3F ; '?'                         ; 28F4: 29 3F       )?
  TAY                                    ; 28F6: A8          .
- LDA L0100,Y                            ; 28F7: B9 00 01    ...
+ LDA objectFlags,Y                            ; 28F7: B9 00 01    ...
  CMP #&40 ; '@'                         ; 28FA: C9 40       .@
  BCS loop_C28F4                         ; 28FC: B0 F6       ..
  LDA L0940,Y                            ; 28FE: B9 40 09    .@.
- STA L0075                              ; 2901: 85 75       .u
+ STA U                              ; 2901: 85 75       .u
  JMP C291E                              ; 2903: 4C 1E 29    L.)
 
 .C2906
@@ -4963,23 +4159,23 @@ L23DB = sub_C23DA+1
  LSR A                                  ; 2907: 4A          J
  LSR A                                  ; 2908: 4A          J
  LSR A                                  ; 2909: 4A          J
- STA L0075                              ; 290A: 85 75       .u
+ STA U                              ; 290A: 85 75       .u
  TYA                                    ; 290C: 98          .
  LSR A                                  ; 290D: 4A          J
  TAY                                    ; 290E: A8          .
- ROL L0074                              ; 290F: 26 74       &t
- LDA L3E80,Y                            ; 2911: B9 80 3E    ..>
- LDY L0074                              ; 2914: A4 74       .t
+ ROL T                              ; 290F: 26 74       &t
+ LDA tileVisibility,Y                            ; 2911: B9 80 3E    ..>
+ LDY T                              ; 2914: A4 74       .t
  AND L24DA,Y                            ; 2916: 39 DA 24    9.$
  BNE C291E                              ; 2919: D0 03       ..
  STA L0180,X                            ; 291B: 9D 80 01    ...
 .C291E
- LDX L006E                              ; 291E: A6 6E       .n
+ LDX viewingObject                              ; 291E: A6 6E       .n
  LDA #0                                 ; 2920: A9 00       ..
  SEC                                    ; 2922: 38          8
- SBC L0A00,X                            ; 2923: FD 00 0A    ...
+ SBC yObjectLo,X                            ; 2923: FD 00 0A    ...
  STA L0080                              ; 2926: 85 80       ..
- LDA L0075                              ; 2928: A5 75       .u
+ LDA U                              ; 2928: A5 75       .u
  SBC L0940,X                            ; 292A: FD 40 09    .@.
  JSR sub_C933D                          ; 292D: 20 3D 93     =.
  LDY L0021                              ; 2930: A4 21       .!
@@ -5041,7 +4237,7 @@ L23DB = sub_C23DA+1
  LDA L0010                              ; 298D: A5 10       ..
  AND #1                                 ; 298F: 29 01       ).
  EOR #1                                 ; 2991: 49 01       I.
-.sub_C2993
+.ConfigureBuffer
  STA L0010                              ; 2993: 85 10       ..
  TAY                                    ; 2995: A8          .
  LDA L29C4,Y                            ; 2996: B9 C4 29    ..)
@@ -5073,7 +4269,7 @@ L23DB = sub_C23DA+1
  EQUB &14, &14, 8                       ; 29C4: 14 14 08    ...
 
 .sub_C29C7
- STA L0074                              ; 29C7: 85 74       .t
+ STA T                              ; 29C7: 85 74       .t
  LSR A                                  ; 29C9: 4A          J
  STA L0007                              ; 29CA: 85 07       ..
  LDA #0                                 ; 29CC: A9 00       ..
@@ -5083,7 +4279,7 @@ L23DB = sub_C23DA+1
  LSR A                                  ; 29D3: 4A          J
  EOR #&80                               ; 29D4: 49 80       I.
  STA L0012                              ; 29D6: 85 12       ..
- LDA L0074                              ; 29D8: A5 74       .t
+ LDA T                              ; 29D8: A5 74       .t
  ASL A                                  ; 29DA: 0A          .
  ASL A                                  ; 29DB: 0A          .
  STA L0061                              ; 29DC: 85 61       .a
@@ -5224,14 +4420,14 @@ L23DB = sub_C23DA+1
 .return_19
  RTS                                    ; 2ACB: 60          `
 
-.sub_C2ACC
+.GenerateLandscape
  LDX #&50 ; 'P'                         ; 2ACC: A2 50       .P
 .loop_C2ACE
  JSR C31CA                              ; 2ACE: 20 CA 31     .1
  STA LAD00,X                            ; 2AD1: 9D 00 AD    ...
  DEX                                    ; 2AD4: CA          .
  BPL loop_C2ACE                         ; 2AD5: 10 F7       ..
- LDA L0C52                              ; 2AD7: AD 52 0C    .R.
+ LDA landscapeZero                              ; 2AD7: AD 52 0C    .R.
  BNE C2AE0                              ; 2ADA: D0 04       ..
  LDA #&18                               ; 2ADC: A9 18       ..
  BNE C2AE6                              ; 2ADE: D0 06       ..             ; ALWAYS branch
@@ -5292,13 +4488,13 @@ L23DB = sub_C23DA+1
  LSR A                                  ; 2B3B: 4A          J
  LSR A                                  ; 2B3C: 4A          J
  LSR A                                  ; 2B3D: 4A          J
- STA L0074                              ; 2B3E: 85 74       .t
+ STA T                              ; 2B3E: 85 74       .t
  LDA (L005E),Y                          ; 2B40: B1 5E       .^
  ASL A                                  ; 2B42: 0A          .
  ASL A                                  ; 2B43: 0A          .
  ASL A                                  ; 2B44: 0A          .
  ASL A                                  ; 2B45: 0A          .
- ORA L0074                              ; 2B46: 05 74       .t
+ ORA T                              ; 2B46: 05 74       .t
  JMP C2B78                              ; 2B48: 4C 78 2B    Lx+
 
 .C2B4B
@@ -5310,11 +4506,11 @@ L23DB = sub_C23DA+1
  CLC                                    ; 2B53: 18          .
  ADC #1                                 ; 2B54: 69 01       i.
 .C2B56
- STA L0075                              ; 2B56: 85 75       .u
+ STA U                              ; 2B56: 85 75       .u
  LDA L0C08                              ; 2B58: AD 08 0C    ...
- JSR sub_C0D03                          ; 2B5B: 20 03 0D     ..
+ JSR Multiply8x8                          ; 2B5B: 20 03 0D     ..
  PLP                                    ; 2B5E: 28          (
- JSR sub_C1007                          ; 2B5F: 20 07 10     ..
+ JSR Absolute16Bit                          ; 2B5F: 20 07 10     ..
  CLC                                    ; 2B62: 18          .
  ADC #6                                 ; 2B63: 69 06       i.
  BPL C2B69                              ; 2B65: 10 02       ..
@@ -5341,7 +4537,7 @@ L23DB = sub_C23DA+1
 .sub_C2B83
  STA L0066                              ; 2B83: 85 66       .f
  LDA #2                                 ; 2B85: A9 02       ..
- STA L0015                              ; 2B87: 85 15       ..
+ STA loopCounter                              ; 2B87: 85 15       ..
 .loop_C2B89
  LDA #&1F                               ; 2B89: A9 1F       ..
  STA L0026                              ; 2B8B: 85 26       .&
@@ -5357,7 +4553,7 @@ L23DB = sub_C23DA+1
  JSR sub_C2BBC                          ; 2B9C: 20 BC 2B     .+
  DEC L0024                              ; 2B9F: C6 24       .$
  BPL loop_C2B9A                         ; 2BA1: 10 F7       ..
- DEC L0015                              ; 2BA3: C6 15       ..
+ DEC loopCounter                              ; 2BA3: C6 15       ..
  BNE loop_C2B89                         ; 2BA5: D0 E2       ..
  RTS                                    ; 2BA7: 60          `
 
@@ -5432,10 +4628,10 @@ L23DB = sub_C23DA+1
  BIT L0C71                              ; 2C19: 2C 71 0C    ,q.
  BMI C2C29                              ; 2C1C: 30 0B       0.
  LDA #&88                               ; 2C1E: A9 88       ..
- STA L0100,X                            ; 2C20: 9D 00 01    ...
+ STA objectFlags,X                            ; 2C20: 9D 00 01    ...
  DEX                                    ; 2C23: CA          .
  LDA #&16                               ; 2C24: A9 16       ..
- STA L0100,X                            ; 2C26: 9D 00 01    ...
+ STA objectFlags,X                            ; 2C26: 9D 00 01    ...
 .C2C29
  JMP C2C62                              ; 2C29: 4C 62 2C    Lb,
 
@@ -5443,27 +4639,27 @@ L23DB = sub_C23DA+1
  LDX #0                                 ; 2C2C: A2 00       ..
 .C2C2E
  LDA #0                                 ; 2C2E: A9 00       ..
- STA L0075                              ; 2C30: 85 75       .u
+ STA U                              ; 2C30: 85 75       .u
  LDA LAD00,X                            ; 2C32: BD 00 AD    ...
  CLC                                    ; 2C35: 18          .
  ADC LAD01,X                            ; 2C36: 7D 01 AD    }..
  BCC C2C3E                              ; 2C39: 90 03       ..
  CLC                                    ; 2C3B: 18          .
- INC L0075                              ; 2C3C: E6 75       .u
+ INC U                              ; 2C3C: E6 75       .u
 .C2C3E
  ADC LAD02,X                            ; 2C3E: 7D 02 AD    }..
  BCC C2C46                              ; 2C41: 90 03       ..
  CLC                                    ; 2C43: 18          .
- INC L0075                              ; 2C44: E6 75       .u
+ INC U                              ; 2C44: E6 75       .u
 .C2C46
  ADC LAD03,X                            ; 2C46: 7D 03 AD    }..
  BCC C2C4E                              ; 2C49: 90 03       ..
  CLC                                    ; 2C4B: 18          .
- INC L0075                              ; 2C4C: E6 75       .u
+ INC U                              ; 2C4C: E6 75       .u
 .C2C4E
- LSR L0075                              ; 2C4E: 46 75       Fu
+ LSR U                              ; 2C4E: 46 75       Fu
  ROR A                                  ; 2C50: 6A          j
- LSR L0075                              ; 2C51: 46 75       Fu
+ LSR U                              ; 2C51: 46 75       Fu
  ROR A                                  ; 2C53: 6A          j
  STA LAD00,X                            ; 2C54: 9D 00 AD    ...
  INX                                    ; 2C57: E8          .
@@ -5499,32 +4695,32 @@ L23DB = sub_C23DA+1
  JSR sub_C2BA8                          ; 2C87: 20 A8 2B     .+
  LDA (L005E),Y                          ; 2C8A: B1 5E       .^
  AND #&0F                               ; 2C8C: 29 0F       ).
- STA L0076                              ; 2C8E: 85 76       .v
+ STA V                              ; 2C8E: 85 76       .v
  INC L0026                              ; 2C90: E6 26       .&
  JSR sub_C2BA8                          ; 2C92: 20 A8 2B     .+
  LDA (L005E),Y                          ; 2C95: B1 5E       .^
  AND #&0F                               ; 2C97: 29 0F       ).
- STA L0075                              ; 2C99: 85 75       .u
+ STA U                              ; 2C99: 85 75       .u
  DEC L0024                              ; 2C9B: C6 24       .$
  JSR sub_C2BA8                          ; 2C9D: 20 A8 2B     .+
  LDA (L005E),Y                          ; 2CA0: B1 5E       .^
  AND #&0F                               ; 2CA2: 29 0F       ).
- STA L0074                              ; 2CA4: 85 74       .t
+ STA T                              ; 2CA4: 85 74       .t
  DEC L0026                              ; 2CA6: C6 26       .&
  LDA L0073                              ; 2CA8: A5 73       .s
- CMP L0076                              ; 2CAA: C5 76       .v
+ CMP V                              ; 2CAA: C5 76       .v
  BEQ C2CE7                              ; 2CAC: F0 39       .9
- CMP L0074                              ; 2CAE: C5 74       .t
+ CMP T                              ; 2CAE: C5 74       .t
  BEQ C2CC8                              ; 2CB0: F0 16       ..
- LDA L0075                              ; 2CB2: A5 75       .u
- CMP L0076                              ; 2CB4: C5 76       .v
+ LDA U                              ; 2CB2: A5 75       .u
+ CMP V                              ; 2CB4: C5 76       .v
  BEQ C2CBB                              ; 2CB6: F0 03       ..
 .C2CB8
  LDX #&0C                               ; 2CB8: A2 0C       ..
  RTS                                    ; 2CBA: 60          `
 
 .C2CBB
- CMP L0074                              ; 2CBB: C5 74       .t
+ CMP T                              ; 2CBB: C5 74       .t
  BNE C2CD2                              ; 2CBD: D0 13       ..
  LDX #2                                 ; 2CBF: A2 02       ..
  CMP L0073                              ; 2CC1: C5 73       .s
@@ -5534,10 +4730,10 @@ L23DB = sub_C23DA+1
  RTS                                    ; 2CC7: 60          `
 
 .C2CC8
- LDA L0075                              ; 2CC8: A5 75       .u
- CMP L0076                              ; 2CCA: C5 76       .v
+ LDA U                              ; 2CC8: A5 75       .u
+ CMP V                              ; 2CCA: C5 76       .v
  BEQ C2CDE                              ; 2CCC: F0 10       ..
- CMP L0074                              ; 2CCE: C5 74       .t
+ CMP T                              ; 2CCE: C5 74       .t
  BEQ C2CD5                              ; 2CD0: F0 03       ..
 .C2CD2
  LDX #4                                 ; 2CD2: A2 04       ..
@@ -5545,7 +4741,7 @@ L23DB = sub_C23DA+1
 
 .C2CD5
  LDX #&0E                               ; 2CD5: A2 0E       ..
- CMP L0076                              ; 2CD7: C5 76       .v
+ CMP V                              ; 2CD7: C5 76       .v
  BCC return_21                          ; 2CD9: 90 02       ..
  LDX #7                                 ; 2CDB: A2 07       ..
 .return_21
@@ -5553,22 +4749,22 @@ L23DB = sub_C23DA+1
 
 .C2CDE
  LDX #5                                 ; 2CDE: A2 05       ..
- CMP L0074                              ; 2CE0: C5 74       .t
+ CMP T                              ; 2CE0: C5 74       .t
  BCC return_22                          ; 2CE2: 90 02       ..
  LDX #&0D                               ; 2CE4: A2 0D       ..
 .return_22
  RTS                                    ; 2CE6: 60          `
 
 .C2CE7
- CMP L0074                              ; 2CE7: C5 74       .t
+ CMP T                              ; 2CE7: C5 74       .t
  BEQ C2D07                              ; 2CE9: F0 1C       ..
- LDA L0075                              ; 2CEB: A5 75       .u
- CMP L0074                              ; 2CED: C5 74       .t
+ LDA U                              ; 2CEB: A5 75       .u
+ CMP T                              ; 2CED: C5 74       .t
  BEQ C2CFE                              ; 2CEF: F0 0D       ..
- CMP L0076                              ; 2CF1: C5 76       .v
+ CMP V                              ; 2CF1: C5 76       .v
  BNE C2CB8                              ; 2CF3: D0 C3       ..
  LDX #6                                 ; 2CF5: A2 06       ..
- CMP L0074                              ; 2CF7: C5 74       .t
+ CMP T                              ; 2CF7: C5 74       .t
  BCC return_23                          ; 2CF9: 90 02       ..
  LDX #&0F                               ; 2CFB: A2 0F       ..
 .return_23
@@ -5576,14 +4772,14 @@ L23DB = sub_C23DA+1
 
 .C2CFE
  LDX #1                                 ; 2CFE: A2 01       ..
- CMP L0076                              ; 2D00: C5 76       .v
+ CMP V                              ; 2D00: C5 76       .v
  BCC return_24                          ; 2D02: 90 02       ..
  LDX #9                                 ; 2D04: A2 09       ..
 .return_24
  RTS                                    ; 2D06: 60          `
 
 .C2D07
- CMP L0075                              ; 2D07: C5 75       .u
+ CMP U                              ; 2D07: C5 75       .u
  BEQ C2D12                              ; 2D09: F0 07       ..
  LDX #&0A                               ; 2D0B: A2 0A       ..
  BCC return_25                          ; 2D0D: 90 02       ..
@@ -5655,17 +4851,17 @@ L23DB = sub_C23DA+1
  LDA L0BA0,X                            ; 2D9C: BD A0 0B    ...
  CLC                                    ; 2D9F: 18          .
  ADC L0029                              ; 2DA0: 65 29       e)
- STA L0074                              ; 2DA2: 85 74       .t
+ STA T                              ; 2DA2: 85 74       .t
  LDA LA800,X                            ; 2DA4: BD 00 A8    ...
  ADC L0011                              ; 2DA7: 65 11       e.
- ASL L0074                              ; 2DA9: 06 74       .t
+ ASL T                              ; 2DA9: 06 74       .t
  ROL A                                  ; 2DAB: 2A          *
- ROL L0074                              ; 2DAC: 26 74       &t
+ ROL T                              ; 2DAC: 26 74       &t
  ROL A                                  ; 2DAE: 2A          *
- ROL L0074                              ; 2DAF: 26 74       &t
+ ROL T                              ; 2DAF: 26 74       &t
  ROL A                                  ; 2DB1: 2A          *
  STA LA7A0,X                            ; 2DB2: 9D A0 A7    ...
- LDA L0074                              ; 2DB5: A5 74       .t
+ LDA T                              ; 2DB5: A5 74       .t
  ROL A                                  ; 2DB7: 2A          *
  AND #7                                 ; 2DB8: 29 07       ).
  CMP #4                                 ; 2DBA: C9 04       ..
@@ -5687,23 +4883,23 @@ L23DB = sub_C23DA+1
  LDA L0BA0,X                            ; 2DD2: BD A0 0B    ...
  CLC                                    ; 2DD5: 18          .
  ADC L0029                              ; 2DD6: 65 29       e)
- STA L0074                              ; 2DD8: 85 74       .t
+ STA T                              ; 2DD8: 85 74       .t
  LDA LA800,X                            ; 2DDA: BD 00 A8    ...
  ADC L0011                              ; 2DDD: 65 11       e.
  CMP #&20 ; ' '                         ; 2DDF: C9 20       .
  BCS C2D93                              ; 2DE1: B0 B0       ..
- ASL L0074                              ; 2DE3: 06 74       .t
+ ASL T                              ; 2DE3: 06 74       .t
  ROL A                                  ; 2DE5: 2A          *
- ASL L0074                              ; 2DE6: 06 74       .t
+ ASL T                              ; 2DE6: 06 74       .t
  ROL A                                  ; 2DE8: 2A          *
- ASL L0074                              ; 2DE9: 06 74       .t
+ ASL T                              ; 2DE9: 06 74       .t
  ROL A                                  ; 2DEB: 2A          *
  STA LA7A0,X                            ; 2DEC: 9D A0 A7    ...
  DEY                                    ; 2DEF: 88          .
  BPL C2DCF                              ; 2DF0: 10 DD       ..
 .C2DF2
  LDA #0                                 ; 2DF2: A9 00       ..
- STA L0006                              ; 2DF4: 85 06       ..
+ STA tileAltitude                              ; 2DF4: 85 06       ..
  STA L0031                              ; 2DF6: 85 31       .1
  STA L001E                              ; 2DF8: 85 1E       ..
  LDA #&FF                               ; 2DFA: A9 FF       ..
@@ -5727,26 +4923,26 @@ L23DB = sub_C23DA+1
  LDA L0AE0,Y                            ; 2E1A: B9 E0 0A    ...
  SBC L0AE0,X                            ; 2E1D: FD E0 0A    ...
  BPL C2E39                              ; 2E20: 10 17       ..
- STA L0076                              ; 2E22: 85 76       .v
+ STA V                              ; 2E22: 85 76       .v
  INC L0002                              ; 2E24: E6 02       ..
- STX L0074                              ; 2E26: 86 74       .t
- STY L0075                              ; 2E28: 84 75       .u
- LDX L0075                              ; 2E2A: A6 75       .u
- LDY L0074                              ; 2E2C: A4 74       .t
+ STX T                              ; 2E26: 86 74       .t
+ STY U                              ; 2E28: 84 75       .u
+ LDX U                              ; 2E2A: A6 75       .u
+ LDY T                              ; 2E2C: A4 74       .t
  LDA #0                                 ; 2E2E: A9 00       ..
  SEC                                    ; 2E30: 38          8
  SBC L000C                              ; 2E31: E5 0C       ..
  STA L000C                              ; 2E33: 85 0C       ..
  LDA #0                                 ; 2E35: A9 00       ..
- SBC L0076                              ; 2E37: E5 76       .v
+ SBC V                              ; 2E37: E5 76       .v
 .C2E39
- STA L0076                              ; 2E39: 85 76       .v
+ STA V                              ; 2E39: 85 76       .v
  BIT L006C                              ; 2E3B: 24 6C       $l
  BVC C2E52                              ; 2E3D: 50 13       P.
  LDA L0B40,Y                            ; 2E3F: B9 40 0B    .@.
  ORA L0B40,X                            ; 2E42: 1D 40 0B    .@.
  BEQ C2E52                              ; 2E45: F0 0B       ..
- LDA L0076                              ; 2E47: A5 76       .v
+ LDA V                              ; 2E47: A5 76       .v
  BNE C2E4F                              ; 2E49: D0 04       ..
  LDA L000C                              ; 2E4B: A5 0C       ..
  BEQ C2E8C                              ; 2E4D: F0 3D       .=
@@ -5754,7 +4950,7 @@ L23DB = sub_C23DA+1
  JMP C3002                              ; 2E4F: 4C 02 30    L.0
 
 .C2E52
- LDA L0076                              ; 2E52: A5 76       .v
+ LDA V                              ; 2E52: A5 76       .v
  BEQ C2E61                              ; 2E54: F0 0B       ..
  LDA #0                                 ; 2E56: A9 00       ..
  STA L0B40,Y                            ; 2E58: 99 40 0B    .@.
@@ -5799,7 +4995,7 @@ L23DB = sub_C23DA+1
  CPY L0051                              ; 2EA8: C4 51       .Q
  BCS C2EBE                              ; 2EAA: B0 12       ..
  STY L0004                              ; 2EAC: 84 04       ..
- STY L0006                              ; 2EAE: 84 06       ..
+ STY tileAltitude                              ; 2EAE: 84 06       ..
  LDA L0030                              ; 2EB0: A5 30       .0
  STA LAD00,Y                            ; 2EB2: 99 00 AD    ...
  LDA L0031                              ; 2EB5: A5 31       .1
@@ -5809,7 +5005,7 @@ L23DB = sub_C23DA+1
 .C2EBE
  LDA L007F                              ; 2EBE: A5 7F       ..
  BNE C2ECA                              ; 2EC0: D0 08       ..
- LDA L0006                              ; 2EC2: A5 06       ..
+ LDA tileAltitude                              ; 2EC2: A5 06       ..
  CMP L0004                              ; 2EC4: C5 04       ..
  BCC C2ECA                              ; 2EC6: 90 02       ..
  CLC                                    ; 2EC8: 18          .
@@ -5860,7 +5056,7 @@ L23DB = sub_C23DA+1
  LDA L001A                              ; 2F02: A5 1A       ..
  CMP L0052                              ; 2F04: C5 52       .R
  BCC return_26                          ; 2F06: 90 DB       ..
- CMP L0006                              ; 2F08: C5 06       ..
+ CMP tileAltitude                              ; 2F08: C5 06       ..
  BCC C2F17                              ; 2F0A: 90 0B       ..
  CMP L0051                              ; 2F0C: C5 51       .Q
  BCC C2F15                              ; 2F0E: 90 05       ..
@@ -5869,7 +5065,7 @@ L23DB = sub_C23DA+1
  SEC                                    ; 2F12: 38          8
  SBC #1                                 ; 2F13: E9 01       ..
 .C2F15
- STA L0006                              ; 2F15: 85 06       ..
+ STA tileAltitude                              ; 2F15: 85 06       ..
 .C2F17
  LDA L0041                              ; 2F17: A5 41       .A
  ORA L0042                              ; 2F19: 05 42       .B
@@ -6033,19 +5229,19 @@ L2FAF = C2FAD+2
  LDA LA7A0,Y                            ; 3008: B9 A0 A7    ...
  SEC                                    ; 300B: 38          8
  SBC LA7A0,X                            ; 300C: FD A0 A7    ...
- STA L0074                              ; 300F: 85 74       .t
+ STA T                              ; 300F: 85 74       .t
  LDA L0B40,Y                            ; 3011: B9 40 0B    .@.
  SBC L0B40,X                            ; 3014: FD 40 0B    .@.
  STA L000A                              ; 3017: 85 0A       ..
- JSR sub_C1007                          ; 3019: 20 07 10     ..
- STA L0075                              ; 301C: 85 75       .u
- ORA L0076                              ; 301E: 05 76       .v
+ JSR Absolute16Bit                          ; 3019: 20 07 10     ..
+ STA U                              ; 301C: 85 75       .u
+ ORA V                              ; 301E: 05 76       .v
  BEQ C3030                              ; 3020: F0 0E       ..
 .C3022
- LSR L0076                              ; 3022: 46 76       Fv
+ LSR V                              ; 3022: 46 76       Fv
  ROR L000C                              ; 3024: 66 0C       f.
- LSR L0075                              ; 3026: 46 75       Fu
- ROR L0074                              ; 3028: 66 74       ft
+ LSR U                              ; 3026: 46 75       Fu
+ ROR T                              ; 3028: 66 74       ft
  SEC                                    ; 302A: 38          8
  ROL L0040                              ; 302B: 26 40       &@
  LSR A                                  ; 302D: 4A          J
@@ -6054,14 +5250,14 @@ L2FAF = C2FAD+2
  LDX L000C                              ; 3030: A6 0C       ..
  CPX #&FF                               ; 3032: E0 FF       ..
  BEQ C3022                              ; 3034: F0 EC       ..
- LDX L0074                              ; 3036: A6 74       .t
+ LDX T                              ; 3036: A6 74       .t
  CPX #&FF                               ; 3038: E0 FF       ..
  BEQ C3022                              ; 303A: F0 E6       ..
- LDA L0075                              ; 303C: A5 75       .u
+ LDA U                              ; 303C: A5 75       .u
  BIT L000A                              ; 303E: 24 0A       $.
- JSR sub_C1007                          ; 3040: 20 07 10     ..
+ JSR Absolute16Bit                          ; 3040: 20 07 10     ..
  STA L0043                              ; 3043: 85 43       .C
- LDA L0074                              ; 3045: A5 74       .t
+ LDA T                              ; 3045: A5 74       .t
  STA L003A                              ; 3047: 85 3A       .:
  LDA LA7A0,Y                            ; 3049: B9 A0 A7    ...
  STA L0039                              ; 304C: 85 39       .9
@@ -6142,8 +5338,8 @@ L2FAF = C2FAD+2
  LDA #&FF                               ; 30DC: A9 FF       ..
  LDY #&C6                               ; 30DE: A0 C6       ..
 .C30E0
- STY L0074                              ; 30E0: 84 74       .t
- STA L0076                              ; 30E2: 85 76       .v
+ STY T                              ; 30E0: 84 74       .t
+ STA V                              ; 30E2: 85 76       .v
  LDY L000D                              ; 30E4: A4 0D       ..
  CPY L000C                              ; 30E6: C4 0C       ..
  LDY L001A                              ; 30E8: A4 1A       ..
@@ -6156,7 +5352,7 @@ L2FAF = C2FAD+2
  INY                                    ; 30F8: C8          .
 .C30F9
  STY L3120                              ; 30F9: 8C 20 31    . 1
- LDA L0074                              ; 30FC: A5 74       .t
+ LDA T                              ; 30FC: A5 74       .t
  STA C3140                              ; 30FE: 8D 40 31    .@1
  LDY L000C                              ; 3101: A4 0C       ..
  TYA                                    ; 3103: 98          .
@@ -6164,7 +5360,7 @@ L2FAF = C2FAD+2
  EOR #&FF                               ; 3105: 49 FF       I.
  CLC                                    ; 3107: 18          .
  INY                                    ; 3108: C8          .
- STY L0075                              ; 3109: 84 75       .u
+ STY U                              ; 3109: 84 75       .u
  LDX L0018                              ; 310B: A6 18       ..
  JSR sub_C31A4                          ; 310D: 20 A4 31     .1
  JMP C311F                              ; 3110: 4C 1F 31    L.1
@@ -6175,7 +5371,7 @@ L2FAF = C2FAD+2
  SBC L000C                              ; 3117: E5 0C       ..
 .C3119
  INX                                    ; 3119: E8          .
- CPX L0076                              ; 311A: E4 76       .v
+ CPX V                              ; 311A: E4 76       .v
  CLC                                    ; 311C: 18          .
  BEQ C3140                              ; 311D: F0 21       .!
 .C311F
@@ -6185,7 +5381,7 @@ L3121 = C311F+2
  DEC L3120                              ; 3122: CE 20 31    . 1
  BEQ C312E                              ; 3125: F0 07       ..
 .C3127
- DEC L0075                              ; 3127: C6 75       .u
+ DEC U                              ; 3127: C6 75       .u
  BNE loop_C3113                         ; 3129: D0 E8       ..
  JMP return_27                          ; 312B: 4C 6C 2F    Ll/
 
@@ -6213,7 +5409,7 @@ L3121 = C311F+2
  INY                                    ; 3152: C8          .
 .C3153
  STY L317F                              ; 3153: 8C 7F 31    ..1
- LDA L0074                              ; 3156: A5 74       .t
+ LDA T                              ; 3156: A5 74       .t
  STA C319A                              ; 3158: 8D 9A 31    ..1
  LDY L000D                              ; 315B: A4 0D       ..
  TYA                                    ; 315D: 98          .
@@ -6221,14 +5417,14 @@ L3121 = C311F+2
  EOR #&FF                               ; 315F: 49 FF       I.
  CLC                                    ; 3161: 18          .
  INY                                    ; 3162: C8          .
- STY L0075                              ; 3163: 84 75       .u
+ STY U                              ; 3163: 84 75       .u
  LDX L0018                              ; 3165: A6 18       ..
  JSR sub_C31A4                          ; 3167: 20 A4 31     .1
  JMP C317E                              ; 316A: 4C 7E 31    L~1
 
 .C316D
  INX                                    ; 316D: E8          .
- CPX L0076                              ; 316E: E4 76       .v
+ CPX V                              ; 316E: E4 76       .v
  CLC                                    ; 3170: 18          .
  BEQ C319A                              ; 3171: F0 27       .'
 .C3173
@@ -6241,7 +5437,7 @@ L3121 = C311F+2
 L317F = C317E+1
 L3180 = C317E+2
  STX LAD00                              ; 317E: 8E 00 AD    ...
- DEC L0075                              ; 3181: C6 75       .u
+ DEC U                              ; 3181: C6 75       .u
  BNE C316D                              ; 3183: D0 E8       ..
  JMP return_27                          ; 3185: 4C 6C 2F    Ll/
 
@@ -6296,21 +5492,21 @@ L3180 = C317E+2
  STY L31F2                              ; 31CA: 8C F2 31    ..1
  LDY #8                                 ; 31CD: A0 08       ..
 .loop_C31CF
- LDA L0C7D                              ; 31CF: AD 7D 0C    .}.
+ LDA seedNumberLFSR+2                              ; 31CF: AD 7D 0C    .}.
  LSR A                                  ; 31D2: 4A          J
  LSR A                                  ; 31D3: 4A          J
  LSR A                                  ; 31D4: 4A          J
- EOR L0C7F                              ; 31D5: 4D 7F 0C    M..
+ EOR seedNumberLFSR+4                              ; 31D5: 4D 7F 0C    M..
  ROR A                                  ; 31D8: 6A          j
- ROL L0C7B                              ; 31D9: 2E 7B 0C    .{.
- ROL L0C7C                              ; 31DC: 2E 7C 0C    .|.
- ROL L0C7D                              ; 31DF: 2E 7D 0C    .}.
- ROL L0C7E                              ; 31E2: 2E 7E 0C    .~.
- ROL L0C7F                              ; 31E5: 2E 7F 0C    ...
+ ROL seedNumberLFSR                              ; 31D9: 2E 7B 0C    .{.
+ ROL seedNumberLFSR+1                              ; 31DC: 2E 7C 0C    .|.
+ ROL seedNumberLFSR+2                              ; 31DF: 2E 7D 0C    .}.
+ ROL seedNumberLFSR+3                              ; 31E2: 2E 7E 0C    .~.
+ ROL seedNumberLFSR+4                              ; 31E5: 2E 7F 0C    ...
  DEY                                    ; 31E8: 88          .
  BNE loop_C31CF                         ; 31E9: D0 E4       ..
  LDY L31F2                              ; 31EB: AC F2 31    ..1
- LDA L0C7F                              ; 31EE: AD 7F 0C    ...
+ LDA seedNumberLFSR+4                              ; 31EE: AD 7F 0C    ...
  RTS                                    ; 31F1: 60          `
 
 .L31F2
@@ -6366,7 +5562,7 @@ L3180 = C317E+2
  LDA L0C49                              ; 323D: AD 49 0C    .I.
  STA L0024                              ; 3240: 85 24       .$
  LDA #4                                 ; 3242: A9 04       ..
- STA L0015                              ; 3244: 85 15       ..
+ STA loopCounter                              ; 3244: 85 15       ..
 .loop_C3246
  ASL L0C10,X                            ; 3246: 1E 10 0C    ...
  ROL A                                  ; 3249: 2A          *
@@ -6380,7 +5576,7 @@ L3180 = C317E+2
  PLA                                    ; 3258: 68          h
  STA (L005E),Y                          ; 3259: 91 5E       .^
  INC L0024                              ; 325B: E6 24       .$
- DEC L0015                              ; 325D: C6 15       ..
+ DEC loopCounter                              ; 325D: C6 15       ..
  BNE loop_C3246                         ; 325F: D0 E5       ..
  INC L0026                              ; 3261: E6 26       .&
  DEX                                    ; 3263: CA          .
@@ -6405,7 +5601,7 @@ L3180 = C317E+2
 .L327E
  EQUS " '()"                            ; 327E: 20 27 28...  '(
 
-.sub_C3282
+.DrawTitleScreen
  STA L32C5                              ; 3282: 8D C5 32    ..2
  LDA #&80                               ; 3285: A9 80       ..
  STA L09FF                              ; 3287: 8D FF 09    ...
@@ -6448,13 +5644,13 @@ L3180 = C317E+2
  EQUB &80, &C7                          ; 32CB: 80 C7       ..
  EQUS " SENTRY "                        ; 32CD: 20 53 45...  SE
 
-.sub_C32D5
- STA L0074                              ; 32D5: 85 74       .t
+.ReadNumber
+ STA T                              ; 32D5: 85 74       .t
  JSR return_28                          ; 32D7: 20 42 86     B.
  LDY #7                                 ; 32DA: A0 07       ..
  LDA #&20 ; ' '                         ; 32DC: A9 20       .
 .loop_C32DE
- STA L0CF0,Y                            ; 32DE: 99 F0 0C    ...
+ STA inputBuffer,Y                            ; 32DE: 99 F0 0C    ...
  DEY                                    ; 32E1: 88          .
  BPL loop_C32DE                         ; 32E2: 10 FA       ..
  JSR sub_C3339                          ; 32E4: 20 39 33     93
@@ -6473,8 +5669,8 @@ L3180 = C317E+2
  BMI loop_C32E7                         ; 32FB: 30 EA       0.
  LDX #0                                 ; 32FD: A2 00       ..
 .loop_C32FF
- LDA L0CF1,X                            ; 32FF: BD F1 0C    ...
- STA L0CF0,X                            ; 3302: 9D F0 0C    ...
+ LDA inputBuffer+1,X                            ; 32FF: BD F1 0C    ...
+ STA inputBuffer,X                            ; 3302: 9D F0 0C    ...
  INX                                    ; 3305: E8          .
  CPX #7                                 ; 3306: E0 07       ..
  BNE loop_C32FF                         ; 3308: D0 F5       ..
@@ -6485,7 +5681,7 @@ L3180 = C317E+2
 .C3311
  CMP #&3A ; ':'                         ; 3311: C9 3A       .:
  BCS C32E9                              ; 3313: B0 D4       ..
- CPY L0074                              ; 3315: C4 74       .t
+ CPY T                              ; 3315: C4 74       .t
  BNE C3321                              ; 3317: D0 08       ..
  LDA #7                                 ; 3319: A9 07       ..
  JSR oswrch                             ; 331B: 20 EE FF     ..            ; Write character 7
@@ -6496,12 +5692,12 @@ L3180 = C317E+2
  PHA                                    ; 3322: 48          H
  LDX #6                                 ; 3323: A2 06       ..
 .loop_C3325
- LDA L0CF0,X                            ; 3325: BD F0 0C    ...
- STA L0CF1,X                            ; 3328: 9D F1 0C    ...
+ LDA inputBuffer,X                            ; 3325: BD F0 0C    ...
+ STA inputBuffer+1,X                            ; 3328: 9D F1 0C    ...
  DEX                                    ; 332B: CA          .
  BPL loop_C3325                         ; 332C: 10 F7       ..
  PLA                                    ; 332E: 68          h
- STA L0CF0                              ; 332F: 8D F0 0C    ...
+ STA inputBuffer                              ; 332F: 8D F0 0C    ...
 .C3332
  JSR sub_C3339                          ; 3332: 20 39 33     93
  JMP C32E9                              ; 3335: 4C E9 32    L.2
@@ -6512,14 +5708,14 @@ L3180 = C317E+2
 .sub_C3339
  SEC                                    ; 3339: 38          8
  ROR L0C0F                              ; 333A: 6E 0F 0C    n..
- LDX L0074                              ; 333D: A6 74       .t
+ LDX T                              ; 333D: A6 74       .t
  DEX                                    ; 333F: CA          .
 .loop_C3340
- LDA L0CF0,X                            ; 3340: BD F0 0C    ...
+ LDA inputBuffer,X                            ; 3340: BD F0 0C    ...
  JSR sub_C31F6                          ; 3343: 20 F6 31     .1
  DEX                                    ; 3346: CA          .
  BPL loop_C3340                         ; 3347: 10 F7       ..
- LDX L0074                              ; 3349: A6 74       .t
+ LDX T                              ; 3349: A6 74       .t
  LDA #8                                 ; 334B: A9 08       ..
 .loop_C334D
  JSR sub_C31F6                          ; 334D: 20 F6 31     .1
@@ -6528,20 +5724,20 @@ L3180 = C317E+2
  LSR L0C0F                              ; 3353: 4E 0F 0C    N..
  RTS                                    ; 3356: 60          `
 
-.sub_C3357
+.StringToNumber
  LDY #0                                 ; 3357: A0 00       ..
  LDX #0                                 ; 3359: A2 00       ..
 .loop_C335B
  JSR sub_C3374                          ; 335B: 20 74 33     t3
- STA L0074                              ; 335E: 85 74       .t
+ STA T                              ; 335E: 85 74       .t
  INY                                    ; 3360: C8          .
  JSR sub_C3374                          ; 3361: 20 74 33     t3
  ASL A                                  ; 3364: 0A          .
  ASL A                                  ; 3365: 0A          .
  ASL A                                  ; 3366: 0A          .
  ASL A                                  ; 3367: 0A          .
- ORA L0074                              ; 3368: 05 74       .t
- STA L0CF0,X                            ; 336A: 9D F0 0C    ...
+ ORA T                              ; 3368: 05 74       .t
+ STA inputBuffer,X                            ; 336A: 9D F0 0C    ...
  INX                                    ; 336D: E8          .
  INY                                    ; 336E: C8          .
  CPY #8                                 ; 336F: C0 08       ..
@@ -6549,12 +5745,12 @@ L3180 = C317E+2
  RTS                                    ; 3373: 60          `
 
 .sub_C3374
- LDA L0CF0,Y                            ; 3374: B9 F0 0C    ...
+ LDA inputBuffer,Y                            ; 3374: B9 F0 0C    ...
  CPY #4                                 ; 3377: C0 04       ..
  BCC C3382                              ; 3379: 90 07       ..
  PHA                                    ; 337B: 48          H
  LDA #&FF                               ; 337C: A9 FF       ..
- STA L0CF0,Y                            ; 337E: 99 F0 0C    ...
+ STA inputBuffer,Y                            ; 337E: 99 F0 0C    ...
  PLA                                    ; 3381: 68          h
 .C3382
  CMP #&20 ; ' '                         ; 3382: C9 20       .
@@ -6624,16 +5820,16 @@ L3180 = C317E+2
  LDA L0CFD                              ; 33E7: AD FD 0C    ...
  JMP C338C                              ; 33EA: 4C 8C 33    L.3
 
-.sub_C33ED
- STY L0C7C                              ; 33ED: 8C 7C 0C    .|.
- STX L0C7B                              ; 33F0: 8E 7B 0C    .{.
+.InitialiseSeeds
+ STY seedNumberLFSR+1                              ; 33ED: 8C 7C 0C    .|.
+ STX seedNumberLFSR                              ; 33F0: 8E 7B 0C    .{.
  STY L0CFE                        ; 33F3: 8C FE 0C    ...
  STX L0CFD                              ; 33F6: 8E FD 0C    ...
- STY L0C52                              ; 33F9: 8C 52 0C    .R.
+ STY landscapeZero                              ; 33F9: 8C 52 0C    .R.
  TYA                                    ; 33FC: 98          .
  BNE C340E                              ; 33FD: D0 0F       ..
  TXA                                    ; 33FF: 8A          .
- STA L0C52                              ; 3400: 8D 52 0C    .R.
+ STA landscapeZero                              ; 3400: 8D 52 0C    .R.
  LSR A                                  ; 3403: 4A          J
  LSR A                                  ; 3404: 4A          J
  LSR A                                  ; 3405: 4A          J
@@ -6658,7 +5854,7 @@ L3180 = C317E+2
  TAX                                    ; 341D: AA          .
  TYA                                    ; 341E: 98          .
  PHA                                    ; 341F: 48          H
- JSR sub_C8617                          ; 3420: 20 17 86     ..
+ JSR PrintTextToken                          ; 3420: 20 17 86     ..
  PLA                                    ; 3423: 68          h
  TAY                                    ; 3424: A8          .
  RTS                                    ; 3425: 60          `
@@ -6671,7 +5867,7 @@ L3180 = C317E+2
  LSR A                                  ; 342C: 4A          J
  CLC                                    ; 342D: 18          .
  ADC #2                                 ; 342E: 69 02       i.
- STA L0074                              ; 3430: 85 74       .t
+ STA T                              ; 3430: 85 74       .t
 .loop_C3432
  JSR C31CA                              ; 3432: 20 CA 31     .1
  LDY #7                                 ; 3435: A0 07       ..
@@ -6690,7 +5886,7 @@ L3180 = C317E+2
  EOR #&FF                               ; 3445: 49 FF       I.
 .C3447
  CLC                                    ; 3447: 18          .
- ADC L0074                              ; 3448: 65 74       et
+ ADC T                              ; 3448: 65 74       et
  CMP #8                                 ; 344A: C9 08       ..
  BCS loop_C3432                         ; 344C: B0 E4       ..
  ADC #1                                 ; 344E: 69 01       i.
@@ -6700,13 +5896,13 @@ L3180 = C317E+2
  JSR C31CA                              ; 3451: 20 CA 31     .1
  PHA                                    ; 3454: 48          H
  AND #7                                 ; 3455: 29 07       ).
- STA L0074                              ; 3457: 85 74       .t
+ STA T                              ; 3457: 85 74       .t
  PLA                                    ; 3459: 68          h
  LSR A                                  ; 345A: 4A          J
  LSR A                                  ; 345B: 4A          J
  AND #&1E                               ; 345C: 29 1E       ).
  LSR A                                  ; 345E: 4A          J
- ADC L0074                              ; 345F: 65 74       et
+ ADC T                              ; 345F: 65 74       et
  RTS                                    ; 3461: 60          `
 
 .sub_C3462
@@ -6732,10 +5928,10 @@ L3180 = C317E+2
  JMP osword                             ; 347A: 4C F1 FF    L..            ; SOUND command
 
 .C347D
- LDA L0CE4                              ; 347D: AD E4 0C    ...
+ LDA focusOnKeyAction                              ; 347D: AD E4 0C    ...
  BMI return_31                          ; 3480: 30 36       06
  LDA L34B9                              ; 3482: AD B9 34    ..4
- LDX L0CEB                              ; 3485: AE EB 0C    ...
+ LDX keyLogger+3                              ; 3485: AE EB 0C    ...
  BEQ C3495                              ; 3488: F0 0B       ..
  DEX                                    ; 348A: CA          .
  BNE return_31                          ; 348B: D0 2B       .+
@@ -6769,7 +5965,7 @@ L3180 = C317E+2
  EQUB &78                               ; 34B9: 78          x
 
 .sub_C34BA
- LDA L0CEB                              ; 34BA: AD EB 0C    ...
+ LDA keyLogger+3                              ; 34BA: AD EB 0C    ...
  BMI return_32                          ; 34BD: 30 1E       0.
  CMP #2                                 ; 34BF: C9 02       ..
  BNE return_32                          ; 34C1: D0 1A       ..
@@ -6778,7 +5974,7 @@ L3180 = C317E+2
  JSR C163F                              ; 34C8: 20 3F 16     ?.
  JSR sub_C351C                          ; 34CB: 20 1C 35     .5
 .loop_C34CE
- LDA L0CEB                              ; 34CE: AD EB 0C    ...
+ LDA keyLogger+3                              ; 34CE: AD EB 0C    ...
  CMP #3                                 ; 34D1: C9 03       ..
  BNE loop_C34CE                         ; 34D3: D0 F9       ..
  LDA #0                                 ; 34D5: A9 00       ..
@@ -6872,58 +6068,58 @@ L3180 = C317E+2
  RTS                                    ; 356B: 60          `
 
  LDA L83A9,Y                            ; 356C: B9 A9 83    ...
- JSR sub_C8643                          ; 356F: 20 43 86     C.
- JSR sub_C8629                          ; 3572: 20 29 86     ).
+ JSR SetColourPalette                          ; 356F: 20 43 86     C.
+ JSR ReadKeyboard                          ; 3572: 20 29 86     ).
  LDA #&80                               ; 3575: A9 80       ..
  JSR sub_C9A6B                          ; 3577: 20 6B 9A     k.
- LSR L0CFC                              ; 357A: 4E FC 0C    N..
+ LSR gameInProgress                              ; 357A: 4E FC 0C    N..
 .C357D
  JSR sub_C351C                          ; 357D: 20 1C 35     .5
- LDA L0C64                              ; 3580: AD 64 0C    .d.
+ LDA quitGame                              ; 3580: AD 64 0C    .d.
  BPL C3588                              ; 3583: 10 03       ..
- JMP C1017                              ; 3585: 4C 17 10    L..
+ JMP MainTitleLoop                              ; 3585: 4C 17 10    L..
 
 .C3588
  LDA L0C4E                              ; 3588: AD 4E 0C    .N.
  BMI C35F4                              ; 358B: 30 67       0g
  LDA #6                                 ; 358D: A9 06       ..
- JSR sub_C8643                          ; 358F: 20 43 86     C.
+ JSR SetColourPalette                          ; 358F: 20 43 86     C.
  LDA #0                                 ; 3592: A9 00       ..
  STA L0055                              ; 3594: 85 55       .U
- STA L0008                              ; 3596: 85 08       ..
+ STA lastPanKeyPressed                              ; 3596: 85 08       ..
  STA L0CC9                              ; 3598: 8D C9 0C    ...
- STA L0C5F                              ; 359B: 8D 5F 0C    ._.
+ STA sightsAreVisible                              ; 359B: 8D 5F 0C    ._.
  STA L0C04                              ; 359E: 8D 04 0C    ...
  STA LD015                              ; 35A1: 8D 15 D0    ...
- LDA L000B                              ; 35A4: A5 0B       ..
- STA L006E                              ; 35A6: 85 6E       .n
+ LDA playerObject                              ; 35A4: A5 0B       ..
+ STA viewingObject                              ; 35A6: 85 6E       .n
  BIT L0CDE                              ; 35A8: 2C DE 0C    ,..
  BPL C35B5                              ; 35AB: 10 08       ..
  BVS C3603                              ; 35AD: 70 54       pT
- JSR sub_C1090                          ; 35AF: 20 90 10     ..
+ JSR ClearScreen                          ; 35AF: 20 90 10     ..
  JMP C35C9                              ; 35B2: 4C C9 35    L.5
 
 .C35B5
- LDA L0C51                              ; 35B5: AD 51 0C    .Q.
+ LDA uTurnStatus                              ; 35B5: AD 51 0C    .Q.
  BMI C35C0                              ; 35B8: 30 06       0.
  JSR sub_C245B                          ; 35BA: 20 5B 24     [$
  JSR sub_C3700                          ; 35BD: 20 00 37     .7
 .C35C0
- JSR sub_C1090                          ; 35C0: 20 90 10     ..
- JSR sub_C2625                          ; 35C3: 20 25 26     %&
+ JSR ClearScreen                          ; 35C0: 20 90 10     ..
+ JSR DrawLandscapeView                          ; 35C3: 20 25 26     %&
  JSR sub_C9508                          ; 35C6: 20 08 95     ..
 .C35C9
  JSR sub_C98CC                          ; 35C9: 20 CC 98     ..
  LDA #&19                               ; 35CC: A9 19       ..
  STA L0055                              ; 35CE: 85 55       .U
  LDA #2                                 ; 35D0: A9 02       ..
- JSR sub_C2993                          ; 35D2: 20 93 29     .)
+ JSR ConfigureBuffer                          ; 35D2: 20 93 29     .)
 .loop_C35D5
  JSR sub_C352C                          ; 35D5: 20 2C 35     ,5
  LDA L0CE7                              ; 35D8: AD E7 0C    ...
  BPL loop_C35D5                         ; 35DB: 10 F8       ..
  LDA #&83                               ; 35DD: A9 83       ..
- JSR sub_C8643                          ; 35DF: 20 43 86     C.
+ JSR SetColourPalette                          ; 35DF: 20 43 86     C.
  LDA L0CDE                              ; 35E2: AD DE 0C    ...
  BPL C363D                              ; 35E5: 10 56       .V
  STA L0C4E                              ; 35E7: 8D 4E 0C    .N.
@@ -6932,26 +6128,26 @@ L3180 = C317E+2
  LDA #5                                 ; 35EF: A9 05       ..
  JSR sub_C87B1                          ; 35F1: 20 B1 87     ..
 .C35F4
- JSR sub_C114D                          ; 35F4: 20 4D 11     M.
+ JSR ResetVariables                          ; 35F4: 20 4D 11     M.
  LDY L0CFE                        ; 35F7: AC FE 0C    ...
  LDX L0CFD                              ; 35FA: AE FD 0C    ...
- JSR sub_C33ED                          ; 35FD: 20 ED 33     .3
- JMP C106C                              ; 3600: 4C 6C 10    Ll.
+ JSR InitialiseSeeds                          ; 35FD: 20 ED 33     .3
+ JMP main4                              ; 3600: 4C 6C 10    Ll.
 
 .C3603
  LDA #6                                 ; 3603: A9 06       ..
- JSR sub_C8643                          ; 3605: 20 43 86     C.
+ JSR SetColourPalette                          ; 3605: 20 43 86     C.
  LDX #3                                 ; 3608: A2 03       ..
  LDA #0                                 ; 360A: A9 00       ..
  STA L0C73                              ; 360C: 8D 73 0C    .s.
 .loop_C360F
- STA L0C7C,X                            ; 360F: 9D 7C 0C    .|.
+ STA seedNumberLFSR+1,X                            ; 360F: 9D 7C 0C    .|.
  DEX                                    ; 3612: CA          .
  BPL loop_C360F                         ; 3613: 10 FA       ..
- JSR sub_C117C                          ; 3615: 20 7C 11     |.
+ JSR ResetTilesObjects                          ; 3615: 20 7C 11     |.
  JSR sub_C1A87                          ; 3618: 20 87 1A     ..
  LDA #&87                               ; 361B: A9 87       ..
- JSR sub_C8643                          ; 361D: 20 43 86     C.
+ JSR SetColourPalette                          ; 361D: 20 43 86     C.
  LDA #&0A                               ; 3620: A9 0A       ..
  STA L0CDF                              ; 3622: 8D DF 0C    ...
  LDA #&42 ; 'B'                         ; 3625: A9 42       .B
@@ -6961,10 +6157,10 @@ L3180 = C317E+2
  LDA L0CE7                              ; 362D: AD E7 0C    ...
  BPL loop_C362A                         ; 3630: 10 F8       ..
  LDX #6                                 ; 3632: A2 06       ..
- JSR sub_C8617                          ; 3634: 20 17 86     ..
- JSR sub_C8629                          ; 3637: 20 29 86     ).
+ JSR PrintTextToken                          ; 3634: 20 17 86     ..
+ JSR ReadKeyboard                          ; 3637: 20 29 86     ).
 .C363A
- JMP C1017                              ; 363A: 4C 17 10    L..
+ JMP MainTitleLoop                              ; 363A: 4C 17 10    L..
 
 .C363D
  JSR C127C                              ; 363D: 20 7C 12     |.
@@ -6972,17 +6168,17 @@ L3180 = C317E+2
  JMP C357D                              ; 3642: 4C 7D 35    L}5
 
 .C3645
- LDA L0009                              ; 3645: A5 09       ..
- STA L0008                              ; 3647: 85 08       ..
+ LDA panKeyBeingPressed                              ; 3645: A5 09       ..
+ STA lastPanKeyPressed                              ; 3647: 85 08       ..
  LDA #0                                 ; 3649: A9 00       ..
  STA L0CD1                              ; 364B: 8D D1 0C    ...
- STA L0C1E                              ; 364E: 8D 1E 0C    ...
- BIT L0C5F                              ; 3651: 2C 5F 0C    ,_.
+ STA doNotDitherObject                              ; 364E: 8D 1E 0C    ...
+ BIT sightsAreVisible                              ; 3651: 2C 5F 0C    ,_.
  BMI C365A                              ; 3654: 30 04       0.
  SEC                                    ; 3656: 38          8
  ROR L0C1B                              ; 3657: 6E 1B 0C    n..
 .C365A
- JSR sub_C10B7                          ; 365A: 20 B7 10     ..
+ JSR PanLandscapeView                          ; 365A: 20 B7 10     ..
  LSR L0C1B                              ; 365D: 4E 1B 0C    N..
  LDA L0CD1                              ; 3660: AD D1 0C    ...
  STA L0CC1                              ; 3663: 8D C1 0C    ...
@@ -7022,8 +6218,8 @@ L3180 = C317E+2
  EQUB &FF, &FF, 0, 0, &FF, &BF, 0, 0    ; 36F8: FF FF 00... ...
 
 .sub_C3700
- LDX L006E                              ; 3700: A6 6E       .n
- LDA L0900,X                            ; 3702: BD 00 09    ...
+ LDX viewingObject                              ; 3700: A6 6E       .n
+ LDA xObject,X                            ; 3702: BD 00 09    ...
  STA L0003                              ; 3705: 85 03       ..
  LDA L0980,X                            ; 3707: BD 80 09    ...
  STA L001D                              ; 370A: 85 1D       ..
@@ -7085,9 +6281,9 @@ L3180 = C317E+2
  STA L00AD                              ; 376B: 85 AD       ..
  ADC #4                                 ; 376D: 69 04       i.
  STA L00AF                              ; 376F: 85 AF       ..
- LDA L008A                              ; 3771: A5 8A       ..
+ LDA angleLo                              ; 3771: A5 8A       ..
  STA (L00A8),Y                          ; 3773: 91 A8       ..
- LDA L008B                              ; 3775: A5 8B       ..
+ LDA angleHi                              ; 3775: A5 8B       ..
  STA (L00AA),Y                          ; 3777: 91 AA       ..
  JSR sub_C937F                          ; 3779: 20 7F 93     ..
  LDA (L005E),Y                          ; 377C: B1 5E       .^
@@ -7096,7 +6292,7 @@ L3180 = C317E+2
 .loop_C3782
  AND #&3F ; '?'                         ; 3782: 29 3F       )?
  TAY                                    ; 3784: A8          .
- LDA L0100,Y                            ; 3785: B9 00 01    ...
+ LDA objectFlags,Y                            ; 3785: B9 00 01    ...
  CMP #&40 ; '@'                         ; 3788: C9 40       .@
  BCS loop_C3782                         ; 378A: B0 F6       ..
  LDA L0940,Y                            ; 378C: B9 40 09    .@.
@@ -7108,13 +6304,13 @@ L3180 = C317E+2
  LSR A                                  ; 3794: 4A          J
  LSR A                                  ; 3795: 4A          J
 .C3796
- STA L0075                              ; 3796: 85 75       .u
- LDX L006E                              ; 3798: A6 6E       .n
+ STA U                              ; 3796: 85 75       .u
+ LDX viewingObject                              ; 3798: A6 6E       .n
  LDA #0                                 ; 379A: A9 00       ..
  SEC                                    ; 379C: 38          8
- SBC L0A00,X                            ; 379D: FD 00 0A    ...
+ SBC yObjectLo,X                            ; 379D: FD 00 0A    ...
  STA L0080                              ; 37A0: 85 80       ..
- LDA L0075                              ; 37A2: A5 75       .u
+ LDA U                              ; 37A2: A5 75       .u
  SBC L0940,X                            ; 37A4: FD 40 09    .@.
  STA L0086                              ; 37A7: 85 86       ..
  BPL C37B6                              ; 37A9: 10 0B       ..
@@ -7134,22 +6330,22 @@ L3180 = C317E+2
  STA L0088                              ; 37C2: 85 88       ..
  JSR sub_C9287                          ; 37C4: 20 87 92     ..
  LDY L0021                              ; 37C7: A4 21       .!
- LDA L008B                              ; 37C9: A5 8B       ..
+ LDA angleHi                              ; 37C9: A5 8B       ..
  PHP                                    ; 37CB: 08          .
  LSR A                                  ; 37CC: 4A          J
- ROR L008A                              ; 37CD: 66 8A       f.
+ ROR angleLo                              ; 37CD: 66 8A       f.
  LSR A                                  ; 37CF: 4A          J
- ROR L008A                              ; 37D0: 66 8A       f.
+ ROR angleLo                              ; 37D0: 66 8A       f.
  LSR A                                  ; 37D2: 4A          J
- ROR L008A                              ; 37D3: 66 8A       f.
+ ROR angleLo                              ; 37D3: 66 8A       f.
  LSR A                                  ; 37D5: 4A          J
- ROR L008A                              ; 37D6: 66 8A       f.
+ ROR angleLo                              ; 37D6: 66 8A       f.
  PLP                                    ; 37D8: 28          (
  BPL C37DD                              ; 37D9: 10 02       ..
  ORA #&F0                               ; 37DB: 09 F0       ..
 .C37DD
  STA (L00AE),Y                          ; 37DD: 91 AE       ..
- LDA L008A                              ; 37DF: A5 8A       ..
+ LDA angleLo                              ; 37DF: A5 8A       ..
  STA (L00AC),Y                          ; 37E1: 91 AC       ..
  DEC L0024                              ; 37E3: C6 24       .$
  BMI C37EA                              ; 37E5: 30 03       0.
@@ -7201,17 +6397,17 @@ L3180 = C317E+2
  SBC L0026                              ; 3826: E5 26       .&
  LDY L0024                              ; 3828: A4 24       .$
 .C382A
- STY L0074                              ; 382A: 84 74       .t
+ STY T                              ; 382A: 84 74       .t
  TAX                                    ; 382C: AA          .
  ASL A                                  ; 382D: 0A          .
  ASL A                                  ; 382E: 0A          .
  ASL A                                  ; 382F: 0A          .
  AND #&E0                               ; 3830: 29 E0       ).
- ORA L0074                              ; 3832: 05 74       .t
+ ORA T                              ; 3832: 05 74       .t
  TAY                                    ; 3834: A8          .
  TXA                                    ; 3835: 8A          .
  AND #3                                 ; 3836: 29 03       ).
- STA L0074                              ; 3838: 85 74       .t
+ STA T                              ; 3838: 85 74       .t
  CLC                                    ; 383A: 18          .
  ADC #4                                 ; 383B: 69 04       i.
  STA L005F                              ; 383D: 85 5F       ._
@@ -7245,9 +6441,9 @@ L3180 = C317E+2
  TYA                                    ; 3878: 98          .
  LSR A                                  ; 3879: 4A          J
  TAY                                    ; 387A: A8          .
- ROL L0074                              ; 387B: 26 74       &t
- LDA L3E80,Y                            ; 387D: B9 80 3E    ..>
- LDY L0074                              ; 3880: A4 74       .t
+ ROL T                              ; 387B: 26 74       &t
+ LDA tileVisibility,Y                            ; 387D: B9 80 3E    ..>
+ LDY T                              ; 3880: A4 74       .t
  AND L24DA,Y                            ; 3882: 39 DA 24    9.$
  BNE C388A                              ; 3885: D0 03       ..
  STA L0180,X                            ; 3887: 9D 80 01    ...
@@ -7335,7 +6531,7 @@ L3180 = C317E+2
  STA LFA40,X                            ; 394E: 9D 40 FA    .@.
  STA LFB80,X                            ; 3951: 9D 80 FB    ...
  STA LFCC0,X                            ; 3954: 9D C0 FC    ...
- STA crtc_address_register,X            ; 3957: 9D 00 FE    ...
+ STA LFE00,X            ; 3957: 9D 00 FE    ...
  DEX                                    ; 395A: CA          .
  DEX                                    ; 395B: CA          .
  BPL C3912                              ; 395C: 10 B4       ..
@@ -7406,9 +6602,8 @@ L3180 = C317E+2
  EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AED: 00 00 00... ...
  EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AF4: 00 00 00... ...
  EQUB   0,   0,   0,   0, &10           ; 3AFB: 00 00 00... ...
-.L3B00
+.arctanLo
  EQUB 0                                 ; 3B00: 00          .
-.L3B01
  EQUS ")Qz"                             ; 3B01: 29 51 7A    )Qz
  EQUB &A3, &CC, &F4, &1D, &46, &6F, &97 ; 3B04: A3 CC F4... ...
  EQUB &C0, &E9, &11, &3A, &62, &8B, &B4 ; 3B0B: C0 E9 11... ...
@@ -7468,9 +6663,8 @@ L3180 = C317E+2
  EQUB &1B                               ; 3BF5: 1B          .
  EQUS "0EZo"                            ; 3BF6: 30 45 5A... 0EZ
  EQUB &84, &99, &AE, &C3, &D7, &EC, 0   ; 3BFA: 84 99 AE... ...
-.L3C01
+.arctanHi
  EQUB 0                                 ; 3C01: 00          .
-.L3C02
  EQUB   0,   0,   0,   0,   0,   0,   1 ; 3C02: 00 00 00... ...
  EQUB   1,   1,   1,   1,   1,   2,   2 ; 3C09: 01 01 01... ...
  EQUB   2,   2,   2,   2,   3,   3,   3 ; 3C10: 02 02 02... ...
@@ -7573,7 +6767,7 @@ L3180 = C317E+2
  EQUS "p\W"                             ; 3E75: 70 5C 57    p\W
  EQUB &C0, &B0, &AC, &AB, &C0, &F0, &FC ; 3E78: C0 B0 AC... ...
  EQUB &FF                               ; 3E7F: FF          .
-.L3E80
+.tileVisibility
  EQUB &B5, &B6, &B7, &B8, &B9, &BA, &BC ; 3E80: B5 B6 B7... ...
  EQUB &BD, &BE, &BF, &C0, &C1, &C2, &C3 ; 3E87: BD BE BF... ...
  EQUB &C4, &C5, &C6, &C7, &C8, &C9, &CA ; 3E8E: C4 C5 C6... ...
@@ -7584,7 +6778,6 @@ L3180 = C317E+2
  EQUB &E3, &E3, &E4, &E5, &E5, &E6, &E7 ; 3EB1: E3 E3 E4... ...
  EQUB &E7, &E8, &E9, &E9, &EA, &EB, &EB ; 3EB8: E7 E8 E9... ...
  EQUB &EC                               ; 3EBF: EC          .
-.L3EC0
  EQUB &ED, &ED, &EE, &EE, &EF, &EF, &F0 ; 3EC0: ED ED EE... ...
  EQUB &F1, &F1, &F2, &F2, &F3, &F3, &F4 ; 3EC7: F1 F1 F2... ...
  EQUB &F4, &F5, &F5, &F5, &F6, &F6, &F7 ; 3ECE: F4 F5 F5... ...
@@ -7830,27 +7023,27 @@ L3180 = C317E+2
  STY L006F                              ; 8401: 84 6F       .o
  LDA L0A40,Y                            ; 8403: B9 40 0A    .@.
  STA L004C                              ; 8406: 85 4C       .L
- LDX L006E                              ; 8408: A6 6E       .n
+ LDX viewingObject                              ; 8408: A6 6E       .n
  JSR sub_C85C4                          ; 840A: 20 C4 85     ..
  JSR sub_C85F5                          ; 840D: 20 F5 85     ..
  JSR sub_C9287                          ; 8410: 20 87 92     ..
- LDX L006E                              ; 8413: A6 6E       .n
- LDA L008A                              ; 8415: A5 8A       ..
+ LDX viewingObject                              ; 8413: A6 6E       .n
+ LDA angleLo                              ; 8415: A5 8A       ..
  SEC                                    ; 8417: 38          8
  SBC L001F                              ; 8418: E5 1F       ..
  STA L0C59                              ; 841A: 8D 59 0C    .Y.
- LDA L008B                              ; 841D: A5 8B       ..
- SBC L09C0,X                            ; 841F: FD C0 09    ...
+ LDA angleHi                              ; 841D: A5 8B       ..
+ SBC objectYawAngle,X                            ; 841F: FD C0 09    ...
  CLC                                    ; 8422: 18          .
  ADC #&0A                               ; 8423: 69 0A       i.
  STA L0C57                              ; 8425: 8D 57 0C    .W.
  LDY L006F                              ; 8428: A4 6F       .o
  LDA #0                                 ; 842A: A9 00       ..
  SEC                                    ; 842C: 38          8
- SBC L008A                              ; 842D: E5 8A       ..
+ SBC angleLo                              ; 842D: E5 8A       ..
  STA L0059                              ; 842F: 85 59       .Y
- LDA L09C0,Y                            ; 8431: B9 C0 09    ...
- SBC L008B                              ; 8434: E5 8B       ..
+ LDA objectYawAngle,Y                            ; 8431: B9 C0 09    ...
+ SBC angleHi                              ; 8434: E5 8B       ..
  STA L005A                              ; 8436: 85 5A       .Z
  JSR sub_C937F                          ; 8438: 20 7F 93     ..
  LDA L141F                              ; 843B: AD 1F 14    ...
@@ -7893,29 +7086,29 @@ L3180 = C317E+2
  STY L004E                              ; 8483: 84 4E       .N
 .C8485
  LDA L0059                              ; 8485: A5 59       .Y
- STA L0074                              ; 8487: 85 74       .t
+ STA T                              ; 8487: 85 74       .t
  LDA L005A                              ; 8489: A5 5A       .Z
  CLC                                    ; 848B: 18          .
  ADC L9DE0,Y                            ; 848C: 79 E0 9D    y..
- JSR sub_C0F70                          ; 848F: 20 70 0F     p.
+ JSR GetSineAndCosine                          ; 848F: 20 70 0F     p.
  LDY L004E                              ; 8492: A4 4E       .N
  LDA LA060,Y                            ; 8494: B9 60 A0    .`.
- STA L0075                              ; 8497: 85 75       .u
- LDA L008F                              ; 8499: A5 8F       ..
- JSR sub_C0D03                          ; 849B: 20 03 0D     ..
- STA L0074                              ; 849E: 85 74       .t
+ STA U                              ; 8497: 85 75       .u
+ LDA cosA                              ; 8499: A5 8F       ..
+ JSR Multiply8x8                          ; 849B: 20 03 0D     ..
+ STA T                              ; 849E: 85 74       .t
  LDA #0                                 ; 84A0: A9 00       ..
- BIT L0067                              ; 84A2: 24 67       $g
+ BIT H                              ; 84A2: 24 67       $g
  BVC C84A9                              ; 84A4: 50 03       P.
- JSR sub_C1009                          ; 84A6: 20 09 10     ..
+ JSR Negate16Bit                          ; 84A6: 20 09 10     ..
 .C84A9
- STA L0075                              ; 84A9: 85 75       .u
+ STA U                              ; 84A9: 85 75       .u
  LDA L0C5D                              ; 84AB: AD 5D 0C    .].
  CLC                                    ; 84AE: 18          .
- ADC L0074                              ; 84AF: 65 74       et
+ ADC T                              ; 84AF: 65 74       et
  STA L0082                              ; 84B1: 85 82       ..
  LDA L0C5E                              ; 84B3: AD 5E 0C    .^.
- ADC L0075                              ; 84B6: 65 75       eu
+ ADC U                              ; 84B6: 65 75       eu
  STA L0088                              ; 84B8: 85 88       ..
  BPL C84C7                              ; 84BA: 10 0B       ..
  LDA #0                                 ; 84BC: A9 00       ..
@@ -7927,40 +7120,40 @@ L3180 = C317E+2
 .C84C7
  STA L0085                              ; 84C7: 85 85       ..
  LDA LA060,Y                            ; 84C9: B9 60 A0    .`.
- STA L0075                              ; 84CC: 85 75       .u
- LDA L008E                              ; 84CE: A5 8E       ..
- JSR sub_C0D03                          ; 84D0: 20 03 0D     ..
+ STA U                              ; 84CC: 85 75       .u
+ LDA sinA                              ; 84CE: A5 8E       ..
+ JSR Multiply8x8                          ; 84D0: 20 03 0D     ..
  STA L0080                              ; 84D3: 85 80       ..
  LDA #0                                 ; 84D5: A9 00       ..
  STA L0083                              ; 84D7: 85 83       ..
- LDA L0067                              ; 84D9: A5 67       .g
+ LDA H                              ; 84D9: A5 67       .g
  STA L0086                              ; 84DB: 85 86       ..
  JSR sub_C9287                          ; 84DD: 20 87 92     ..
  LDY L0021                              ; 84E0: A4 21       .!
- LDA L008A                              ; 84E2: A5 8A       ..
+ LDA angleLo                              ; 84E2: A5 8A       ..
  CLC                                    ; 84E4: 18          .
  ADC L0C59                              ; 84E5: 6D 59 0C    mY.
  STA L0BA0,Y                            ; 84E8: 99 A0 0B    ...
- LDA L008B                              ; 84EB: A5 8B       ..
+ LDA angleHi                              ; 84EB: A5 8B       ..
  ADC L0C57                              ; 84ED: 6D 57 0C    mW.
  STA LA800,Y                            ; 84F0: 99 00 A8    ...
  JSR sub_C937F                          ; 84F3: 20 7F 93     ..
  LDY L004E                              ; 84F6: A4 4E       .N
  LDA L9F20,Y                            ; 84F8: B9 20 9F    . .
  ASL A                                  ; 84FB: 0A          .
- STA L0074                              ; 84FC: 85 74       .t
+ STA T                              ; 84FC: 85 74       .t
  LDA #0                                 ; 84FE: A9 00       ..
  BCC C8505                              ; 8500: 90 03       ..
- JSR sub_C1009                          ; 8502: 20 09 10     ..
+ JSR Negate16Bit                          ; 8502: 20 09 10     ..
 .C8505
- STA L0075                              ; 8505: 85 75       .u
- LDA L0074                              ; 8507: A5 74       .t
+ STA U                              ; 8505: 85 75       .u
+ LDA T                              ; 8507: A5 74       .t
  CLC                                    ; 8509: 18          .
  ADC L0C5B                              ; 850A: 6D 5B 0C    m[.
  STA L0080                              ; 850D: 85 80       ..
- LDA L0075                              ; 850F: A5 75       .u
+ LDA U                              ; 850F: A5 75       .u
  ADC L0C5C                              ; 8511: 6D 5C 0C    m\.
- LDX L006E                              ; 8514: A6 6E       .n
+ LDX viewingObject                              ; 8514: A6 6E       .n
  JSR sub_C933D                          ; 8516: 20 3D 93     =.
  LDY L0021                              ; 8519: A4 21       .!
  LDA L008D                              ; 851B: A5 8D       ..
@@ -8059,8 +7252,8 @@ L3180 = C317E+2
  LDA #0                                 ; 85C4: A9 00       ..
  STA L0080                              ; 85C6: 85 80       ..
  SEC                                    ; 85C8: 38          8
- LDA L0900,Y                            ; 85C9: B9 00 09    ...
- SBC L0900,X                            ; 85CC: FD 00 09    ...
+ LDA xObject,Y                            ; 85C9: B9 00 09    ...
+ SBC xObject,X                            ; 85CC: FD 00 09    ...
  SEC                                    ; 85CF: 38          8
  SBC L0C78                              ; 85D0: ED 78 0C    .x.
  STA L0086                              ; 85D3: 85 86       ..
@@ -8085,16 +7278,16 @@ L3180 = C317E+2
  RTS                                    ; 85F4: 60          `
 
 .sub_C85F5
- LDA L0A00,Y                            ; 85F5: B9 00 0A    ...
+ LDA yObjectLo,Y                            ; 85F5: B9 00 0A    ...
  SEC                                    ; 85F8: 38          8
- SBC L0A00,X                            ; 85F9: FD 00 0A    ...
+ SBC yObjectLo,X                            ; 85F9: FD 00 0A    ...
  STA L0081                              ; 85FC: 85 81       ..
  LDA L0940,Y                            ; 85FE: B9 40 09    .@.
  SBC L0940,X                            ; 8601: FD 40 09    .@.
  STA L0084                              ; 8604: 85 84       ..
  RTS                                    ; 8606: 60          `
 
-.sub_C8607
+.ClearIconsScanner
  LDX #&9F                               ; 8607: A2 9F       ..
  LDA #&55 ; 'U'                         ; 8609: A9 55       .U
 .loop_C860B
@@ -8105,7 +7298,7 @@ L3180 = C317E+2
  BNE loop_C860B                         ; 8614: D0 F5       ..
  RTS                                    ; 8616: 60          `
 
-.sub_C8617
+.PrintTextToken
  LDY LAA84,X                            ; 8617: BC 84 AA    ...
 .loop_C861A
  LDA LAA96,Y                            ; 861A: B9 96 AA    ...
@@ -8118,7 +7311,7 @@ L3180 = C317E+2
 .return_37
  RTS                                    ; 8628: 60          `
 
-.sub_C8629
+.ReadKeyboard
  JSR return_28                          ; 8629: 20 42 86     B.
 .C862C
  JSR osrdch                             ; 862C: 20 E0 FF     ..            ; Read a character from the current input stream
@@ -8139,18 +7332,18 @@ L3180 = C317E+2
 .return_28
  RTS                                    ; 8642: 60          `
 
-.sub_C8643
- STA L0074                              ; 8643: 85 74       .t
+.SetColourPalette
+ STA T                              ; 8643: 85 74       .t
  AND #&7F                               ; 8645: 29 7F       ).
  TAY                                    ; 8647: A8          .
  LDA #3                                 ; 8648: A9 03       ..
- STA L0075                              ; 864A: 85 75       .u
+ STA U                              ; 864A: 85 75       .u
 .C864C
- LDX L0074                              ; 864C: A6 74       .t
+ LDX T                              ; 864C: A6 74       .t
  BPL C8653                              ; 864E: 10 03       ..
  LDX L869D,Y                            ; 8650: BE 9D 86    ...
 .C8653
- LDA L0075                              ; 8653: A5 75       .u
+ LDA U                              ; 8653: A5 75       .u
  BNE C865D                              ; 8655: D0 06       ..
  STX LD021                              ; 8657: 8E 21 D0    .!.
  JMP C8696                              ; 865A: 4C 96 86    L..
@@ -8190,7 +7383,7 @@ L3180 = C317E+2
  BNE loop_C8687                         ; 8694: D0 F1       ..
 .C8696
  DEY                                    ; 8696: 88          .
- DEC L0075                              ; 8697: C6 75       .u
+ DEC U                              ; 8697: C6 75       .u
  BPL C864C                              ; 8699: 10 B1       ..
  RTS                                    ; 869B: 60          `
 
@@ -8342,7 +7535,7 @@ L3180 = C317E+2
  SBC #4                                 ; 8792: E9 04       ..
  TAY                                    ; 8794: A8          .
  BEQ loop_C877A                         ; 8795: F0 E3       ..
- BIT L0C1E                              ; 8797: 2C 1E 0C    ,..
+ BIT doNotDitherObject                              ; 8797: 2C 1E 0C    ,..
  BMI return_39                          ; 879A: 30 13       0.
  DEC L0CD2                              ; 879C: CE D2 0C    ...
  BNE C87AC                              ; 879F: D0 0B       ..
@@ -8379,17 +7572,17 @@ L3180 = C317E+2
  JSR C8801                              ; 87CF: 20 01 88     ..
  LDY #0                                 ; 87D2: A0 00       ..
  STY L0CC9                              ; 87D4: 8C C9 0C    ...
- STY L0C5F                              ; 87D7: 8C 5F 0C    ._.
+ STY sightsAreVisible                              ; 87D7: 8C 5F 0C    ._.
  LDA L0C1C                              ; 87DA: AD 1C 0C    ...
  JSR sub_C8819                          ; 87DD: 20 19 88     ..
  LDA #3                                 ; 87E0: A9 03       ..
- STA L0C4C                              ; 87E2: 8D 4C 0C    .L.
+ STA screenBackground                              ; 87E2: 8D 4C 0C    .L.
  LDA #1                                 ; 87E5: A9 01       ..
  STA L0091                              ; 87E7: 85 91       ..
  LDA #&C0                               ; 87E9: A9 C0       ..
  STA L0C4D                              ; 87EB: 8D 4D 0C    .M.
  STA L0C6D                              ; 87EE: 8D 6D 0C    .m.
- LSR L0C1E                              ; 87F1: 4E 1E 0C    N..
+ LSR doNotDitherObject                              ; 87F1: 4E 1E 0C    N..
  LDA #&32 ; '2'                         ; 87F4: A9 32       .2
  JSR sub_C888F                          ; 87F6: 20 8F 88     ..
  JSR sub_C1F9F                          ; 87F9: 20 9F 1F     ..
@@ -8400,11 +7593,11 @@ L3180 = C317E+2
  STA L001E                              ; 8801: 85 1E       ..
 .loop_C8803
  LDA #&1E                               ; 8803: A9 1E       ..
- STA L0015                              ; 8805: 85 15       ..
+ STA loopCounter                              ; 8805: 85 15       ..
 .loop_C8807
  JSR sub_C945F                          ; 8807: 20 5F 94     _.
  JSR sub_C352C                          ; 880A: 20 2C 35     ,5
- DEC L0015                              ; 880D: C6 15       ..
+ DEC loopCounter                              ; 880D: C6 15       ..
  BNE loop_C8807                         ; 880F: D0 F6       ..
  DEC L001E                              ; 8811: C6 1E       ..
  BNE loop_C8803                         ; 8813: D0 EE       ..
@@ -8434,7 +7627,7 @@ L3180 = C317E+2
  LDA L8878,Y                            ; 884A: B9 78 88    .x.
  STA L09C1                              ; 884D: 8D C1 09    ...
  LDX #2                                 ; 8850: A2 02       ..
- STX L006E                              ; 8852: 86 6E       .n
+ STX viewingObject                              ; 8852: 86 6E       .n
  RTS                                    ; 8854: 60          `
 
 .L8855
@@ -8446,10 +7639,10 @@ L3180 = C317E+2
  LDA #&80                               ; 885F: A9 80       ..
  JSR sub_C13AB                          ; 8861: 20 AB 13     ..
  LDX #4                                 ; 8864: A2 04       ..
- JSR sub_C8617                          ; 8866: 20 17 86     ..
+ JSR PrintTextToken                          ; 8866: 20 17 86     ..
  JSR C33E1                              ; 8869: 20 E1 33     .3
  JSR sub_C1450                          ; 886C: 20 50 14     P.
- JMP C1074                              ; 886F: 4C 74 10    Lt.
+ JMP SecretCodeError                              ; 886F: 4C 74 10    Lt.
 
 .L8872
  EQUB &F4, &FB, &FB                     ; 8872: F4 FB FB    ...
@@ -8713,7 +7906,7 @@ L3180 = C317E+2
  CLC                                    ; 8C0E: 18          .
  ADC L8CE5                              ; 8C0F: 6D E5 8C    m..
  STA L8CE1                              ; 8C12: 8D E1 8C    ...
- STA os_text_ptr                        ; 8C15: 85 F2       ..
+ STA L00F2                        ; 8C15: 85 F2       ..
  LDA L8CE8                              ; 8C17: AD E8 8C    ...
  ADC #0                                 ; 8C1A: 69 00       i.
  STA L8CE2                              ; 8C1C: 8D E2 8C    ...
@@ -8730,11 +7923,11 @@ L3180 = C317E+2
  ADC #&E0                               ; 8C33: 69 E0       i.
  STA L00F5                              ; 8C35: 85 F5       ..
  LDA L8CE1                              ; 8C37: AD E1 8C    ...
- STA romsel_copy                        ; 8C3A: 85 F4       ..
+ STA L00F4                        ; 8C3A: 85 F4       ..
  LDY #7                                 ; 8C3C: A0 07       ..
  BIT L8CB5                              ; 8C3E: 2C B5 8C    ,..
  BPL C8C46                              ; 8C41: 10 03       ..
- INC romsel_copy                        ; 8C43: E6 F4       ..
+ INC L00F4                        ; 8C43: E6 F4       ..
  DEY                                    ; 8C45: 88          .              ; Y=&06
 .C8C46
  LDA (L00F0),Y                          ; 8C46: B1 F0       ..
@@ -8746,10 +7939,10 @@ L3180 = C317E+2
  JSR sub_C8CB6                          ; 8C4D: 20 B6 8C     ..
  DEY                                    ; 8C50: 88          .
  BPL C8C46                              ; 8C51: 10 F3       ..
- LDA romsel_copy                        ; 8C53: A5 F4       ..
+ LDA L00F4                        ; 8C53: A5 F4       ..
  CLC                                    ; 8C55: 18          .
  ADC #8                                 ; 8C56: 69 08       i.
- STA romsel_copy                        ; 8C58: 85 F4       ..
+ STA L00F4                        ; 8C58: 85 F4       ..
  LDA L00F5                              ; 8C5A: A5 F5       ..
  ADC #0                                 ; 8C5C: 69 00       i.
  STA L00F5                              ; 8C5E: 85 F5       ..
@@ -8804,7 +7997,7 @@ L3180 = C317E+2
  STA L8CEE                              ; 8CB9: 8D EE 8C    ...
  EOR #&FF                               ; 8CBC: 49 FF       I.
  STA L8CE8                              ; 8CBE: 8D E8 8C    ...
- AND (romsel_copy),Y                    ; 8CC1: 31 F4       1.
+ AND (L00F4),Y                    ; 8CC1: 31 F4       1.
  AND L8CB0                              ; 8CC3: 2D B0 8C    -..
  STA L8CE7                              ; 8CC6: 8D E7 8C    ...
  LDA L8CE8                              ; 8CC9: AD E8 8C    ...
@@ -8814,7 +8007,7 @@ L3180 = C317E+2
  LDA L8CEE                              ; 8CD5: AD EE 8C    ...
  AND L8CE3                              ; 8CD8: 2D E3 8C    -..
  ORA L8CE7                              ; 8CDB: 0D E7 8C    ...
- STA (romsel_copy),Y                    ; 8CDE: 91 F4       ..
+ STA (L00F4),Y                    ; 8CDE: 91 F4       ..
  RTS                                    ; 8CE0: 60          `
 
 .L8CE1
@@ -9061,9 +8254,9 @@ L3180 = C317E+2
  EQUB 0, &FF, &FF, 0, 0                 ; 927B: 00 FF FF... ...
 
 .C9280
- STA L007E                              ; 9280: 85 7E       .~
- STA L008A                              ; 9282: 85 8A       ..
- STA L008B                              ; 9284: 85 8B       ..
+ STA angleTangent                              ; 9280: 85 7E       .~
+ STA angleLo                              ; 9282: 85 8A       ..
+ STA angleHi                              ; 9284: 85 8B       ..
  RTS                                    ; 9286: 60          `
 
 .sub_C9287
@@ -9108,24 +8301,24 @@ L3180 = C317E+2
  BCC loop_C92C1                         ; 92C8: 90 F7       ..
  ROR A                                  ; 92CA: 6A          j
  ROR L0080                              ; 92CB: 66 80       f.
- STA L0076                              ; 92CD: 85 76       .v
+ STA V                              ; 92CD: 85 76       .v
  LDA L0082                              ; 92CF: A5 82       ..
- STA L0074                              ; 92D1: 85 74       .t
+ STA T                              ; 92D1: 85 74       .t
  LDA L0080                              ; 92D3: A5 80       ..
  AND #&FC                               ; 92D5: 29 FC       ).
- STA L0077                              ; 92D7: 85 77       .w
+ STA W                              ; 92D7: 85 77       .w
  LDA L0085                              ; 92D9: A5 85       ..
- JSR sub_C0D4A                          ; 92DB: 20 4A 0D     J.
+ JSR GetAngleFromCoords                          ; 92DB: 20 4A 0D     J.
  LDA L0086                              ; 92DE: A5 86       ..
  EOR L0088                              ; 92E0: 45 88       E.
  BMI C92F1                              ; 92E2: 30 0D       0.
  LDA #0                                 ; 92E4: A9 00       ..
  SEC                                    ; 92E6: 38          8
- SBC L008A                              ; 92E7: E5 8A       ..
- STA L008A                              ; 92E9: 85 8A       ..
+ SBC angleLo                              ; 92E7: E5 8A       ..
+ STA angleLo                              ; 92E9: 85 8A       ..
  LDA #0                                 ; 92EB: A9 00       ..
- SBC L008B                              ; 92ED: E5 8B       ..
- STA L008B                              ; 92EF: 85 8B       ..
+ SBC angleHi                              ; 92ED: E5 8B       ..
+ STA angleHi                              ; 92EF: 85 8B       ..
 .C92F1
  LDA #&40 ; '@'                         ; 92F1: A9 40       .@
  BIT L0086                              ; 92F3: 24 86       $.
@@ -9134,8 +8327,8 @@ L3180 = C317E+2
 .C92F9
  CLC                                    ; 92F9: 18          .
 .sub_C92FA
- ADC L008B                              ; 92FA: 65 8B       e.
- STA L008B                              ; 92FC: 85 8B       ..
+ ADC angleHi                              ; 92FA: 65 8B       e.
+ STA angleHi                              ; 92FC: 85 8B       ..
  RTS                                    ; 92FE: 60          `
 
 .loop_C92FF
@@ -9147,24 +8340,24 @@ L3180 = C317E+2
  BCC loop_C92FF                         ; 9306: 90 F7       ..
  ROR A                                  ; 9308: 6A          j
  ROR L0082                              ; 9309: 66 82       f.
- STA L0076                              ; 930B: 85 76       .v
+ STA V                              ; 930B: 85 76       .v
  LDA L0080                              ; 930D: A5 80       ..
- STA L0074                              ; 930F: 85 74       .t
+ STA T                              ; 930F: 85 74       .t
  LDA L0082                              ; 9311: A5 82       ..
  AND #&FC                               ; 9313: 29 FC       ).
- STA L0077                              ; 9315: 85 77       .w
+ STA W                              ; 9315: 85 77       .w
  LDA L0083                              ; 9317: A5 83       ..
- JSR sub_C0D4A                          ; 9319: 20 4A 0D     J.
+ JSR GetAngleFromCoords                          ; 9319: 20 4A 0D     J.
  LDA L0086                              ; 931C: A5 86       ..
  EOR L0088                              ; 931E: 45 88       E.
  BPL C932F                              ; 9320: 10 0D       ..
  LDA #0                                 ; 9322: A9 00       ..
  SEC                                    ; 9324: 38          8
- SBC L008A                              ; 9325: E5 8A       ..
- STA L008A                              ; 9327: 85 8A       ..
+ SBC angleLo                              ; 9325: E5 8A       ..
+ STA angleLo                              ; 9327: 85 8A       ..
  LDA #0                                 ; 9329: A9 00       ..
- SBC L008B                              ; 932B: E5 8B       ..
- STA L008B                              ; 932D: 85 8B       ..
+ SBC angleHi                              ; 932B: E5 8B       ..
+ STA angleHi                              ; 932D: 85 8B       ..
 .C932F
  LDA #0                                 ; 932F: A9 00       ..
  BIT L0088                              ; 9331: 24 88       $.
@@ -9172,8 +8365,8 @@ L3180 = C317E+2
  LDA #&80                               ; 9335: A9 80       ..
 .C9337
  CLC                                    ; 9337: 18          .
- ADC L008B                              ; 9338: 65 8B       e.
- STA L008B                              ; 933A: 85 8B       ..
+ ADC angleHi                              ; 9338: 65 8B       e.
+ STA angleHi                              ; 933A: 85 8B       ..
  RTS                                    ; 933C: 60          `
 
 .sub_C933D
@@ -9195,12 +8388,12 @@ L3180 = C317E+2
  LDA #0                                 ; 9357: A9 00       ..
  STA L0088                              ; 9359: 85 88       ..
  JSR sub_C9287                          ; 935B: 20 87 92     ..
- LDA L008A                              ; 935E: A5 8A       ..
+ LDA angleLo                              ; 935E: A5 8A       ..
  SEC                                    ; 9360: 38          8
  SBC #&20 ; ' '                         ; 9361: E9 20       .
  STA L0050                              ; 9363: 85 50       .P
- LDA L008B                              ; 9365: A5 8B       ..
- SBC L0140,X                            ; 9367: FD 40 01    .@.
+ LDA angleHi                              ; 9365: A5 8B       ..
+ SBC objectPitchAngle,X                            ; 9367: FD 40 01    .@.
  PHP                                    ; 936A: 08          .
  LSR A                                  ; 936B: 4A          J
  ROR L0050                              ; 936C: 66 50       fP
@@ -9219,24 +8412,24 @@ L3180 = C317E+2
 
 .sub_C937F
  STY L93AD                              ; 937F: 8C AD 93    ...
- LDA L007E                              ; 9382: A5 7E       .~
+ LDA angleTangent                              ; 9382: A5 7E       .~
  LSR A                                  ; 9384: 4A          J
  ADC #0                                 ; 9385: 69 00       i.
  TAY                                    ; 9387: A8          .
  LDA L3D02,Y                            ; 9388: B9 02 3D    ..=
- STA L0075                              ; 938B: 85 75       .u
+ STA U                              ; 938B: 85 75       .u
  LDA L005C                              ; 938D: A5 5C       .\
- STA L0074                              ; 938F: 85 74       .t
+ STA T                              ; 938F: 85 74       .t
  LDA L005D                              ; 9391: A5 5D       .]
- STA L0076                              ; 9393: 85 76       .v
- JSR sub_C0F4A                          ; 9395: 20 4A 0F     J.
- LSR L0075                              ; 9398: 46 75       Fu
- ROR L0074                              ; 939A: 66 74       ft
- LDA L0074                              ; 939C: A5 74       .t
+ STA V                              ; 9393: 85 76       .v
+ JSR Multiply8x16                          ; 9395: 20 4A 0F     J.
+ LSR U                              ; 9398: 46 75       Fu
+ ROR T                              ; 939A: 66 74       ft
+ LDA T                              ; 939C: A5 74       .t
  CLC                                    ; 939E: 18          .
  ADC L007A                              ; 939F: 65 7A       ez
  STA L007C                              ; 93A1: 85 7C       .|
- LDA L0075                              ; 93A3: A5 75       .u
+ LDA U                              ; 93A3: A5 75       .u
  ADC L007B                              ; 93A5: 65 7B       e{
  STA L007D                              ; 93A7: 85 7D       .}
  LDY L93AD                              ; 93A9: AC AD 93    ...
@@ -9283,7 +8476,7 @@ L3180 = C317E+2
 .L93F4
  EQUB 0                                 ; 93F4: 00          .
 
-.sub_C93F5
+.DrawStars
  LDA #&80                               ; 93F5: A9 80       ..
  BNE C93FB                              ; 93F7: D0 02       ..             ; ALWAYS branch
 
@@ -9430,13 +8623,13 @@ L3180 = C317E+2
  STA L0C05                              ; 950A: 8D 05 0C    ...
  JSR sub_C9579                          ; 950D: 20 79 95     y.
  LDA L0C0A                              ; 9510: AD 0A 0C    ...
- STA L0015                              ; 9513: 85 15       ..
+ STA loopCounter                              ; 9513: 85 15       ..
 .loop_C9515
- LDA L0015                              ; 9515: A5 15       ..
+ LDA loopCounter                              ; 9515: A5 15       ..
  CMP #&0F                               ; 9517: C9 0F       ..
  BCC C952C                              ; 9519: 90 11       ..
  SBC #&0F                               ; 951B: E9 0F       ..
- STA L0015                              ; 951D: 85 15       ..
+ STA loopCounter                              ; 951D: 85 15       ..
  LDA #6                                 ; 951F: A9 06       ..
  JSR sub_C9579                          ; 9521: 20 79 95     y.
  LDA #0                                 ; 9524: A9 00       ..
@@ -9444,11 +8637,11 @@ L3180 = C317E+2
  JMP loop_C9515                         ; 9529: 4C 15 95    L..
 
 .C952C
- LDA L0015                              ; 952C: A5 15       ..
+ LDA loopCounter                              ; 952C: A5 15       ..
  CMP #3                                 ; 952E: C9 03       ..
  BCC C9543                              ; 9530: 90 11       ..
  SBC #3                                 ; 9532: E9 03       ..
- STA L0015                              ; 9534: 85 15       ..
+ STA loopCounter                              ; 9534: 85 15       ..
  LDA #1                                 ; 9536: A9 01       ..
  JSR sub_C9579                          ; 9538: 20 79 95     y.
  LDA #0                                 ; 953B: A9 00       ..
@@ -9611,7 +8804,7 @@ L3180 = C317E+2
  LDA #3                                 ; 964E: A9 03       ..
  JSR gsread                             ; 9650: 20 C5 FF     ..
  JSR gsinit                             ; 9653: 20 C2 FF     ..
- LDA L0CFC                              ; 9656: AD FC 0C    ...
+ LDA gameInProgress                              ; 9656: AD FC 0C    ...
  BMI C96B0                              ; 9659: 30 55       0U
  LDA L0C4E                              ; 965B: AD 4E 0C    .N.
  BMI C96A6                              ; 965E: 30 46       0F
@@ -9629,23 +8822,23 @@ L3180 = C317E+2
  JSR sub_C130C                          ; 9679: 20 0C 13     ..
  JSR sub_C1635                          ; 967C: 20 35 16     5.
 .C967F
- LDA L0CE4                              ; 967F: AD E4 0C    ...
+ LDA focusOnKeyAction                              ; 967F: AD E4 0C    ...
  BMI C96B0                              ; 9682: 30 2C       0,
  LDA L130B                              ; 9684: AD 0B 13    ...
  BEQ C968E                              ; 9687: F0 05       ..
  DEC L130B                              ; 9689: CE 0B 13    ...
  BNE C96B0                              ; 968C: D0 22       ."
 .C968E
- JSR sub_C119F                          ; 968E: 20 9F 11     ..
+ JSR CheckForKeyPresses                          ; 968E: 20 9F 11     ..
  JMP C96B0                              ; 9691: 4C B0 96    L..
 
 .C9694
  LDY #&0D                               ; 9694: A0 0D       ..
- JSR sub_C1363                          ; 9696: 20 63 13     c.
+ JSR ScanForGameKeys                          ; 9696: 20 63 13     c.
  LDX #2                                 ; 9699: A2 02       ..
  LDA #&80                               ; 969B: A9 80       ..
 .loop_C969D
- STA L0CE8,X                            ; 969D: 9D E8 0C    ...
+ STA keyLogger,X                            ; 969D: 9D E8 0C    ...
  DEX                                    ; 96A0: CA          .
  BPL loop_C969D                         ; 96A1: 10 FA       ..
  JMP C96B0                              ; 96A3: 4C B0 96    L..
@@ -9672,7 +8865,7 @@ L3180 = C317E+2
  EQUB &FF, 0                            ; 96BE: FF 00       ..
 
 .sub_C96C0
- LDY L0008                              ; 96C0: A4 08       ..
+ LDY lastPanKeyPressed                              ; 96C0: A4 08       ..
  CPY #2                                 ; 96C2: C0 02       ..
  BCS C970C                              ; 96C4: B0 46       .F
  LDA L0094                              ; 96C6: A5 94       ..
@@ -9697,7 +8890,7 @@ L3180 = C317E+2
  STA L0096                              ; 96E4: 85 96       ..
  LDA L0095                              ; 96E6: A5 95       ..
  STA L0097                              ; 96E8: 85 97       ..
- BIT L0C5F                              ; 96EA: 2C 5F 0C    ,_.
+ BIT sightsAreVisible                              ; 96EA: 2C 5F 0C    ,_.
  BPL C9709                              ; 96ED: 10 1A       ..
  SEI                                    ; 96EF: 78          x
  LDA LD000                              ; 96F0: AD 00 D0    ...
@@ -9736,7 +8929,7 @@ L3180 = C317E+2
  STA L0097                              ; 972A: 85 97       ..
  LDA L0094                              ; 972C: A5 94       ..
  STA L0096                              ; 972E: 85 96       ..
- BIT L0C5F                              ; 9730: 2C 5F 0C    ,_.
+ BIT sightsAreVisible                              ; 9730: 2C 5F 0C    ,_.
  BPL C9744                              ; 9733: 10 0F       ..
  LDA LD001                              ; 9735: AD 01 D0    ...
  CLC                                    ; 9738: 18          .
@@ -9749,7 +8942,7 @@ L3180 = C317E+2
  RTS                                    ; 9747: 60          `
 
 .sub_C9748
- LDY L0008                              ; 9748: A4 08       ..
+ LDY lastPanKeyPressed                              ; 9748: A4 08       ..
 .sub_C974A
  LDA L2095                              ; 974A: AD 95 20    ..
  CLC                                    ; 974D: 18          .
@@ -9991,8 +9184,8 @@ L3180 = C317E+2
  LDA #6                                 ; 98D9: A9 06       ..
  STA LD027                              ; 98DB: 8D 27 D0    .'.
  STA LD025                              ; 98DE: 8D 25 D0    .%.
- JSR sub_C134C                          ; 98E1: 20 4C 13     L.
- JSR C99F6                              ; 98E4: 20 F6 99     ..
+ JSR InitialiseSights                          ; 98E1: 20 4C 13     L.
+ JSR DrawSights                              ; 98E4: 20 F6 99     ..
 .loop_C98E7
  LDA #&19                               ; 98E7: A9 19       ..
  CLC                                    ; 98E9: 18          .
@@ -10017,7 +9210,7 @@ L3180 = C317E+2
  STA L6780,X                            ; 9913: 9D 80 67    ..g
  DEX                                    ; 9916: CA          .
  BPL loop_C9904                         ; 9917: 10 EB       ..
- JSR sub_C9A56                          ; 9919: 20 56 9A     V.
+ JSR RemoveSights                          ; 9919: 20 56 9A     V.
  LDA #1                                 ; 991C: A9 01       ..
  STA LD027                              ; 991E: 8D 27 D0    .'.
  LDA #0                                 ; 9921: A9 00       ..
@@ -10036,10 +9229,10 @@ L3180 = C317E+2
  EQUB &E1, &E1, &EB, &E0                ; 9937: E1 E1 EB... ...
 .L993B
  EQUB &38, &C0, &40, 0                  ; 993B: 38 C0 40... 8.@
-.L993F
+.panAngleToUpdate
  EQUB &14, &F8, 4, &F4                  ; 993F: 14 F8 04... ...
 
-.sub_C9943
+.StartScrollingView
  STA L0CD1                              ; 9943: 8D D1 0C    ...
 .sub_C9946
  LDA L993B,Y                            ; 9946: B9 3B 99    .;.
@@ -10048,9 +9241,9 @@ L3180 = C317E+2
  STA L2096                              ; 994F: 8D 96 20    ..
  RTS                                    ; 9952: 60          `
 
-.sub_C9953
+.UseRowBuffer
  LDA #0                                 ; 9953: A9 00       ..
- JSR sub_C2993                          ; 9955: 20 93 29     .)
+ JSR ConfigureBuffer                          ; 9955: 20 93 29     .)
  LDY #0                                 ; 9958: A0 00       ..
 .loop_C995A
  LDA L9965,Y                            ; 995A: B9 65 99    .e.
@@ -10064,23 +9257,23 @@ L3180 = C317E+2
 .L9967
  EQUB &B0, &30                          ; 9967: B0 30       .0
 
-.sub_C9969
+.UseColumnBuffer
  LDA #2                                 ; 9969: A9 02       ..
- JSR sub_C2993                          ; 996B: 20 93 29     .)
-.sub_C996E
+ JSR ConfigureBuffer                          ; 996B: 20 93 29     .)
+.SetColumnBufferMax
  LDY #1                                 ; 996E: A0 01       ..
  BNE loop_C995A                         ; 9970: D0 E8       ..             ; ALWAYS branch
 
-.sub_C9972
+.MoveSights
  JSR sub_C997F                          ; 9972: 20 7F 99     ..
- LDA L0009                              ; 9975: A5 09       ..
+ LDA panKeyBeingPressed                              ; 9975: A5 09       ..
  BPL C997C                              ; 9977: 10 03       ..
  JSR sub_C99AE                          ; 9979: 20 AE 99     ..
 .C997C
- JMP C99F6                              ; 997C: 4C F6 99    L..
+ JMP DrawSights                              ; 997C: 4C F6 99    L..
 
 .sub_C997F
- LDX L0CE8                              ; 997F: AE E8 0C    ...
+ LDX keyLogger                              ; 997F: AE E8 0C    ...
  BMI return_42                          ; 9982: 30 15       0.
  BNE C999A                              ; 9984: D0 14       ..
  LDA L0CC6                              ; 9986: AD C6 0C    ...
@@ -10090,7 +9283,7 @@ L3180 = C317E+2
  CMP #&90                               ; 998E: C9 90       ..
  BCC C9996                              ; 9990: 90 04       ..
  SBC #&40 ; '@'                         ; 9992: E9 40       .@
- STX L0009                              ; 9994: 86 09       ..
+ STX panKeyBeingPressed                              ; 9994: 86 09       ..
 .C9996
  STA L0CC6                              ; 9996: 8D C6 0C    ...
 .return_42
@@ -10104,15 +9297,15 @@ L3180 = C317E+2
  CMP #&10                               ; 99A2: C9 10       ..
  BCS C99AA                              ; 99A4: B0 04       ..
  ADC #&40 ; '@'                         ; 99A6: 69 40       i@
- STX L0009                              ; 99A8: 86 09       ..
+ STX panKeyBeingPressed                              ; 99A8: 86 09       ..
 .C99AA
  STA L0CC6                              ; 99AA: 8D C6 0C    ...
  RTS                                    ; 99AD: 60          `
 
 .sub_C99AE
- LDX L000B                              ; 99AE: A6 0B       ..
- LDY L0140,X                            ; 99B0: BC 40 01    .@.
- LDX L0CEA                              ; 99B3: AE EA 0C    ...
+ LDX playerObject                              ; 99AE: A6 0B       ..
+ LDY objectPitchAngle,X                            ; 99B0: BC 40 01    .@.
+ LDX keyLogger+2                              ; 99B3: AE EA 0C    ...
  BMI return_42                          ; 99B6: 30 E1       0.
  CPX #2                                 ; 99B8: E0 02       ..
  BNE C99D6                              ; 99BA: D0 1A       ..
@@ -10122,11 +9315,11 @@ L3180 = C317E+2
  STA L009C                              ; 99C2: 85 9C       ..
  CMP #&A0                               ; 99C4: C9 A0       ..
  BCC C99D2                              ; 99C6: 90 0A       ..
- CPY L114B                              ; 99C8: CC 4B 11    .K.
+ CPY highestPitchAngle                              ; 99C8: CC 4B 11    .K.
  BEQ C99F0                              ; 99CB: F0 23       .#
  SEC                                    ; 99CD: 38          8
  SBC #&40 ; '@'                         ; 99CE: E9 40       .@
- STX L0009                              ; 99D0: 86 09       ..
+ STX panKeyBeingPressed                              ; 99D0: 86 09       ..
 .C99D2
  STA L0CC7                              ; 99D2: 8D C7 0C    ...
  RTS                                    ; 99D5: 60          `
@@ -10138,11 +9331,11 @@ L3180 = C317E+2
  STA L009C                              ; 99DC: 85 9C       ..
  CMP #&20 ; ' '                         ; 99DE: C9 20       .
  BCS C99EC                              ; 99E0: B0 0A       ..
- CPY L114C                              ; 99E2: CC 4C 11    .L.
+ CPY lowestPitchAngle                              ; 99E2: CC 4C 11    .L.
  BEQ C99F0                              ; 99E5: F0 09       ..
  CLC                                    ; 99E7: 18          .
  ADC #&40 ; '@'                         ; 99E8: 69 40       i@
- STX L0009                              ; 99EA: 86 09       ..
+ STX panKeyBeingPressed                              ; 99EA: 86 09       ..
 .C99EC
  STA L0CC7                              ; 99EC: 8D C7 0C    ...
  RTS                                    ; 99EF: 60          `
@@ -10152,7 +9345,7 @@ L3180 = C317E+2
  STA L009C                              ; 99F3: 85 9C       ..
  RTS                                    ; 99F5: 60          `
 
-.C99F6
+.DrawSights
  LDA L0CD7                              ; 99F6: AD D7 0C    ...
  BMI return_43                          ; 99F9: 30 34       04
  LDA #&F9                               ; 99FB: A9 F9       ..
@@ -10188,7 +9381,7 @@ L3180 = C317E+2
  EQUB 1,   0,   0,   0,   0,   0,   1   ; 9A4C: 01 00 00... ...
  EQUB 2,   2, &80                       ; 9A53: 02 02 80    ...
 
-.sub_C9A56
+.RemoveSights
  LDA LD015                              ; 9A56: AD 15 D0    ...
  AND #&FE                               ; 9A59: 29 FE       ).
  STA LD015                              ; 9A5B: 8D 15 D0    ...
@@ -10241,7 +9434,7 @@ L3180 = C317E+2
  STA LD026                              ; 9AC3: 8D 26 D0    .&.
 .sub_C9AC6
  LDA #4                                 ; 9AC6: A9 04       ..
- STA L0074                              ; 9AC8: 85 74       .t
+ STA T                              ; 9AC8: 85 74       .t
  LDA #0                                 ; 9ACA: A9 00       ..
  STA L0070                              ; 9ACC: 85 70       .p
  LDA #&7C ; '|'                         ; 9ACE: A9 7C       .|
@@ -10261,7 +9454,7 @@ L3180 = C317E+2
  LDA L0071                              ; 9AE3: A5 71       .q
  ADC #0                                 ; 9AE5: 69 00       i.
  STA L0071                              ; 9AE7: 85 71       .q
- DEC L0074                              ; 9AE9: C6 74       .t
+ DEC T                              ; 9AE9: C6 74       .t
  BNE loop_C9AD2                         ; 9AEB: D0 E5       ..
  LDX #&28 ; '('                         ; 9AED: A2 28       .(
 .loop_C9AEF
@@ -10578,7 +9771,7 @@ L9D37 = sub_C9D35+2
  EQUB &5A, &A6                          ; 9DFF: 5A A6       Z.
 
 .C9E01
- SBC L000B,X                            ; 9E01: F5 0B       ..
+ SBC playerObject,X                            ; 9E01: F5 0B       ..
  RTI                                    ; 9E03: 40          @
 
  EQUB &5A, &A6, &C0, &DA, &26, &5A, &A6 ; 9E04: 5A A6 C0... Z..
@@ -10794,7 +9987,7 @@ L9D37 = sub_C9D35+2
  EQUB &BC, &95                          ; A21C: BC 95       ..
 
 .CA21E
- ORA L0015,X                            ; A21E: 15 15       ..
+ ORA loopCounter,X                            ; A21E: 15 15       ..
 ; overlapping:  L0014,X                 ; A21F: 15 14       ..
  EQUB &14, &14, &1D, &1D, &1D, &1D, &15 ; A220: 14 14 1D... ...
  EQUB &29, &29, &15, &29, &15           ; A227: 29 29 15... )).
@@ -10899,7 +10092,7 @@ LA2E0 = sub_CA2DF+1
 .sub_CA2ED
  SBC (L00F5),Y                          ; A2ED: F1 F5       ..
  SBC L01FD,Y                            ; A2EF: F9 FD 01    ...
- ORA L0009                              ; A2F2: 05 09       ..
+ ORA panKeyBeingPressed                              ; A2F2: 05 09       ..
  ASL L1612                              ; A2F4: 0E 12 16    ...
  EQUB &1B                               ; A2F7: 1B          .
  EQUS " %*/48<AEIM"                     ; A2F8: 20 25 2A...  %*
@@ -10917,7 +10110,7 @@ LA2E0 = sub_CA2DF+1
  EQUB &81                               ; A34D: 81          .
 
 .sub_CA34E
- STX L008B                              ; A34E: 86 8B       ..
+ STX angleHi                              ; A34E: 86 8B       ..
  EQUB &8F, &93, &98, &9C, &A0, &A4, &A8 ; A350: 8F 93 98... ...
  EQUB &AC, &B0, &B5, &B9, &BD, &C1, &C5 ; A357: AC B0 B5... ...
  EQUB &CA, &CF, &D4, &D8, &DC, &E1, &E6 ; A35E: CA CF D4... ...
@@ -11682,7 +10875,7 @@ LAA4C = sub_CAA4B+1
  EQUS "'L#"                             ; AC74: 27 4C 23    'L#
  EQUB &AC, &20, &EC, &AD, &F0, &1E, &10 ; AC77: AC 20 EC... . .
  EQUB &1B, &A5                          ; AC7E: 1B A5       ..
-.LAC80
+.sin
  EQUB   0,   3,   6,   9, &0D, &10, &13 ; AC80: 00 03 06... ...
  EQUB &16, &19, &1C, &1F                ; AC87: 16 19 1C... ...
  EQUS '"', "&),/258;>ADGJMPSVY\_behk"   ; AC8B: 22 26 29... "&)
@@ -11871,7 +11064,7 @@ LAA4C = sub_CAA4B+1
  STA LB34A,X                            ; B039: 9D 4A B3    .J.
  STA LB437,X                            ; B03C: 9D 37 B4    .7.
 .CB03F
- LDY L0008                              ; B03F: A4 08       ..
+ LDY lastPanKeyPressed                              ; B03F: A4 08       ..
  LDA LB000,Y                            ; B041: B9 00 B0    ...
  STA LB05C                              ; B044: 8D 5C B0    .\.
  STA LB149                              ; B047: 8D 49 B1    .I.

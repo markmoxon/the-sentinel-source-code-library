@@ -51,6 +51,8 @@
  STA objectYawAngle,X   \ buffer (as the screen buffer is mapped to the left
                         \ portion of the view that we are drawing)
 
+IF _BBC_VERSION
+
  LDA #25                \ Set A = 25 to pass to FillScreen, so we fill the
                         \ screen buffer (as opposed to screen memory)
 
@@ -71,6 +73,17 @@
                         \ FillScreen routine during gameplay fill the buffer
                         \ with alternating colour 0/1 (blue/black) pixel rows,
                         \ for the sky
+
+ELIF _C64_VERSION
+
+ LDX #&7F               \ ???
+ LDA #&55
+ JSR C3912
+ LDX #&7E
+ LDA #0
+ JSR C3912
+
+ENDIF
 
  JSR UseColumnBuffer    \ Configure the column buffer for use so we draw the
                         \ updated part of the landscape view into the correct
@@ -154,6 +167,8 @@
                         \ screen buffer (as the screen buffer is mapped to the
                         \ top portion of the view that we are drawing)
 
+IF _BBC_VERSION
+
  LDA #25                \ Set A = 25 to pass to FillScreen, so we fill the
                         \ screen buffer (as opposed to screen memory)
 
@@ -174,6 +189,17 @@
                         \ FillScreen routine during gameplay fill the buffer
                         \ with alternating colour 0/1 (blue/black) pixel rows,
                         \ for the sky
+
+ELIF _C64_VERSION
+
+ LDX #&4F               \ ???
+ LDA #&55
+ JSR C38AD
+ LDX #&4E
+ LDA #0
+ JSR C38AD
+
+ENDIF
 
  JSR UseRowBuffer       \ Configure the row buffer for use so we draw the
                         \ updated part of the landscape view into the correct

@@ -10,6 +10,13 @@
 
 .ResetTilesObjects
 
+IF _C64_VERSION
+
+ LDA #0                 \ ???
+ JSR sub_C9A6B
+
+ENDIF
+
                         \ We now set the following variable block to %11111111
                         \ to indicate that all tiles are visible:
                         \
@@ -46,6 +53,13 @@
 
  JSR SetColumnBufferMax \ Call SetColumnBufferMax to set the maximum and minimum
                         \ pitch angles for the column buffer
+
+IF _C64_VERSION
+
+ LDA #0                 \ ???
+ STA VIC+&15
+
+ENDIF
 
  RTS                    \ Return from the subroutine
 

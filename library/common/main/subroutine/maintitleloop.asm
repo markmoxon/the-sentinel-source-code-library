@@ -36,8 +36,17 @@
                         \ See the notes on the JSR GenerateLandscape instruction
                         \ below for more details
 
+IF _BBC_VERSION
+
  LDA #4                 \ Set all four logical colours to physical colour 4
  JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ELIF _C64_VERSION
+
+ LDA #6                 \ Set all four logical colours to physical colour 6
+ JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ENDIF
 
  JSR ResetVariables     \ Reset all the game's main variables
 
@@ -127,8 +136,17 @@
                         \ after dying, so the player doesn't have to enter the
                         \ landscape's secret code again
 
+IF _BBC_VERSION
+
  LDA #4                 \ Set all four logical colours to physical colour 4
  JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ELIF _C64_VERSION
+
+ LDA #6                 \ Set all four logical colours to physical colour 6
+ JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ENDIF
 
  JSR GenerateLandscape  \ Call GenerateLandscape to generate the landscape and
                         \ play the game

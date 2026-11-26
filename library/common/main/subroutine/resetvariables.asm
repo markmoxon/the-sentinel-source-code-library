@@ -51,6 +51,12 @@
 
  LDX #0                 \ Set X to use as a byte counter to run from 0 to &EF
 
+IF _C64_VERSION
+
+ LDX #0                 \ This instruction has no effect as we already zeroed X
+
+ENDIF
+
 .rese1
 
  LDA #0                 \ Set A = 0 so we can zero the following variable blocks
@@ -59,8 +65,20 @@
 
  STA yObjectLo,X        \ Zero the X-th byte of yObjectLo
 
+IF _BBC_VERSION
+
  CPX #&90               \ If X >= &90 then skip the following instruction
  BCS rese2
+
+ELIF _C64_VERSION
+
+ CPX #&02               \ If X < &02 then skip the following three instructions
+ BCC rese2
+
+ CPX #&C0               \ If X >= &C0 then skip the following instruction
+ BCS rese2
+
+ENDIF
 
  STA &0000,X            \ Zero the X-th byte of zero page
 

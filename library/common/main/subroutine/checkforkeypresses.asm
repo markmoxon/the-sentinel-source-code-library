@@ -16,8 +16,17 @@
  STA panKeyBeingPressed \ pan key is being pressed (we will update this below
                         \ if a pan key is being pressed)
 
+IF _BBC_VERSION
+
  LDX #&8E               \ Scan the keyboard to see if function key f1 is being
  JSR ScanKeyboard       \ pressed ("Quit game")
+
+ELIF _C64_VERSION
+
+ LDX #&20               \ Scan the keyboard to see if function key f1 is being
+ JSR ScanKeyboard       \ pressed ("Quit game")
+
+ENDIF
 
  BNE ckey1              \ If function key f1 is not being pressed, jump to ckey1
                         \ to skip the following
@@ -29,8 +38,17 @@
 
 .ckey1
 
+IF _BBC_VERSION
+
  LDX #&9D               \ Scan the keyboard to see if SPACE is being pressed
  JSR ScanKeyboard       \ ("Toggle sights on/off")
+
+ELIF _C64_VERSION
+
+ LDX #&27               \ Scan the keyboard to see if SPACE is being pressed
+ JSR ScanKeyboard       \ ("Toggle sights on/off")
+
+ENDIF
 
  BNE ckey4              \ If SPACE is not being pressed, jump to ckey4 to reset
                         \ the value of spaceKeyDebounce to flag that SPACE is

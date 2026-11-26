@@ -1,14 +1,17 @@
 \ ******************************************************************************
 \
-\       Name: Zero page
+\       Name: ZP
 \       Type: Workspace
-\    Address: &0000 to &008F
+\    Address: &0000 to &0091
 \   Category: Workspaces
-\    Summary: Mainly temporary variables that are used a lot
+\    Summary: Lots of important variables are stored in the zero page workspace
+\             as it is quicker and more space-efficient to access memory here
 \
 \ ******************************************************************************
 
  ORG &0000              \ Set the assembly address to &0000
+
+.ZP
 
 IF _BBC_VERSION
 
@@ -21,6 +24,10 @@ IF _BBC_VERSION
 .currentObject
 
  SKIP 1                 \ The number of the object we are currently processing
+
+ELIF _C64_VERSION
+
+ SKIP 2                 ; These two bytes control the 6510 processor port
 
 ENDIF
 
