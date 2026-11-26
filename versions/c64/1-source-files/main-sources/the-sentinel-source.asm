@@ -1,75 +1,3 @@
-\ ******************************************************************************
-\
-\ THE SENTINEL SOURCE
-\
-\ The Sentinel was written by Geoff Crammond and is copyright Firebird 1986
-\
-\ The code on this site has been reconstructed from a disassembly of the
-\ original game binaries
-\
-\ The commentary is copyright Mark Moxon, and any misunderstandings or mistakes
-\ in the documentation are entirely my fault
-\
-\ The terminology and notations used in this commentary are explained at
-\ https://thesentinel.bbcelite.com/terminology
-\
-\ The deep dive articles referred to in this commentary can be found at
-\ https://thesentinel.bbcelite.com/deep_dives
-\
-\ ------------------------------------------------------------------------------
-\
-\ This source file contains the main game code for The Sentinel on the Commodore
-\ 64.
-\
-\ ------------------------------------------------------------------------------
-\
-\ This source file produces the following binary files:
-\
-\   * gma3.bin
-\
-\   * gma4.bin
-\
-\ ******************************************************************************
-
- INCLUDE "versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm"
-
- _GMA86                 = (_VARIANT = 1)
-
-\ ******************************************************************************
-\
-\ Configuration variables
-\
-\ ******************************************************************************
-
- CODE_1% = &0D00        \ The address where the first block of code will be run
-
- LOAD_1% = &0D00        \ The address where the first block of code will be
-                        \ loaded
-
- CODE_2% = &8100        \ The address where the second block of code will be run
-
- LOAD_2% = &8100        \ The address where the second block of code will be
-                        \ loaded
-
- L0 = &0000             \ The 6510 processor port data direction register (see
-                        \ page 260 of the Programmer's Reference Guide)
-
- KERNALSETLFS = &FFBA   \ The Kernal function to set the logical, first, and
-                        \ second addresses for file access
-
- KERNALSETNAM = &FFBD   \ The Kernal function to set a filename
-
- KERNALOPEN = &FFC0     \ The Kernal function to open a logical file
-
- KERNALCHKOUT = &FFC9   \ The Kernal function to open a file
-
- KERNALCLRCHN = &FFCC   \ The Kernal function to clear I/O channels
-
- KERNALCHROUT = &FFD2   \ The Kernal function to print characters
-
- KERNALGETIN = &FFE4    \ The Kernal function to read a byte from the default
-                        \ input
-
 ; Constants
 osbyte_acknowledge_escape = 126
 osbyte_flush_buffer       = 21
@@ -776,8 +704,123 @@ LFFFB                = &FFFB
 LFFFE                = &FFFE
 LFFFF                = &FFFF
 
-\\.ZP
-\\etc.
+\ ******************************************************************************
+\
+\ THE SENTINEL SOURCE
+\
+\ The Sentinel was written by Geoff Crammond and is copyright Firebird 1986
+\
+\ The code on this site has been reconstructed from a disassembly of the
+\ original game binaries
+\
+\ The commentary is copyright Mark Moxon, and any misunderstandings or mistakes
+\ in the documentation are entirely my fault
+\
+\ The terminology and notations used in this commentary are explained at
+\ https://thesentinel.bbcelite.com/terminology
+\
+\ The deep dive articles referred to in this commentary can be found at
+\ https://thesentinel.bbcelite.com/deep_dives
+\
+\ ------------------------------------------------------------------------------
+\
+\ This source file contains the main game code for The Sentinel on the Commodore
+\ 64.
+\
+\ ------------------------------------------------------------------------------
+\
+\ This source file produces the following binary files:
+\
+\   * gma3.bin
+\
+\   * gma4.bin
+\
+\ ******************************************************************************
+
+ INCLUDE "versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm"
+
+ _BBC_VERSION           = (_VERSION = 1)
+ _C64_VERSION           = (_VERSION = 2)
+ _GMA86                 = (_VARIANT = 1)
+
+\ ******************************************************************************
+\
+\ Configuration variables
+\
+\ ******************************************************************************
+
+ CODE% = &0400          \ The address of the main game code
+
+ CODE_1% = &0D00        \ The address where the first block of code will be run
+
+ LOAD_1% = &0D00        \ The address where the first block of code will be
+                        \ loaded
+
+ CODE_2% = &8100        \ The address where the second block of code will be run
+
+ LOAD_2% = &8100        \ The address where the second block of code will be
+                        \ loaded
+
+ L0 = &0000             \ The 6510 processor port data direction register (see
+                        \ page 260 of the Programmer's Reference Guide)
+
+ L1 = &0001             \ The 6510 input/output port register, which we can use
+                        \ to configure the Commodore 64 memory layout (see page
+                        \ 260 of the Programmer's Reference Guide)
+
+ VIC = &D000            \ Registers for the VIC-II video controller chip, which
+                        \ are memory-mapped to the 46 bytes from &D000 to &D02E
+                        \ (see page 454 of the Programmer's Reference Guide)
+
+ KERNALSETMSG = &FF90   \ The Kernal function to control Kernal messages
+
+ KERNALSETLFS = &FFBA   \ The Kernal function to set the logical, first, and
+                        \ second addresses for file access
+
+ KERNALSETNAM = &FFBD   \ The Kernal function to set a filename
+
+ KERNALOPEN = &FFC0     \ The Kernal function to open a logical file
+
+ KERNALCHKOUT = &FFC9   \ The Kernal function to open a file
+
+ KERNALCLRCHN = &FFCC   \ The Kernal function to clear I/O channels
+
+ KERNALCHROUT = &FFD2   \ The Kernal function to print characters
+
+ KERNALGETIN = &FFE4    \ The Kernal function to read a byte from the default
+                        \ input
+
+ KERNALCLALL = &FFE7    \ The Kernal function to clear the file table
+
+ KERNALLOAD = &FFD5     \ The Kernal function to load a file from a device
+
+INCLUDE "library/common/main/workspace/zero_page.asm"
+INCLUDE "library/common/main/workspace/stack_variables.asm"
+
+\ ******************************************************************************
+\
+\ THE SENTINEL MAIN GAME CODE
+\
+\ Produces the binary files gma3.unprot.bin and gma4.bin that contain the main
+\ game code.
+\
+\ ******************************************************************************
+
+ ORG CODE%              \ Set the assembly address to &0400
+
+INCLUDE "library/common/main/variable/tiledata.asm"
+INCLUDE "library/common/main/workspace/mos_sound_and_printer_buffers.asm"
+INCLUDE "library/common/main/variable/xobject.asm"
+INCLUDE "library/common/main/variable/yobjecthi.asm"
+INCLUDE "library/common/main/variable/zobject.asm"
+INCLUDE "library/common/main/variable/objectyawangle.asm"
+INCLUDE "library/common/main/variable/yobjectlo.asm"
+INCLUDE "library/common/main/variable/objecttypes.asm"
+INCLUDE "library/common/main/variable/drawviewpitchlo.asm"
+INCLUDE "library/common/main/variable/drawviewpitchhi.asm"
+INCLUDE "library/common/main/variable/xpolygonpointhi.asm"
+INCLUDE "library/common/main/variable/drawviewyawlo.asm"
+INCLUDE "library/common/main/workspace/main_variable_workspace.asm"
 
 \ ******************************************************************************
 \
@@ -788,12 +831,13 @@ LFFFF                = &FFFF
 \
 \ ******************************************************************************
 
+ CLEAR CODE_1% - 2, P%  \ Clear two bytes for the PRG header
+
  ORG CODE_1% - 2        \ Add a two-byte PRG header to the start of the file
  EQUW LOAD_1%           \ that contains the load address
 
- RTI                                    ; 0D00: 40          @
-
- EQUB 0, 0                              ; 0D01: 00 00       ..
+INCLUDE "library/common/main/subroutine/nmihandler.asm"
+INCLUDE "library/common/main/variable/irq1address.asm"
 
 .sub_C0D03
  STA L0074                              ; 0D03: 85 74       .t

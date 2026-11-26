@@ -407,10 +407,20 @@
 
 .mod2
 
+IF _REMOVE_CHECKSUMS
+
+ NOP                    \ Do not store the decrypted value as encryption has
+ NOP                    \ been disabled
+ NOP
+
+ELSE
+
  STA &0D00              \ Store the decrypted value in memory
                         \
                         \ This address is modified by the loop code below to
                         \ cycle through memory from &0D00 to &3FFF
+
+ENDIF
 
  INC mod1+1             \ Increment the low byte of the address in the EOR
                         \ instruction above to move on to the next byte in

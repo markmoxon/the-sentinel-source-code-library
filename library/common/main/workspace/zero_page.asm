@@ -10,6 +10,8 @@
 
  ORG &0000              \ Set the assembly address to &0000
 
+IF _BBC_VERSION
+
 .enemyObject
 
  SKIP 1                 \ The object number of the enemy to which we are
@@ -19,6 +21,8 @@
 .currentObject
 
  SKIP 1                 \ The number of the object we are currently processing
+
+ENDIF
 
 .xPolygonAddrHi
 
@@ -1407,4 +1411,18 @@
 
  SKIP 1                 \ The result of the cos(A) calculation in the
                         \ GetSineAndCosine routine
+
+IF _C64_VERSION
+
+.enemyObject
+
+ SKIP 1                 \ The object number of the enemy to which we are
+                        \ applying tactics in this iteration around the main
+                        \ loop (0-7)
+
+.currentObject
+
+ SKIP 1                 \ The number of the object we are currently processing
+
+ENDIF
 

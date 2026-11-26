@@ -31,6 +31,8 @@
 
  INCLUDE "versions/bbc/1-source-files/main-sources/the-sentinel-build-options.asm"
 
+ _BBC_VERSION           = (_VERSION = 1)
+ _C64_VERSION           = (_VERSION = 2)
  _SAM6                  = (_VARIANT = 1)
 
 \ ******************************************************************************

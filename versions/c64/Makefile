@@ -11,18 +11,34 @@ C1541?=c1541
 #
 #                         gma86 (default)
 #
+#   encrypt=no          Disable encryption routines
+#
 #   verify=no           Disable crc32 verification of the game binaries
 #
 # So, for example:
 #
-#   make variant=sam6 verify=no
+#   make variant=gma86 encrypt=no verify=no
 #
-# will build the GMA86 variant with no crc32 verification
+# will build an unencrypted GMA86 variant with no crc32 verification
+#
+# The following variables are written into the-sentinel-build-options.asm
+# depending on the above arguments, so they can be passed to BeebAsm:
+#
+# _VERSION
+#   2 = Commodore 64
+#
+# _VARIANT
+#   1 = GMA86 (default)
+#
+# The encrypt and verify arguments are passed to the-sentinel-checksum.py and
+# crc32.py scripts, rather than BeebAsm
 
 ifeq ($(encrypt), no)
   unencrypt=-u
+  remove-checksums=TRUE
 else
   unencrypt=
+  remove-checksums=FALSE
 endif
 
 variant-number_c64=1
@@ -33,7 +49,9 @@ suffix_c64=-gma86
 c64: c64-build c64-disk
 
 c64-build:
-	echo _VARIANT=$(variant-number_c64) > versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm
+	echo _VERSION=2 > versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm
+	echo _VARIANT=$(variant-number_c64) >> versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm
+	echo _REMOVE_CHECKSUMS=$(remove-checksums) >> versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm
 	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-firebird.asm -v > versions/c64/3-assembled-output/compile.txt
 	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-gma1.asm -v >> versions/c64/3-assembled-output/compile.txt
 	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-gma2.asm -v >> versions/c64/3-assembled-output/compile.txt

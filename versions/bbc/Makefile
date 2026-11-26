@@ -17,6 +17,18 @@ PYTHON?=python
 #   make variant=sam6 verify=no
 #
 # will build the Play It Again Sam 6 variant with no crc32 verification
+#
+# The following variables are written into the-sentinel-build-options.asm
+# depending on the above arguments, so they can be passed to BeebAsm:
+#
+# _VERSION
+#   1 = BBC Micro
+#
+# _VARIANT
+#   1 = Play It Again Sam 6 (default)
+#
+# The verify argument is passed to the-sentinel-checksum.py and crc32.py
+# scripts, rather than BeebAsm
 
 variant-number_bbc=1
 folder_bbc=sam6
@@ -24,7 +36,8 @@ suffix_bbc=-sam6
 
 .PHONY:bbc
 bbc:
-	echo _VARIANT=$(variant-number_bbc) > versions/bbc/1-source-files/main-sources/the-sentinel-build-options.asm
+	echo _VERSION=1 > versions/bbc/1-source-files/main-sources/the-sentinel-build-options.asm
+	echo _VARIANT=$(variant-number_bbc) >> versions/bbc/1-source-files/main-sources/the-sentinel-build-options.asm
 	$(BEEBASM) -i versions/bbc/1-source-files/main-sources/the-sentinel-source.asm -v > versions/bbc/3-assembled-output/compile.txt
 	$(BEEBASM) -i versions/bbc/1-source-files/main-sources/the-sentinel-disc.asm -do versions/bbc/5-compiled-game-discs/the-sentinel$(suffix_bbc).ssd -opt 3 -title "The Sentinel"
 ifneq ($(verify), no)
