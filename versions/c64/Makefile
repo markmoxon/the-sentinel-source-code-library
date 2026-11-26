@@ -29,6 +29,8 @@ c64: c64-build c64-disk
 c64-build:
 	echo _VARIANT=$(variant-number_c64) > versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm
 	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-firebird.asm -v > versions/c64/3-assembled-output/compile.txt
+	$(BEEBASM) -i versions/c64/1-source-files/main-sources/the-sentinel-gma1.asm -v >> versions/c64/3-assembled-output/compile.txt
+
 ifneq ($(verify), no)
 	@$(PYTHON) versions/c64/2-build-files/crc32.py versions/c64/4-reference-binaries/$(folder_c64) versions/c64/3-assembled-output
 endif

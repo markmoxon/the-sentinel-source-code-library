@@ -32,7 +32,7 @@
 
  INCLUDE "versions/c64/1-source-files/main-sources/the-sentinel-build-options.asm"
 
- _GMA85_NTSC            = (_VARIANT = 1)
+ _GMA86                 = (_VARIANT = 1)
 
 \ ******************************************************************************
 \

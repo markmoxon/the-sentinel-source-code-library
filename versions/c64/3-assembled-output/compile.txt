@@ -53,3 +53,564 @@
      0308   C4 02
      030A   C4 02
 Saving file 'versions/c64/3-assembled-output/b.bin'
+.ZP
+     0000
+.P
+     0002
+     BFFE   00 C0
+     C000   4C 0E C0   JMP &C00E
+.trackSector
+     C003   00
+     C004   00
+     C005   11
+     C006   04
+     C007   11
+     C008   01
+     C009   11
+     C00A   02
+     C00B   13
+     C00C   00
+     C00D   FF
+.load1
+     C00E   A9 00      LDA #&00
+     C010   20 90 FF   JSR &FF90
+     C013   A9 FF      LDA #&FF
+     C015   8D 29 03   STA &0329
+     C018   20 30 C3   JSR &C330
+     C01B   20 CF C2   JSR &C2CF
+     C01E   20 EF C2   JSR &C2EF
+     C021   A9 02      LDA #&02
+     C023   20 57 C0   JSR &C057
+     C026   A9 7B      LDA #&7B
+     C028   EA         NOP
+     C029   48         PHA
+     C02A   A9 03      LDA #&03
+     C02C   20 57 C0   JSR &C057
+     C02F   A9 04      LDA #&04
+     C031   20 57 C0   JSR &C057
+     C034   68         PLA
+     C035   AA         TAX
+     C036   20 A4 C0   JSR &C0A4
+     C039   A2 30      LDX #&30
+     C03B   A0 FD      LDY #&FD
+     C03D   18         CLC
+     C03E   86 C3      STX &C3
+     C040   84 C4      STY &C4
+     C042   A0 1F      LDY #&1F
+.load2
+     C044   B9 14 03   LDA &0314,Y
+     C047   B0 02      BCS &C04B
+     C049   B1 C3      LDA (&C3),Y
+.load3
+     C04B   99 14 03   STA &0314,Y
+     C04E   88         DEY
+     C04F   10 F3      BPL &C044
+     C051   20 E7 FF   JSR &FFE7
+     C054   4C CB C0   JMP &C0CB
+.LoadGMAFile
+     C057   20 69 C0   JSR &C069
+     C05A   A9 01      LDA #&01
+     C05C   A2 08      LDX #&08
+     C05E   A0 01      LDY #&01
+     C060   20 BA FF   JSR &FFBA
+     C063   A9 00      LDA #&00
+     C065   20 D5 FF   JSR &FFD5
+     C068   60         RTS
+.SetUpGMAFile
+     C069   AA         TAX
+     C06A   C9 0A      CMP #&0A
+     C06C   90 02      BCC &C070
+     C06E   69 37      ADC #&37
+.setp1
+     C070   18         CLC
+     C071   69 30      ADC #&30
+     C073   8D 92 C0   STA &C092
+     C076   8A         TXA
+     C077   0A         ASL A
+     C078   AA         TAX
+     C079   BD 03 C0   LDA &C003,X
+     C07C   8D 94 C1   STA &C194
+     C07F   BD 04 C0   LDA &C004,X
+     C082   8D 98 C1   STA &C198
+     C085   A2 8F      LDX #&8F
+     C087   A0 C0      LDY #&C0
+     C089   A9 04      LDA #&04
+     C08B   20 BD FF   JSR &FFBD
+     C08E   60         RTS
+.filename
+     C08F   47 4D 41 
+.fileNumber
+     C092   20 
+     C093   20 57 41 ...
+.SetUpFastLoader
+     C0A4   A5 01      LDA &01
+     C0A6   48         PHA
+     C0A7   29 FE      AND #&FE
+     C0A9   85 01      STA &01
+.CC0AB
+     C0AB   8A         TXA
+.sub_CC0AC
+     C0AC   4D 00 0D   EOR &0D00
+.sub_CC0AF
+     C0AF   8D 00 0D   STA &0D00
+     C0B2   EE AD C0   INC &C0AD
+     C0B5   EE B0 C0   INC &C0B0
+     C0B8   D0 F1      BNE &C0AB
+     C0BA   EE AE C0   INC &C0AE
+     C0BD   EE B1 C0   INC &C0B1
+     C0C0   AD AE C0   LDA &C0AE
+     C0C3   C9 40      CMP #&40
+     C0C5   D0 E4      BNE &C0AB
+     C0C7   68         PLA
+     C0C8   85 01      STA &01
+     C0CA   60         RTS
+.CC0CB
+     C0CB   A9 04      LDA #&04
+     C0CD   8D 88 02   STA &0288
+     C0D0   4C 00 3F   JMP &3F00
+.sub_CC0D3
+     C0D3   20 EF C2   JSR &C2EF
+     C0D6   20 C5 C2   JSR &C2C5
+     C0D9   60         RTS
+.CC0DA
+     C0DA   A9 06      LDA #&06
+     C0DC   85 31      STA &31
+     C0DE   20 0A F5   JSR &F50A
+.CC0E1
+     C0E1   50 FE      BVC &C0E1
+     C0E3   B8         CLV
+     C0E4   AD 01 1C   LDA &1C01
+     C0E7   99 00 06   STA &0600,Y
+     C0EA   C8         INY
+     C0EB   D0 F4      BNE &C0E1
+     C0ED   A0 BA      LDY #&BA
+.CC0EF
+     C0EF   50 FE      BVC &C0EF
+     C0F1   B8         CLV
+     C0F2   AD 01 1C   LDA &1C01
+     C0F5   99 00 01   STA &0100,Y
+     C0F8   C8         INY
+     C0F9   D0 F4      BNE &C0EF
+     C0FB   20 E0 F8   JSR &F8E0
+     C0FE   A5 38      LDA &38
+     C100   C5 47      CMP &47
+     C102   F0 04      BEQ &C108
+     C104   A9 04      LDA #&04
+     C106   D0 3F      BNE &C147
+.CC108
+     C108   20 E9 F5   JSR &F5E9
+     C10B   C5 3A      CMP &3A
+     C10D   F0 04      BEQ &C113
+     C10F   A9 05      LDA #&05
+     C111   D0 34      BNE &C147
+.CC113
+     C113   AD 01 06   LDA &0601
+     C116   85 07      STA &07
+     C118   A0 02      LDY #&02
+     C11A   A2 FF      LDX #&FF
+     C11C   AD 00 06   LDA &0600
+     C11F   F0 03      BEQ &C124
+     C121   8E 01 06   STX &0601
+.CC124
+     C124   EE 01 06   INC &0601
+.loop_CC127
+     C127   BE 00 06   LDX &0600,Y
+     C12A   E0 01      CPX #&01
+     C12C   D0 03      BNE &C131
+     C12E   20 82 03   JSR &0382
+.CC131
+     C131   20 82 03   JSR &0382
+     C134   C8         INY
+     C135   CC 01 06   CPY &0601
+     C138   D0 ED      BNE &C127
+     C13A   AD 00 06   LDA &0600
+     C13D   F0 0E      BEQ &C14D
+     C13F   C5 06      CMP &06
+     C141   85 06      STA &06
+     C143   F0 05      BEQ &C14A
+     C145   A9 01      LDA #&01
+.CC147
+     C147   4C 69 F9   JMP &F969
+.CC14A
+     C14A   4C 04 03   JMP &0304
+.CC14D
+     C14D   A2 01      LDX #&01
+     C14F   20 82 03   JSR &0382
+     C152   A2 02      LDX #&02
+     C154   20 82 03   JSR &0382
+     C157   A9 7F      LDA #&7F
+     C159   4C 69 F9   JMP &F969
+.loop_CC15C
+     C15C   2C 00 18   BIT &1800
+     C15F   10 FB      BPL &C15C
+     C161   A9 10      LDA #&10
+     C163   8D 00 18   STA &1800
+.loop_CC166
+     C166   2C 00 18   BIT &1800
+     C169   30 FB      BMI &C166
+     C16B   8A         TXA
+     C16C   4A         LSR A
+     C16D   4A         LSR A
+     C16E   4A         LSR A
+     C16F   4A         LSR A
+     C170   8D 00 18   STA &1800
+     C173   0A         ASL A
+     C174   29 0F      AND #&0F
+     C176   EA         NOP
+     C177   8D 00 18   STA &1800
+     C17A   8A         TXA
+     C17B   29 0F      AND #&0F
+     C17D   EA         NOP
+     C17E   8D 00 18   STA &1800
+     C181   0A         ASL A
+     C182   29 0F      AND #&0F
+     C184   EA         NOP
+     C185   8D 00 18   STA &1800
+     C188   A9 0F      LDA #&0F
+     C18A   EA         NOP
+     C18B   EA         NOP
+     C18C   8D 00 18   STA &1800
+     C18F   60         RTS
+     C190   20 42 D0   JSR &D042
+.mod1
+     C193   A9 FF      LDA #&FF
+     C195   85 06      STA &06
+.mod2
+     C197   A9 FF      LDA #&FF
+     C199   85 07      STA &07
+.loop_CC19B
+     C19B   A9 E0      LDA #&E0
+     C19D   85 00      STA &00
+.loop_CC19F
+     C19F   A5 00      LDA &00
+     C1A1   30 FC      BMI &C19F
+     C1A3   C9 7F      CMP #&7F
+     C1A5   F0 02      BEQ &C1A9
+     C1A7   90 F2      BCC &C19B
+.CC1A9
+     C1A9   4C 48 D0   JMP &D048
+.fast21
+     C1AC   A9 0F      LDA #&0F
+     C1AE   8D 00 DD   STA &DD00
+.loop_CC1B1
+     C1B1   AD 00 DD   LDA &DD00
+     C1B4   10 FB      BPL &C1B1
+.loop_CC1B6
+     C1B6   AD 12 D0   LDA &D012
+     C1B9   C9 31      CMP #&31
+     C1BB   90 06      BCC &C1C3
+     C1BD   29 06      AND #&06
+     C1BF   C9 02      CMP #&02
+     C1C1   F0 F3      BEQ &C1B6
+.CC1C3
+     C1C3   A9 07      LDA #&07
+     C1C5   8D 00 DD   STA &DD00
+     C1C8   EA         NOP
+     C1C9   EA         NOP
+     C1CA   EA         NOP
+     C1CB   EA         NOP
+     C1CC   EA         NOP
+     C1CD   EA         NOP
+     C1CE   EA         NOP
+     C1CF   EA         NOP
+     C1D0   EA         NOP
+     C1D1   EA         NOP
+     C1D2   EA         NOP
+     C1D3   AE 00 DD   LDX &DD00
+     C1D6   BD 00 01   LDA &0100,X
+     C1D9   EA         NOP
+     C1DA   AE 00 DD   LDX &DD00
+     C1DD   1D 08 01   ORA &0108,X
+     C1E0   EA         NOP
+     C1E1   AE 00 DD   LDX &DD00
+     C1E4   1D 10 01   ORA &0110,X
+     C1E7   EA         NOP
+     C1E8   AE 00 DD   LDX &DD00
+     C1EB   1D 18 01   ORA &0118,X
+     C1EE   60         RTS
+     C1EF   A9 00      LDA #&00
+     C1F1   85 43      STA &43
+.CC1F3
+     C1F3   20 8D C2   JSR &C28D
+     C1F6   A9 57      LDA #&57
+     C1F8   20 DD ED   JSR &EDDD
+     C1FB   A5 43      LDA &43
+     C1FD   20 DD ED   JSR &EDDD
+     C200   A9 03      LDA #&03
+     C202   20 DD ED   JSR &EDDD
+     C205   A9 20      LDA #&20
+     C207   20 DD ED   JSR &EDDD
+     C20A   A4 43      LDY &43
+     C20C   18         CLC
+     C20D   A5 43      LDA &43
+     C20F   69 20      ADC #&20
+     C211   85 43      STA &43
+.loop_CC213
+     C213   B9 DA C0   LDA &C0DA,Y
+     C216   20 DD ED   JSR &EDDD
+     C219   C8         INY
+     C21A   C4 43      CPY &43
+     C21C   D0 F5      BNE &C213
+     C21E   20 CC FF   JSR &FFCC
+     C221   A5 43      LDA &43
+     C223   C9 D2      CMP #&D2
+     C225   90 CC      BCC &C1F3
+     C227   20 8D C2   JSR &C28D
+     C22A   A9 45      LDA #&45
+     C22C   20 DD ED   JSR &EDDD
+     C22F   A9 B6      LDA #&B6
+     C231   20 DD ED   JSR &EDDD
+     C234   A9 03      LDA #&03
+     C236   20 DD ED   JSR &EDDD
+     C239   20 CC FF   JSR &FFCC
+     C23C   AD 00 DD   LDA &DD00
+     C23F   29 07      AND #&07
+     C241   85 44      STA &44
+     C243   09 08      ORA #&08
+     C245   85 43      STA &43
+     C247   78         SEI
+     C248   A5 01      LDA &01
+     C24A   48         PHA
+     C24B   29 FD      AND #&FD
+     C24D   85 01      STA &01
+     C24F   20 AD C2   JSR &C2AD
+     C252   A0 00      LDY #&00
+.CC254
+     C254   20 0A C3   JSR &C30A
+     C257   20 AC C1   JSR &C1AC
+     C25A   C9 01      CMP #&01
+     C25C   D0 07      BNE &C265
+     C25E   20 AC C1   JSR &C1AC
+     C261   C9 01      CMP #&01
+     C263   D0 09      BNE &C26E
+.CC265
+     C265   91 AE      STA (&AE),Y
+     C267   C8         INY
+     C268   D0 EA      BNE &C254
+     C26A   E6 AF      INC &AF
+     C26C   D0 E6      BNE &C254
+.CC26E
+     C26E   A5 44      LDA &44
+     C270   8D 2F C3   STA &C32F
+     C273   68         PLA
+     C274   85 01      STA &01
+     C276   20 46 F6   JSR &F646
+.loop_CC279
+     C279   AD 11 D0   LDA &D011
+     C27C   10 FB      BPL &C279
+     C27E   20 A3 FD   JSR &FDA3
+     C281   AD 00 DD   LDA &DD00
+     C284   29 FF      AND #&FF
+     C286   0D 2F C3   ORA &C32F
+     C289   8D 00 DD   STA &DD00
+     C28C   60         RTS
+.fast43
+     C28D   A9 00      LDA #&00
+     C28F   20 BD FF   JSR &FFBD
+     C292   A9 0F      LDA #&0F
+     C294   A8         TAY
+     C295   A2 08      LDX #&08
+     C297   20 BA FF   JSR &FFBA
+     C29A   20 C0 FF   JSR &FFC0
+     C29D   A2 0F      LDX #&0F
+     C29F   20 C9 FF   JSR &FFC9
+     C2A2   A9 4D      LDA #&4D
+     C2A4   20 D2 FF   JSR &FFD2
+     C2A7   A9 2D      LDA #&2D
+     C2A9   20 D2 FF   JSR &FFD2
+     C2AC   60         RTS
+.fast44
+     C2AD   20 AC C1   JSR &C1AC
+     C2B0   85 AE      STA &AE
+     C2B2   8D 2C 03   STA &032C
+     C2B5   C9 01      CMP #&01
+     C2B7   D0 03      BNE &C2BC
+     C2B9   20 AC C1   JSR &C1AC
+.CC2BC
+     C2BC   20 AC C1   JSR &C1AC
+     C2BF   85 AF      STA &AF
+     C2C1   8D 2D 03   STA &032D
+     C2C4   60         RTS
+.fast46
+     C2C5   A9 EF      LDA #&EF
+     C2C7   8D 30 03   STA &0330
+     C2CA   A9 C1      LDA #&C1
+     C2CC   8D 31 03   STA &0331
+.fast46a
+     C2CF   A9 DA      LDA #&DA
+     C2D1   8D 2A 03   STA &032A
+     C2D4   A9 C2      LDA #&C2
+     C2D6   8D 2B 03   STA &032B
+     C2D9   60         RTS
+     C2DA   08         PHP
+     C2DB   78         SEI
+     C2DC   A5 01      LDA &01
+     C2DE   48         PHA
+     C2DF   29 FD      AND #&FD
+     C2E1   09 05      ORA #&05
+     C2E3   85 01      STA &01
+     C2E5   20 AC C1   JSR &C1AC
+     C2E8   A8         TAY
+     C2E9   68         PLA
+     C2EA   85 01      STA &01
+     C2EC   98         TYA
+     C2ED   28         PLP
+     C2EE   60         RTS
+.fast47
+     C2EF   A2 00      LDX #&00
+     C2F1   A0 00      LDY #&00
+.loop_CC2F3
+     C2F3   A9 08      LDA #&08
+     C2F5   8D 2F C3   STA &C32F
+     C2F8   BD 13 C3   LDA &C313,X
+.loop_CC2FB
+     C2FB   99 00 01   STA &0100,Y
+     C2FE   C8         INY
+     C2FF   CE 2F C3   DEC &C32F
+     C302   D0 F7      BNE &C2FB
+     C304   E8         INX
+     C305   E0 1C      CPX #&1C
+     C307   90 EA      BCC &C2F3
+     C309   60         RTS
+.sub_CC30A
+     C30A   AD 12 D0   LDA &D012
+     C30D   29 08      AND #&08
+     C30F   8D 20 D0   STA &D020
+     C312   60         RTS
+.fastTrackSector
+     C313   A0
+     C314   50
+     C315   0A
+     C316   05
+     C317   00
+     C318   00
+     C319   00
+     C31A   00
+     C31B   20
+     C31C   10
+     C31D   02
+     C31E   01
+     C31F   FF
+     C320   FF
+     C321   FF
+     C322   FF
+     C323   80
+     C324   40
+     C325   08
+     C326   04
+     C327   FF
+     C328   FF
+     C329   FF
+     C32A   FF
+     C32B   00
+     C32C   00
+     C32D   00
+     C32E   00
+.LC32F
+     C32F   FF
+.OfferFastLoader
+     C330   AD 11 D0   LDA &D011
+     C333   10 FB      BPL &C330
+     C335   A9 02      LDA #&02
+     C337   8D 20 D0   STA &D020
+     C33A   8D 21 D0   STA &D021
+     C33D   AD 73 C3   LDA &C373
+     C340   D0 1C      BNE &C35E
+     C342   EE 73 C3   INC &C373
+     C345   A9 74      LDA #&74
+     C347   85 03      STA &03
+     C349   A9 C3      LDA #&C3
+     C34B   85 04      STA &04
+     C34D   20 66 C3   JSR &C366
+.setf1
+     C350   20 E4 FF   JSR &FFE4
+     C353   C9 4E      CMP #&4E
+     C355   F0 07      BEQ &C35E
+     C357   C9 59      CMP #&59
+     C359   D0 F5      BNE &C350
+     C35B   20 D3 C0   JSR &C0D3
+.setf2
+     C35E   A9 23      LDA #&23
+     C360   85 03      STA &03
+     C362   A9 C4      LDA #&C4
+     C364   85 04      STA &04
+.PrintString
+     C366   A0 00      LDY #&00
+.prin1
+     C368   B1 03      LDA (&03),Y
+     C36A   F0 06      BEQ &C372
+     C36C   20 D2 FF   JSR &FFD2
+     C36F   C8         INY
+     C370   D0 F6      BNE &C368
+.prin2
+     C372   60         RTS
+.fastLoaderOffered
+     C373   00
+.loaderScreens
+     C374   93
+     C375   96
+     C376   8E
+     C377   08
+     C378   50 42 4A ...
+     C37F   20 20 20 ...
+     C386   20 20 20 ...
+     C38D   20 20 20 ...
+     C394   20 20 20 ...
+     C39B   47 4D 41 ...
+     C3A0   11
+     C3A1   11
+     C3A2   11
+     C3A3   11
+     C3A4   11
+     C3A5   11
+     C3A6   11
+     C3A7   11
+     C3A8   11
+     C3A9   9E
+     C3AA   20 44 4F ...
+     C3BD   0D
+     C3BE   0D
+     C3BF   20 54 48 ...
+     C3D6   0D
+     C3D7   0D
+     C3D8   0D
+     C3D9   0D
+     C3DA   20 54 48 ...
+     C3F4   0D
+     C3F5   20 4F 4E ...
+     C40C   0D
+     C40D   20 41 4C ...
+     C422   00
+.loaderScreen2
+     C423   93
+     C424   96
+     C425   8E
+     C426   08
+     C427   50 42 4A ...
+     C42E   20 20 20 ...
+     C435   20 20 20 ...
+     C43C   20 20 20 ...
+     C443   20 20 20 ...
+     C44A   47 4D 41 ...
+     C44F   11
+     C450   11
+     C451   11
+     C452   11
+     C453   11
+     C454   11
+     C455   11
+     C456   11
+     C457   11
+     C458   9E
+     C459   20 20 20 ...
+     C460   20 20 20 ...
+     C467   4C 4F 41 ...
+     C46E   0D
+     C46F   0D
+     C470   20 20 20 ...
+     C477   20 20 20 ...
+     C47E   53 45 4E ...
+     C487   0D
+     C488   0D
+     C489   00
+Saving file 'versions/c64/3-assembled-output/gm1.bin'

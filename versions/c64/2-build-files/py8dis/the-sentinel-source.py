@@ -1,9 +1,6 @@
 from commands import *
 import acorn
 
-load(0x02a7-2, "../../4-reference-binaries/gma86/b.bin")
-load(0xc000-2, "../../4-reference-binaries/gma86/gm1.bin")
-load(0xc800-2, "../../4-reference-binaries/gma86/gma2.bin")
 load(0x0d00-2, "../../4-reference-binaries/gma86/gma3.bin")
 load(0x8100-2, "../../4-reference-binaries/gma86/gma4.bin")
 
@@ -17,14 +14,6 @@ config.set_show_all_labels(False)
 config.set_indent_string(" ")
 config.set_show_stats(False)
 
-entry(0x02a7, "EntryB")
-entry(0x02b3, "RelocateLoader")
-label(0x02c1, "filename")
-entry(0x02c4, "RunGMA")
-
-
-entry(0xc000, "Entry1")
-entry(0xc800, "Entry2")
 entry(0x0d00, "Entry3")
 entry(0x8100, "Entry4")
 
