@@ -108,8 +108,20 @@
  LDA soundEffect        \ Set A to soundEffect, which determines how the current
                         \ sound is processed by the ProcessSound routine
 
+IF _C64_VERSION
+
+ STA L1972              \ ???
+
+ENDIF
+
  CPY soundEffect        \ Set the flags on the comparison of the current setting
                         \ of soundEffect and the value of Y
+
+IF _C64_VERSION
+
+ PHP                    \ ???
+
+ENDIF
 
  STY soundEffect        \ Set soundEffect to Y, which will be:
                         \
@@ -120,21 +132,45 @@
                         \     enemy (so the scanner sound is processed in the
                         \     ProcessSound routine)
 
+IF _C64_VERSION
+
+ PLP                    \ ???
+
+ENDIF
+
  BEQ pdra5              \ If the value of soundEffect has not changed, jump to
                         \ pdra5 to return from the subroutine
+
+IF _BBC_VERSION
 
  LDY #&12               \ Set the first parameter of sound block #2 (channel) to
  STY soundData+16       \ &12, so we make the scanner sound on channel 2 and
                         \ with a flush control of 1 to make the sound instantly
+
+ELIF _C64_VERSION
+
+ LDA L1972              \ ???
+
+ENDIF
 
  CMP #3                 \ We set A to soundEffect above, so if soundEffect = 3,
  BEQ pdra5              \ which denotes that we are currently applying the music
                         \ sound effect, jump to pdra5 to return from the
                         \ subroutine to let the music sound finish first
 
+IF _BBC_VERSION
+
  LDX #6                 \ Otherwise we are not currently applying the music
  JSR FlushBuffer        \ sound effect, so call the FlushBuffer routine with
                         \ X = 6 to flush the sound channel 2 buffer
+
+ELIF _C64_VERSION
+
+ LDX #1                 \ Otherwise we are not currently applying the music
+ JSR FlushBuffer        \ sound effect, so call the FlushBuffer routine with
+                        \ X = 1 to flush the sound channel 2 buffer ???
+
+ENDIF
 
 .pdra5
 

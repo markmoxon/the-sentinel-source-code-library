@@ -85,6 +85,13 @@
                         \ (xTile, zTile), setting the C flag if the tile
                         \ contains an object
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+ CMP #&C0
+
+ENDIF
+
  BCS objb1              \ If the tile already contains an object, jump to objb1
                         \ to try another tile from the landscape's sequence of
                         \ seed numbers

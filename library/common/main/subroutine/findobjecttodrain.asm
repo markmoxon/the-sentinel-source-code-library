@@ -76,6 +76,13 @@
                         \ (xTile, zTile), setting the C flag if the tile
                         \ contains an object
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+ CMP #&C0
+
+ENDIF
+
  BCC dran4              \ If the C flag is clear then this tile does not already
                         \ have an object placed on it, so jump to dran4 to move
                         \ on to the next object number

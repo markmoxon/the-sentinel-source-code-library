@@ -195,6 +195,13 @@
                         \ (xTile, zTile), setting the C flag if the tile
                         \ contains an object
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+ CMP #&C0
+
+ENDIF
+
  BCC pkey7              \ The tile does not contain an object, so jump to pkey7
                         \ to make an error sound and return from the subroutine
                         \ as we can't absorb or transfer to an empty tile

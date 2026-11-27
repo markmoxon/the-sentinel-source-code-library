@@ -125,6 +125,8 @@
  TXA                    \ Store the enemy object number on the stack so we can
  PHA                    \ retrieve it below
 
+IF _BBC_VERSION
+
  LDX #3                 \ Set X = 3 to pass to MakeSound-6 as the pitch of the
                         \ first part of the rotating meanie sound
 
@@ -133,6 +135,13 @@
 
  LDA #1                 \ Make sound #1 (rotating meanie) with the pitches in X
  JSR MakeSound-6        \ and Y
+
+ELIF _C64_VERSION
+
+ LDA #1                 \ Make sound #1 (rotating meanie)
+ JSR MakeSound
+
+ENDIF
 
  PLA                    \ Retrieve the enemy object number from the stack into X
  TAX

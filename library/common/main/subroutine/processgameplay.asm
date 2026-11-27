@@ -40,6 +40,13 @@
                         \ to be released (if applicable) before a second U-turn
                         \ can be performed
 
+IF _C64_VERSION
+
+ LDA #2                 \ ???
+ STA L130B
+
+ENDIF
+
 .play1
 
  LDA focusOnKeyAction   \ If bit 7 of focusOnKeyAction is set then the game is
@@ -229,6 +236,12 @@
                         \ So clear bit 7 of activateSentinel to indicate that
                         \ the Sentinel is activated and the game has started
 
+IF _C64_VERSION
+
+ JSR FlushSoundBuffer0  \ Flush the sound channel 0 buffer
+
+ENDIF
+
  JSR ProcessActionKeys  \ Process any key presses in key logger entry 1, which
                         \ is where action key presses are stored (absorb,
                         \ transfer, create, hyperspace, U-turn)
@@ -242,7 +255,11 @@
                         \ appropriate sound and draw the updated object
                         \ on-screen
 
+IF _BBC_VERSION
+
  JSR FlushSoundBuffer0  \ Flush the sound channel 0 buffer
+
+ENDIF
 
  LDA #2                 \ Make sound #2 (create/absorb object white noise)
  JSR MakeSound

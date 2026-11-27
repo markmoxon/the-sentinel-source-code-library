@@ -144,6 +144,13 @@
                         \ tile number in Y, so tileDataPage+Y now points to the
                         \ tile data entry in the tileData table
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
+                        \ (xTile, zTile)
+
+ENDIF
+
  AND #%00001111         \ Set A to the tile shape for the tile, which is in the
                         \ low nibble of the tile data
 

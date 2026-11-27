@@ -48,6 +48,8 @@
                         \ enemy has tried in the past, so the enemy can start
                         \ looking for potential meanies with a clean slate
 
+IF _BBC_VERSION
+
  LDX #7                 \ Set X = 7 to pass to MakeSound-6 as the pitch of the
                         \ first part of the rotating enemy sound
 
@@ -56,6 +58,13 @@
 
  LDA #0                 \ Make sound #0 (rotating enemy) with the pitches in X
  JSR MakeSound-6        \ and Y
+
+ELIF _C64_VERSION
+
+ LDA #0                 \ Make sound #0 (rotating enemy)
+ JSR MakeSound
+
+ENDIF
 
  LDX enemyObject        \ Set X to the object number of the enemy to which we
                         \ are applying tactics
