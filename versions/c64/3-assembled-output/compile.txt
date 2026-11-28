@@ -782,7 +782,6 @@ Saving file 'versions/c64/3-assembled-output/gma1.bin'
 .prot14
      C940   60         RTS
 Saving file 'versions/c64/3-assembled-output/gma2.bin'
-.ZP
      0000
 .xPolygonAddrHi
      0002

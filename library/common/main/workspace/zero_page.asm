@@ -1,8 +1,12 @@
 \ ******************************************************************************
 \
-\       Name: ZP
+\       Name: Zero page
 \       Type: Workspace
+IF _BBC_VERSION
+\    Address: &0000 to &008F
+ELIF _C64_VERSION
 \    Address: &0000 to &0091
+ENDIF
 \   Category: Workspaces
 \    Summary: Lots of important variables are stored in the zero page workspace
 \             as it is quicker and more space-efficient to access memory here
@@ -10,8 +14,6 @@
 \ ******************************************************************************
 
  ORG &0000              \ Set the assembly address to &0000
-
-.ZP
 
 IF _BBC_VERSION
 
