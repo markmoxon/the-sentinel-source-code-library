@@ -92,6 +92,12 @@
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+
+ENDIF
+
  AND #%00001111         \ The tile shape is in the low nibble of the tile data,
                         \ so extract the tile shape into A
 

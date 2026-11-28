@@ -80,6 +80,13 @@
                         \ tile number in Y, so tileDataPage+Y now points to the
                         \ tile data entry in the tileData table
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+ CMP #&C0
+
+ENDIF
+
  BCC objt4              \ If the C flag is clear then this tile does not already
                         \ have an object placed on it, so jump to objt4 to place
                         \ object #X on the tile

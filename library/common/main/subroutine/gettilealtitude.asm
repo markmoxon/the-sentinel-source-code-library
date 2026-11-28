@@ -100,6 +100,13 @@
                         \ (xTile, zTile), setting the C flag if the tile
                         \ contains an object
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+ CMP #&C0
+
+ENDIF
+
  BCS tile3              \ If the tile contains an object then jump to tile3
 
  PHA                    \ Store the tile data on the stack
