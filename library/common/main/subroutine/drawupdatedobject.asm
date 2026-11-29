@@ -92,10 +92,21 @@
                         \ loops, where each inner loop dithers 255 pixels to the
                         \ screen
 
+IF _BBC_VERSION
+
  LDA ditherObjectSights \ If bit 7 of ditherObjectSights is clear then we are
  BPL updo2              \ not configured to remove the sights before updating
                         \ the object on-screen, so jump to updo2 to skip the
                         \ following
+
+ELIF _C64_VERSION
+
+ LDA ditherObjectSights \ If bit 7 of ditherObjectSights is clear then we are
+ BPL updo1a             \ not configured to remove the sights before updating
+                        \ the object on-screen, so jump to updo1a to skip the
+                        \ following
+
+ENDIF
 
  SEI                    \ Disable interrupts to ensure that the screen doesn't
                         \ scroll while we are removing the sights, as that could
@@ -106,6 +117,19 @@
                         \ object on-screen, so call the RemoveSights routine
 
  CLI                    \ Re-enable interrupts
+
+IF _C64_VERSION
+
+.updo1a
+
+ LDA #&19               \ ???
+ LDY #&18
+ LDX L211B
+ JSR FillScreen
+ LDA #0
+ STA L2119
+
+ENDIF
 
 .updo2
 
@@ -124,6 +148,8 @@
                         \ So we can simply halve the character column count in
                         \ objYawOffset to convert it into a yaw angle
 
+IF _BBC_VERSION
+
  LDA yawAdjustmentHi    \ Add yawAdjustmentHi to the yaw angle for the viewing
  ADC objectYawAngle,X   \ object, so the viewing object is now looking directly
  STA objectYawAngle,X   \ at the left edge of the object, so when we draw the
@@ -132,6 +158,25 @@
                         \
                         \ The addition works because the ROR instruction clears
                         \ the C flag, as A is zero before the rotation
+
+ELIF _C64_VERSION
+
+ LDA objectYawAngle,X   \ Add yawAdjustmentHi to the yaw angle for the viewing
+
+ STA L211A              \ ???
+
+ ADC yawAdjustmentHi
+
+                        \ object, so the viewing object is now looking directly
+ STA objectYawAngle,X   \ at the left edge of the object, so when we draw the
+                        \ object, we will draw it into the screen buffer with
+                        \ the object aligned with the left edge of the buffer
+                        \
+                        \ The addition works because the ROR instruction clears
+                        \ the C flag, as A is zero before the rotation
+
+
+ENDIF
 
  LDY #0                 \ Zero lastPanKeyPressed so that when we draw the screen
  STY lastPanKeyPressed  \ buffer onto the screen below, we draw the buffer onto
@@ -150,6 +195,8 @@
                         \ the buffer height-wise), but this ensures that the
                         \ buffer contains as much of the visible part of the
                         \ object as possible
+
+IF _BBC_VERSION
 
  LDA #25                \ Set A = 25 to pass to FillScreen, so we fill the
                         \ screen buffer (as opposed to screen memory)
@@ -175,6 +222,16 @@
                         \ then screenBackground will be 3 and the background
                         \ will be a black screen with stars
 
+ELIF _C64_VERSION
+
+ LDA L2119              \ ???
+ BEQ C1FEF
+ STA L0010
+
+.C1FEF
+
+ENDIF
+
  BIT drawLandscape      \ If bit 7 of drawLandscape is clear then we need to
  BPL updo3              \ draw both the object and the surrounding landscape, so
                         \ jump to updo3 to do this
@@ -195,6 +252,8 @@
  JSR DrawLandscapeView  \ Draw the object into the screen buffer, as part of the
                         \ landscape view
 
+IF _BBC_VERSION
+
 .updo4
 
                         \ By this point we have drawn the updated object into
@@ -204,11 +263,15 @@
  LDY #0                 \ Set screenBufferAddr(1 0) to the address of the left
  JSR SetBufferAddress   \ column of the screen buffer
 
+ENDIF
+
  LDX viewingObject      \ Set X to the viewing object
 
  LDA #0                 \ Set yawAdjustmentLo = 0 so when we draw the landscape
  STA yawAdjustmentLo    \ again, it doesn't include the yaw adjustment for
                         \ drawing this object
+
+IF _BBC_VERSION
 
  SEC                    \ Subtract yawAdjustmentHi from the yaw angle for the
  LDA objectYawAngle,X   \ viewing, so the reverses the addition that we did
@@ -265,6 +328,44 @@
                         \
                         \ So this gives us the address in screen memory of the
                         \ top-left corner of the object's position on-screen
+
+ELIF _C64_VERSION
+
+ LDA L211A              \ ???
+ STA objectYawAngle,X
+ LDA objYawOffset
+ CLC
+ ADC bufferColumns
+ STA objYawOffset
+ LDA objYawWidth
+ SEC
+ SBC bufferColumns
+ BEQ updo4
+ STA objYawWidth
+ STA bufferColumns
+ LDA #3
+ STA L2119
+ JMP updo2
+
+.updo4
+
+ LDY #0
+ JSR sub_C9946
+ LDA #2
+ STA L0010
+ LDA L211C
+ CLC
+ ADC L0094
+ CMP #&28
+ BCC C2041
+ SBC #&28
+
+.C2041
+ STA L0096
+ LDA L0095
+ STA L0097
+
+ENDIF
 
  BIT ditherObjectSights \ If bit 6 of ditherObjectSights is clear then we do not
  BVC updo7              \ draw the object on-screen with a dithered effect, so
@@ -324,6 +425,8 @@
 
  CLI                    \ Re-enable interrupts
 
+IF _BBC_VERSION
+
  LDA objScreenAddr      \ Set toAddr(1 0) to the address of the object in screen
  STA toAddr             \ memory which we put into objScreenAddr(1 0) above, so
  LDA objScreenAddr+1    \ we copy the screen contents from the screen buffer to
@@ -336,6 +439,13 @@
                         \ whole object (or as many as we can fit into the column
                         \ buffer, at least)
 
+ELIF _C64_VERSION
+
+ LDA L211B              \ ???
+ STA loopCounter
+
+ENDIF
+
  JMP updo10             \ We are now ready to copy the configured number of
                         \ character columns from the screen buffer to the
                         \ screen, so jump into the following loop at updo10
@@ -344,6 +454,8 @@
 
                         \ We have updated an on-screen character column, so now
                         \ we move to the next character column to the right
+
+IF _BBC_VERSION
 
  LDA objScreenAddr      \ Set (A objScreenAddr) = objScreenAddr(1 0) + 8
  CLC                    \
@@ -372,6 +484,21 @@
                         \
                         \ with the address wrapped around as required
 
+ELIF _C64_VERSION
+
+ LDA L0096              \ ???
+ CLC
+ ADC #1
+ CMP #&28
+ BCC updo9
+ SBC #&28
+
+.updo9
+
+ STA L0096              \ ???
+
+ENDIF
+
 .updo10
 
                         \ This is where we enter the screen-updating loop
@@ -397,6 +524,8 @@
                         \ screen buffer until we have drawn them all
 
 .updo11
+
+IF _BBC_VERSION
 
                         \ We now need to check whether we have updated the whole
                         \ object on-screen
@@ -445,6 +574,8 @@
 
  JMP updo2              \ Jump back to updo2 to update the second part of the
                         \ on-screen object
+
+ENDIF
 
 .updo12
 

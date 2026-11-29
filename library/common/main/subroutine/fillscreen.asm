@@ -63,6 +63,8 @@
                         \ limit, which we get by subtracting 32 from the total
                         \ number of columns we need to fill
 
+IF _BBC_VERSION
+
  SBC #32                \ Set A = X - 32 to store in moreColumnsToFill below
                         \ (this subtraction works as we just passed through a
                         \ BCC instruction, so we know the C flag is set)
@@ -74,6 +76,22 @@
 
  BNE fill2              \ Jump to fill2 to skip the following instruction (this
                         \ BNE is effectively a JMP as X is never zero)
+
+ELIF _C64_VERSION
+
+ LDX #32                \ Set X = 32 to set as the value of columnCounter below,
+                        \ so we fill 32 columns in the first iteration around
+                        \ the fill loop, and then fill moreColumnsToFill columns
+                        \ in the second iteration
+
+ SBC #32                \ Set A = X - 32 to store in moreColumnsToFill below
+                        \ (this subtraction works as we just passed through a
+                        \ BCC instruction, so we know the C flag is set)
+
+ BNE fill2              \ If A is non-zero, jump to fill2 to skip the following
+                        \ instruction
+
+ENDIF
 
 .fill1
 

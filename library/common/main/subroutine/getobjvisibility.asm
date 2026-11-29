@@ -185,6 +185,12 @@
                         \ of the left edge of the object from the left edge of
                         \ the screen, in character columns
 
+IF _C64_VERSION
+
+ STA L211C              \ ???
+
+ENDIF
+
                         \ We now check the object against the right edge of the
                         \ screen
 
@@ -236,6 +242,12 @@
                         \ We add 1 to ensure we take the fractional part of the
                         \ yaw offsets into account, as we have ignored the low
                         \ byte in T for this calculation
+
+IF _C64_VERSION
+
+ STA L211B              \ ???
+
+ENDIF
 
  BEQ objv6              \ If objYawWidth = 0 then the object has no on-screen
                         \ width, so jump to objv6 to return from the subroutine
