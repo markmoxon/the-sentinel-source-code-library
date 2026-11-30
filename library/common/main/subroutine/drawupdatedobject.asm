@@ -226,7 +226,7 @@ ELIF _C64_VERSION
 
  LDA L2119              \ ???
  BEQ C1FEF
- STA L0010
+ STA screenBufferType
 
 .C1FEF
 
@@ -352,7 +352,7 @@ ELIF _C64_VERSION
  LDY #0
  JSR sub_C9946
  LDA #2
- STA L0010
+ STA screenBufferType
  LDA L211C
  CLC
  ADC L0094

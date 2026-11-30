@@ -85,6 +85,8 @@
 
 .dpol14
 
+IF _BBC_VERSION
+
  ORA edgePixelsRight+&3C,X  \ This instruction is modified in part 1 to point to
                             \ the correct entry for the specified polygon
                             \ colour:
@@ -101,6 +103,12 @@
                             \ The original value of edgePixelsRight+&3C is just
                             \ workspace noise and has no meaning, it just sets
                             \ the high byte to HI(edgePixelsRight)
+
+ELIF _C64_VERSION
+
+ ORA &3E40,X                \ ???
+
+ENDIF
 
  STA (R),Y              \ Poke the pixel byte containing the right edge into
                         \ screen memory, so we have now drawn the right edge of
@@ -153,6 +161,8 @@
 
 .dpol16
 
+IF _BBC_VERSION
+
  ORA edgePixelsLeft+&3C,X   \ This instruction is modified in part 1 to point to
                             \ the correct entry for the specified polygon
                             \ colour:
@@ -169,6 +179,12 @@
                             \ The original value of edgePixelsLeft+&3C is just
                             \ workspace noise and has no meaning, it just sets
                             \ the high byte to HI(edgePixelsLeft)
+
+ELIF _C64_VERSION
+
+ ORA &3E00,X                \ ???
+
+ENDIF
 
  STA (R),Y              \ Poke the pixel byte containing the left edge into
                         \ screen memory, so we have now drawn the left edge of

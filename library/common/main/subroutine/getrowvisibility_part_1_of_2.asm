@@ -45,6 +45,8 @@
 
 .GetRowVisibility
 
+IF _BBC_VERSION
+
  LDA zTileRow           \ Set the high byte of (Q P) to &60 + zTileRow
  CLC                    \
  ADC #&60               \ This gives us the address where the GetTileAltitudes
@@ -53,6 +55,19 @@
                         \ This works because we only ever call this routine with
                         \ P = 0, and row zTile = 0 is at &6000, row zTile = 1 is
                         \ at &6100 and so on
+
+ELIF _C64_VERSION
+
+ LDA zTileRow           \ Set the high byte of (Q P) to &40 + zTileRow
+ CLC                    \
+ ADC #&40               \ This gives us the address where the GetTileAltitudes
+ STA Q                  \ routine stored the altitude data for tile row zTileRow
+                        \
+                        \ This works because we only ever call this routine with
+                        \ P = 0, and row zTile = 0 is at &4000, row zTile = 1 is
+                        \ at &4100 and so on ???
+
+ENDIF
 
  LDA #31                \ Set xTileRow = 31 so we start iterating from the right
  STA xTileRow           \ end of the current row (so xTileRow iterates from 31
@@ -292,6 +307,8 @@
                         \ in the process (we may stop over some tiles more than
                         \ once, but that's OK)
 
+IF _BBC_VERSION
+
  LDA zCoordHi           \ Set zCoordHi = zCoordHi + &60
  CLC                    \
  ADC #&60               \ This sets zCoordHi to the high byte of the address for
@@ -299,6 +316,18 @@
                         \ the player is standing (as zCoordHi is the integer
                         \ part of the player's z-coordinate, which is the number
                         \ of the row containing the player)
+
+ELIF _C64_VERSION
+
+ LDA zCoordHi           \ Set zCoordHi = zCoordHi + &40
+ CLC                    \
+ ADC #&40               \ This sets zCoordHi to the high byte of the address for
+ STA S                  \ the extracted altitude data for the tile row on which
+                        \ the player is standing (as zCoordHi is the integer
+                        \ part of the player's z-coordinate, which is the number
+                        \ of the row containing the player) ???
+
+ENDIF
 
                         \ We now have a short interlude to check the secret code
                         \ stash, as part of the game's anti-cracker code, and we

@@ -81,6 +81,12 @@
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+
+ENDIF
+
  STA stripData,X        \ Store the tile data for (xTile, zTile) into the X-th
                         \ byte in our temporary workspace
 

@@ -128,6 +128,12 @@
  LDY #8 * 29            \ Draw a line from column 29 to column 1
  STA (P),Y
 
+IF _C64_VERSION
+
+.dpol19                 \ ???
+
+ENDIF
+
  LDY #8 * 28            \ Draw a line from column 28 to column 1
  STA (P),Y
 
@@ -212,7 +218,11 @@
  LDY #8 * 1             \ Draw a line from column 1 to column 1
  STA (P),Y
 
+IF _BBC_VERSION
+
 .dpol19
+
+ENDIF
 
  JMP dpol3              \ Loop back to part 2 to move on to the next pixel line
                         \ in the polygon

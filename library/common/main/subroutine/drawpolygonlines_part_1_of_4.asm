@@ -77,6 +77,7 @@
  LSR A                  \
  LSR A                  \ So A is the number of the character row that contains
                         \ the screen y-coordinate in T
+IF _BBC_VERSION
 
  CLC                    \ If we are configured to draw into the screen buffer
  ADC screenOrBuffer     \ then screenOrBuffer will be 25, so this makes us fetch
@@ -87,16 +88,26 @@
                         \ screen and screenOrBuffer is zero, in which case this
                         \ addition doesn't change anything
 
+ENDIF
+
  TAX                    \ Set X to the offset within the screenRowAddr(Hi Lo)
                         \ table of the character row containing y-coordinate
                         \ yPolygonTop, for either the screen or screen buffer
                         \ (as configured in screenOrBuffer)
+
+IF _C64_VERSION
+
+ LDY screenBufferType   \ ???
+
+ENDIF
 
  LDA T                  \ Set A = T mod 8
  AND #%00000111         \
                         \ So T contains the offset within the character block at
                         \ the start of the character row that contains screen
                         \ y-coordinate T
+
+IF _BBC_VERSION
 
  CLC                    \ Set (S R) = A + screenRowAddr(Hi Lo) for row X
  ADC screenRowAddrLo,X  \
@@ -112,6 +123,18 @@
  LDA S                  \ This addition is performed for all buffer types, but
  ADC buffersOffsetHi,Y  \ the addition is only non-zero for the right row buffer
  STA S
+
+ELIF _C64_VERSION
+
+ ORA screenRowAddrLo,X  \ ???
+ CLC
+ ADC buffersOffsetLo,Y
+ STA R
+ LDA screenRowAddrHi,X
+ ADC #0
+ STA S
+
+ENDIF
 
  LDA polygonColours     \ Set A to the polygon colour byte for the polygon we
                         \ we are drawing

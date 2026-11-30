@@ -114,6 +114,12 @@
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+
+ENDIF
+
  AND #%00001111         \ Extract the tile altitude from the low nibble and
  STA S                  \ store it in S
 
@@ -122,6 +128,12 @@
 
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
+
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+
+ENDIF
 
  AND #%00001111         \ Extract the tile altitude from the low nibble and
  STA V                  \ store it in V
@@ -132,6 +144,12 @@
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+
+ENDIF
+
  AND #%00001111         \ Extract the tile altitude from the low nibble and
  STA U                  \ store it in U
 
@@ -140,6 +158,12 @@
 
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
+
+IF _C64_VERSION
+
+ LDA (tileDataPage),Y   \ ???
+
+ENDIF
 
  AND #%00001111         \ Extract the tile altitude from the low nibble and
  STA T                  \ store it in T

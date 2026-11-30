@@ -58,10 +58,23 @@
                         \ when we call it below, ignoring any objects on the
                         \ landscape
 
+IF _BBC_VERSION
+
+
  LDA #&7F               \ Set the high byte of (Q P) = &7F00
  STA Q                  \
                         \ This is the address where we will store the altitude
                         \ data for the back row of tile corners in the landscape
+
+ELIF _C64_VERSION
+
+
+ LDA #&5F               \ Set the high byte of (Q P) = &5F00
+ STA Q                  \
+                        \ This is the address where we will store the altitude
+                        \ data for the back row of tile corners in the landscape
+
+ENDIF
 
                         \ We now iterate through the tile corners with a nested
                         \ loop, with zTile going from 31 to 0 (so that's from
@@ -187,11 +200,23 @@
 
 .talt4
 
+IF _BBC_VERSION
+
  TXA                    \ Set A = &60 + X
  CLC                    \
  ADC #&60               \ So this is the high byte of the address of the
                         \ extracted altitude for row X, starting from &7E and
                         \ working down to &60 as we iterate over each row
+
+ELIF _C64_VERSION
+
+ TXA                    \ Set A = &40 + X
+ CLC                    \
+ ADC #&40               \ So this is the high byte of the address of the
+                        \ extracted altitude for row X, starting from &5E and
+                        \ working down to &40 as we iterate over each row ???
+
+ENDIF
 
  STA Q                  \ Set the high byte of (Q P) to A, so (Q P) points to
                         \ the extracted altitude data for row X

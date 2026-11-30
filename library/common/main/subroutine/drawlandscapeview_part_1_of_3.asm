@@ -34,6 +34,37 @@
  LDX viewingObject      \ Set X to the number of the object that is viewing the
                         \ landscape
 
+
+IF _C64_VERSION
+
+ LDA #&20               \ ???
+ STA T
+ LDA objectPitchAngle,X
+ PHP
+ LSR A
+ ROR T
+ LSR A
+ ROR T
+ LSR A
+ ROR T
+ LSR A
+ ROR T
+ PLP
+ BPL C2640
+ ORA #&F0
+
+.C2640
+
+ STA L00B1
+ LDA T
+ STA L00B0
+ LDA objectYawAngle,X
+ SEC
+ SBC #&0A
+ STA L00B2
+
+ENDIF
+
  LDA #LO(polygonPoint)  \ Set drawViewAngles(1 0) = polygonPoint
  STA drawViewAngles     \
  LDA #HI(polygonPoint)  \ This sets drawViewAngles(1 0) so DrawPolygon will

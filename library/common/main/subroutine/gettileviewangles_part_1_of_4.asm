@@ -76,6 +76,16 @@
 
 .GetTileViewAngles
 
+IF _C64_VERSION
+
+ BIT L9B10              \ ???
+ BPL C2845
+ JMP C37F2
+
+.C2845
+
+ENDIF
+
  STY xTile              \ Store the tile column in xTile, so we can analyse the
                         \ tile at (xTile, zTile)
 

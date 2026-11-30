@@ -61,6 +61,7 @@
 \
 \ Returns:
 \
+IF _BBC_VERSION
 \   A                   The tile data for the tile anchored at (xTile, zTile):
 \
 \                         * If the tile does not contain an object, then:
@@ -76,16 +77,19 @@
 \
 \                           * Bits 6 and 7 are both set
 \
+ENDIF
 \   tileDataPage(1 0)   The address of the page containing the tile data
 \
 \   Y                   The offset from tileDataPage(1 0) of the tile data
 \
+IF _BBC_VERSION
 \   C flag              Determines whether the tile contains an object:
 \
 \                         * Set if this tile contains an object
 \
 \                         * Clear if this tile does not contain an object
 \
+ENDIF
 \ ******************************************************************************
 
 .GetTileData
@@ -132,11 +136,15 @@
                         \ We can therefore fetch the tile data for the specified
                         \ tile using Y as an index offset from tileDataPage(1 0)
 
+IF _BBC_VERSION
+
  LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
  CMP #%11000000         \ Set the C flag if A >= %11000000, which will be the
                         \ case if both bit 6 and bit 7 of A are set
+
+ENDIF
 
  RTS                    \ Return from the subroutine
 

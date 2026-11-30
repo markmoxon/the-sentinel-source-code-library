@@ -36,7 +36,16 @@
                         \ has a high enough altitude to block the player's view
                         \ of the tile corner we are analysing
 
+IF _C64_VERSION
+
+ LDX traceStepCounter   \???
+ LDY xCoordHi
+
+ENDIF
+
 .rvis6
+
+IF _BBC_VERSION
 
  LDX #2                 \ We now work through all three axes in turn, so set an
                         \ axis counter in X to iterate through 2, 1 and 0 (for
@@ -137,6 +146,38 @@
 
  DEC traceStepCounter   \ Otherwise decrement the step counter to keep moving
                         \ along the vector
+
+ELIF _C64_VERSION
+
+ LDA xCoordLo           \ ???
+ CLC
+ ADC xVectorLo
+ STA xCoordLo
+ TYA
+ ADC xVectorHi
+ TAY
+ LDA zCoordLo
+ CLC
+ ADC zVectorLo
+ STA zCoordLo
+ LDA S
+ ADC zDeltaHi
+ STA S
+ LDA yCoordBot
+ CLC
+ ADC yVectorBot
+ STA yCoordBot
+ LDA yCoordLo
+ ADC yVectorLo
+ STA yCoordLo
+ LDA yCoordHi
+ ADC L0087
+ STA yCoordHi
+ CMP (R),Y
+ BCC rvis9
+ DEX
+
+ENDIF
 
  BNE rvis6              \ If we haven't yet done all the steps, loop back to
                         \ rvis6 to do the next step in the ray-trace

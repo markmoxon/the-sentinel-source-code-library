@@ -47,6 +47,8 @@
                         \ top of the character block (as each row is eight pixel
                         \ bytes high)
 
+ IF _BBC_VERSION
+
  CMP #&53               \ If the result of the addition is less than &5300, then
  BNE dpol4              \ we have not reached the end of row 15 in the screen
                         \ buffer, so jump to dpol4 to skip the following
@@ -60,6 +62,8 @@
  LDA bufferRowAddrHi+16
 
 .dpol4
+
+ENDIF
 
  STA S                  \ Store the high byte of the result, so we now have:
                         \
@@ -193,6 +197,8 @@
 
 .dpol10
 
+IF _BBC_VERSION
+
  ORA edgePixelsLeft+&3C,X   \ This instruction is modified in part 1 to point to
                             \ the correct entry for the specified polygon
                             \ colour:
@@ -209,6 +215,12 @@
                             \ The original value of edgePixelsLeft+&3C is just
                             \ workspace noise and has no meaning, it just sets
                             \ the high byte to HI(edgePixelsLeft)
+
+ELIF _C64_VERSION
+
+ ORA &3E00,X                \ ???
+
+ENDIF
 
  AND leftPixels,X       \ Clear all the pixels to the right of the right edge
  STA T                  \ and store the result in T, so this contains the pixel
