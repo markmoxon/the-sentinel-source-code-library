@@ -33,12 +33,18 @@
                         \ If we get here then soundEffect = 6, so this is the
                         \ game over sound
 
+IF _BBC_VERSION
+
  LDX #7                 \ Set X = 7 to pass to MakeSound-6 as the pitch of the
                         \ first part of the game over sound
+
+ENDIF
 
  LDY gameOverSoundPitch \ Set Y to the pitch for the second part of the game
                         \ over sound, which starts in the ShowGameOverScreen
                         \ routine at 250 and counts down towards 80
+
+IF _BBC_VERSION
 
  CPY #80                \ If Y < 80 then the game over sound has finished, so
  BCC psou1              \ jump to psou1 to return from the subroutine without
@@ -46,6 +52,19 @@
 
  LDA #6                 \ Make sound #6 (game over) with the pitches in X and Y
  JSR MakeSound-6
+
+ELIF _C64_VERSION
+
+ CPY #60                \ If Y < 60 then the game over sound has finished, so
+ BCC psou1              \ jump to psou1 to return from the subroutine without
+                        \ making a sound
+
+ STY soundData+52       \ ???
+
+ LDA #6                 \ Make sound #6 (game over)
+ JSR MakeSound
+
+ENDIF
 
  JSR GetNextSeedNumber  \ Set A to the next number from the landscape's sequence
                         \ of seed numbers, which by this point in the game is
@@ -80,11 +99,15 @@
  LDA #50                \ Set soundCounter = 50 to count down while the next
  STA soundCounter       \ sound is made
 
+IF _BBC_VERSION
+
  LDA #34                \ Set the third parameter of sound data block #2 to 34,
  STA soundData+20       \ to set the pitch
 
  LDA #3                 \ Set the second parameter of sound data block #2 to 3,
  STA soundData+18       \ to set the amplitude
+
+ENDIF
 
  LDA #4                 \ Make sound #4 (scanner)
  JSR MakeSound

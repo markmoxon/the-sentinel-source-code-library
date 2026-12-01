@@ -8,32 +8,17 @@ osword_sound              = 7
 ; Memory locations
 L0000                = &0000
 L0001                = &0001
-L000A                = &000A
-L000E                = &000E
 L0013                = &0013
-L0016                = &0016
 L0022                = &0022
 L0023                = &0023
 L002A                = &002A
 L002B                = &002B
-L0041                = &0041
-L0042                = &0042
-L0043                = &0043
 L0044                = &0044
 L0046                = &0046
 L0047                = &0047
 L0048                = &0048
 L0049                = &0049
-L004A                = &004A
 L004D                = &004D
-L004E                = &004E
-L004F                = &004F
-L0051                = &0051
-L0052                = &0052
-L0053                = &0053
-L0055                = &0055
-L0059                = &0059
-L005A                = &005A
 L005C                = &005C
 L005D                = &005D
 L005F                = &005F
@@ -41,12 +26,8 @@ L0062                = &0062
 L0063                = &0063
 L0064                = &0064
 L0065                = &0065
-L006C                = &006C
-L006F                = &006F
 L007A                = &007A
 L007B                = &007B
-L007C                = &007C
-L007D                = &007D
 L0087                = &0087
 L0092                = &0092
 L0093                = &0093
@@ -115,41 +96,21 @@ L0A81                = &0A81
 L0AE1                = &0AE1
 L0B00                = &0B00
 L0B01                = &0B01
-L0B40                = &0B40
 L0B56                = &0B56
 L0BAB                = &0BAB
 L0C05                = &0C05
-L0C0F                = &0C0F
-L0C10                = &0C10
-L0C1B                = &0C1B
 L0C41                = &0C41
 L0C42                = &0C42
 L0C43                = &0C43
 L0C44                = &0C44
-L0C47                = &0C47
-L0C49                = &0C49
-L0C4A                = &0C4A
 L0C50                = &0C50
-L0C5B                = &0C5B
-L0C5C                = &0C5C
-L0C5D                = &0C5D
-L0C5E                = &0C5E
-L0C60                = &0C60
-L0C70                = &0C70
-L0C72                = &0C72
-L0C74                = &0C74
-L0CC1                = &0CC1
 L0CC2                = &0CC2
 L0CC3                = &0CC3
-L0CC9                = &0CC9
 L0CCF                = &0CCF
 L0CD0                = &0CD0
-L0CD1                = &0CD1
 L0CD2                = &0CD2
 L0CD3                = &0CD3
 L0CD8                = &0CD8
-L0CDF                = &0CDF
-L0CE7                = &0CE7
 L0CF7                = &0CF7
 L0F1D                = &0F1D
 L0F36                = &0F36
@@ -498,6 +459,31 @@ LFFFB                = &FFFB
 LFFFE                = &FFFE
 LFFFF                = &FFFF
 
+ screenBufferRow0  = &E140
+ screenBufferRow1  = &E280
+ screenBufferRow2  = &E3C0
+ screenBufferRow3  = &E500
+ screenBufferRow4  = &E640
+ screenBufferRow5  = &E780
+ screenBufferRow6  = &E8C0
+ screenBufferRow7  = &EA00
+ screenBufferRow8  = &EB40
+ screenBufferRow9  = &EC80
+ screenBufferRow10 = &EDC0
+ screenBufferRow11 = &EF00
+ screenBufferRow12 = &F040
+ screenBufferRow13 = &F180
+ screenBufferRow14 = &F2C0
+ screenBufferRow15 = &F400
+ screenBufferRow16 = &F540
+ screenBufferRow17 = &F680
+ screenBufferRow18 = &F7C0
+ screenBufferRow19 = &F900
+ screenBufferRow20 = &FA40
+ screenBufferRow21 = &FB80
+ screenBufferRow22 = &FCC0
+ screenBufferRow23 = &FE00
+
 \ ******************************************************************************
 \
 \ THE SENTINEL SOURCE
@@ -588,7 +574,13 @@ LFFFF                = &FFFF
 
  KERNALLOAD = &FFD5     \ The Kernal function to load a file from a device
 
+ OSRDCH = &FFE0         \ The address for the OSRDCH routine
+
+ OSWRCH = &FFEE         \ The address for the OSWRCH routine
+
  OSBYTE = &FFF4         \ The address for the OSBYTE routine
+
+ OSWORD = &FFF1         \ The address for the OSWORD routine
 
 INCLUDE "library/common/main/workspace/zero_page.asm"
 INCLUDE "library/common/main/workspace/stack_variables.asm"
@@ -970,1435 +962,80 @@ INCLUDE "library/common/main/subroutine/smoothtilecorners_part_3_of_4.asm"
 INCLUDE "library/common/main/subroutine/setcrackerseed.asm"
 INCLUDE "library/common/main/subroutine/smoothtilecorners_part_4_of_4.asm"
 INCLUDE "library/common/main/subroutine/gettileshape.asm"
-
-.L2D15
- EQUB 1, &21, &FF, &1F                  ; 2D15: 01 21 FF... .!.
-.tileShapeColour
- EQUB &3C, 4, 4, 8, 8, 8, 4, 8, 0, 4, 8 ; 2D19: 3C 04 04... <..
- EQUB   4, 4, 8, 8, 4, 0, 0, 8, 4, 8, 0 ; 2D24: 04 04 08... ...
- EQUB   8, 4, 0, 0, 4, 8, 4, 0, 4, 8    ; 2D2F: 08 04 00... ...
-.triangleStart
- EQUB 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0   ; 2D39: 00 00 00... ...
- EQUB 0, 0, 0, 1, 1                     ; 2D44: 00 00 00... ...
-
-.C2D49
- LDY triangleStartPoint                              ; 2D49: A4 45       .E
- BVC C2D54                              ; 2D4B: 50 07       P.
- CLC                                    ; 2D4D: 18          .
- ADC #&21 ; '!'                         ; 2D4E: 69 21       i!
- AND #&3F ; '?'                         ; 2D50: 29 3F       )?
- INY                                    ; 2D52: C8          .
- INY                                    ; 2D53: C8          .
-.C2D54
- STA polygonPoint                              ; 2D54: 8D 40 0C    .@.
- STA L0C43                              ; 2D57: 8D 43 0C    .C.
- EOR #&20 ; ' '                         ; 2D5A: 49 20       I
- STA L0C41                              ; 2D5C: 8D 41 0C    .A.
- CLC                                    ; 2D5F: 18          .
- ADC L2D15,Y                            ; 2D60: 79 15 2D    y.-
- AND #&3F ; '?'                         ; 2D63: 29 3F       )?
- STA L0C42                              ; 2D65: 8D 42 0C    .B.
- LDX #3                                 ; 2D68: A2 03       ..
- BNE C2D8E                              ; 2D6A: D0 22       ."             ; ALWAYS branch
-
-.GetPolygonLines
- LDA columnCounter                              ; 2D6C: A5 25       .%
- ORA drawingTableOffset                              ; 2D6E: 05 05       ..
- BIT yCoordHi                              ; 2D70: 24 3B       $;
- BMI C2D49                              ; 2D72: 30 D5       0.
- BVS C2DC9                              ; 2D74: 70 53       pS
- STA polygonPoint                              ; 2D76: 8D 40 0C    .@.
- STA L0C44                              ; 2D79: 8D 44 0C    .D.
- EOR #&20 ; ' '                         ; 2D7C: 49 20       I
- STA L0C41                              ; 2D7E: 8D 41 0C    .A.
- CLC                                    ; 2D81: 18          .
- ADC #1                                 ; 2D82: 69 01       i.
- STA L0C42                              ; 2D84: 8D 42 0C    .B.
- EOR #&20 ; ' '                         ; 2D87: 49 20       I
- STA L0C43                              ; 2D89: 8D 43 0C    .C.
- LDX #4                                 ; 2D8C: A2 04       ..
-.C2D8E
- STX traceStepCounter                              ; 2D8E: 86 17       ..
- JMP C2DC9                              ; 2D90: 4C C9 2D    L.-
-
-.C2D93
- LDA #&C0                               ; 2D93: A9 C0       ..
- STA L006C                              ; 2D95: 85 6C       .l
- LDY traceStepCounter                              ; 2D97: A4 17       ..
-.C2D99
- LDA (zCoordHi),Y                          ; 2D99: B1 3C       .<
- TAX                                    ; 2D9B: AA          .
- LDA drawViewYawLo,X                            ; 2D9C: BD A0 0B    ...
- CLC                                    ; 2D9F: 18          .
- ADC bufferOriginLo                              ; 2DA0: 65 29       e)
- STA T                              ; 2DA2: 85 74       .t
- LDA drawViewYawHi,X                            ; 2DA4: BD 00 A8    ...
- ADC bufferOriginHi                              ; 2DA7: 65 11       e.
- ASL T                              ; 2DA9: 06 74       .t
- ROL A                                  ; 2DAB: 2A          *
- ROL T                              ; 2DAC: 26 74       &t
- ROL A                                  ; 2DAE: 2A          *
- ROL T                              ; 2DAF: 26 74       &t
- ROL A                                  ; 2DB1: 2A          *
- STA LA7A0,X                            ; 2DB2: 9D A0 A7    ...
- LDA T                              ; 2DB5: A5 74       .t
- ROL A                                  ; 2DB7: 2A          *
- AND #7                                 ; 2DB8: 29 07       ).
- CMP #4                                 ; 2DBA: C9 04       ..
- BCC C2DC0                              ; 2DBC: 90 02       ..
- ORA #&F8                               ; 2DBE: 09 F8       ..
-.C2DC0
- STA L0B40,X                            ; 2DC0: 9D 40 0B    .@.
- DEY                                    ; 2DC3: 88          .
- BPL C2D99                              ; 2DC4: 10 D3       ..
- JMP C2DF2                              ; 2DC6: 4C F2 2D    L.-
-
-.C2DC9
- LDA #0                                 ; 2DC9: A9 00       ..
- STA L006C                              ; 2DCB: 85 6C       .l
- LDY traceStepCounter                              ; 2DCD: A4 17       ..
-.C2DCF
- LDA (zCoordHi),Y                          ; 2DCF: B1 3C       .<
- TAX                                    ; 2DD1: AA          .
- LDA drawViewYawLo,X                            ; 2DD2: BD A0 0B    ...
- CLC                                    ; 2DD5: 18          .
- ADC bufferOriginLo                              ; 2DD6: 65 29       e)
- STA T                              ; 2DD8: 85 74       .t
- LDA drawViewYawHi,X                            ; 2DDA: BD 00 A8    ...
- ADC bufferOriginHi                              ; 2DDD: 65 11       e.
- CMP #&20 ; ' '                         ; 2DDF: C9 20       .
- BCS C2D93                              ; 2DE1: B0 B0       ..
- ASL T                              ; 2DE3: 06 74       .t
- ROL A                                  ; 2DE5: 2A          *
- ASL T                              ; 2DE6: 06 74       .t
- ROL A                                  ; 2DE8: 2A          *
- ASL T                              ; 2DE9: 06 74       .t
- ROL A                                  ; 2DEB: 2A          *
- STA LA7A0,X                            ; 2DEC: 9D A0 A7    ...
- DEY                                    ; 2DEF: 88          .
- BPL C2DCF                              ; 2DF0: 10 DD       ..
-.C2DF2
- LDA #0                                 ; 2DF2: A9 00       ..
- STA tileAltitude                              ; 2DF4: 85 06       ..
- STA zVectorLo                              ; 2DF6: 85 31       .1
- STA treeCounter                              ; 2DF8: 85 1E       ..
- LDA #&FF                               ; 2DFA: A9 FF       ..
- STA yPolygonBottom                              ; 2DFC: 85 04       ..
- STA yVectorLo                              ; 2DFE: 85 30       .0
- STA tileIsOnScreen                              ; 2E00: 85 7F       ..
- LDY #0                                 ; 2E02: A0 00       ..
-.C2E04
- STY L004A                              ; 2E04: 84 4A       .J
- LDA (zCoordHi),Y                          ; 2E06: B1 3C       .<
- TAX                                    ; 2E08: AA          .
- INY                                    ; 2E09: C8          .
- LDA (zCoordHi),Y                          ; 2E0A: B1 3C       .<
- TAY                                    ; 2E0C: A8          .
- LDA #&AD                               ; 2E0D: A9 AD       ..
- STA edgeGazeDistance                              ; 2E0F: 85 02       ..
- LDA drawViewPitchLo,Y                            ; 2E11: B9 80 0A    ...
- SEC                                    ; 2E14: 38          8
- SBC drawViewPitchLo,X                            ; 2E15: FD 80 0A    ...
- STA zCounter                              ; 2E18: 85 0C       ..
- LDA drawViewPitchHi,Y                            ; 2E1A: B9 E0 0A    ...
- SBC drawViewPitchHi,X                            ; 2E1D: FD E0 0A    ...
- BPL C2E39                              ; 2E20: 10 17       ..
- STA V                              ; 2E22: 85 76       .v
- INC edgeGazeDistance                              ; 2E24: E6 02       ..
- STX T                              ; 2E26: 86 74       .t
- STY U                              ; 2E28: 84 75       .u
- LDX U                              ; 2E2A: A6 75       .u
- LDY T                              ; 2E2C: A4 74       .t
- LDA #0                                 ; 2E2E: A9 00       ..
- SEC                                    ; 2E30: 38          8
- SBC zCounter                              ; 2E31: E5 0C       ..
- STA zCounter                              ; 2E33: 85 0C       ..
- LDA #0                                 ; 2E35: A9 00       ..
- SBC V                              ; 2E37: E5 76       .v
-.C2E39
- STA V                              ; 2E39: 85 76       .v
- BIT L006C                              ; 2E3B: 24 6C       $l
- BVC C2E52                              ; 2E3D: 50 13       P.
- LDA L0B40,Y                            ; 2E3F: B9 40 0B    .@.
- ORA L0B40,X                            ; 2E42: 1D 40 0B    .@.
- BEQ C2E52                              ; 2E45: F0 0B       ..
- LDA V                              ; 2E47: A5 76       .v
- BNE C2E4F                              ; 2E49: D0 04       ..
- LDA zCounter                              ; 2E4B: A5 0C       ..
- BEQ C2E8C                              ; 2E4D: F0 3D       .=
-.C2E4F
- JMP C3002                              ; 2E4F: 4C 02 30    L.0
-
-.C2E52
- LDA V                              ; 2E52: A5 76       .v
- BEQ C2E61                              ; 2E54: F0 0B       ..
- LDA #0                                 ; 2E56: A9 00       ..
- STA L0B40,Y                            ; 2E58: 99 40 0B    .@.
- STA L0B40,X                            ; 2E5B: 9D 40 0B    .@.
- JMP C3002                              ; 2E5E: 4C 02 30    L.0
-
-.C2E61
- LDA zCounter                              ; 2E61: A5 0C       ..
- BEQ C2ECC                              ; 2E63: F0 67       .g
- LDA drawViewPitchHi,Y                            ; 2E65: B9 E0 0A    ...
- STA vectorYawAngleHi                              ; 2E68: 85 3E       .>
- LDA drawViewPitchLo,Y                            ; 2E6A: B9 80 0A    ...
- STA zBlock                              ; 2E6D: 85 1A       ..
- LDA drawViewPitchHi,X                            ; 2E6F: BD E0 0A    ...
- STA vectorPitchAngleLo                              ; 2E72: 85 3F       .?
- LDA drawViewPitchLo,X                            ; 2E74: BD 80 0A    ...
- STA L0016                              ; 2E77: 85 16       ..
- LDA LA7A0,Y                            ; 2E79: B9 A0 A7    ...
- STA xBlock                              ; 2E7C: 85 18       ..
- LDA LA7A0,X                            ; 2E7E: BD A0 A7    ...
- STA zCoordLo                              ; 2E81: 85 39       .9
- LDA #0                                 ; 2E83: A9 00       ..
- STA L0041                              ; 2E85: 85 41       .A
- STA L0042                              ; 2E87: 85 42       .B
- JSR sub_C2EE4                          ; 2E89: 20 E4 2E     ..
-.C2E8C
- LDY L004A                              ; 2E8C: A4 4A       .J
- INY                                    ; 2E8E: C8          .
- CPY traceStepCounter                              ; 2E8F: C4 17       ..
- BEQ C2E96                              ; 2E91: F0 03       ..
- JMP C2E04                              ; 2E93: 4C 04 2E    L..
-
-.C2E96
- LDA treeCounter                              ; 2E96: A5 1E       ..
- CMP traceStepCounter                              ; 2E98: C5 17       ..
- BNE C2EBE                              ; 2E9A: D0 22       ."
- LDA drawViewPitchHi,X                            ; 2E9C: BD E0 0A    ...
- BNE C2EBE                              ; 2E9F: D0 1D       ..
- LDY drawViewPitchLo,X                            ; 2EA1: BC 80 0A    ...
- CPY L0052                              ; 2EA4: C4 52       .R
- BCC C2EBE                              ; 2EA6: 90 16       ..
- CPY L0051                              ; 2EA8: C4 51       .Q
- BCS C2EBE                              ; 2EAA: B0 12       ..
- STY yPolygonBottom                              ; 2EAC: 84 04       ..
- STY tileAltitude                              ; 2EAE: 84 06       ..
- LDA yVectorLo                              ; 2EB0: A5 30       .0
- STA xPolygonLeft,Y                            ; 2EB2: 99 00 AD    ...
- LDA zVectorLo                              ; 2EB5: A5 31       .1
- STA xPolygonRight,Y                            ; 2EB7: 99 00 AE    ...
- LDA #0                                 ; 2EBA: A9 00       ..
- STA tileIsOnScreen                              ; 2EBC: 85 7F       ..
-.C2EBE
- LDA tileIsOnScreen                              ; 2EBE: A5 7F       ..
- BNE C2ECA                              ; 2EC0: D0 08       ..
- LDA tileAltitude                              ; 2EC2: A5 06       ..
- CMP yPolygonBottom                              ; 2EC4: C5 04       ..
- BCC C2ECA                              ; 2EC6: 90 02       ..
- CLC                                    ; 2EC8: 18          .
- RTS                                    ; 2EC9: 60          `
-
-.C2ECA
- SEC                                    ; 2ECA: 38          8
- RTS                                    ; 2ECB: 60          `
-
-.C2ECC
- LDA LA7A0,X                            ; 2ECC: BD A0 A7    ...
- CMP zVectorLo                              ; 2ECF: C5 31       .1
- BCC C2ED5                              ; 2ED1: 90 02       ..
- STA zVectorLo                              ; 2ED3: 85 31       .1
-.C2ED5
- CMP yVectorLo                              ; 2ED5: C5 30       .0
- BCS C2EDB                              ; 2ED7: B0 02       ..
- STA yVectorLo                              ; 2ED9: 85 30       .0
-.C2EDB
- INC treeCounter                              ; 2EDB: E6 1E       ..
- JMP C2E8C                              ; 2EDD: 4C 8C 2E    L..
-
-.C2EE0
- JMP C30BD                              ; 2EE0: 4C BD 30    L.0
-
-.return_26
- RTS                                    ; 2EE3: 60          `
-
-.sub_C2EE4
- LDA vectorPitchAngleLo                              ; 2EE4: A5 3F       .?
- BMI C2EF8                              ; 2EE6: 30 10       0.
- BNE return_26                          ; 2EE8: D0 F9       ..
- LDA L0016                              ; 2EEA: A5 16       ..
- CMP L0051                              ; 2EEC: C5 51       .Q
- BCS return_26                          ; 2EEE: B0 F3       ..
- CMP yPolygonBottom                              ; 2EF0: C5 04       ..
- BCS C2EFC                              ; 2EF2: B0 08       ..
- CMP L0052                              ; 2EF4: C5 52       .R
- BCS C2EFA                              ; 2EF6: B0 02       ..
-.C2EF8
- LDA L0052                              ; 2EF8: A5 52       .R
-.C2EFA
- STA yPolygonBottom                              ; 2EFA: 85 04       ..
-.C2EFC
- LDA vectorYawAngleHi                              ; 2EFC: A5 3E       .>
- BMI return_26                          ; 2EFE: 30 E3       0.
- BNE C2F10                              ; 2F00: D0 0E       ..
- LDA zBlock                              ; 2F02: A5 1A       ..
- CMP L0052                              ; 2F04: C5 52       .R
- BCC return_26                          ; 2F06: 90 DB       ..
- CMP tileAltitude                              ; 2F08: C5 06       ..
- BCC C2F17                              ; 2F0A: 90 0B       ..
- CMP L0051                              ; 2F0C: C5 51       .Q
- BCC C2F15                              ; 2F0E: 90 05       ..
-.C2F10
- LDA L0051                              ; 2F10: A5 51       .Q
- SEC                                    ; 2F12: 38          8
- SBC #1                                 ; 2F13: E9 01       ..
-.C2F15
- STA tileAltitude                              ; 2F15: 85 06       ..
-.C2F17
- LDA L0041                              ; 2F17: A5 41       .A
- ORA L0042                              ; 2F19: 05 42       .B
- BNE C2EE0                              ; 2F1B: D0 C3       ..
- LDA xBlock                              ; 2F1D: A5 18       ..
- SEC                                    ; 2F1F: 38          8
- SBC zCoordLo                              ; 2F20: E5 39       .9
- BCS C2F2F                              ; 2F22: B0 0B       ..
- EOR #&FF                               ; 2F24: 49 FF       I.
- CLC                                    ; 2F26: 18          .
- ADC #1                                 ; 2F27: 69 01       i.
- STA xCounter                              ; 2F29: 85 0D       ..
- LDX #&E8                               ; 2F2B: A2 E8       ..
- BNE C2F33                              ; 2F2D: D0 04       ..             ; ALWAYS branch
-
-.C2F2F
- STA xCounter                              ; 2F2F: 85 0D       ..
- LDX #&CA                               ; 2F31: A2 CA       ..
-.C2F33
- LDY xCounter                              ; 2F33: A4 0D       ..
- CPY zCounter                              ; 2F35: C4 0C       ..
- LDY zBlock                              ; 2F37: A4 1A       ..
- LDA edgeGazeDistance                              ; 2F39: A5 02       ..
- BCS C2F71                              ; 2F3B: B0 34       .4
- STA L2F61                              ; 2F3D: 8D 61 2F    .a/
- STY L2F60                              ; 2F40: 8C 60 2F    .`/
- STX C2F5E                              ; 2F43: 8E 5E 2F    .^/
- LDY zCounter                              ; 2F46: A4 0C       ..
- INY                                    ; 2F48: C8          .
- LDA zCounter                              ; 2F49: A5 0C       ..
- LSR A                                  ; 2F4B: 4A          J
- EOR #&FF                               ; 2F4C: 49 FF       I.
- CLC                                    ; 2F4E: 18          .
- LDX vectorYawAngleHi                              ; 2F4F: A6 3E       .>
- BNE C2FB6                              ; 2F51: D0 63       .c
- LDX xBlock                              ; 2F53: A6 18       ..
- JMP C2F5F                              ; 2F55: 4C 5F 2F    L_/
-
-.loop_C2F58
- ADC xCounter                              ; 2F58: 65 0D       e.
- BCC C2F5F                              ; 2F5A: 90 03       ..
- SBC zCounter                              ; 2F5C: E5 0C       ..
-.C2F5E
- INX                                    ; 2F5E: E8          .
-.C2F5F
-L2F60 = C2F5F+1
-L2F61 = C2F5F+2
- STX xPolygonLeft                              ; 2F5F: 8E 00 AD    ...
- DEC L2F60                              ; 2F62: CE 60 2F    .`/
- BEQ C2F6D                              ; 2F65: F0 06       ..
-.C2F67
- DEY                                    ; 2F67: 88          .
- BNE loop_C2F58                         ; 2F68: D0 EE       ..
-.C2F6A
- STY tileIsOnScreen                              ; 2F6A: 84 7F       ..
-.return_27
- RTS                                    ; 2F6C: 60          `
-
-.C2F6D
- LDY #0                                 ; 2F6D: A0 00       ..
- BEQ C2F6A                              ; 2F6F: F0 F9       ..             ; ALWAYS branch
-
-.C2F71
- STA L2FAF                              ; 2F71: 8D AF 2F    ../
- STY L2FAE                              ; 2F74: 8C AE 2F    ../
- STX C2FA1                              ; 2F77: 8E A1 2F    ../
- LDY #7                                 ; 2F7A: A0 07       ..
- CMP #&AD                               ; 2F7C: C9 AD       ..
- BEQ C2F86                              ; 2F7E: F0 06       ..
- CPX #&CA                               ; 2F80: E0 CA       ..
- BEQ C2F8A                              ; 2F82: F0 06       ..
- BNE C2F8C                              ; 2F84: D0 06       ..             ; ALWAYS branch
-
-.C2F86
- CPX #&CA                               ; 2F86: E0 CA       ..
- BEQ C2F8C                              ; 2F88: F0 02       ..
-.C2F8A
- LDY #&0A                               ; 2F8A: A0 0A       ..
-.C2F8C
- STY L2FA5                              ; 2F8C: 8C A5 2F    ../
- LDY xCounter                              ; 2F8F: A4 0D       ..
- INY                                    ; 2F91: C8          .
- LDA xCounter                              ; 2F92: A5 0D       ..
- LSR A                                  ; 2F94: 4A          J
- EOR #&FF                               ; 2F95: 49 FF       I.
- CLC                                    ; 2F97: 18          .
- LDX vectorYawAngleHi                              ; 2F98: A6 3E       .>
- BNE C2FDC                              ; 2F9A: D0 40       .@
- LDX xBlock                              ; 2F9C: A6 18       ..
- JMP C2FAD                              ; 2F9E: 4C AD 2F    L./
-
-.C2FA1
- INX                                    ; 2FA1: E8          .
- ADC zCounter                              ; 2FA2: 65 0C       e.
-.sub_C2FA4
-L2FA5 = sub_C2FA4+1
- BCC C2FAD                              ; 2FA4: 90 07       ..
- SBC xCounter                              ; 2FA6: E5 0D       ..
- DEC L2FAE                              ; 2FA8: CE AE 2F    ../
- BEQ C2F6D                              ; 2FAB: F0 C0       ..
-.C2FAD
-L2FAE = C2FAD+1
-L2FAF = C2FAD+2
- STX xPolygonLeft                              ; 2FAD: 8E 00 AD    ...
-.C2FB0
- DEY                                    ; 2FB0: 88          .
- BNE C2FA1                              ; 2FB1: D0 EE       ..
- JMP C2F6A                              ; 2FB3: 4C 6A 2F    Lj/
-
-.C2FB6
- INC L2F60                              ; 2FB6: EE 60 2F    .`/
- LDX C2F5E                              ; 2FB9: AE 5E 2F    .^/
- STX C2FCA                              ; 2FBC: 8E CA 2F    ../
- LDX xBlock                              ; 2FBF: A6 18       ..
- JMP C2FCB                              ; 2FC1: 4C CB 2F    L./
-
-.loop_C2FC4
- ADC xCounter                              ; 2FC4: 65 0D       e.
- BCC C2FCB                              ; 2FC6: 90 03       ..
- SBC zCounter                              ; 2FC8: E5 0C       ..
-.C2FCA
- INX                                    ; 2FCA: E8          .
-.C2FCB
- DEC L2F60                              ; 2FCB: CE 60 2F    .`/
- BEQ C2FD6                              ; 2FCE: F0 06       ..
- DEY                                    ; 2FD0: 88          .
- BNE loop_C2FC4                         ; 2FD1: D0 F1       ..
- JMP return_27                          ; 2FD3: 4C 6C 2F    Ll/
-
-.C2FD6
- DEC L2F60                              ; 2FD6: CE 60 2F    .`/
- JMP C2F67                              ; 2FD9: 4C 67 2F    Lg/
-
-.C2FDC
- INC L2FAE                              ; 2FDC: EE AE 2F    ../
- LDX C2FA1                              ; 2FDF: AE A1 2F    ../
- STX C2FEA                              ; 2FE2: 8E EA 2F    ../
- LDX xBlock                              ; 2FE5: A6 18       ..
- JMP C2FF6                              ; 2FE7: 4C F6 2F    L./
-
-.C2FEA
- INX                                    ; 2FEA: E8          .
- ADC zCounter                              ; 2FEB: 65 0C       e.
- BCC C2FF6                              ; 2FED: 90 07       ..
- SBC xCounter                              ; 2FEF: E5 0D       ..
- DEC L2FAE                              ; 2FF1: CE AE 2F    ../
- BEQ C2FFC                              ; 2FF4: F0 06       ..
-.C2FF6
- DEY                                    ; 2FF6: 88          .
- BNE C2FEA                              ; 2FF7: D0 F1       ..
- JMP return_27                          ; 2FF9: 4C 6C 2F    Ll/
-
-.C2FFC
- DEC L2FAE                              ; 2FFC: CE AE 2F    ../
- JMP C2FB0                              ; 2FFF: 4C B0 2F    L./
-
-.C3002
- STX L000E                              ; 3002: 86 0E       ..
- LDA #0                                 ; 3004: A9 00       ..
- STA vectorPitchAngleHi                              ; 3006: 85 40       .@
- LDA LA7A0,Y                            ; 3008: B9 A0 A7    ...
- SEC                                    ; 300B: 38          8
- SBC LA7A0,X                            ; 300C: FD A0 A7    ...
- STA T                              ; 300F: 85 74       .t
- LDA L0B40,Y                            ; 3011: B9 40 0B    .@.
- SBC L0B40,X                            ; 3014: FD 40 0B    .@.
- STA L000A                              ; 3017: 85 0A       ..
- JSR Absolute16Bit                          ; 3019: 20 07 10     ..
- STA U                              ; 301C: 85 75       .u
- ORA V                              ; 301E: 05 76       .v
- BEQ C3030                              ; 3020: F0 0E       ..
-.C3022
- LSR V                              ; 3022: 46 76       Fv
- ROR zCounter                              ; 3024: 66 0C       f.
- LSR U                              ; 3026: 46 75       Fu
- ROR T                              ; 3028: 66 74       ft
- SEC                                    ; 302A: 38          8
- ROL vectorPitchAngleHi                              ; 302B: 26 40       &@
- LSR A                                  ; 302D: 4A          J
- BNE C3022                              ; 302E: D0 F2       ..
-.C3030
- LDX zCounter                              ; 3030: A6 0C       ..
- CPX #&FF                               ; 3032: E0 FF       ..
- BEQ C3022                              ; 3034: F0 EC       ..
- LDX T                              ; 3036: A6 74       .t
- CPX #&FF                               ; 3038: E0 FF       ..
- BEQ C3022                              ; 303A: F0 E6       ..
- LDA U                              ; 303C: A5 75       .u
- BIT L000A                              ; 303E: 24 0A       $.
- JSR Absolute16Bit                          ; 3040: 20 07 10     ..
- STA L0043                              ; 3043: 85 43       .C
- LDA T                              ; 3045: A5 74       .t
- STA xCoordHi                              ; 3047: 85 3A       .:
- LDA LA7A0,Y                            ; 3049: B9 A0 A7    ...
- STA zCoordLo                              ; 304C: 85 39       .9
- LDA L0B40,Y                            ; 304E: B9 40 0B    .@.
- STA L0042                              ; 3051: 85 42       .B
- LDA drawViewPitchHi,Y                            ; 3053: B9 E0 0A    ...
- STA vectorPitchAngleLo                              ; 3056: 85 3F       .?
- LDA drawViewPitchLo,Y                            ; 3058: B9 80 0A    ...
- STA L0016                              ; 305B: 85 16       ..
- LDA vectorPitchAngleHi                              ; 305D: A5 40       .@
- BEQ C308A                              ; 305F: F0 29       .)
-.C3061
- LDA L0016                              ; 3061: A5 16       ..
- STA zBlock                              ; 3063: 85 1A       ..
- SEC                                    ; 3065: 38          8
- SBC zCounter                              ; 3066: E5 0C       ..
- STA L0016                              ; 3068: 85 16       ..
- LDA vectorPitchAngleLo                              ; 306A: A5 3F       .?
- STA vectorYawAngleHi                              ; 306C: 85 3E       .>
- SBC #0                                 ; 306E: E9 00       ..
- STA vectorPitchAngleLo                              ; 3070: 85 3F       .?
- LDA zCoordLo                              ; 3072: A5 39       .9
- STA xBlock                              ; 3074: 85 18       ..
- SEC                                    ; 3076: 38          8
- SBC xCoordHi                              ; 3077: E5 3A       .:
- STA zCoordLo                              ; 3079: 85 39       .9
- LDA L0042                              ; 307B: A5 42       .B
- STA L0041                              ; 307D: 85 41       .A
- SBC L0043                              ; 307F: E5 43       .C
- STA L0042                              ; 3081: 85 42       .B
- JSR sub_C2EE4                          ; 3083: 20 E4 2E     ..
- DEC vectorPitchAngleHi                              ; 3086: C6 40       .@
- BNE C3061                              ; 3088: D0 D7       ..
-.C308A
- LDA L0016                              ; 308A: A5 16       ..
- STA zBlock                              ; 308C: 85 1A       ..
- LDA vectorPitchAngleLo                              ; 308E: A5 3F       .?
- STA vectorYawAngleHi                              ; 3090: 85 3E       .>
- LDA zCoordLo                              ; 3092: A5 39       .9
- STA xBlock                              ; 3094: 85 18       ..
- LDA L0042                              ; 3096: A5 42       .B
- STA L0041                              ; 3098: 85 41       .A
- LDX L000E                              ; 309A: A6 0E       ..
- LDA drawViewPitchLo,X                            ; 309C: BD 80 0A    ...
- STA L0016                              ; 309F: 85 16       ..
- LDA drawViewPitchHi,X                            ; 30A1: BD E0 0A    ...
- STA vectorPitchAngleLo                              ; 30A4: 85 3F       .?
- LDA LA7A0,X                            ; 30A6: BD A0 A7    ...
- STA zCoordLo                              ; 30A9: 85 39       .9
- LDA L0B40,X                            ; 30AB: BD 40 0B    .@.
- STA L0042                              ; 30AE: 85 42       .B
- LDA zBlock                              ; 30B0: A5 1A       ..
- SEC                                    ; 30B2: 38          8
- SBC L0016                              ; 30B3: E5 16       ..
- STA zCounter                              ; 30B5: 85 0C       ..
- JSR sub_C2EE4                          ; 30B7: 20 E4 2E     ..
- JMP C2E8C                              ; 30BA: 4C 8C 2E    L..
-
-.C30BD
- LDA xBlock                              ; 30BD: A5 18       ..
- SEC                                    ; 30BF: 38          8
- SBC zCoordLo                              ; 30C0: E5 39       .9
- STA xCounter                              ; 30C2: 85 0D       ..
- LDA L0041                              ; 30C4: A5 41       .A
- SBC L0042                              ; 30C6: E5 42       .B
- BPL C30DA                              ; 30C8: 10 10       ..
- LDA #0                                 ; 30CA: A9 00       ..
- SEC                                    ; 30CC: 38          8
- SBC xCounter                              ; 30CD: E5 0D       ..
- STA xCounter                              ; 30CF: 85 0D       ..
- LDX #&E8                               ; 30D1: A2 E8       ..
- LDA #0                                 ; 30D3: A9 00       ..
- LDY #&E6                               ; 30D5: A0 E6       ..
- JMP C30E0                              ; 30D7: 4C E0 30    L.0
-
-.C30DA
- LDX #&CA                               ; 30DA: A2 CA       ..
- LDA #&FF                               ; 30DC: A9 FF       ..
- LDY #&C6                               ; 30DE: A0 C6       ..
-.C30E0
- STY T                              ; 30E0: 84 74       .t
- STA V                              ; 30E2: 85 76       .v
- LDY xCounter                              ; 30E4: A4 0D       ..
- CPY zCounter                              ; 30E6: C4 0C       ..
- LDY zBlock                              ; 30E8: A4 1A       ..
- LDA edgeGazeDistance                              ; 30EA: A5 02       ..
- BCS C3148                              ; 30EC: B0 5A       .Z
- STA L3121                              ; 30EE: 8D 21 31    .!1
- STX C3119                              ; 30F1: 8E 19 31    ..1
- LDA vectorYawAngleHi                              ; 30F4: A5 3E       .>
- BEQ C30F9                              ; 30F6: F0 01       ..
- INY                                    ; 30F8: C8          .
-.C30F9
- STY L3120                              ; 30F9: 8C 20 31    . 1
- LDA T                              ; 30FC: A5 74       .t
- STA C3140                              ; 30FE: 8D 40 31    .@1
- LDY zCounter                              ; 3101: A4 0C       ..
- TYA                                    ; 3103: 98          .
- LSR A                                  ; 3104: 4A          J
- EOR #&FF                               ; 3105: 49 FF       I.
- CLC                                    ; 3107: 18          .
- INY                                    ; 3108: C8          .
- STY U                              ; 3109: 84 75       .u
- LDX xBlock                              ; 310B: A6 18       ..
- JSR sub_C31A4                          ; 310D: 20 A4 31     .1
- JMP C311F                              ; 3110: 4C 1F 31    L.1
-
-.loop_C3113
- ADC xCounter                              ; 3113: 65 0D       e.
- BCC C311F                              ; 3115: 90 08       ..
- SBC zCounter                              ; 3117: E5 0C       ..
-.C3119
- INX                                    ; 3119: E8          .
- CPX V                              ; 311A: E4 76       .v
- CLC                                    ; 311C: 18          .
- BEQ C3140                              ; 311D: F0 21       .!
-.C311F
-L3120 = C311F+1
-L3121 = C311F+2
- STX xPolygonLeft                              ; 311F: 8E 00 AD    ...
- DEC L3120                              ; 3122: CE 20 31    . 1
- BEQ C312E                              ; 3125: F0 07       ..
-.C3127
- DEC U                              ; 3127: C6 75       .u
- BNE loop_C3113                         ; 3129: D0 E8       ..
- JMP return_27                          ; 312B: 4C 6C 2F    Ll/
-
-.C312E
- DEC vectorYawAngleHi                              ; 312E: C6 3E       .>
- BPL C3135                              ; 3130: 10 03       ..
- JMP return_27                          ; 3132: 4C 6C 2F    Ll/
-
-.C3135
- BNE C3127                              ; 3135: D0 F0       ..
- DEC L3120                              ; 3137: CE 20 31    . 1
- JSR sub_C31A4                          ; 313A: 20 A4 31     .1
- JMP C3127                              ; 313D: 4C 27 31    L'1
-
-.C3140
- INC L0041                              ; 3140: E6 41       .A
- JSR sub_C31A4                          ; 3142: 20 A4 31     .1
- JMP C311F                              ; 3145: 4C 1F 31    L.1
-
-.C3148
- STA L3180                              ; 3148: 8D 80 31    ..1
- STX C316D                              ; 314B: 8E 6D 31    .m1
- LDA vectorYawAngleHi                              ; 314E: A5 3E       .>
- BEQ C3153                              ; 3150: F0 01       ..
- INY                                    ; 3152: C8          .
-.C3153
- STY L317F                              ; 3153: 8C 7F 31    ..1
- LDA T                              ; 3156: A5 74       .t
- STA C319A                              ; 3158: 8D 9A 31    ..1
- LDY xCounter                              ; 315B: A4 0D       ..
- TYA                                    ; 315D: 98          .
- LSR A                                  ; 315E: 4A          J
- EOR #&FF                               ; 315F: 49 FF       I.
- CLC                                    ; 3161: 18          .
- INY                                    ; 3162: C8          .
- STY U                              ; 3163: 84 75       .u
- LDX xBlock                              ; 3165: A6 18       ..
- JSR sub_C31A4                          ; 3167: 20 A4 31     .1
- JMP C317E                              ; 316A: 4C 7E 31    L~1
-
-.C316D
- INX                                    ; 316D: E8          .
- CPX V                              ; 316E: E4 76       .v
- CLC                                    ; 3170: 18          .
- BEQ C319A                              ; 3171: F0 27       .'
-.C3173
- ADC zCounter                              ; 3173: 65 0C       e.
- BCC C317E                              ; 3175: 90 07       ..
- SBC xCounter                              ; 3177: E5 0D       ..
- DEC L317F                              ; 3179: CE 7F 31    ..1
- BEQ C3188                              ; 317C: F0 0A       ..
-.C317E
-L317F = C317E+1
-L3180 = C317E+2
- STX xPolygonLeft                              ; 317E: 8E 00 AD    ...
- DEC U                              ; 3181: C6 75       .u
- BNE C316D                              ; 3183: D0 E8       ..
- JMP return_27                          ; 3185: 4C 6C 2F    Ll/
-
-.C3188
- DEC vectorYawAngleHi                              ; 3188: C6 3E       .>
- BPL C318F                              ; 318A: 10 03       ..
- JMP return_27                          ; 318C: 4C 6C 2F    Ll/
-
-.C318F
- BNE C317E                              ; 318F: D0 ED       ..
- DEC L317F                              ; 3191: CE 7F 31    ..1
- JSR sub_C31A4                          ; 3194: 20 A4 31     .1
- JMP C317E                              ; 3197: 4C 7E 31    L~1
-
-.C319A
- INC L0041                              ; 319A: E6 41       .A
- JSR sub_C31A4                          ; 319C: 20 A4 31     .1
- JMP C3173                              ; 319F: 4C 73 31    Ls1
-
-.sub_C31A2
- BCC GetNextSeedNumber                              ; 31A2: 90 26       .&
-.sub_C31A4
- PHA                                    ; 31A4: 48          H
- LDA vectorYawAngleHi                              ; 31A5: A5 3E       .>
- BEQ C31AD                              ; 31A7: F0 04       ..
- LDA #&2C ; ','                         ; 31A9: A9 2C       .,
- BNE C31C2                              ; 31AB: D0 15       ..             ; ALWAYS branch
-
-.C31AD
- STA tileIsOnScreen                              ; 31AD: 85 7F       ..
- LDA L0041                              ; 31AF: A5 41       .A
- BNE C31B7                              ; 31B1: D0 04       ..
- LDA #&8E                               ; 31B3: A9 8E       ..
- BNE C31C2                              ; 31B5: D0 0B       ..             ; ALWAYS branch
-
-.C31B7
- BPL C31BE                              ; 31B7: 10 05       ..
- LDY #0                                 ; 31B9: A0 00       ..
- JMP C31C0                              ; 31BB: 4C C0 31    L.1
-
-.C31BE
- LDY #&FF                               ; 31BE: A0 FF       ..
-.C31C0
- LDA #&8C                               ; 31C0: A9 8C       ..
-.C31C2
- STA C311F                              ; 31C2: 8D 1F 31    ..1
- STA C317E                              ; 31C5: 8D 7E 31    .~1
- PLA                                    ; 31C8: 68          h
- RTS                                    ; 31C9: 60          `
-
-.GetNextSeedNumber
- STY L31F2                              ; 31CA: 8C F2 31    ..1
- LDY #8                                 ; 31CD: A0 08       ..
-.loop_C31CF
- LDA seedNumberLFSR+2                              ; 31CF: AD 7D 0C    .}.
- LSR A                                  ; 31D2: 4A          J
- LSR A                                  ; 31D3: 4A          J
- LSR A                                  ; 31D4: 4A          J
- EOR seedNumberLFSR+4                              ; 31D5: 4D 7F 0C    M..
- ROR A                                  ; 31D8: 6A          j
- ROL seedNumberLFSR                              ; 31D9: 2E 7B 0C    .{.
- ROL seedNumberLFSR+1                              ; 31DC: 2E 7C 0C    .|.
- ROL seedNumberLFSR+2                              ; 31DF: 2E 7D 0C    .}.
- ROL seedNumberLFSR+3                              ; 31E2: 2E 7E 0C    .~.
- ROL seedNumberLFSR+4                              ; 31E5: 2E 7F 0C    ...
- DEY                                    ; 31E8: 88          .
- BNE loop_C31CF                         ; 31E9: D0 E4       ..
- LDY L31F2                              ; 31EB: AC F2 31    ..1
- LDA seedNumberLFSR+4                              ; 31EE: AD 7F 0C    ...
- RTS                                    ; 31F1: 60          `
-
-.L31F2
- EQUB 0                                 ; 31F2: 00          .
-
-.C31F3
- CLC                                    ; 31F3: 18          .
- ADC #&30 ; '0'                         ; 31F4: 69 30       i0
-.sub_C31F6
- CMP #&30 ; '0'                         ; 31F6: C9 30       .0
- BNE C31FC                              ; 31F8: D0 02       ..
- LDA #&4F ; 'O'                         ; 31FA: A9 4F       .O
-.C31FC
- BIT L0C60                              ; 31FC: 2C 60 0C    ,`.
- BMI C3204                              ; 31FF: 30 03       0.
- JMP CAA44                              ; 3201: 4C 44 AA    LD.
-
-.C3204
- PHA                                    ; 3204: 48          H
- STA L0C10                              ; 3205: 8D 10 0C    ...
- AND #&C0                               ; 3208: 29 C0       ).
- BPL C321B                              ; 320A: 10 0F       ..
- ASL A                                  ; 320C: 0A          .
- ASL A                                  ; 320D: 0A          .
- PLA                                    ; 320E: 68          h
- AND #&1F                               ; 320F: 29 1F       ).
- BCS C3217                              ; 3211: B0 04       ..
- STA L0C49                              ; 3213: 8D 49 0C    .I.
- RTS                                    ; 3216: 60          `
-
-.C3217
- STA L0C4A                              ; 3217: 8D 4A 0C    .J.
- RTS                                    ; 321A: 60          `
-
-.C321B
- TXA                                    ; 321B: 8A          .
- PHA                                    ; 321C: 48          H
- TYA                                    ; 321D: 98          .
- PHA                                    ; 321E: 48          H
- LDY #>(L0C10)                          ; 321F: A0 0C       ..
- LDX #<(L0C10)                          ; 3221: A2 10       ..
- LDA #osword_read_char                  ; 3223: A9 0A       ..
- JSR osword                             ; 3225: 20 F1 FF     ..            ; Read character definition
- LDA L0C4A                              ; 3228: AD 4A 0C    .J.
- STA zTile                              ; 322B: 85 26       .&
- LDX #7                                 ; 322D: A2 07       ..
- LDA enemyCheckingRobot,X                            ; 322F: BD 6E 0C    .n.
- CMP L0F36,X                            ; 3232: DD 36 0F    .6.
- BCS C323A                              ; 3235: B0 03       ..
- JSR sub_C31A2                          ; 3237: 20 A2 31     .1
-.C323A
- ASL L0C10,X                            ; 323A: 1E 10 0C    ...
- LDA L0C49                              ; 323D: AD 49 0C    .I.
- STA xTile                              ; 3240: 85 24       .$
- LDA #4                                 ; 3242: A9 04       ..
- STA loopCounter                              ; 3244: 85 15       ..
-.loop_C3246
- ASL L0C10,X                            ; 3246: 1E 10 0C    ...
- ROL A                                  ; 3249: 2A          *
- ASL L0C10,X                            ; 324A: 1E 10 0C    ...
- ROL A                                  ; 324D: 2A          *
- AND #3                                 ; 324E: 29 03       ).
- TAY                                    ; 3250: A8          .
- LDA L327E,Y                            ; 3251: B9 7E 32    .~2
- PHA                                    ; 3254: 48          H
- JSR GetTileData                          ; 3255: 20 A8 2B     .+
- PLA                                    ; 3258: 68          h
- STA (tileDataPage),Y                          ; 3259: 91 5E       .^
- INC xTile                              ; 325B: E6 24       .$
- DEC loopCounter                              ; 325D: C6 15       ..
- BNE loop_C3246                         ; 325F: D0 E5       ..
- INC zTile                              ; 3261: E6 26       .&
- DEX                                    ; 3263: CA          .
- BMI C326F                              ; 3264: 30 09       0.
- BNE C323A                              ; 3266: D0 D2       ..
- LDA #0                                 ; 3268: A9 00       ..
- STA L0C10                              ; 326A: 8D 10 0C    ...
- BEQ C323A                              ; 326D: F0 CB       ..             ; ALWAYS branch
-
-.C326F
- LDA L0C49                              ; 326F: AD 49 0C    .I.
- CLC                                    ; 3272: 18          .
- ADC #4                                 ; 3273: 69 04       i.
- STA L0C49                              ; 3275: 8D 49 0C    .I.
- PLA                                    ; 3278: 68          h
- TAY                                    ; 3279: A8          .
- PLA                                    ; 327A: 68          h
- TAX                                    ; 327B: AA          .
- PLA                                    ; 327C: 68          h
- RTS                                    ; 327D: 60          `
-
-.L327E
- EQUS " '()"                            ; 327E: 20 27 28...  '(
-
-.DrawTitleScreen
- STA L32C5                              ; 3282: 8D C5 32    ..2
- LDA #&80                               ; 3285: A9 80       ..
- STA L09FF                              ; 3287: 8D FF 09    ...
- LDA #&E0                               ; 328A: A9 E0       ..
- STA L0A3F                              ; 328C: 8D 3F 0A    .?.
- LDA #2                                 ; 328F: A9 02       ..
- STA L097F                              ; 3291: 8D 7F 09    ...
- SEC                                    ; 3294: 38          8
- ROR drawingTitleScreen                              ; 3295: 6E 4B 0C    nK.
- LDA #0                                 ; 3298: A9 00       ..
- JSR ProcessTileData                          ; 329A: 20 22 2B     "+
- BIT L32C5                              ; 329D: 2C C5 32    ,.2
- BPL C32AB                              ; 32A0: 10 09       ..
- JSR sub_C33B7                          ; 32A2: 20 B7 33     .3
- LDX #3                                 ; 32A5: A2 03       ..
- LDA #0                                 ; 32A7: A9 00       ..
- BEQ C32BC                              ; 32A9: F0 11       ..             ; ALWAYS branch
-
-.C32AB
- LDX #0                                 ; 32AB: A2 00       ..
-.loop_C32AD
- LDA L32C6,X                            ; 32AD: BD C6 32    ..2
- JSR C3204                              ; 32B0: 20 04 32     .2
- INX                                    ; 32B3: E8          .
- CPX #&0F                               ; 32B4: E0 0F       ..
- BCC loop_C32AD                         ; 32B6: 90 F5       ..
- LDX #1                                 ; 32B8: A2 01       ..
- LDA #5                                 ; 32BA: A9 05       ..
-.C32BC
- LDY #1                                 ; 32BC: A0 01       ..
- JSR DrawTitleView                          ; 32BE: 20 AB 13     ..
- LSR drawingTitleScreen                              ; 32C1: 4E 4B 0C    NK.
- RTS                                    ; 32C4: 60          `
-
-.L32C5
- EQUB 0                                 ; 32C5: 00          .
-.L32C6
- EQUB &88, &D5                          ; 32C6: 88 D5       ..
- EQUS "THE"                             ; 32C8: 54 48 45    THE
- EQUB &80, &C7                          ; 32CB: 80 C7       ..
- EQUS " SENTRY "                        ; 32CD: 20 53 45...  SE
-
-.ReadNumber
- STA T                              ; 32D5: 85 74       .t
- JSR return_28                          ; 32D7: 20 42 86     B.
- LDY #7                                 ; 32DA: A0 07       ..
- LDA #&20 ; ' '                         ; 32DC: A9 20       .
-.loop_C32DE
- STA inputBuffer,Y                            ; 32DE: 99 F0 0C    ...
- DEY                                    ; 32E1: 88          .
- BPL loop_C32DE                         ; 32E2: 10 FA       ..
- JSR sub_C3339                          ; 32E4: 20 39 33     93
-.loop_C32E7
- LDY #0                                 ; 32E7: A0 00       ..
-.C32E9
- JSR C862C                              ; 32E9: 20 2C 86     ,.
- CMP #&0D                               ; 32EC: C9 0D       ..
- BEQ return_29                          ; 32EE: F0 48       .H
- CMP #&30 ; '0'                         ; 32F0: C9 30       .0
- BCC C32E9                              ; 32F2: 90 F5       ..
- CMP #&7F                               ; 32F4: C9 7F       ..
- BCC C3311                              ; 32F6: 90 19       ..
- BNE C32E9                              ; 32F8: D0 EF       ..
- DEY                                    ; 32FA: 88          .
- BMI loop_C32E7                         ; 32FB: 30 EA       0.
- LDX #0                                 ; 32FD: A2 00       ..
-.loop_C32FF
- LDA inputBuffer+1,X                            ; 32FF: BD F1 0C    ...
- STA inputBuffer,X                            ; 3302: 9D F0 0C    ...
- INX                                    ; 3305: E8          .
- CPX #7                                 ; 3306: E0 07       ..
- BNE loop_C32FF                         ; 3308: D0 F5       ..
- LDA #&20 ; ' '                         ; 330A: A9 20       .
- STA L0CF7                              ; 330C: 8D F7 0C    ...
- BNE C3332                              ; 330F: D0 21       .!             ; ALWAYS branch
-
-.C3311
- CMP #&3A ; ':'                         ; 3311: C9 3A       .:
- BCS C32E9                              ; 3313: B0 D4       ..
- CPY T                              ; 3315: C4 74       .t
- BNE C3321                              ; 3317: D0 08       ..
- LDA #7                                 ; 3319: A9 07       ..
- JSR oswrch                             ; 331B: 20 EE FF     ..            ; Write character 7
- JMP C32E9                              ; 331E: 4C E9 32    L.2
-
-.C3321
- INY                                    ; 3321: C8          .
- PHA                                    ; 3322: 48          H
- LDX #6                                 ; 3323: A2 06       ..
-.loop_C3325
- LDA inputBuffer,X                            ; 3325: BD F0 0C    ...
- STA inputBuffer+1,X                            ; 3328: 9D F1 0C    ...
- DEX                                    ; 332B: CA          .
- BPL loop_C3325                         ; 332C: 10 F7       ..
- PLA                                    ; 332E: 68          h
- STA inputBuffer                              ; 332F: 8D F0 0C    ...
-.C3332
- JSR sub_C3339                          ; 3332: 20 39 33     93
- JMP C32E9                              ; 3335: 4C E9 32    L.2
-
-.return_29
- RTS                                    ; 3338: 60          `
-
-.sub_C3339
- SEC                                    ; 3339: 38          8
- ROR L0C0F                              ; 333A: 6E 0F 0C    n..
- LDX T                              ; 333D: A6 74       .t
- DEX                                    ; 333F: CA          .
-.loop_C3340
- LDA inputBuffer,X                            ; 3340: BD F0 0C    ...
- JSR sub_C31F6                          ; 3343: 20 F6 31     .1
- DEX                                    ; 3346: CA          .
- BPL loop_C3340                         ; 3347: 10 F7       ..
- LDX T                              ; 3349: A6 74       .t
- LDA #8                                 ; 334B: A9 08       ..
-.loop_C334D
- JSR sub_C31F6                          ; 334D: 20 F6 31     .1
- DEX                                    ; 3350: CA          .
- BNE loop_C334D                         ; 3351: D0 FA       ..
- LSR L0C0F                              ; 3353: 4E 0F 0C    N..
- RTS                                    ; 3356: 60          `
-
-.StringToNumber
- LDY #0                                 ; 3357: A0 00       ..
- LDX #0                                 ; 3359: A2 00       ..
-.loop_C335B
- JSR sub_C3374                          ; 335B: 20 74 33     t3
- STA T                              ; 335E: 85 74       .t
- INY                                    ; 3360: C8          .
- JSR sub_C3374                          ; 3361: 20 74 33     t3
- ASL A                                  ; 3364: 0A          .
- ASL A                                  ; 3365: 0A          .
- ASL A                                  ; 3366: 0A          .
- ASL A                                  ; 3367: 0A          .
- ORA T                              ; 3368: 05 74       .t
- STA inputBuffer,X                            ; 336A: 9D F0 0C    ...
- INX                                    ; 336D: E8          .
- INY                                    ; 336E: C8          .
- CPY #8                                 ; 336F: C0 08       ..
- BNE loop_C335B                         ; 3371: D0 E8       ..
- RTS                                    ; 3373: 60          `
-
-.sub_C3374
- LDA inputBuffer,Y                            ; 3374: B9 F0 0C    ...
- CPY #4                                 ; 3377: C0 04       ..
- BCC C3382                              ; 3379: 90 07       ..
- PHA                                    ; 337B: 48          H
- LDA #&FF                               ; 337C: A9 FF       ..
- STA inputBuffer,Y                            ; 337E: 99 F0 0C    ...
- PLA                                    ; 3381: 68          h
-.C3382
- CMP #&20 ; ' '                         ; 3382: C9 20       .
- BNE C3388                              ; 3384: D0 02       ..
- LDA #&30 ; '0'                         ; 3386: A9 30       .0
-.C3388
- SEC                                    ; 3388: 38          8
- SBC #&30 ; '0'                         ; 3389: E9 30       .0
- RTS                                    ; 338B: 60          `
-
-.C338C
- PHA                                    ; 338C: 48          H
- LSR A                                  ; 338D: 4A          J
- LSR A                                  ; 338E: 4A          J
- LSR A                                  ; 338F: 4A          J
- LSR A                                  ; 3390: 4A          J
- JSR C31F3                              ; 3391: 20 F3 31     .1
- PLA                                    ; 3394: 68          h
- AND #&0F                               ; 3395: 29 0F       ).
- JMP C31F3                              ; 3397: 4C F3 31    L.1
-
-.GetNextSeedAsBCD
- JSR GetNextSeedNumber                              ; 339A: 20 CA 31     .1
- PHA                                    ; 339D: 48          H
- AND #&0F                               ; 339E: 29 0F       ).
- CMP #&0A                               ; 33A0: C9 0A       ..
- BCC C33A6                              ; 33A2: 90 02       ..
- SBC #6                                 ; 33A4: E9 06       ..
-.C33A6
- STA L33B6                              ; 33A6: 8D B6 33    ..3
- PLA                                    ; 33A9: 68          h
- AND #&F0                               ; 33AA: 29 F0       ).
- CMP #&A0                               ; 33AC: C9 A0       ..
- BCC C33B2                              ; 33AE: 90 02       ..
- SBC #&60 ; '`'                         ; 33B0: E9 60       .`
-.C33B2
- ORA L33B6                              ; 33B2: 0D B6 33    ..3
- RTS                                    ; 33B5: 60          `
-
-.L33B6
- EQUB 0                                 ; 33B6: 00          .
-
-.sub_C33B7
- LDA #&80                               ; 33B7: A9 80       ..
- STA L0C60                              ; 33B9: 8D 60 0C    .`.
- JSR C3204                              ; 33BC: 20 04 32     .2
- LDA #&C7                               ; 33BF: A9 C7       ..
- JSR C3204                              ; 33C1: 20 04 32     .2
- LSR playerIsOnTower                              ; 33C4: 4E E6 0C    N..
- LDX playerIsOnTower                              ; 33C7: AE E6 0C    ...
-.loop_C33CA
- JSR GetNextSeedAsBCD                          ; 33CA: 20 9A 33     .3
- CPX #4                                 ; 33CD: E0 04       ..
- BCS C33D4                              ; 33CF: B0 03       ..
- JSR C338C                              ; 33D1: 20 8C 33     .3
-.C33D4
- DEX                                    ; 33D4: CA          .
- BPL loop_C33CA                         ; 33D5: 10 F3       ..
- STX playerIsOnTower                              ; 33D7: 8E E6 0C    ...
- JSR GetNextSeedNumber                              ; 33DA: 20 CA 31     .1
- LSR L0C60                              ; 33DD: 4E 60 0C    N`.
- RTS                                    ; 33E0: 60          `
-
-.PrintLandscapeNum
- LDA landscapeNumberHi                        ; 33E1: AD FE 0C    ...
- JSR C338C                              ; 33E4: 20 8C 33     .3
- LDA landscapeNumberLo                              ; 33E7: AD FD 0C    ...
- JMP C338C                              ; 33EA: 4C 8C 33    L.3
-
-.InitialiseSeeds
- STY seedNumberLFSR+1                              ; 33ED: 8C 7C 0C    .|.
- STX seedNumberLFSR                              ; 33F0: 8E 7B 0C    .{.
- STY landscapeNumberHi                        ; 33F3: 8C FE 0C    ...
- STX landscapeNumberLo                              ; 33F6: 8E FD 0C    ...
- STY landscapeZero                              ; 33F9: 8C 52 0C    .R.
- TYA                                    ; 33FC: 98          .
- BNE C340E                              ; 33FD: D0 0F       ..
- TXA                                    ; 33FF: 8A          .
- STA landscapeZero                              ; 3400: 8D 52 0C    .R.
- LSR A                                  ; 3403: 4A          J
- LSR A                                  ; 3404: 4A          J
- LSR A                                  ; 3405: 4A          J
- LSR A                                  ; 3406: 4A          J
- CLC                                    ; 3407: 18          .
- ADC #1                                 ; 3408: 69 01       i.
- CMP #9                                 ; 340A: C9 09       ..
- BCC C3410                              ; 340C: 90 02       ..
-.C340E
- LDA #8                                 ; 340E: A9 08       ..
-.C3410
- STA maxNumberOfEnemies                              ; 3410: 8D 07 0C    ...
- RTS                                    ; 3413: 60          `
-
-.sub_C3414
- CMP #&C8                               ; 3414: C9 C8       ..
- BCS C341B                              ; 3416: B0 03       ..
- JMP CAA6A                              ; 3418: 4C 6A AA    Lj.
-
-.C341B
- SBC #&C8                               ; 341B: E9 C8       ..
- TAX                                    ; 341D: AA          .
- TYA                                    ; 341E: 98          .
- PHA                                    ; 341F: 48          H
- JSR PrintTextToken                          ; 3420: 20 17 86     ..
- PLA                                    ; 3423: 68          h
- TAY                                    ; 3424: A8          .
- RTS                                    ; 3425: 60          `
-
-.GetEnemyCount
- LDA landscapeNumberHi                        ; 3426: AD FE 0C    ...
- LSR A                                  ; 3429: 4A          J
- LSR A                                  ; 342A: 4A          J
- LSR A                                  ; 342B: 4A          J
- LSR A                                  ; 342C: 4A          J
- CLC                                    ; 342D: 18          .
- ADC #2                                 ; 342E: 69 02       i.
- STA T                              ; 3430: 85 74       .t
-.loop_C3432
- JSR GetNextSeedNumber                              ; 3432: 20 CA 31     .1
- LDY #7                                 ; 3435: A0 07       ..
- ASL A                                  ; 3437: 0A          .
- PHP                                    ; 3438: 08          .
- BEQ C3441                              ; 3439: F0 06       ..
- LDY #&FF                               ; 343B: A0 FF       ..
-.loop_C343D
- INY                                    ; 343D: C8          .
- ASL A                                  ; 343E: 0A          .
- BCC loop_C343D                         ; 343F: 90 FC       ..
-.C3441
- TYA                                    ; 3441: 98          .
- PLP                                    ; 3442: 28          (
- BCC C3447                              ; 3443: 90 02       ..
- EOR #&FF                               ; 3445: 49 FF       I.
-.C3447
- CLC                                    ; 3447: 18          .
- ADC T                              ; 3448: 65 74       et
- CMP #8                                 ; 344A: C9 08       ..
- BCS loop_C3432                         ; 344C: B0 E4       ..
- ADC #1                                 ; 344E: 69 01       i.
- RTS                                    ; 3450: 60          `
-
-.GetNextSeed0To22
- JSR GetNextSeedNumber                              ; 3451: 20 CA 31     .1
- PHA                                    ; 3454: 48          H
- AND #7                                 ; 3455: 29 07       ).
- STA T                              ; 3457: 85 74       .t
- PLA                                    ; 3459: 68          h
- LSR A                                  ; 345A: 4A          J
- LSR A                                  ; 345B: 4A          J
- AND #&1E                               ; 345C: 29 1E       ).
- LSR A                                  ; 345E: 4A          J
- ADC T                              ; 345F: 65 74       et
- RTS                                    ; 3461: 60          `
-
-.GetPlayerEnergyBCD
- LDA #0                                 ; 3462: A9 00       ..
- LDX playerEnergy                              ; 3464: AE 0A 0C    ...
- BEQ return_30                          ; 3467: F0 06       ..
-.loop_C3469
- CLC                                    ; 3469: 18          .
- ADC #1                                 ; 346A: 69 01       i.
- DEX                                    ; 346C: CA          .
- BNE loop_C3469                         ; 346D: D0 FA       ..
-.return_30
- RTS                                    ; 346F: 60          `
-
-.MakeSound
- ASL A                                  ; 3470: 0A          .
- ASL A                                  ; 3471: 0A          .
- ASL A                                  ; 3472: 0A          .
- ADC #0                                 ; 3473: 69 00       i.
- TAX                                    ; 3475: AA          .
- LDA #osword_sound                      ; 3476: A9 07       ..
- LDY #&AC                               ; 3478: A0 AC       ..
- JMP osword                             ; 347A: 4C F1 FF    L..            ; SOUND command
-
-.ProcessVolumeKeys
- LDA focusOnKeyAction                              ; 347D: AD E4 0C    ...
- BMI return_31                          ; 3480: 30 36       06
- LDA L34B9                              ; 3482: AD B9 34    ..4
- LDX keyLogger+3                              ; 3485: AE EB 0C    ...
- BEQ C3495                              ; 3488: F0 0B       ..
- DEX                                    ; 348A: CA          .
- BNE return_31                          ; 348B: D0 2B       .+
- CMP #&78 ; 'x'                         ; 348D: C9 78       .x
- BCS C349B                              ; 348F: B0 0A       ..
- ADC #8                                 ; 3491: 69 08       i.
- BNE C349B                              ; 3493: D0 06       ..
-.C3495
- CMP #0                                 ; 3495: C9 00       ..
- BEQ C349B                              ; 3497: F0 02       ..
- SBC #8                                 ; 3499: E9 08       ..
-.C349B
- LDX L0CDF                              ; 349B: AE DF 0C    ...
- CPX #2                                 ; 349E: E0 02       ..
- BCS ProcessVolumeKeys                              ; 34A0: B0 DB       ..
- STA L34B9                              ; 34A2: 8D B9 34    ..4
- LSR A                                  ; 34A5: 4A          J
- LSR A                                  ; 34A6: 4A          J
- LSR A                                  ; 34A7: 4A          J
- STA LD418                              ; 34A8: 8D 18 D4    ...
- LDA #&0C                               ; 34AB: A9 0C       ..
- STA L0CDF                              ; 34AD: 8D DF 0C    ...
- LDA #5                                 ; 34B0: A9 05       ..
- JSR MakeSound                              ; 34B2: 20 70 34     p4
- JMP ProcessVolumeKeys                              ; 34B5: 4C 7D 34    L}4
-
-.return_31
- RTS                                    ; 34B8: 60          `
-
-.L34B9
- EQUB &78                               ; 34B9: 78          x
-
-.ProcessPauseKeys
- LDA keyLogger+3                              ; 34BA: AD EB 0C    ...
- BMI return_32                          ; 34BD: 30 1E       0.
- CMP #2                                 ; 34BF: C9 02       ..
- BNE return_32                          ; 34C1: D0 1A       ..
- ROR L0C72                              ; 34C3: 6E 72 0C    nr.
- LDA #8                                 ; 34C6: A9 08       ..
- JSR UpdateScannerNow                              ; 34C8: 20 3F 16     ?.
- JSR sub_C351C                          ; 34CB: 20 1C 35     .5
-.loop_C34CE
- LDA keyLogger+3                              ; 34CE: AD EB 0C    ...
- CMP #3                                 ; 34D1: C9 03       ..
- BNE loop_C34CE                         ; 34D3: D0 F9       ..
- LDA #0                                 ; 34D5: A9 00       ..
- JSR UpdateScannerNow                              ; 34D7: 20 3F 16     ?.
- LSR L0C72                              ; 34DA: 4E 72 0C    Nr.
-.return_32
- RTS                                    ; 34DD: 60          `
-
-.C34DE
- LDX L0CE7                              ; 34DE: AE E7 0C    ...
- BMI return_33                          ; 34E1: 30 38       08
- INC L0CE7                              ; 34E3: EE E7 0C    ...
- LDA LAB50,X                            ; 34E6: BD 50 AB    .P.
- CMP #&FF                               ; 34E9: C9 FF       ..
- BEQ C3518                              ; 34EB: F0 2B       .+
- CMP #&C8                               ; 34ED: C9 C8       ..
- BCC C34FB                              ; 34EF: 90 0A       ..
- SBC #&C8                               ; 34F1: E9 C8       ..
- ASL A                                  ; 34F3: 0A          .
- ASL A                                  ; 34F4: 0A          .
- STA L0C70                              ; 34F5: 8D 70 0C    .p.
- JMP C34DE                              ; 34F8: 4C DE 34    L.4
-
-.C34FB
- STA LAC1C                              ; 34FB: 8D 1C AC    ...
- LDA L0C70                              ; 34FE: AD 70 0C    .p.
- STA L0CDF                              ; 3501: 8D DF 0C    ...
- LDA LAC18                              ; 3504: AD 18 AC    ...
- CLC                                    ; 3507: 18          .
- ADC #1                                 ; 3508: 69 01       i.
- CMP #3                                 ; 350A: C9 03       ..
- BCC C3510                              ; 350C: 90 02       ..
- LDA #0                                 ; 350E: A9 00       ..
-.C3510
- STA LAC18                              ; 3510: 8D 18 AC    ...
- LDA #3                                 ; 3513: A9 03       ..
- JMP MakeSound                              ; 3515: 4C 70 34    Lp4
-
-.C3518
- STA L0CE7                              ; 3518: 8D E7 0C    ...
-.return_33
- RTS                                    ; 351B: 60          `
-
-.sub_C351C
- LDX #2                                 ; 351C: A2 02       ..
-.loop_C351E
- JSR FlushBuffer                          ; 351E: 20 27 35     '5
- DEX                                    ; 3521: CA          .
- BPL loop_C351E                         ; 3522: 10 FA       ..
- RTS                                    ; 3524: 60          `
-
-.FlushSoundBuffer0
- LDX #0                                 ; 3525: A2 00       ..
-.FlushBuffer
- LDA #osbyte_flush_buffer               ; 3527: A9 15       ..
- JMP osbyte                             ; 3529: 4C F4 FF    L..            ; Flush specific buffer X
-
-.ProcessSound
- LDA L0CDF                              ; 352C: AD DF 0C    ...
- BNE return_34                          ; 352F: D0 2C       .,
- LDA soundEffect                              ; 3531: AD 73 0C    .s.
- CMP #4                                 ; 3534: C9 04       ..
- BEQ C3561                              ; 3536: F0 29       .)
- CMP #3                                 ; 3538: C9 03       ..
- BEQ C355E                              ; 353A: F0 22       ."
- CMP #6                                 ; 353C: C9 06       ..
- BNE return_34                          ; 353E: D0 1D       ..
- LDY L0C74                              ; 3540: AC 74 0C    .t.
- CPY #&3C ; '<'                         ; 3543: C0 3C       .<
- BCC return_34                          ; 3545: 90 16       ..
- STY LAC34                              ; 3547: 8C 34 AC    .4.
- LDA #6                                 ; 354A: A9 06       ..
- JSR MakeSound                              ; 354C: 20 70 34     p4
- JSR GetNextSeedNumber                              ; 354F: 20 CA 31     .1
- AND #3                                 ; 3552: 29 03       ).
- CLC                                    ; 3554: 18          .
- ADC #1                                 ; 3555: 69 01       i.
- STA L0CDF                              ; 3557: 8D DF 0C    ...
- DEC L0C74                              ; 355A: CE 74 0C    .t.
-.return_34
- RTS                                    ; 355D: 60          `
-
-.C355E
- JMP C34DE                              ; 355E: 4C DE 34    L.4
-
-.C3561
- LDA #&32 ; '2'                         ; 3561: A9 32       .2
- STA L0CDF                              ; 3563: 8D DF 0C    ...
- LDA #4                                 ; 3566: A9 04       ..
- JSR MakeSound                              ; 3568: 20 70 34     p4
- RTS                                    ; 356B: 60          `
-
- EQUB &B9
-.PlayGame
-
- LDA #&83
- JSR SetColourPalette                          ; 356F: 20 43 86     C.
- JSR ReadKeyboard                          ; 3572: 20 29 86     ).
- LDA #&80                               ; 3575: A9 80       ..
- JSR sub_C9A6B                          ; 3577: 20 6B 9A     k.
- LSR gameInProgress                              ; 357A: 4E FC 0C    N..
-.C357D
- JSR sub_C351C                          ; 357D: 20 1C 35     .5
- LDA quitGame                              ; 3580: AD 64 0C    .d.
- BPL C3588                              ; 3583: 10 03       ..
- JMP MainTitleLoop                              ; 3585: 4C 17 10    L..
-
-.C3588
- LDA sentinelHasWon                              ; 3588: AD 4E 0C    .N.
- BMI C35F4                              ; 358B: 30 67       0g
- LDA #6                                 ; 358D: A9 06       ..
- JSR SetColourPalette                          ; 358F: 20 43 86     C.
- LDA #0                                 ; 3592: A9 00       ..
- STA L0055                              ; 3594: 85 55       .U
- STA lastPanKeyPressed                              ; 3596: 85 08       ..
- STA L0CC9                              ; 3598: 8D C9 0C    ...
- STA sightsAreVisible                              ; 359B: 8D 5F 0C    ._.
- STA scannerUpdate                              ; 359E: 8D 04 0C    ...
- STA LD015                              ; 35A1: 8D 15 D0    ...
- LDA playerObject                              ; 35A4: A5 0B       ..
- STA viewingObject                              ; 35A6: 85 6E       .n
- BIT hyperspaceEndsGame                              ; 35A8: 2C DE 0C    ,..
- BPL C35B5                              ; 35AB: 10 08       ..
- BVS C3603                              ; 35AD: 70 54       pT
- JSR ClearScreen                          ; 35AF: 20 90 10     ..
- JMP C35C9                              ; 35B2: 4C C9 35    L.5
-
-.C35B5
- LDA uTurnStatus                              ; 35B5: AD 51 0C    .Q.
- BMI C35C0                              ; 35B8: 30 06       0.
- JSR GetTileVisibility                          ; 35BA: 20 5B 24     [$
- JSR sub_C3700                          ; 35BD: 20 00 37     .7
-.C35C0
- JSR ClearScreen                          ; 35C0: 20 90 10     ..
- JSR DrawLandscapeView                          ; 35C3: 20 25 26     %&
- JSR UpdateIconsScanner                          ; 35C6: 20 08 95     ..
-.C35C9
- JSR sub_C98CC                          ; 35C9: 20 CC 98     ..
- LDA #&19                               ; 35CC: A9 19       ..
- STA L0055                              ; 35CE: 85 55       .U
- LDA #2                                 ; 35D0: A9 02       ..
- JSR ConfigureBuffer                          ; 35D2: 20 93 29     .)
-.loop_C35D5
- JSR ProcessSound                          ; 35D5: 20 2C 35     ,5
- LDA L0CE7                              ; 35D8: AD E7 0C    ...
- BPL loop_C35D5                         ; 35DB: 10 F8       ..
- LDA #&83                               ; 35DD: A9 83       ..
- JSR SetColourPalette                          ; 35DF: 20 43 86     C.
- LDA hyperspaceEndsGame                              ; 35E2: AD DE 0C    ...
- BPL C363D                              ; 35E5: 10 56       .V
- STA sentinelHasWon                              ; 35E7: 8D 4E 0C    .N.
- LDA #6                                 ; 35EA: A9 06       ..
- STA soundEffect                              ; 35EC: 8D 73 0C    .s.
- LDA #5                                 ; 35EF: A9 05       ..
- JSR ShowGameOverScreen                          ; 35F1: 20 B1 87     ..
-.C35F4
- JSR ResetVariables                          ; 35F4: 20 4D 11     M.
- LDY landscapeNumberHi                        ; 35F7: AC FE 0C    ...
- LDX landscapeNumberLo                              ; 35FA: AE FD 0C    ...
- JSR InitialiseSeeds                          ; 35FD: 20 ED 33     .3
- JMP main4                              ; 3600: 4C 6C 10    Ll.
-
-.C3603
- LDA #6                                 ; 3603: A9 06       ..
- JSR SetColourPalette                          ; 3605: 20 43 86     C.
- LDX #3                                 ; 3608: A2 03       ..
- LDA #0                                 ; 360A: A9 00       ..
- STA soundEffect                              ; 360C: 8D 73 0C    .s.
-.loop_C360F
- STA seedNumberLFSR+1,X                            ; 360F: 9D 7C 0C    .|.
- DEX                                    ; 3612: CA          .
- BPL loop_C360F                         ; 3613: 10 FA       ..
- JSR ResetTilesObjects                          ; 3615: 20 7C 11     |.
- JSR GetNextLandscape                          ; 3618: 20 87 1A     ..
- LDA #&87                               ; 361B: A9 87       ..
- JSR SetColourPalette                          ; 361D: 20 43 86     C.
- LDA #&0A                               ; 3620: A9 0A       ..
- STA L0CDF                              ; 3622: 8D DF 0C    ...
- LDA #&42 ; 'B'                         ; 3625: A9 42       .B
- JSR PlayMusic                          ; 3627: 20 8F 88     ..
-.loop_C362A
- JSR ProcessSound                          ; 362A: 20 2C 35     ,5
- LDA L0CE7                              ; 362D: AD E7 0C    ...
- BPL loop_C362A                         ; 3630: 10 F8       ..
- LDX #6                                 ; 3632: A2 06       ..
- JSR PrintTextToken                          ; 3634: 20 17 86     ..
- JSR ReadKeyboard                          ; 3637: 20 29 86     ).
-.flan3
- JMP MainTitleLoop                              ; 363A: 4C 17 10    L..
-
-.C363D
- JSR ProcessGameplay                              ; 363D: 20 7C 12     |.
- BCC C3645                              ; 3640: 90 03       ..
- JMP C357D                              ; 3642: 4C 7D 35    L}5
-
-.C3645
- LDA panKeyBeingPressed                              ; 3645: A5 09       ..
- STA lastPanKeyPressed                              ; 3647: 85 08       ..
- LDA #0                                 ; 3649: A9 00       ..
- STA L0CD1                              ; 364B: 8D D1 0C    ...
- STA doNotDitherObject                              ; 364E: 8D 1E 0C    ...
- BIT sightsAreVisible                              ; 3651: 2C 5F 0C    ,_.
- BMI C365A                              ; 3654: 30 04       0.
- SEC                                    ; 3656: 38          8
- ROR L0C1B                              ; 3657: 6E 1B 0C    n..
-.C365A
- JSR PanLandscapeView                          ; 365A: 20 B7 10     ..
- LSR L0C1B                              ; 365D: 4E 1B 0C    N..
- LDA L0CD1                              ; 3660: AD D1 0C    ...
- STA L0CC1                              ; 3663: 8D C1 0C    ...
- BEQ C363D                              ; 3666: F0 D5       ..
-.loop_C3668
- LDA L0CD8                              ; 3668: AD D8 0C    ...
- BPL C3680                              ; 366B: 10 13       ..
- JSR sub_C96C0                          ; 366D: 20 C0 96     ..
- JSR sub_CB006                          ; 3670: 20 06 B0     ..
- LDA activateSentinel                              ; 3673: AD E5 0C    ...
- BMI C367B                              ; 3676: 30 03       0.
- JSR sub_C130C                          ; 3678: 20 0C 13     ..
-.C367B
- LDA #0                                 ; 367B: A9 00       ..
- STA L0CD8                              ; 367D: 8D D8 0C    ...
-.C3680
- LDA L0CC1                              ; 3680: AD C1 0C    ...
- BNE loop_C3668                         ; 3683: D0 E3       ..
- BEQ C363D                              ; 3685: F0 B6       ..             ; ALWAYS branch
-
- BRK                                    ; 3687: 00          .
-
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 3688: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 3690: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 3698: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36A0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36A8: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36B0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36B8: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36C0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36C8: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36D0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36D8: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36E0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36E8: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 36F0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &BF, 0, 0    ; 36F8: FF FF 00... ...
+INCLUDE "library/common/main/variable/trianglepointadd.asm"
+INCLUDE "library/common/main/variable/tileshapecolour.asm"
+INCLUDE "library/common/main/variable/trianglestart.asm"
+INCLUDE "library/common/main/subroutine/getpolygonlines_part_1_of_6.asm"
+INCLUDE "library/common/main/subroutine/getpolygonlines_part_2_of_6.asm"
+INCLUDE "library/common/main/subroutine/getpolygonlines_part_3_of_6.asm"
+INCLUDE "library/common/main/subroutine/getpolygonlines_part_4_of_6.asm"
+INCLUDE "library/common/main/subroutine/getpolygonlines_part_5_of_6.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_1_of_8.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_2_of_8.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_3_of_8.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_4_of_8.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_5_of_8.asm"
+INCLUDE "library/common/main/subroutine/getpolygonlines_part_6_of_6.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_6_of_8.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_7_of_8.asm"
+INCLUDE "library/common/main/subroutine/tracepolygonedge_part_8_of_8.asm"
+INCLUDE "library/common/main/subroutine/corruptsecretcode.asm"
+INCLUDE "library/common/main/subroutine/modifystoringcode.asm"
+INCLUDE "library/common/main/subroutine/getnextseednumber.asm"
+INCLUDE "library/common/main/variable/ystorenextseed.asm"
+INCLUDE "library/common/main/subroutine/printnumber.asm"
+INCLUDE "library/common/main/subroutine/printdigit.asm"
+INCLUDE "library/common/main/subroutine/spawncharacter3d_part_1_of_2.asm"
+INCLUDE "library/common/main/subroutine/checkcrackerseed.asm"
+INCLUDE "library/common/main/subroutine/spawncharacter3d_part_2_of_2.asm"
+INCLUDE "library/common/main/variable/objblocknumber.asm"
+INCLUDE "library/common/main/subroutine/drawtitlescreen.asm"
+INCLUDE "library/common/main/variable/screentype.asm"
+INCLUDE "library/common/main/variable/titletext.asm"
+INCLUDE "library/common/main/subroutine/readnumber.asm"
+INCLUDE "library/common/main/subroutine/printinputbuffer.asm"
+INCLUDE "library/common/main/subroutine/stringtonumber.asm"
+INCLUDE "library/common/main/subroutine/digittonumber.asm"
+INCLUDE "library/common/main/subroutine/print2digitbcd.asm"
+INCLUDE "library/common/main/subroutine/getnextseedasbcd.asm"
+INCLUDE "library/common/main/variable/lownibblebcd.asm"
+INCLUDE "library/common/main/subroutine/spawnsecretcode3d.asm"
+INCLUDE "library/common/main/subroutine/printlandscapenum.asm"
+INCLUDE "library/common/main/subroutine/initialiseseeds.asm"
+INCLUDE "library/common/main/subroutine/processcharacter.asm"
+INCLUDE "library/common/main/subroutine/getenemycount.asm"
+INCLUDE "library/common/main/subroutine/getnextseed0to22.asm"
+INCLUDE "library/common/main/subroutine/getplayerenergybcd.asm"
+INCLUDE "library/common/main/subroutine/makesound.asm"
+INCLUDE "library/common/main/subroutine/processvolumekeys.asm"
+INCLUDE "library/common/main/variable/volumelevel.asm"
+INCLUDE "library/common/main/subroutine/processpausekeys.asm"
+INCLUDE "library/common/main/subroutine/processmusic.asm"
+INCLUDE "library/common/main/subroutine/flushsoundbuffers.asm"
+INCLUDE "library/common/main/subroutine/flushsoundbuffer0.asm"
+INCLUDE "library/common/main/subroutine/flushbuffer.asm"
+INCLUDE "library/common/main/subroutine/processsound.asm"
+INCLUDE "library/common/main/subroutine/playgame.asm"
+INCLUDE "library/common/main/subroutine/maingameloop_part_1_of_2.asm"
+INCLUDE "library/common/main/subroutine/finishlandscape.asm"
+INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
+
+ EQUB &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &BF, &00, &00
 
 .sub_C3700
  LDX viewingObject                              ; 3700: A6 6E       .n
@@ -2505,9 +1142,9 @@ L3180 = C317E+2
  SBC xVectorHi                              ; 37B4: E5 86       ..
 .C37B6
  STA xDeltaAbsoluteHi                              ; 37B6: 85 83       ..
- LDA L007C                              ; 37B8: A5 7C       .|
+ LDA hypotenuseLo                              ; 37B8: A5 7C       .|
  STA zDeltaLo                              ; 37BA: 85 82       ..
- LDA L007D                              ; 37BC: A5 7D       .}
+ LDA hypotenuseHi                              ; 37BC: A5 7D       .}
  STA zDeltaAbsoluteHi                              ; 37BE: 85 85       ..
  LDA #0                                 ; 37C0: A9 00       ..
  STA zDeltaHi                              ; 37C2: 85 88       ..
@@ -2720,27 +1357,28 @@ L3180 = C317E+2
  BPL C3912                              ; 395C: 10 B4       ..
  RTS                                    ; 395E: 60          `
 
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 395F: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 3967: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 396F: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 3977: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 397F: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 3987: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 398F: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 3997: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 399F: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39A7: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39AF: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39B7: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39BF: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39C7: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39CF: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39D7: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39DF: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39E7: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0,   0, &FF  ; 39EF: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, &40, &FF  ; 39F7: FF 00 00... ...
- EQUB &FF                               ; 39FF: FF          .
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &40, &FF
+ EQUB &FF
+
 .L3A00
  EQUB &40, &80, &C0,   0, &40,   0, &40 ; 3A00: 40 80 C0... @..
  EQUB &80, &C0,   0, &40,   0, &40, &80 ; 3A07: 80 C0 00... ...
@@ -2785,193 +1423,24 @@ L3180 = C317E+2
  EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AED: 00 00 00... ...
  EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AF4: 00 00 00... ...
  EQUB   0,   0,   0,   0, &10           ; 3AFB: 00 00 00... ...
-.arctanLo
- EQUB 0                                 ; 3B00: 00          .
- EQUS ")Qz"                             ; 3B01: 29 51 7A    )Qz
- EQUB &A3, &CC, &F4, &1D, &46, &6F, &97 ; 3B04: A3 CC F4... ...
- EQUB &C0, &E9, &11, &3A, &62, &8B, &B4 ; 3B0B: C0 E9 11... ...
- EQUB &DC,   5                          ; 3B12: DC 05       ..
- EQUS "-V~"                             ; 3B14: 2D 56 7E    -V~
- EQUB &A7, &CF, &F7                     ; 3B17: A7 CF F7    ...
- EQUS " Hp"                             ; 3B1A: 20 48 70     Hp
- EQUB &99, &C1, &E9, &11, &39, &61, &89 ; 3B1D: 99 C1 E9... ...
- EQUB &B1, &D9,   1                     ; 3B24: B1 D9 01    ...
- EQUS ")Qx"                             ; 3B27: 29 51 78    )Qx
- EQUB &A0, &C8, &EF, &17, &3E, &66, &8D ; 3B2A: A0 C8 EF... ...
- EQUB &B5, &DC,   3                     ; 3B31: B5 DC 03    ...
- EQUS "*Qx"                             ; 3B34: 2A 51 78    *Qx
- EQUB &9F, &C6, &ED, &14, &3B, &61, &88 ; 3B37: 9F C6 ED... ...
- EQUB &AE, &D5, &FB                     ; 3B3E: AE D5 FB    ...
- EQUS '"', "Hn"                         ; 3B41: 22 48 6E    "Hn
- EQUB &94, &BA, &E0, 6                  ; 3B44: 94 BA E0... ...
- EQUS ",Qw"                             ; 3B48: 2C 51 77    ,Qw
- EQUB &9D, &C2, &E7, &0D                ; 3B4B: 9D C2 E7... ...
- EQUS "2W|"                             ; 3B4F: 32 57 7C    2W|
- EQUB &A1, &C6, &EB, &10                ; 3B52: A1 C6 EB... ...
- EQUS "4Y}"                             ; 3B56: 34 59 7D    4Y}
- EQUB &A2, &C6, &EA, &0F                ; 3B59: A2 C6 EA... ...
- EQUS "3Vz"                             ; 3B5D: 33 56 7A    3Vz
- EQUB &9E, &C2, &E5, 9                  ; 3B60: 9E C2 E5... ...
- EQUS ",Ps"                             ; 3B64: 2C 50 73    ,Ps
- EQUB &96, &B9, &DC, &FF                ; 3B67: 96 B9 DC... ...
- EQUS "!Dg"                             ; 3B6B: 21 44 67    !Dg
- EQUB &89, &AB, &CE, &F0, &12           ; 3B6E: 89 AB CE... ...
- EQUS "4Vw"                             ; 3B73: 34 56 77    4Vw
- EQUB &99, &BB, &DC, &FD, &1F, &40, &61 ; 3B76: 99 BB DC... ...
- EQUB &82, &A3, &C3, &E4,   5           ; 3B7D: 82 A3 C3... ...
- EQUS "%Ef"                             ; 3B82: 25 45 66    %Ef
- EQUB &86, &A6, &C6, &E6, 5             ; 3B85: 86 A6 C6... ...
- EQUS "%Dd"                             ; 3B8A: 25 44 64    %Dd
- EQUB &83, &A2, &C1, &E0, &FF, &1E      ; 3B8D: 83 A2 C1... ...
- EQUS "=[z"                             ; 3B93: 3D 5B 7A    =[z
- EQUB &98, &B7, &D5, &F3, &11           ; 3B96: 98 B7 D5... ...
- EQUS "/Lj"                             ; 3B9B: 2F 4C 6A    /Lj
- EQUB &88, &A5, &C2, &E0, &FD, &1A      ; 3B9E: 88 A5 C2... ...
- EQUS "7Tp"                             ; 3BA4: 37 54 70    7Tp
- EQUB &8D, &AA, &C6, &E2, &FE, &1B      ; 3BA7: 8D AA C6... ...
- EQUS "7Sn"                             ; 3BAD: 37 53 6E    7Sn
- EQUB &8A, &A6, &C1, &DD, &F8, &13      ; 3BB0: 8A A6 C1... ...
- EQUS ".Id"                             ; 3BB6: 2E 49 64    .Id
- EQUB &7F, &9A, &B4, &CF, &E9, 4, &1E   ; 3BB9: 7F 9A B4... ...
- EQUS "8Rl"                             ; 3BC0: 38 52 6C    8Rl
- EQUB &86, &9F, &B9, &D3, &EC, 5, &1F   ; 3BC3: 86 9F B9... ...
- EQUS "8Qj"                             ; 3BCA: 38 51 6A    8Qj
- EQUB &83, &9C, &B4, &CD, &E5, &FE, &16 ; 3BCD: 83 9C B4... ...
- EQUS ".F^v"                            ; 3BD4: 2E 46 5E... .F^
- EQUB &8E, &A6, &BE, &D5, &ED, 4, &1B   ; 3BD8: 8E A6 BE... ...
- EQUS "3Jax"                            ; 3BDF: 33 4A 61... 3Ja
- EQUB &8E, &A5, &BC, &D3, &E9, &FF, &16 ; 3BE3: 8E A5 BC... ...
- EQUS ",BXn"                            ; 3BEA: 2C 42 58... ,BX
- EQUB &84, &9A, &B0, &C5, &DB, &F0, 6   ; 3BEE: 84 9A B0... ...
- EQUB &1B                               ; 3BF5: 1B          .
- EQUS "0EZo"                            ; 3BF6: 30 45 5A... 0EZ
- EQUB &84, &99, &AE, &C3, &D7, &EC, 0   ; 3BFA: 84 99 AE... ...
-.arctanHi
- EQUB 0                                 ; 3C01: 00          .
- EQUB   0,   0,   0,   0,   0,   0,   1 ; 3C02: 00 00 00... ...
- EQUB   1,   1,   1,   1,   1,   2,   2 ; 3C09: 01 01 01... ...
- EQUB   2,   2,   2,   2,   3,   3,   3 ; 3C10: 02 02 02... ...
- EQUB   3,   3,   3,   3,   4,   4,   4 ; 3C17: 03 03 03... ...
- EQUB   4,   4,   4,   5,   5,   5,   5 ; 3C1E: 04 04 04... ...
- EQUB   5,   5,   6,   6,   6,   6,   6 ; 3C25: 05 05 06... ...
- EQUB   6,   6,   7,   7,   7,   7,   7 ; 3C2C: 06 06 07... ...
- EQUB   7,   8,   8,   8,   8,   8,   8 ; 3C33: 07 08 08... ...
- EQUB   8,   9,   9,   9,   9,   9,   9 ; 3C3A: 08 09 09... ...
- EQUB   9, &0A, &0A, &0A, &0A, &0A, &0A ; 3C41: 09 0A 0A... ...
- EQUB &0B, &0B, &0B, &0B, &0B, &0B, &0B ; 3C48: 0B 0B 0B... ...
- EQUB &0C, &0C, &0C, &0C, &0C, &0C, &0C ; 3C4F: 0C 0C 0C... ...
- EQUB &0D, &0D, &0D, &0D, &0D, &0D, &0D ; 3C56: 0D 0D 0D... ...
- EQUB &0E, &0E, &0E, &0E, &0E, &0E, &0E ; 3C5D: 0E 0E 0E... ...
- EQUB &0F, &0F, &0F, &0F, &0F, &0F, &0F ; 3C64: 0F 0F 0F... ...
- EQUB &0F, &10, &10, &10, &10, &10, &10 ; 3C6B: 0F 10 10... ...
- EQUB &10, &11, &11, &11, &11, &11, &11 ; 3C72: 10 11 11... ...
- EQUB &11, &11, &12, &12, &12, &12, &12 ; 3C79: 11 11 12... ...
- EQUB &12, &12, &13, &13, &13, &13, &13 ; 3C80: 12 12 13... ...
- EQUB &13, &13, &13, &14, &14, &14, &14 ; 3C87: 13 13 13... ...
- EQUB &14, &14, &14, &14, &14, &15, &15 ; 3C8E: 14 14 14... ...
- EQUB &15, &15, &15, &15, &15, &15, &16 ; 3C95: 15 15 15... ...
- EQUB &16, &16, &16, &16, &16, &16, &16 ; 3C9C: 16 16 16... ...
- EQUB &16, &17, &17, &17, &17, &17, &17 ; 3CA3: 16 17 17... ...
- EQUB &17, &17, &17, &18, &18, &18, &18 ; 3CAA: 17 17 17... ...
- EQUB &18, &18, &18, &18, &18, &19, &19 ; 3CB1: 18 18 18... ...
- EQUB &19, &19, &19, &19, &19, &19, &19 ; 3CB8: 19 19 19... ...
- EQUB &1A, &1A, &1A, &1A, &1A, &1A, &1A ; 3CBF: 1A 1A 1A... ...
- EQUB &1A, &1A, &1A, &1B, &1B, &1B, &1B ; 3CC6: 1A 1A 1A... ...
- EQUB &1B, &1B, &1B, &1B, &1B, &1B, &1B ; 3CCD: 1B 1B 1B... ...
- EQUB &1C, &1C, &1C, &1C, &1C, &1C, &1C ; 3CD4: 1C 1C 1C... ...
- EQUB &1C, &1C, &1C, &1D, &1D, &1D, &1D ; 3CDB: 1C 1C 1C... ...
- EQUB &1D, &1D, &1D, &1D, &1D, &1D, &1D ; 3CE2: 1D 1D 1D... ...
- EQUB &1D, &1E, &1E, &1E, &1E, &1E, &1E ; 3CE9: 1D 1E 1E... ...
- EQUB &1E, &1E, &1E, &1E, &1E, &1F, &1F ; 3CF0: 1E 1E 1E... ...
- EQUB &1F, &1F, &1F, &1F, &1F, &1F, &1F ; 3CF7: 1F 1F 1F... ...
- EQUB &1F, &1F, &1F, &20                ; 3CFE: 1F 1F 1F... ...
-.L3D02
- EQUB   0,   2,   4,   6,   8, &0A, &0C ; 3D02: 00 02 04... ...
- EQUB &0E, &10, &12, &14, &16, &18, &1A ; 3D09: 0E 10 12... ...
- EQUB &1C, &1E                          ; 3D10: 1C 1E       ..
- EQUS " ", '"', "$&(*,.023579;=?ACEG"   ; 3D12: 20 22 24...  "$
- EQUS "IJLNPRTVWY[]_`bdfhikmoprtuwy{"   ; 3D27: 49 4A 4C... IJL
- EQUS "|~"                              ; 3D44: 7C 7E       |~
- EQUB &80, &81, &83, &84, &86, &88, &89 ; 3D46: 80 81 83... ...
- EQUB &8B, &8D, &8E, &90, &91, &93, &94 ; 3D4D: 8B 8D 8E... ...
- EQUB &96, &97, &99, &9B, &9C, &9E, &9F ; 3D54: 96 97 99... ...
- EQUB &A1, &A2, &A3, &A5, &A6, &A8, &A9 ; 3D5B: A1 A2 A3... ...
- EQUB &AB, &AC, &AD, &AF, &B0, &B2, &B3 ; 3D62: AB AC AD... ...
- EQUB &B4, &B6, &B7, &B8, &BA, &BB, &BC ; 3D69: B4 B6 B7... ...
- EQUB &BE, &BF, &C0, &C2, &C3, &C4, &C5 ; 3D70: BE BF C0... ...
- EQUB &C7, &C8, &C9, &CA, &CC, &CD, &CE ; 3D77: C7 C8 C9... ...
- EQUB &CF, &D1, &D2, &D3, &D4           ; 3D7E: CF D1 D2... ...
-.screenRowAddrLo
- EQUB &40, &80, &C0,   0, &40, &80, &C0 ; 3D83: 40 80 C0... @..
- EQUB   0, &40, &80, &C0,   0, &40, &80 ; 3D8A: 00 40 80... .@.
- EQUB &C0,   0, &40, &80, &C0,   0, &40 ; 3D91: C0 00 40... ..@
- EQUB &80, &C0,   0,   0                ; 3D98: 80 C0 00... ...
-.L3D9C
- EQUB &40, &80, &C0,   0, &40, &80, &C0 ; 3D9C: 40 80 C0... @..
- EQUB   0, &40, &80, &C0,   0, &40, &80 ; 3DA3: 00 40 80... .@.
- EQUB &C0,   0, &40, &80, &C0,   0, &40 ; 3DAA: C0 00 40... ..@
- EQUB &80, &C0,   0,   0                ; 3DB1: 80 C0 00... ...
-.screenRowAddrHi
- EQUB &E1, &E2, &E3, &E5, &E6, &E7, &E8 ; 3DB5: E1 E2 E3... ...
- EQUB &EA, &EB, &EC, &ED, &EF, &F0, &F1 ; 3DBC: EA EB EC... ...
- EQUB &F2, &F4, &F5, &F6, &F7, &F9, &FA ; 3DC3: F2 F4 F5... ...
- EQUB &FB, &FC, &FE, &E0                ; 3DCA: FB FC FE... ...
-.L3DCE
- EQUB &E1, &E2, &E3, &E5, &E6, &E7, &E8 ; 3DCE: E1 E2 E3... ...
- EQUB &EA, &EB, &EC, &ED, &EF, &F0, &F1 ; 3DD5: EA EB EC... ...
- EQUB &F2, &F4, &F5, &F6, &F7, &F9, &FA ; 3DDC: F2 F4 F5... ...
- EQUB &FB, &FC, &FE, &E0,   0,   0,   0 ; 3DE3: FB FC FE... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3DEA: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3DF1: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3DF8: 00 00 00... ...
- EQUB   8                               ; 3DFF: 08          .
-.L3E00
- EQUB   0,   0,   0,   0, &15,   5,   1 ; 3E00: 00 00 00... ...
- EQUB   0, &2A, &0A,   2,   0, &3F, &0F ; 3E07: 00 2A 0A... .*.
- EQUB   3,   0, &40, &10,   4,   1, &55 ; 3E0E: 03 00 40... ..@
- EQUB &15,   5,   1, &6A, &1A,   6,   1 ; 3E15: 15 05 01... ...
- EQUB &7F, &1F,   7,   1, &80, &20,   8 ; 3E1C: 7F 1F 07... ...
- EQUB   2, &95, &25,   9,   2, &AA, &2A ; 3E23: 02 95 25... ..%
- EQUB &0A,   2, &BF, &2F, &0B,   2, &C0 ; 3E2A: 0A 02 BF... ...
- EQUB &30, &0C,   3, &D5, &35, &0D,   3 ; 3E31: 30 0C 03... 0..
- EQUB &EA, &3A, &0E,   3, &FF, &3F, &0F ; 3E38: EA 3A 0E... .:.
- EQUB   3                               ; 3E3F: 03          .
-.L3E40
- EQUB 0, 0, 0, 0, 0                     ; 3E40: 00 00 00... ...
- EQUS "@PT"                             ; 3E45: 40 50 54    @PT
- EQUB   0, &80, &A0, &A8, 0, &C0, &F0   ; 3E48: 00 80 A0... ...
- EQUB &FC, &40, &10,   4, 1             ; 3E4F: FC 40 10... .@.
- EQUS "@PTU@"                           ; 3E54: 40 50 54... @PT
- EQUB &90, &A4, &A9, &40, &D0, &F4, &FD ; 3E59: 90 A4 A9... ...
- EQUB &80, &20,   8,   2, &80           ; 3E60: 80 20 08... . .
- EQUS "`XV"                             ; 3E65: 60 58 56    `XV
- EQUB &80, &A0, &A8, &AA, &80, &E0, &F8 ; 3E68: 80 A0 A8... ...
- EQUB &FE, &C0, &30, &0C,   3, &C0      ; 3E6F: FE C0 30... ..0
- EQUS "p\W"                             ; 3E75: 70 5C 57    p\W
- EQUB &C0, &B0, &AC, &AB, &C0, &F0, &FC ; 3E78: C0 B0 AC... ...
- EQUB &FF                               ; 3E7F: FF          .
-.tileVisibility
- EQUB &B5, &B6, &B7, &B8, &B9, &BA, &BC ; 3E80: B5 B6 B7... ...
- EQUB &BD, &BE, &BF, &C0, &C1, &C2, &C3 ; 3E87: BD BE BF... ...
- EQUB &C4, &C5, &C6, &C7, &C8, &C9, &CA ; 3E8E: C4 C5 C6... ...
- EQUB &CB, &CC, &CD, &CE, &CF, &CF, &D0 ; 3E95: CB CC CD... ...
- EQUB &D1, &D2, &D3, &D4, &D5, &D6, &D7 ; 3E9C: D1 D2 D3... ...
- EQUB &D7, &D8, &D9, &DA, &DB, &DC, &DC ; 3EA3: D7 D8 D9... ...
- EQUB &DD, &DE, &DF, &E0, &E0, &E1, &E2 ; 3EAA: DD DE DF... ...
- EQUB &E3, &E3, &E4, &E5, &E5, &E6, &E7 ; 3EB1: E3 E3 E4... ...
- EQUB &E7, &E8, &E9, &E9, &EA, &EB, &EB ; 3EB8: E7 E8 E9... ...
- EQUB &EC                               ; 3EBF: EC          .
- EQUB &ED, &ED, &EE, &EE, &EF, &EF, &F0 ; 3EC0: ED ED EE... ...
- EQUB &F1, &F1, &F2, &F2, &F3, &F3, &F4 ; 3EC7: F1 F1 F2... ...
- EQUB &F4, &F5, &F5, &F5, &F6, &F6, &F7 ; 3ECE: F4 F5 F5... ...
- EQUB &F7, &F8, &F8, &F8, &F9, &F9, &F9 ; 3ED5: F7 F8 F8... ...
- EQUB &FA, &FA, &FA, &FB, &FB, &FB, &FC ; 3EDC: FA FA FA... ...
- EQUB &FC, &FC, &FC, &FD, &FD, &FD, &FD ; 3EE3: FC FC FC... ...
- EQUB &FE, &FE, &FE, &FE, &FE, &FF, &FF ; 3EEA: FE FE FE... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3EF1: FF FF FF... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3EF8: FF FF FF... ...
- EQUB &FF                               ; 3EFF: FF          .
-.secretCodeStash
+
+INCLUDE "library/common/main/variable/arctanlo.asm"
+INCLUDE "library/common/main/variable/arctanhi.asm"
+INCLUDE "library/common/main/variable/tanhalfangle.asm"
+INCLUDE "library/common/main/variable/screenrowaddrlo.asm"
+INCLUDE "library/common/main/variable/bufferrowaddrlo.asm"
+INCLUDE "library/common/main/variable/screenrowaddrhi.asm"
+INCLUDE "library/common/main/variable/bufferrowaddrhi.asm"
+INCLUDE "library/common/main/variable/sightsbyte.asm"
+INCLUDE "library/common/main/variable/sightsbyteaddrhi.asm"
+
+ EQUB &08               \ This byte appears to be unused
+
+INCLUDE "library/common/main/variable/edgepixelsleft.asm"
+INCLUDE "library/common/main/variable/edgepixelsright.asm"
+INCLUDE "library/common/main/variable/tilevisibility.asm"
+INCLUDE "library/common/main/variable/secretcodestash.asm"
+
  EQUB &20,   0, &89, &38, &6E, &FC, &0C ; 3F00: 20 00 89...  ..
  EQUB &78, &A9, &95, &8D, &FF, &FF, &A9 ; 3F07: 78 A9 95... x..
  EQUB &F7, &8D, &FE, &FF, &58, &A2,   0 ; 3F0E: F7 8D FE... ...
@@ -3029,6 +1498,7 @@ L3180 = C317E+2
  ORG CODE_2% - 2        \ Add a two-byte PRG header to the start of the file
  EQUW LOAD_2%           \ that contains the load address
 
+.L8100
  BRK                                    ; 8100: 00          .
 
  EQUB   0,   0,   0,   0,   0, 0,   0   ; 8101: 00 00 00... ...
@@ -3200,280 +1670,21 @@ L3180 = C317E+2
  EQUB   0, &30, &18, &18, &0E, &18, &18 ; 83E7: 00 30 18... .0.
  EQUB &30,   0, &FB,   0,   0,   0,   0 ; 83EE: 30 00 FB... 0..
  EQUB   0,   0,   0, &30, &18, &0C,   6 ; 83F5: 00 00 00... ...
- EQUB &0C, &18, &30,   0, &60           ; 83FC: 0C 18 30... ..0
+ EQUB &0C, &18, &30,   0            ; 83FC: 0C 18 30... ..0
 
-.GetObjectAngles
- STY L006F                              ; 8401: 84 6F       .o
- LDA objectTypes,Y                            ; 8403: B9 40 0A    .@.
- STA objTypeToAnalyse                              ; 8406: 85 4C       .L
- LDX viewingObject                              ; 8408: A6 6E       .n
- JSR sub_C85C4                          ; 840A: 20 C4 85     ..
- JSR sub_C85F5                          ; 840D: 20 F5 85     ..
- JSR GetHypotenuseAngle                          ; 8410: 20 87 92     ..
- LDX viewingObject                              ; 8413: A6 6E       .n
- LDA angleLo                              ; 8415: A5 8A       ..
- SEC                                    ; 8417: 38          8
- SBC yawAdjustmentLo                              ; 8418: E5 1F       ..
- STA objectViewYawLo                              ; 841A: 8D 59 0C    .Y.
- LDA angleHi                              ; 841D: A5 8B       ..
- SBC objectYawAngle,X                            ; 841F: FD C0 09    ...
- CLC                                    ; 8422: 18          .
- ADC #&0A                               ; 8423: 69 0A       i.
- STA objectViewYawHi                              ; 8425: 8D 57 0C    .W.
- LDY L006F                              ; 8428: A4 6F       .o
- LDA #0                                 ; 842A: A9 00       ..
- SEC                                    ; 842C: 38          8
- SBC angleLo                              ; 842D: E5 8A       ..
- STA L0059                              ; 842F: 85 59       .Y
- LDA objectYawAngle,Y                            ; 8431: B9 C0 09    ...
- SBC angleHi                              ; 8434: E5 8B       ..
- STA L005A                              ; 8436: 85 5A       .Z
- JSR GetHypotenuse                          ; 8438: 20 7F 93     ..
- LDA viewType                              ; 843B: AD 1F 14    ...
- BNE C8460                              ; 843E: D0 20       .
- CPY #&3F ; '?'                         ; 8440: C0 3F       .?
- BEQ C8460                              ; 8442: F0 1C       ..
- LDA #&80                               ; 8444: A9 80       ..
- STA L005A                              ; 8446: 85 5A       .Z
- LDA #0                                 ; 8448: A9 00       ..
- STA L0059                              ; 844A: 85 59       .Y
- LSR L007D                              ; 844C: 46 7D       F}
- ROR L007C                              ; 844E: 66 7C       f|
- SEC                                    ; 8450: 38          8
- ROR yDeltaHi                              ; 8451: 66 84       f.
- ROR yDeltaLo                              ; 8453: 66 81       f.
- LDA yDeltaLo                              ; 8455: A5 81       ..
- CLC                                    ; 8457: 18          .
- ADC #&70 ; 'p'                         ; 8458: 69 70       ip
- STA yDeltaLo                              ; 845A: 85 81       ..
- BCC C8460                              ; 845C: 90 02       ..
- INC yDeltaHi                              ; 845E: E6 84       ..
-.C8460
- LDA L007C                              ; 8460: A5 7C       .|
- STA L0C5D                              ; 8462: 8D 5D 0C    .].
- LDA L007D                              ; 8465: A5 7D       .}
- STA L0C5E                              ; 8467: 8D 5E 0C    .^.
- LDA yDeltaLo                              ; 846A: A5 81       ..
- STA L0C5B                              ; 846C: 8D 5B 0C    .[.
- LDA yDeltaHi                              ; 846F: A5 84       ..
- STA L0C5C                              ; 8471: 8D 5C 0C    .\.
- RTS                                    ; 8474: 60          `
-
-.sub_C8475
- LDX objTypeToAnalyse                              ; 8475: A6 4C       .L
- LDA #&40 ; '@'                         ; 8477: A9 40       .@
- STA drawingTableIndex                              ; 8479: 85 21       .!
- LDA C9CA1,X                            ; 847B: BD A1 9C    ...
- STA L004F                              ; 847E: 85 4F       .O
- LDY L9CA0,X                            ; 8480: BC A0 9C    ...
- STY L004E                              ; 8483: 84 4E       .N
-.C8485
- LDA L0059                              ; 8485: A5 59       .Y
- STA T                              ; 8487: 85 74       .t
- LDA L005A                              ; 8489: A5 5A       .Z
- CLC                                    ; 848B: 18          .
- ADC L9DE0,Y                            ; 848C: 79 E0 9D    y..
- JSR GetSineAndCosine                          ; 848F: 20 70 0F     p.
- LDY L004E                              ; 8492: A4 4E       .N
- LDA LA060,Y                            ; 8494: B9 60 A0    .`.
- STA U                              ; 8497: 85 75       .u
- LDA cosA                              ; 8499: A5 8F       ..
- JSR Multiply8x8                          ; 849B: 20 03 0D     ..
- STA T                              ; 849E: 85 74       .t
- LDA #0                                 ; 84A0: A9 00       ..
- BIT H                              ; 84A2: 24 67       $g
- BVC C84A9                              ; 84A4: 50 03       P.
- JSR Negate16Bit                          ; 84A6: 20 09 10     ..
-.C84A9
- STA U                              ; 84A9: 85 75       .u
- LDA L0C5D                              ; 84AB: AD 5D 0C    .].
- CLC                                    ; 84AE: 18          .
- ADC T                              ; 84AF: 65 74       et
- STA zDeltaLo                              ; 84B1: 85 82       ..
- LDA L0C5E                              ; 84B3: AD 5E 0C    .^.
- ADC U                              ; 84B6: 65 75       eu
- STA zDeltaHi                              ; 84B8: 85 88       ..
- BPL C84C7                              ; 84BA: 10 0B       ..
- LDA #0                                 ; 84BC: A9 00       ..
- SEC                                    ; 84BE: 38          8
- SBC zDeltaLo                              ; 84BF: E5 82       ..
- STA zDeltaLo                              ; 84C1: 85 82       ..
- LDA #0                                 ; 84C3: A9 00       ..
- SBC zDeltaHi                              ; 84C5: E5 88       ..
-.C84C7
- STA zDeltaAbsoluteHi                              ; 84C7: 85 85       ..
- LDA LA060,Y                            ; 84C9: B9 60 A0    .`.
- STA U                              ; 84CC: 85 75       .u
- LDA sinA                              ; 84CE: A5 8E       ..
- JSR Multiply8x8                          ; 84D0: 20 03 0D     ..
- STA xDeltaLo                              ; 84D3: 85 80       ..
- LDA #0                                 ; 84D5: A9 00       ..
- STA xDeltaAbsoluteHi                              ; 84D7: 85 83       ..
- LDA H                              ; 84D9: A5 67       .g
- STA xVectorHi                              ; 84DB: 85 86       ..
- JSR GetHypotenuseAngle                          ; 84DD: 20 87 92     ..
- LDY drawingTableIndex                              ; 84E0: A4 21       .!
- LDA angleLo                              ; 84E2: A5 8A       ..
- CLC                                    ; 84E4: 18          .
- ADC objectViewYawLo                              ; 84E5: 6D 59 0C    mY.
- STA drawViewYawLo,Y                            ; 84E8: 99 A0 0B    ...
- LDA angleHi                              ; 84EB: A5 8B       ..
- ADC objectViewYawHi                              ; 84ED: 6D 57 0C    mW.
- STA drawViewYawHi,Y                            ; 84F0: 99 00 A8    ...
- JSR GetHypotenuse                          ; 84F3: 20 7F 93     ..
- LDY L004E                              ; 84F6: A4 4E       .N
- LDA L9F20,Y                            ; 84F8: B9 20 9F    . .
- ASL A                                  ; 84FB: 0A          .
- STA T                              ; 84FC: 85 74       .t
- LDA #0                                 ; 84FE: A9 00       ..
- BCC C8505                              ; 8500: 90 03       ..
- JSR Negate16Bit                          ; 8502: 20 09 10     ..
-.C8505
- STA U                              ; 8505: 85 75       .u
- LDA T                              ; 8507: A5 74       .t
- CLC                                    ; 8509: 18          .
- ADC L0C5B                              ; 850A: 6D 5B 0C    m[.
- STA xDeltaLo                              ; 850D: 85 80       ..
- LDA U                              ; 850F: A5 75       .u
- ADC L0C5C                              ; 8511: 6D 5C 0C    m\.
- LDX viewingObject                              ; 8514: A6 6E       .n
- JSR GetPitchAngleDelta                          ; 8516: 20 3D 93     =.
- LDY drawingTableIndex                              ; 8519: A4 21       .!
- LDA pitchDeltaHi                              ; 851B: A5 8D       ..
- STA drawViewPitchHi,Y                            ; 851D: 99 E0 0A    ...
- LDA pitchDeltaLo                              ; 8520: A5 50       .P
- STA drawViewPitchLo,Y                            ; 8522: 99 80 0A    ...
- INC L004E                              ; 8525: E6 4E       .N
- INC drawingTableIndex                              ; 8527: E6 21       .!
- LDY L004E                              ; 8529: A4 4E       .N
- CPY L004F                              ; 852B: C4 4F       .O
- BEQ return_36                          ; 852D: F0 03       ..
- JMP C8485                              ; 852F: 4C 85 84    L..
-
-.return_36
- RTS                                    ; 8532: 60          `
-
-.DrawObject
- JSR GetObjectAngles                          ; 8533: 20 01 84     ..
- LDA L007D                              ; 8536: A5 7D       .}
- CMP #&0F                               ; 8538: C9 0F       ..
- ROR blendPolygonEdges                              ; 853A: 6E 7A 0C    nz.
- JSR sub_C8475                          ; 853D: 20 75 84     u.
- LDA #&40 ; '@'                         ; 8540: A9 40       .@
- STA yCoordHi                              ; 8542: 85 3B       .;
- LDA #0                                 ; 8544: A9 00       ..
- STA L0053                              ; 8546: 85 53       .S
- STA L0C47                              ; 8548: 8D 47 0C    .G.
- LDX objTypeToAnalyse                              ; 854B: A6 4C       .L
- LDA L9CB6,X                            ; 854D: BD B6 9C    ...
- BEQ C856F                              ; 8550: F0 1D       ..
- LSR A                                  ; 8552: 4A          J
- BCS C855C                              ; 8553: B0 07       ..
- LDA L005A                              ; 8555: A5 5A       .Z
- ADC #&C0                               ; 8557: 69 C0       i.
- JMP C8569                              ; 8559: 4C 69 85    Li.
-
-.C855C
- LDA L0C5C                              ; 855C: AD 5C 0C    .\.
- BNE C8567                              ; 855F: D0 06       ..
- LDA L0C5B                              ; 8561: AD 5B 0C    .[.
- BEQ C856F                              ; 8564: F0 09       ..
- LSR A                                  ; 8566: 4A          J
-.C8567
- EOR #&80                               ; 8567: 49 80       I.
-.C8569
- BPL C856F                              ; 8569: 10 04       ..
- LDA #2                                 ; 856B: A9 02       ..
- STA L0053                              ; 856D: 85 53       .S
-.C856F
- LDX objTypeToAnalyse                              ; 856F: A6 4C       .L
- LDA L9CAC,X                            ; 8571: BD AC 9C    ...
- STA L004F                              ; 8574: 85 4F       .O
- LDY L9CAB,X                            ; 8576: BC AB 9C    ...
-.C8579
- STY L004E                              ; 8579: 84 4E       .N
- LDA LA1A0,Y                            ; 857B: B9 A0 A1    ...
- LDX L0053                              ; 857E: A6 53       .S
- BEQ C8587                              ; 8580: F0 05       ..
- EOR L0C47                              ; 8582: 4D 47 0C    MG.
- BMI C85A4                              ; 8585: 30 1D       0.
-.C8587
- AND #&3C ; '<'                         ; 8587: 29 3C       )<
- STA polygonColours                              ; 8589: 85 19       ..
- LDA LA1A0,Y                            ; 858B: B9 A0 A1    ...
- AND #3                                 ; 858E: 29 03       ).
- CLC                                    ; 8590: 18          .
- ADC #3                                 ; 8591: 69 03       i.
- STA traceStepCounter                              ; 8593: 85 17       ..
- LDA LA2E0,Y                            ; 8595: B9 E0 A2    ...
- STA zCoordHi                              ; 8598: 85 3C       .<
- LDA CA420,Y                            ; 859A: B9 20 A4    . .
- STA vectorYawAngleLo                              ; 859D: 85 3D       .=
- JSR DrawPolygon                              ; 859F: 20 A9 2A     .*
- LDY L004E                              ; 85A2: A4 4E       .N
-.C85A4
- INY                                    ; 85A4: C8          .
- CPY L004F                              ; 85A5: C4 4F       .O
- BCC C8579                              ; 85A7: 90 D0       ..
- DEC L0053                              ; 85A9: C6 53       .S
- BMI C85B6                              ; 85AB: 30 09       0.
- BEQ C85B6                              ; 85AD: F0 07       ..
- LDA #&80                               ; 85AF: A9 80       ..
- STA L0C47                              ; 85B1: 8D 47 0C    .G.
- BMI C856F                              ; 85B4: 30 B9       0.             ; ALWAYS branch
-
-.C85B6
- LDA #&40 ; '@'                         ; 85B6: A9 40       .@
- STA zCoordHi                              ; 85B8: 85 3C       .<
- LDA #&0C                               ; 85BA: A9 0C       ..
- STA vectorYawAngleLo                              ; 85BC: 85 3D       .=
- LSR blendPolygonEdges                              ; 85BE: 4E 7A 0C    Nz.
- LDY L006F                              ; 85C1: A4 6F       .o
- RTS                                    ; 85C3: 60          `
-
-.sub_C85C4
- LDA #0                                 ; 85C4: A9 00       ..
- STA xDeltaLo                              ; 85C6: 85 80       ..
- SEC                                    ; 85C8: 38          8
- LDA xObject,Y                            ; 85C9: B9 00 09    ...
- SBC xObject,X                            ; 85CC: FD 00 09    ...
- SEC                                    ; 85CF: 38          8
- SBC xTitleOffset                              ; 85D0: ED 78 0C    .x.
- STA xVectorHi                              ; 85D3: 85 86       ..
- BPL C85DC                              ; 85D5: 10 05       ..
- SEC                                    ; 85D7: 38          8
- LDA #0                                 ; 85D8: A9 00       ..
- SBC xVectorHi                              ; 85DA: E5 86       ..
-.C85DC
- STA xDeltaAbsoluteHi                              ; 85DC: 85 83       ..
- LDA #0                                 ; 85DE: A9 00       ..
- STA zDeltaLo                              ; 85E0: 85 82       ..
- SEC                                    ; 85E2: 38          8
- LDA zObject,Y                            ; 85E3: B9 80 09    ...
- SBC zObject,X                            ; 85E6: FD 80 09    ...
- STA zDeltaHi                              ; 85E9: 85 88       ..
- BPL C85F2                              ; 85EB: 10 05       ..
- SEC                                    ; 85ED: 38          8
- LDA #0                                 ; 85EE: A9 00       ..
- SBC zDeltaHi                              ; 85F0: E5 88       ..
-.C85F2
- STA zDeltaAbsoluteHi                              ; 85F2: 85 85       ..
- RTS                                    ; 85F4: 60          `
-
-.sub_C85F5
- LDA yObjectLo,Y                            ; 85F5: B9 00 0A    ...
- SEC                                    ; 85F8: 38          8
- SBC yObjectLo,X                            ; 85F9: FD 00 0A    ...
- STA yDeltaLo                              ; 85FC: 85 81       ..
- LDA yObjectHi,Y                            ; 85FE: B9 40 09    .@.
- SBC yObjectHi,X                            ; 8601: FD 40 09    .@.
- STA yDeltaHi                              ; 8604: 85 84       ..
- RTS                                    ; 8606: 60          `
+INCLUDE "library/common/main/subroutine/getobjectangles.asm"
+INCLUDE "library/common/main/subroutine/getobjpointangles.asm"
+INCLUDE "library/common/main/subroutine/drawobject.asm"
+INCLUDE "library/common/main/subroutine/gethorizontaldelta.asm"
+INCLUDE "library/common/main/subroutine/getverticaldelta.asm"
 
 .ClearIconsScanner
+
  LDX #&9F                               ; 8607: A2 9F       ..
  LDA #&55 ; 'U'                         ; 8609: A9 55       .U
+
 .loop_C860B
+
  STA LE000,X                            ; 860B: 9D 00 E0    ...
  STA LE0A0,X                            ; 860E: 9D A0 E0    ...
  DEX                                    ; 8611: CA          .
@@ -3481,39 +1692,12 @@ L3180 = C317E+2
  BNE loop_C860B                         ; 8614: D0 F5       ..
  RTS                                    ; 8616: 60          `
 
-.PrintTextToken
- LDY LAA84,X                            ; 8617: BC 84 AA    ...
-.loop_C861A
- LDA vduShadowFront,Y                            ; 861A: B9 96 AA    ...
- CMP #&FF                               ; 861D: C9 FF       ..
- BEQ return_37                          ; 861F: F0 07       ..
- JSR sub_C3414                          ; 8621: 20 14 34     .4
- INY                                    ; 8624: C8          .
- JMP loop_C861A                         ; 8625: 4C 1A 86    L..
+INCLUDE "library/common/main/subroutine/printtexttoken.asm"
+INCLUDE "library/common/main/subroutine/readkeyboard.asm"
+INCLUDE "library/common/main/subroutine/readcharacter.asm"
 
-.return_37
- RTS                                    ; 8628: 60          `
-
-.ReadKeyboard
- JSR return_28                          ; 8629: 20 42 86     B.
-.C862C
- JSR osrdch                             ; 862C: 20 E0 FF     ..            ; Read a character from the current input stream
- BCC return_38                          ; 862F: 90 10       ..
- CMP #&1B                               ; 8631: C9 1B       ..             ; A=character read
- BNE return_38                          ; 8633: D0 0C       ..
- TYA                                    ; 8635: 98          .
- PHA                                    ; 8636: 48          H
- LDA #osbyte_acknowledge_escape         ; 8637: A9 7E       .~
- JSR osbyte                             ; 8639: 20 F4 FF     ..            ; Clear escape condition and perform escape effects
- PLA                                    ; 863C: 68          h
- TAY                                    ; 863D: A8          .
- JMP C862C                              ; 863E: 4C 2C 86    L,.
-
-.return_38
- RTS                                    ; 8641: 60          `
-
-.return_28
- RTS                                    ; 8642: 60          `
+.EnableKeyboard
+ RTS
 
 .SetColourPalette
  STA T                              ; 8643: 85 74       .t
@@ -3650,12 +1834,12 @@ L3180 = C317E+2
  ORA L009F                              ; 8723: 05 9F       ..
  PHP                                    ; 8725: 08          .
  CLC                                    ; 8726: 18          .
- ADC L3D9C,X                            ; 8727: 7D 9C 3D    }.=
+ ADC bufferRowAddrLo,X                            ; 8727: 7D 9C 3D    }.=
  STA L0062                              ; 872A: 85 62       .b
  LDA #0                                 ; 872C: A9 00       ..
  ROL A                                  ; 872E: 2A          *
  PLP                                    ; 872F: 28          (
- ADC L3DCE,X                            ; 8730: 7D CE 3D    }.=
+ ADC bufferRowAddrHi,X                            ; 8730: 7D CE 3D    }.=
  STA L0063                              ; 8733: 85 63       .c
  LDA L009D                              ; 8735: A5 9D       ..
  CLC                                    ; 8737: 18          .
@@ -3736,7 +1920,7 @@ L3180 = C317E+2
 
 .ShowGameOverScreen
  PHA                                    ; 87B1: 48          H
- JSR sub_C351C                          ; 87B2: 20 1C 35     .5
+ JSR FlushSoundBuffers                          ; 87B2: 20 1C 35     .5
  LDA #0                                 ; 87B5: A9 00       ..
  STA LD015                              ; 87B7: 8D 15 D0    ...
  LDX #&27 ; '''                         ; 87BA: A2 27       .'
@@ -3748,11 +1932,11 @@ L3180 = C317E+2
  LDA #6                                 ; 87C4: A9 06       ..
  STA soundEffect                              ; 87C6: 8D 73 0C    .s.
  LDA #&E6                               ; 87C9: A9 E6       ..
- STA L0C74                              ; 87CB: 8D 74 0C    .t.
+ STA gameOverSoundPitch                              ; 87CB: 8D 74 0C    .t.
  PLA                                    ; 87CE: 68          h
  JSR C8801                              ; 87CF: 20 01 88     ..
  LDY #0                                 ; 87D2: A0 00       ..
- STY L0CC9                              ; 87D4: 8C C9 0C    ...
+ STY sightsByteCount                              ; 87D4: 8C C9 0C    ...
  STY sightsAreVisible                              ; 87D7: 8C 5F 0C    ._.
  LDA titleObjectToDraw                              ; 87DA: AD 1C 0C    ...
  JSR sub_C8819                          ; 87DD: 20 19 88     ..
@@ -3847,7 +2031,7 @@ L3180 = C317E+2
  JMP DrawObject                              ; 888C: 4C 33 85    L3.
 
 .PlayMusic
- STA L0CE7                              ; 888F: 8D E7 0C    ...
+ STA musicCounter                              ; 888F: 8D E7 0C    ...
  LDA #3                                 ; 8892: A9 03       ..
  STA soundEffect                              ; 8894: 8D 73 0C    .s.
  LDA #1                                 ; 8897: A9 01       ..
@@ -4564,9 +2748,9 @@ L3180 = C317E+2
  SBC xVectorHi                              ; 934B: E5 86       ..
 .C934D
  STA xDeltaAbsoluteHi                              ; 934D: 85 83       ..
- LDA L007C                              ; 934F: A5 7C       .|
+ LDA hypotenuseLo                              ; 934F: A5 7C       .|
  STA zDeltaLo                              ; 9351: 85 82       ..
- LDA L007D                              ; 9353: A5 7D       .}
+ LDA hypotenuseHi                              ; 9353: A5 7D       .}
  STA zDeltaAbsoluteHi                              ; 9355: 85 85       ..
  LDA #0                                 ; 9357: A9 00       ..
  STA zDeltaHi                              ; 9359: 85 88       ..
@@ -4599,7 +2783,7 @@ L3180 = C317E+2
  LSR A                                  ; 9384: 4A          J
  ADC #0                                 ; 9385: 69 00       i.
  TAY                                    ; 9387: A8          .
- LDA L3D02,Y                            ; 9388: B9 02 3D    ..=
+ LDA tanHalfAngle,Y                            ; 9388: B9 02 3D    ..=
  STA U                              ; 938B: 85 75       .u
  LDA L005C                              ; 938D: A5 5C       .\
  STA T                              ; 938F: 85 74       .t
@@ -4611,10 +2795,10 @@ L3180 = C317E+2
  LDA T                              ; 939C: A5 74       .t
  CLC                                    ; 939E: 18          .
  ADC L007A                              ; 939F: 65 7A       ez
- STA L007C                              ; 93A1: 85 7C       .|
+ STA hypotenuseLo                              ; 93A1: 85 7C       .|
  LDA U                              ; 93A3: A5 75       .u
  ADC L007B                              ; 93A5: 65 7B       e{
- STA L007D                              ; 93A7: 85 7D       .}
+ STA hypotenuseHi                              ; 93A7: 85 7D       .}
  LDY L93AD                              ; 93A9: AC AD 93    ...
  RTS                                    ; 93AC: 60          `
 
@@ -4980,9 +3164,9 @@ L3180 = C317E+2
  BMI C963B                              ; 9640: 30 F9       0.
  LDA #&80                               ; 9642: A9 80       ..
  STA L00B3                              ; 9644: 85 B3       ..
- DEC L0CDF                              ; 9646: CE DF 0C    ...
+ DEC soundCounter                              ; 9646: CE DF 0C    ...
  BPL C964E                              ; 9649: 10 03       ..
- INC L0CDF                              ; 964B: EE DF 0C    ...
+ INC soundCounter                              ; 964B: EE DF 0C    ...
 .C964E
  LDA #3                                 ; 964E: A9 03       ..
  JSR gsread                             ; 9650: 20 C5 FF     ..
@@ -4991,9 +3175,9 @@ L3180 = C317E+2
  BMI C96B0                              ; 9659: 30 55       0U
  LDA sentinelHasWon                              ; 965B: AD 4E 0C    .N.
  BMI C96A6                              ; 965E: 30 46       0F
- LDA L0C72                              ; 9660: AD 72 0C    .r.
+ LDA gamePaused                              ; 9660: AD 72 0C    .r.
  BMI C9694                              ; 9663: 30 2F       0/
- LDA L0CC1                              ; 9665: AD C1 0C    ...
+ LDA scrollCounter                              ; 9665: AD C1 0C    ...
  BEQ C966F                              ; 9668: F0 05       ..
  LDA #&80                               ; 966A: A9 80       ..
  STA L0CD8                              ; 966C: 8D D8 0C    ...
@@ -5121,7 +3305,7 @@ L3180 = C317E+2
  LDA ySights                              ; 973F: AD C7 0C    ...
  STA L009C                              ; 9742: 85 9C       ..
 .C9744
- DEC L0CC1                              ; 9744: CE C1 0C    ...
+ DEC scrollCounter                              ; 9744: CE C1 0C    ...
  RTS                                    ; 9747: 60          `
 
 .sub_C9748
@@ -5416,7 +3600,7 @@ L3180 = C317E+2
  EQUB &14, &F8, 4, &F4                  ; 993F: 14 F8 04... ...
 
 .StartScrollingView
- STA L0CD1                              ; 9943: 8D D1 0C    ...
+ STA numberOfScrolls                              ; 9943: 8D D1 0C    ...
 .sub_C9946
  LDA L993B,Y                            ; 9946: B9 3B 99    .;.
  STA screenBufferAddr                              ; 9949: 8D 95 20    ..
@@ -5430,9 +3614,9 @@ L3180 = C317E+2
  LDY #0                                 ; 9958: A0 00       ..
 .loop_C995A
  LDA L9965,Y                            ; 995A: B9 65 99    .e.
- STA L0051                              ; 995D: 85 51       .Q
+ STA maxPitchAngle                              ; 995D: 85 51       .Q
  LDA L9967,Y                            ; 995F: B9 67 99    .g.
- STA L0052                              ; 9962: 85 52       .R
+ STA minPitchAngle                              ; 9962: 85 52       .R
  RTS                                    ; 9964: 60          `
 
 .L9965
@@ -5788,7 +3972,7 @@ L3180 = C317E+2
 .C9C9B
  JSR LBD7E                              ; 9C9B: 20 7E BD     ~.
 .sub_C9C9E
-L9CA0 = sub_C9C9E+2
+objPointRange = sub_C9C9E+2
  JSR L0000                              ; 9C9E: 20 00 00     ..
 .C9CA1
  ORA L4433,X                            ; 9CA1: 1D 33 44    .3D
@@ -5798,7 +3982,7 @@ L9CA0 = sub_C9C9E+2
  DEY                                    ; 9CA7: 88          .
  BCC C9C42                              ; 9CA8: 90 98       ..
 .sub_C9CAA
-L9CAB = sub_C9CAA+1
+objPolygonRange = sub_C9CAA+1
  LDY #0                                 ; 9CAA: A0 00       ..
 .L9CAC
  EQUB &1B                               ; 9CAC: 1B          .
@@ -5806,7 +3990,7 @@ L9CAB = sub_C9CAA+1
  EQUB &89, &94, &98, &9C                ; 9CB1: 89 94 98... ...
 
 .C9CB5
-L9CB6 = C9CB5+1
+objPolygonPhases = C9CB5+1
  LDY #3                                 ; 9CB5: A0 03       ..
  EQUB   3, 0,   0,   2,   3,   0,   0   ; 9CB7: 03 00 00... ...
  EQUB   0, 0,   0,   0,   0,   0,   0   ; 9CBE: 00 00 00... ...
@@ -5940,7 +4124,7 @@ enemyYawStep = sub_C9D35+2
  BEQ L9DE5                              ; 9DDA: F0 09       ..
  CPX #&83                               ; 9DDC: E0 83       ..
  BEQ C9E01                              ; 9DDE: F0 21       .!
-.L9DE0
+.objPointYaw
  EQUB &CF, &31, &5F, &A1, &D9           ; 9DE0: CF 31 5F... .1_
 .L9DE5
  EQUB &27, &57                          ; 9DE5: 27 57       'W
@@ -6016,7 +4200,7 @@ enemyYawStep = sub_C9D35+2
  EQUB &D0,   5, &A9                     ; 9F16: D0 05 A9    ...
  EQUS "0Lf"                             ; 9F19: 30 4C 66    0Lf
  EQUB &A0, &4C, &9C, &9F                ; 9F1C: A0 4C 9C... .L.
-.L9F20
+.objPointHeight
  EQUB &F0, &F0, &F0, &F0, &B8, &B8, &B8 ; 9F20: F0 F0 F0... ...
  EQUB &B8, &B8, &B8, &B8, &B8, &B8, &92 ; 9F27: B8 B8 B8... ...
  EQUB &92, &92, &92, &8A, &8B, &8B, &8B ; 9F2E: 92 92 92... ...
@@ -6075,7 +4259,7 @@ enemyYawStep = sub_C9D35+2
  EQUB &4C, &97, &A1, &A2, &FF, &38, &E8 ; A04F: 4C 97 A1... L..
  EQUB &E9, &0A, &B0, &FB, &69, &0A, &48 ; A056: E9 0A B0... ...
  EQUB &8A, &F0,   3                     ; A05D: 8A F0 03    ...
-.LA060
+.objPointDistance
  EQUB &14, &14, &1B, &1B, &1F, &1F      ; A060: 14 14 1B... ...
  EQUS "##* *004488"                     ; A066: 23 23 2A... ##*
  EQUB   0, &13, &13, &1D, &1D, &0C, &0C ; A071: 00 13 13... ...
@@ -6130,7 +4314,7 @@ enemyYawStep = sub_C9D35+2
  EQUS "1`H"                             ; A195: 31 60 48    1`H
  EQUB &A6, &34, &A5, &31, &48, &A5, &32 ; A198: A6 34 A5... .4.
  EQUB &48                               ; A19F: 48          H
-.LA1A0
+.objPolygonData
  EQUB &15, &14, &15, &99, &99, &A5, &A5 ; A1A0: 15 14 15... ...
  EQUB &91, &91, &99, &90, &90, &94, &94 ; A1A7: 91 91 99... ...
  EQUB &90, &90, &9C, &9C, &90, &15, &3C ; A1AE: 90 90 9C... ...
@@ -6184,8 +4368,8 @@ enemyYawStep = sub_C9D35+2
  LSR vectorYawAngleHi                              ; A242: 46 3E       F>
  ROR vectorPitchAngleLo                              ; A244: 66 3F       f?
  ROR vectorPitchAngleHi                              ; A246: 66 40       f@
- ROR L0041                              ; A248: 66 41       fA
- ROR L0042                              ; A24A: 66 42       fB
+ ROR xEdgeStartHi                              ; A248: 66 41       fA
+ ROR xEdgeEndHi                              ; A24A: 66 42       fB
  RTS                                    ; A24C: 60          `
 
  EQUB &38                               ; A24D: 38          8
@@ -6210,9 +4394,9 @@ enemyYawStep = sub_C9D35+2
  LDA cosVectorPitchLo                              ; A275: A5 32       .2
  STA vectorPitchAngleHi                              ; A277: 85 40       .@
  LDA cosVectorPitchHi                              ; A279: A5 33       .3
- STA L0041                              ; A27B: 85 41       .A
+ STA xEdgeStartHi                              ; A27B: 85 41       .A
  LDA xCoordBot                              ; A27D: A5 34       .4
- STA L0042                              ; A27F: 85 42       .B
+ STA xEdgeEndHi                              ; A27F: 85 42       .B
  LDA yCoordBot                              ; A281: A5 35       .5
  ROL A                                  ; A283: 2A          *
  JSR LA208                              ; A284: 20 08 A2     ..
@@ -6222,9 +4406,9 @@ enemyYawStep = sub_C9D35+2
  LDA zVectorLo                              ; A28D: A5 31       .1
  STA vectorPitchAngleHi                              ; A28F: 85 40       .@
  LDA cosVectorPitchLo                              ; A291: A5 32       .2
- STA L0041                              ; A293: 85 41       .A
+ STA xEdgeStartHi                              ; A293: 85 41       .A
  LDA cosVectorPitchHi                              ; A295: A5 33       .3
- STA L0042                              ; A297: 85 42       .B
+ STA xEdgeEndHi                              ; A297: 85 42       .B
  LDA xCoordBot                              ; A299: A5 34       .4
  ROL A                                  ; A29B: 2A          *
  JSR LA208                              ; A29C: 20 08 A2     ..
@@ -6266,7 +4450,7 @@ enemyYawStep = sub_C9D35+2
  LDA yVectorBot                              ; A2DB: A5 2D       .-
  STA zVectorLo                              ; A2DD: 85 31       .1
 .sub_CA2DF
-LA2E0 = sub_CA2DF+1
+objPolygonAddrLo = sub_CA2DF+1
  LDA #&B4                               ; A2DF: A9 B4       ..
  LDA LC2BD,Y                            ; A2E1: B9 BD C2    ...
  EQUB &C7, &CC, &D1, &D6, &DB, &E0, &E5 ; A2E4: C7 CC D1... ...
@@ -6281,7 +4465,7 @@ LA2E0 = sub_CA2DF+1
  EQUS " %*/48<AEIM"                     ; A2F8: 20 25 2A...  %*
 
 .sub_CA303
- EOR (L0055),Y                          ; A303: 51 55       QU
+ EOR (screenOrBuffer),Y                          ; A303: 51 55       QU
  EQUS "Z^bgkosx}"                       ; A305: 5A 5E 62... Z^b
  EQUB &82, &87, &8C, &91, &96, &9B, 0   ; A30E: 82 87 8C... ...
  EQUB   5, &0A, &0F, &14, &19, &1E      ; A315: 05 0A 0F... ...
@@ -6395,9 +4579,9 @@ LA2E0 = sub_CA2DF+1
  ADC #8                                 ; A416: 69 08       i.
  STA yVectorLo                              ; A418: 85 30       .0
  LDA vectorPitchAngleHi                              ; A41A: A5 40       .@
- STA L0041                              ; A41C: 85 41       .A
+ STA xEdgeStartHi                              ; A41C: 85 41       .A
  LDA vectorPitchAngleLo                              ; A41E: A5 3F       .?
-.CA420
+.objPolygonAddrHi
  LDX L00A6                              ; A420: A6 A6       ..
  LDX L00A6                              ; A422: A6 A6       ..
  LDX L00A6                              ; A424: A6 A6       ..
@@ -6461,9 +4645,9 @@ LA2E0 = sub_CA2DF+1
  STA cosVectorPitchLo                              ; A4EE: 85 32       .2
  LDA vectorPitchAngleHi                              ; A4F0: A5 40       .@
  STA cosVectorPitchHi                              ; A4F2: 85 33       .3
- LDA L0041                              ; A4F4: A5 41       .A
+ LDA xEdgeStartHi                              ; A4F4: A5 41       .A
  STA xCoordBot                              ; A4F6: 85 34       .4
- LDA L0042                              ; A4F8: A5 42       .B
+ LDA xEdgeEndHi                              ; A4F8: A5 42       .B
  STA yCoordBot                              ; A4FA: 85 35       .5
 .return_45
  RTS                                    ; A4FC: 60          `
@@ -6496,10 +4680,10 @@ LA2E0 = sub_CA2DF+1
  LSR A                                  ; A526: 4A          J
  TAX                                    ; A527: AA          .
 .loop_CA528
- LDA L0041                              ; A528: A5 41       .A
- STA L0042                              ; A52A: 85 42       .B
+ LDA xEdgeStartHi                              ; A528: A5 41       .A
+ STA xEdgeEndHi                              ; A52A: 85 42       .B
  LDA vectorPitchAngleHi                              ; A52C: A5 40       .@
- STA L0041                              ; A52E: 85 41       .A
+ STA xEdgeStartHi                              ; A52E: 85 41       .A
  LDA vectorPitchAngleLo                              ; A530: A5 3F       .?
  STA vectorPitchAngleHi                              ; A532: 85 40       .@
  LDA vectorYawAngleHi                              ; A534: A5 3E       .>
@@ -6516,8 +4700,8 @@ LA2E0 = sub_CA2DF+1
  LSR vectorYawAngleHi                              ; A543: 46 3E       F>
  ROR vectorPitchAngleLo                              ; A545: 66 3F       f?
  ROR vectorPitchAngleHi                              ; A547: 66 40       f@
- ROR L0041                              ; A549: 66 41       fA
- ROR L0042                              ; A54B: 66 42       fB
+ ROR xEdgeStartHi                              ; A549: 66 41       fA
+ ROR xEdgeEndHi                              ; A54B: 66 42       fB
  DEX                                    ; A54D: CA          .
  BNE loop_CA543                         ; A54E: D0 F3       ..
  BEQ CA590                              ; A550: F0 3E       .>             ; ALWAYS branch
@@ -6549,7 +4733,7 @@ LA2E0 = sub_CA2DF+1
  EQUS "@GACBACEDCEGFEGAB@"              ; A644: 40 47 41... @GA
 
 .sub_CA656
- EOR (L0043,X)                          ; A656: 41 43       AC
+ EOR (xEdgeDeltaHi,X)                          ; A656: 41 43       AC
  EQUS "DBCE"                            ; A658: 44 42 43... DBC
 
 .CA65C
@@ -6564,7 +4748,7 @@ LA2E0 = sub_CA2DF+1
 
 .sub_CA699
  EOR L0046                              ; A699: 45 46       EF
- EOR L004A                              ; A69B: 45 4A       EJ
+ EOR polygonEdge                              ; A69B: 45 4A       EJ
  EQUS "KDE@DGC@"                        ; A69D: 4B 44 45... KDE
 .LA6A5
  EQUS "BFEABAED"                        ; A6A5: 42 46 45... BFE
@@ -6588,7 +4772,7 @@ LA2E0 = sub_CA2DF+1
  EQUS "AFEA@DI@IMHIHMLGHGLFGFKEFEKJD"   ; A749: 41 46 45... AFE
  EQUS "EDJIDIJMIFLKFKONJKMUTLMJRUMJL"   ; A766: 45 44 4A... EDJ
  EQUS "TSKLSTURSQSRPQNPRJNKSQOKOQPNO"   ; A783: 54 53 4B... TSK
-.LA7A0
+.xPolygonPointLo
  EQUB &85, &32, &A5, &43, &85           ; A7A0: 85 32 A5... .2.
  EQUS "1LY"                             ; A7A5: 31 4C 59    1LY
  EQUB &A6                               ; A7A8: A6          .
@@ -6610,7 +4794,7 @@ LA2E0 = sub_CA2DF+1
  ADC #&40 ; '@'                         ; A7C4: 69 40       i@
  STA yVectorLo                              ; A7C6: 85 30       .0
  LDA #5                                 ; A7C8: A9 05       ..
- STA L004A                              ; A7CA: 85 4A       .J
+ STA polygonEdge                              ; A7CA: 85 4A       .J
  JSR sub_CA7ED                          ; A7CC: 20 ED A7     ..
 .loop_CA7CF
  JSR sub_CA38D                          ; A7CF: 20 8D A3     ..
@@ -6621,7 +4805,7 @@ LA2E0 = sub_CA2DF+1
  STA viewingQuadrantOpp                              ; A7DB: 85 4B       .K
  JSR CA500                              ; A7DD: 20 00 A5     ..
  DEC yVectorLo                              ; A7E0: C6 30       .0
- DEC L004A                              ; A7E2: C6 4A       .J
+ DEC polygonEdge                              ; A7E2: C6 4A       .J
  BNE loop_CA7CF                         ; A7E4: D0 E9       ..
 .CA7E6
  LDA #&FF                               ; A7E6: A9 FF       ..
@@ -6709,18 +4893,18 @@ LA2E0 = sub_CA2DF+1
 
 .sub_CA897
  STA L004D                              ; A897: 85 4D       .M
- STY L004E                              ; A899: 84 4E       .N
+ STY pointNumber                              ; A899: 84 4E       .N
  JSR sub_CA385                          ; A89B: 20 85 A3     ..
  LDY #0                                 ; A89E: A0 00       ..
  LDA (L004D),Y                          ; A8A0: B1 4D       .M
  STA L0048                              ; A8A2: 85 48       .H
  INC L004D                              ; A8A4: E6 4D       .M
  BNE CA8AA                              ; A8A6: D0 02       ..
- INC L004E                              ; A8A8: E6 4E       .N
+ INC pointNumber                              ; A8A8: E6 4E       .N
 .CA8AA
  LDA L004D                              ; A8AA: A5 4D       .M
  STA viewingQuadrantOpp                              ; A8AC: 85 4B       .K
- LDA L004E                              ; A8AE: A5 4E       .N
+ LDA pointNumber                              ; A8AE: A5 4E       .N
  STA objTypeToAnalyse                              ; A8B0: 85 4C       .L
  JSR sub_CA3B5                          ; A8B2: 20 B5 A3     ..
 .loop_CA8B5
@@ -6731,9 +4915,9 @@ LA2E0 = sub_CA2DF+1
  ADC #5                                 ; A8BE: 69 05       i.
  STA L004D                              ; A8C0: 85 4D       .M
  STA viewingQuadrantOpp                              ; A8C2: 85 4B       .K
- LDA L004E                              ; A8C4: A5 4E       .N
+ LDA pointNumber                              ; A8C4: A5 4E       .N
  ADC #0                                 ; A8C6: 69 00       i.
- STA L004E                              ; A8C8: 85 4E       .N
+ STA pointNumber                              ; A8C8: 85 4E       .N
  STA objTypeToAnalyse                              ; A8CA: 85 4C       .L
  JSR CA500                              ; A8CC: 20 00 A5     ..
  DEC L0048                              ; A8CF: C6 48       .H
@@ -6824,20 +5008,20 @@ LA2E0 = sub_CA2DF+1
  EQUB &FA, &92                          ; A98E: FA 92       ..
 
  JSR sub_CA9D3                          ; A990: 20 D3 A9     ..
- INC L004A                              ; A993: E6 4A       .J
+ INC polygonEdge                              ; A993: E6 4A       .J
  JMP CA99E                              ; A995: 4C 9E A9    L..
 
  JSR sub_C92FA                          ; A998: 20 FA 92     ..
  JSR sub_CA9D3                          ; A99B: 20 D3 A9     ..
 .CA99E
- LDA L004A                              ; A99E: A5 4A       .J
+ LDA polygonEdge                              ; A99E: A5 4A       .J
  AND #2                                 ; A9A0: 29 02       ).
  BEQ CA9AA                              ; A9A2: F0 06       ..
  JSR CA9AA                              ; A9A4: 20 AA A9     ..
  JMP LAD7E                              ; A9A7: 4C 7E AD    L~.
 
 .CA9AA
- LSR L004A                              ; A9AA: 46 4A       FJ
+ LSR polygonEdge                              ; A9AA: 46 4A       FJ
  BCC CA9C3                              ; A9AC: 90 15       ..
  JSR CA9C3                              ; A9AE: 20 C3 A9     ..
 .sub_CA9B1
@@ -6870,7 +5054,7 @@ LA2E0 = sub_CA2DF+1
  JSR sub_CA6E7                          ; A9EB: 20 E7 A6     ..
  JSR sub_CA3FE                          ; A9EE: 20 FE A3     ..
  LDA xCoordBot                              ; A9F1: A5 34       .4
- STA L004A                              ; A9F3: 85 4A       .J
+ STA polygonEdge                              ; A9F3: 85 4A       .J
  ORA cosVectorPitchHi                              ; A9F5: 05 33       .3
  ORA cosVectorPitchLo                              ; A9F7: 05 32       .2
  ORA zVectorLo                              ; A9F9: 05 31       .1
@@ -6907,8 +5091,8 @@ LA2E0 = sub_CA2DF+1
  EQUB &17                               ; AA39: 17          .
  EQUS "Accuracy l"                      ; AA3A: 41 63 63... Acc
 
-.CAA44
- BIT L0C0F                              ; AA44: 2C 0F 0C    ,..
+.PrintCharacter
+ BIT textDropShadow                              ; AA44: 2C 0F 0C    ,..
 ; overlapping:  CAA67                   ; AA47: 30 1E       0.
  EQUB &30                               ; AA47: 30          0
 
@@ -6942,10 +5126,10 @@ LAA4C = sub_CAA4B+1
 .CAA67
  JMP oswrch                             ; AA67: 4C EE FF    L..            ; Write character
 
-.CAA6A
+.PrintVduCharacter
  CMP #&19                               ; AA6A: C9 19       ..
  BEQ CAA75                              ; AA6C: F0 07       ..
- JMP CAA44                              ; AA6E: 4C 44 AA    LD.
+ JMP PrintCharacter                              ; AA6E: 4C 44 AA    LD.
 
 .loop_CAA71
  INY                                    ; AA71: C8          .
@@ -6960,10 +5144,12 @@ LAA4C = sub_CAA4B+1
 
 .LAA83
  EQUB 6                                 ; AA83: 06          .
-.LAA84
+.tokenOffset
  EQUB &17, &1D                          ; AA84: 17 1D       ..
  EQUS "09NW]`gnuz"                      ; AA86: 30 39 4E... 09N
  EQUB &7F, &86, &90, &A2, &A8, &AC      ; AA90: 7F 86 90... ...
+.tokenBase
+
 .vduShadowFront
  EQUB &43                               ; AA96: 43          C
  EQUB 2, 0, &12, 0, 4, 0, 0, 0, &19, 8  ; AA97: 02 00 12... ...
@@ -6998,7 +5184,7 @@ LAA4C = sub_CAA4B+1
  EQUB &FF                               ; AB41: FF          .
  EQUS "PRESS ANY KEY"                   ; AB42: 50 52 45... PRE
  EQUB &FF                               ; AB4F: FF          .
-.LAB50
+.musicData
  EQUB &C8,   8, &24, &CF, &24, &C8, &14 ; AB50: C8 08 24... ..$
  EQUB &30, &CF, &30, &C8, &1C, &38, &CF ; AB57: 30 CF 30... 0.0
  EQUB &38, &C8,   0, &1C, &CF, &1C, &C8 ; AB5E: 38 C8 00... 8..
@@ -7032,11 +5218,14 @@ LAA4C = sub_CAA4B+1
  EQUB &AA                               ; ABF0: AA          .
  EQUS "UUUU"                            ; ABF1: 55 55 55... UUU
  EQUB &AA, &55, &55, &95, &95, &95, &95 ; ABF5: AA 55 55... .UU
- EQUB &95, &95, &55, &55,   0, &81, &94 ; ABFC: 95 95 55... ..U
+ EQUB &95, &95, &55, &55
+
+.soundData
+
+ EQUB   0, &81, &94 ; ABFC: 95 95 55... ..U
  EQUB   0, &30, &A8, &0C, &80,   0, &41 ; AC03: 00 30 A8... .0.
  EQUB &94,   0, &1E, &A1, &0C, &80
 
-.soundData
  EQUB   0 ; AC0A: 94 00 1E... ...
  EQUB &81, &DF, &E0, &64,   8, &FF, &80 ; AC11: 81 DF E0... ...
 .LAC18

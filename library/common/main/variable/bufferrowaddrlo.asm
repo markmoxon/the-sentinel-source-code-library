@@ -43,5 +43,14 @@
  EQUB LO(screenBufferRow22)
  EQUB LO(screenBufferRow23)
 
+IF _BBC_VERSION
+
  EQUB LO(screenBufferRow23 + 320)   \ This part of the screen buffer is unused
+
+ELIF _C64_VERSION
+
+ EQUB LO(&E000)                     \ This part of the screen buffer is unused
+
+ENDIF
+
 

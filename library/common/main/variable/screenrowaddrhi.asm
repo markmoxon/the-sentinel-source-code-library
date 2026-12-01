@@ -24,9 +24,22 @@
 
 .screenRowAddrHi
 
+IF _BBC_VERSION
+
  FOR I%, 0, 24
 
   EQUB HI(&60C0 + (I% * &140))
 
  NEXT
 
+ELIF _C64_VERSION
+
+ FOR I%, 0, 23
+
+  EQUB HI(&E140 + (I% * &140)) \ ???
+
+ NEXT
+
+ EQUB HI(&E000)
+
+ENDIF

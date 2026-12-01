@@ -33,7 +33,7 @@
  PHA                    \ Store the argument in A on the stack, so we can fetch
                         \ it later
 
- JSR FlushSoundBuffers  \ Flush all four sound channel buffers
+ JSR FlushSoundBuffers  \ Flush all the sound channel buffers
 
  JSR ClearIconsScanner  \ Clear the energy icon and scanner row at the top of
                         \ the screen

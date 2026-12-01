@@ -71,6 +71,8 @@
  STA volumeLevel        \ Update the volume level in volumeLevel to the new
                         \ value
 
+IF _BBC_VERSION
+
  TAY                    \ Set Y to 0 (if the volume has been turned right down)
  BEQ volk3              \ or to 8 (if the volume level is non-zero)
  LDY #8
@@ -118,6 +120,15 @@
 
  BPL volk4              \ Loop back until we have updated all 12 bytes with the
                         \ new volume level
+
+ELIF _C64_VERSION
+
+ LSR A                  \ ???
+ LSR A
+ LSR A
+ STA &D418
+
+ENDIF
 
  LDA #12                \ Set soundCounter = 12 to count down while the ping
  STA soundCounter       \ sound is made

@@ -8208,7 +8208,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
 .shap16
      2D12   A2 00      LDX #&00
      2D14   60         RTS
-.L2D15
+.trianglePointAdd
      2D15   01
      2D16   21
      2D17   FF
@@ -8263,7 +8263,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2D46   00
      2D47   01
      2D48   01
-.C2D49
+.gpol1
      2D49   A4 45      LDY &45
      2D4B   50 07      BVC &2D54
      2D4D   18         CLC
@@ -8271,7 +8271,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2D50   29 3F      AND #&3F
      2D52   C8         INY
      2D53   C8         INY
-.C2D54
+.gpol2
      2D54   8D 40 0C   STA &0C40
      2D57   8D 43 0C   STA &0C43
      2D5A   49 20      EOR #&20
@@ -8298,14 +8298,14 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2D87   49 20      EOR #&20
      2D89   8D 43 0C   STA &0C43
      2D8C   A2 04      LDX #&04
-.C2D8E
+.gpol3
      2D8E   86 17      STX &17
      2D90   4C C9 2D   JMP &2DC9
-.C2D93
+.gpol4
      2D93   A9 C0      LDA #&C0
      2D95   85 6C      STA &6C
      2D97   A4 17      LDY &17
-.C2D99
+.gpol5
      2D99   B1 3C      LDA (&3C),Y
      2D9B   AA         TAX
      2D9C   BD A0 0B   LDA &0BA0,X
@@ -8327,16 +8327,16 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2DBA   C9 04      CMP #&04
      2DBC   90 02      BCC &2DC0
      2DBE   09 F8      ORA #&F8
-.C2DC0
+.gpol6
      2DC0   9D 40 0B   STA &0B40,X
      2DC3   88         DEY
      2DC4   10 D3      BPL &2D99
      2DC6   4C F2 2D   JMP &2DF2
-.C2DC9
+.gpol7
      2DC9   A9 00      LDA #&00
      2DCB   85 6C      STA &6C
      2DCD   A4 17      LDY &17
-.C2DCF
+.gpol8
      2DCF   B1 3C      LDA (&3C),Y
      2DD1   AA         TAX
      2DD2   BD A0 0B   LDA &0BA0,X
@@ -8356,7 +8356,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2DEC   9D A0 A7   STA &A7A0,X
      2DEF   88         DEY
      2DF0   10 DD      BPL &2DCF
-.C2DF2
+.gpol9
      2DF2   A9 00      LDA #&00
      2DF4   85 06      STA &06
      2DF6   85 31      STA &31
@@ -8366,7 +8366,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2DFE   85 30      STA &30
      2E00   85 7F      STA &7F
      2E02   A0 00      LDY #&00
-.C2E04
+.gpol10
      2E04   84 4A      STY &4A
      2E06   B1 3C      LDA (&3C),Y
      2E08   AA         TAX
@@ -8394,7 +8394,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2E33   85 0C      STA &0C
      2E35   A9 00      LDA #&00
      2E37   E5 76      SBC &76
-.C2E39
+.gpol11
      2E39   85 76      STA &76
      2E3B   24 6C      BIT &6C
      2E3D   50 13      BVC &2E52
@@ -8405,16 +8405,16 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2E49   D0 04      BNE &2E4F
      2E4B   A5 0C      LDA &0C
      2E4D   F0 3D      BEQ &2E8C
-.C2E4F
+.gpol12
      2E4F   4C 02 30   JMP &3002
-.C2E52
+.gpol13
      2E52   A5 76      LDA &76
      2E54   F0 0B      BEQ &2E61
      2E56   A9 00      LDA #&00
      2E58   99 40 0B   STA &0B40,Y
      2E5B   9D 40 0B   STA &0B40,X
      2E5E   4C 02 30   JMP &3002
-.C2E61
+.gpol14
      2E61   A5 0C      LDA &0C
      2E63   F0 67      BEQ &2ECC
      2E65   B9 E0 0A   LDA &0AE0,Y
@@ -8433,13 +8433,13 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2E85   85 41      STA &41
      2E87   85 42      STA &42
      2E89   20 E4 2E   JSR &2EE4
-.C2E8C
+.gpol15
      2E8C   A4 4A      LDY &4A
      2E8E   C8         INY
      2E8F   C4 17      CPY &17
      2E91   F0 03      BEQ &2E96
      2E93   4C 04 2E   JMP &2E04
-.C2E96
+.gpol16
      2E96   A5 1E      LDA &1E
      2E98   C5 17      CMP &17
      2E9A   D0 22      BNE &2EBE
@@ -8458,7 +8458,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2EB7   99 00 AE   STA &AE00,Y
      2EBA   A9 00      LDA #&00
      2EBC   85 7F      STA &7F
-.C2EBE
+.gpol17
      2EBE   A5 7F      LDA &7F
      2EC0   D0 08      BNE &2ECA
      2EC2   A5 06      LDA &06
@@ -8466,26 +8466,26 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2EC6   90 02      BCC &2ECA
      2EC8   18         CLC
      2EC9   60         RTS
-.C2ECA
+.gpol18
      2ECA   38         SEC
      2ECB   60         RTS
-.C2ECC
+.gpol19
      2ECC   BD A0 A7   LDA &A7A0,X
      2ECF   C5 31      CMP &31
      2ED1   90 02      BCC &2ED5
      2ED3   85 31      STA &31
-.C2ED5
+.gpol20
      2ED5   C5 30      CMP &30
      2ED7   B0 02      BCS &2EDB
      2ED9   85 30      STA &30
-.C2EDB
+.gpol21
      2EDB   E6 1E      INC &1E
      2EDD   4C 8C 2E   JMP &2E8C
-.C2EE0
+.tred1
      2EE0   4C BD 30   JMP &30BD
-.return_26
+.tred2
      2EE3   60         RTS
-.sub_C2EE4
+.TracePolygonEdge
      2EE4   A5 3F      LDA &3F
      2EE6   30 10      BMI &2EF8
      2EE8   D0 F9      BNE &2EE3
@@ -8496,11 +8496,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2EF2   B0 08      BCS &2EFC
      2EF4   C5 52      CMP &52
      2EF6   B0 02      BCS &2EFA
-.C2EF8
+.tred3
      2EF8   A5 52      LDA &52
-.C2EFA
+.tred4
      2EFA   85 04      STA &04
-.C2EFC
+.tred5
      2EFC   A5 3E      LDA &3E
      2EFE   30 E3      BMI &2EE3
      2F00   D0 0E      BNE &2F10
@@ -8511,13 +8511,13 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2F0A   90 0B      BCC &2F17
      2F0C   C5 51      CMP &51
      2F0E   90 05      BCC &2F15
-.C2F10
+.tred6
      2F10   A5 51      LDA &51
      2F12   38         SEC
      2F13   E9 01      SBC #&01
-.C2F15
+.tred7
      2F15   85 06      STA &06
-.C2F17
+.tred8
      2F17   A5 41      LDA &41
      2F19   05 42      ORA &42
      2F1B   D0 C3      BNE &2EE0
@@ -8531,10 +8531,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2F29   85 0D      STA &0D
      2F2B   A2 E8      LDX #&E8
      2F2D   D0 04      BNE &2F33
-.C2F2F
+.tred9
      2F2F   85 0D      STA &0D
      2F31   A2 CA      LDX #&CA
-.C2F33
+.tred10
      2F33   A4 0D      LDY &0D
      2F35   C4 0C      CPY &0C
      2F37   A4 1A      LDY &1A
@@ -8553,27 +8553,27 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2F51   D0 63      BNE &2FB6
      2F53   A6 18      LDX &18
      2F55   4C 5F 2F   JMP &2F5F
-.loop_C2F58
+.tred11
      2F58   65 0D      ADC &0D
      2F5A   90 03      BCC &2F5F
      2F5C   E5 0C      SBC &0C
-.C2F5E
+.tred12
      2F5E   E8         INX
-.C2F5F
+.tred13
      2F5F   8E 00 AD   STX &AD00
      2F62   CE 60 2F   DEC &2F60
      2F65   F0 06      BEQ &2F6D
-.C2F67
+.tred14
      2F67   88         DEY
      2F68   D0 EE      BNE &2F58
-.C2F6A
+.tred15
      2F6A   84 7F      STY &7F
-.return_27
+.tred16
      2F6C   60         RTS
-.C2F6D
+.tred17
      2F6D   A0 00      LDY #&00
      2F6F   F0 F9      BEQ &2F6A
-.C2F71
+.tred18
      2F71   8D AF 2F   STA &2FAF
      2F74   8C AE 2F   STY &2FAE
      2F77   8E A1 2F   STX &2FA1
@@ -8583,12 +8583,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2F80   E0 CA      CPX #&CA
      2F82   F0 06      BEQ &2F8A
      2F84   D0 06      BNE &2F8C
-.C2F86
+.tred19
      2F86   E0 CA      CPX #&CA
      2F88   F0 02      BEQ &2F8C
-.C2F8A
+.tred20
      2F8A   A0 0A      LDY #&0A
-.C2F8C
+.tred21
      2F8C   8C A5 2F   STY &2FA5
      2F8F   A4 0D      LDY &0D
      2F91   C8         INY
@@ -8600,62 +8600,62 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2F9A   D0 40      BNE &2FDC
      2F9C   A6 18      LDX &18
      2F9E   4C AD 2F   JMP &2FAD
-.C2FA1
+.tred22
      2FA1   E8         INX
      2FA2   65 0C      ADC &0C
-.sub_C2FA4
+.tred23
      2FA4   90 07      BCC &2FAD
      2FA6   E5 0D      SBC &0D
      2FA8   CE AE 2F   DEC &2FAE
      2FAB   F0 C0      BEQ &2F6D
-.C2FAD
+.tred24
      2FAD   8E 00 AD   STX &AD00
-.C2FB0
+.tred25
      2FB0   88         DEY
      2FB1   D0 EE      BNE &2FA1
      2FB3   4C 6A 2F   JMP &2F6A
-.C2FB6
+.tred26
      2FB6   EE 60 2F   INC &2F60
      2FB9   AE 5E 2F   LDX &2F5E
      2FBC   8E CA 2F   STX &2FCA
      2FBF   A6 18      LDX &18
      2FC1   4C CB 2F   JMP &2FCB
-.loop_C2FC4
+.tred27
      2FC4   65 0D      ADC &0D
      2FC6   90 03      BCC &2FCB
      2FC8   E5 0C      SBC &0C
-.C2FCA
+.tred28
      2FCA   E8         INX
-.C2FCB
+.tred29
      2FCB   CE 60 2F   DEC &2F60
      2FCE   F0 06      BEQ &2FD6
      2FD0   88         DEY
      2FD1   D0 F1      BNE &2FC4
      2FD3   4C 6C 2F   JMP &2F6C
-.C2FD6
+.tred30
      2FD6   CE 60 2F   DEC &2F60
      2FD9   4C 67 2F   JMP &2F67
-.C2FDC
+.tred31
      2FDC   EE AE 2F   INC &2FAE
      2FDF   AE A1 2F   LDX &2FA1
      2FE2   8E EA 2F   STX &2FEA
      2FE5   A6 18      LDX &18
      2FE7   4C F6 2F   JMP &2FF6
-.C2FEA
+.tred32
      2FEA   E8         INX
      2FEB   65 0C      ADC &0C
      2FED   90 07      BCC &2FF6
      2FEF   E5 0D      SBC &0D
      2FF1   CE AE 2F   DEC &2FAE
      2FF4   F0 06      BEQ &2FFC
-.C2FF6
+.tred33
      2FF6   88         DEY
      2FF7   D0 F1      BNE &2FEA
      2FF9   4C 6C 2F   JMP &2F6C
-.C2FFC
+.tred34
      2FFC   CE AE 2F   DEC &2FAE
      2FFF   4C B0 2F   JMP &2FB0
-.C3002
+.gpol22
      3002   86 0E      STX &0E
      3004   A9 00      LDA #&00
      3006   85 40      STA &40
@@ -8670,7 +8670,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      301C   85 75      STA &75
      301E   05 76      ORA &76
      3020   F0 0E      BEQ &3030
-.C3022
+.gpol23
      3022   46 76      LSR &76
      3024   66 0C      ROR &0C
      3026   46 75      LSR &75
@@ -8679,7 +8679,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      302B   26 40      ROL &40
      302D   4A         LSR A
      302E   D0 F2      BNE &3022
-.C3030
+.gpol24
      3030   A6 0C      LDX &0C
      3032   E0 FF      CPX #&FF
      3034   F0 EC      BEQ &3022
@@ -8702,7 +8702,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      305B   85 16      STA &16
      305D   A5 40      LDA &40
      305F   F0 29      BEQ &308A
-.C3061
+.gpol25
      3061   A5 16      LDA &16
      3063   85 1A      STA &1A
      3065   38         SEC
@@ -8724,7 +8724,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3083   20 E4 2E   JSR &2EE4
      3086   C6 40      DEC &40
      3088   D0 D7      BNE &3061
-.C308A
+.gpol26
      308A   A5 16      LDA &16
      308C   85 1A      STA &1A
      308E   A5 3F      LDA &3F
@@ -8748,7 +8748,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      30B5   85 0C      STA &0C
      30B7   20 E4 2E   JSR &2EE4
      30BA   4C 8C 2E   JMP &2E8C
-.C30BD
+.tred35
      30BD   A5 18      LDA &18
      30BF   38         SEC
      30C0   E5 39      SBC &39
@@ -8764,11 +8764,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      30D3   A9 00      LDA #&00
      30D5   A0 E6      LDY #&E6
      30D7   4C E0 30   JMP &30E0
-.C30DA
+.tred36
      30DA   A2 CA      LDX #&CA
      30DC   A9 FF      LDA #&FF
      30DE   A0 C6      LDY #&C6
-.C30E0
+.tred37
      30E0   84 74      STY &74
      30E2   85 76      STA &76
      30E4   A4 0D      LDY &0D
@@ -8781,7 +8781,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      30F4   A5 3E      LDA &3E
      30F6   F0 01      BEQ &30F9
      30F8   C8         INY
-.C30F9
+.tred38
      30F9   8C 20 31   STY &3120
      30FC   A5 74      LDA &74
      30FE   8D 40 31   STA &3140
@@ -8795,43 +8795,43 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      310B   A6 18      LDX &18
      310D   20 A4 31   JSR &31A4
      3110   4C 1F 31   JMP &311F
-.loop_C3113
+.tred39
      3113   65 0D      ADC &0D
      3115   90 08      BCC &311F
      3117   E5 0C      SBC &0C
-.C3119
+.tred40
      3119   E8         INX
      311A   E4 76      CPX &76
      311C   18         CLC
      311D   F0 21      BEQ &3140
-.C311F
+.tred41
      311F   8E 00 AD   STX &AD00
      3122   CE 20 31   DEC &3120
      3125   F0 07      BEQ &312E
-.C3127
+.tred42
      3127   C6 75      DEC &75
      3129   D0 E8      BNE &3113
      312B   4C 6C 2F   JMP &2F6C
-.C312E
+.tred43
      312E   C6 3E      DEC &3E
      3130   10 03      BPL &3135
      3132   4C 6C 2F   JMP &2F6C
-.C3135
+.tred44
      3135   D0 F0      BNE &3127
      3137   CE 20 31   DEC &3120
      313A   20 A4 31   JSR &31A4
      313D   4C 27 31   JMP &3127
-.C3140
+.tred45
      3140   E6 41      INC &41
      3142   20 A4 31   JSR &31A4
      3145   4C 1F 31   JMP &311F
-.C3148
+.tred46
      3148   8D 80 31   STA &3180
      314B   8E 6D 31   STX &316D
      314E   A5 3E      LDA &3E
      3150   F0 01      BEQ &3153
      3152   C8         INY
-.C3153
+.tred47
      3153   8C 7F 31   STY &317F
      3156   A5 74      LDA &74
      3158   8D 9A 31   STA &319A
@@ -8845,58 +8845,58 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3165   A6 18      LDX &18
      3167   20 A4 31   JSR &31A4
      316A   4C 7E 31   JMP &317E
-.C316D
+.tred48
      316D   E8         INX
      316E   E4 76      CPX &76
      3170   18         CLC
      3171   F0 27      BEQ &319A
-.C3173
+.tred49
      3173   65 0C      ADC &0C
      3175   90 07      BCC &317E
      3177   E5 0D      SBC &0D
      3179   CE 7F 31   DEC &317F
      317C   F0 0A      BEQ &3188
-.C317E
+.tred50
      317E   8E 00 AD   STX &AD00
      3181   C6 75      DEC &75
      3183   D0 E8      BNE &316D
      3185   4C 6C 2F   JMP &2F6C
-.C3188
+.tred51
      3188   C6 3E      DEC &3E
      318A   10 03      BPL &318F
      318C   4C 6C 2F   JMP &2F6C
-.C318F
+.tred52
      318F   D0 ED      BNE &317E
      3191   CE 7F 31   DEC &317F
      3194   20 A4 31   JSR &31A4
      3197   4C 7E 31   JMP &317E
-.C319A
+.tred53
      319A   E6 41      INC &41
      319C   20 A4 31   JSR &31A4
      319F   4C 73 31   JMP &3173
-.sub_C31A2
+.CorruptSecretCode
      31A2   90 26      BCC &31CA
-.sub_C31A4
+.ModifyStoringCode
      31A4   48         PHA
      31A5   A5 3E      LDA &3E
      31A7   F0 04      BEQ &31AD
      31A9   A9 2C      LDA #&2C
      31AB   D0 15      BNE &31C2
-.C31AD
+.stor1
      31AD   85 7F      STA &7F
      31AF   A5 41      LDA &41
      31B1   D0 04      BNE &31B7
      31B3   A9 8E      LDA #&8E
      31B5   D0 0B      BNE &31C2
-.C31B7
+.stor2
      31B7   10 05      BPL &31BE
      31B9   A0 00      LDY #&00
      31BB   4C C0 31   JMP &31C0
-.C31BE
+.stor3
      31BE   A0 FF      LDY #&FF
-.C31C0
+.stor4
      31C0   A9 8C      LDA #&8C
-.C31C2
+.stor5
      31C2   8D 1F 31   STA &311F
      31C5   8D 7E 31   STA &317E
      31C8   68         PLA
@@ -8904,7 +8904,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
 .GetNextSeedNumber
      31CA   8C F2 31   STY &31F2
      31CD   A0 08      LDY #&08
-.loop_C31CF
+.rand1
      31CF   AD 7D 0C   LDA &0C7D
      31D2   4A         LSR A
      31D3   4A         LSR A
@@ -8921,20 +8921,20 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      31EB   AC F2 31   LDY &31F2
      31EE   AD 7F 0C   LDA &0C7F
      31F1   60         RTS
-.L31F2
+.yStoreNextSeed
      31F2   00
-.C31F3
+.PrintNumber
      31F3   18         CLC
      31F4   69 30      ADC #&30
-.sub_C31F6
+.PrintDigit
      31F6   C9 30      CMP #&30
      31F8   D0 02      BNE &31FC
      31FA   A9 4F      LDA #&4F
-.C31FC
+.zero1
      31FC   2C 60 0C   BIT &0C60
      31FF   30 03      BMI &3204
      3201   4C 44 AA   JMP &AA44
-.C3204
+.SpawnCharacter3D
      3204   48         PHA
      3205   8D 10 0C   STA &0C10
      3208   29 C0      AND #&C0
@@ -8946,10 +8946,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3211   B0 04      BCS &3217
      3213   8D 49 0C   STA &0C49
      3216   60         RTS
-.C3217
+.spac1
      3217   8D 4A 0C   STA &0C4A
      321A   60         RTS
-.C321B
+.spac2
      321B   8A         TXA
      321C   48         PHA
      321D   98         TYA
@@ -8961,17 +8961,19 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3228   AD 4A 0C   LDA &0C4A
      322B   85 26      STA &26
      322D   A2 07      LDX #&07
+.CheckCrackerSeed
      322F   BD 6E 0C   LDA &0C6E,X
      3232   DD 36 0F   CMP &0F36,X
      3235   B0 03      BCS &323A
      3237   20 A2 31   JSR &31A2
-.C323A
+.csee1
+.spac3
      323A   1E 10 0C   ASL &0C10,X
      323D   AD 49 0C   LDA &0C49
      3240   85 24      STA &24
      3242   A9 04      LDA #&04
      3244   85 15      STA &15
-.loop_C3246
+.spac4
      3246   1E 10 0C   ASL &0C10,X
      3249   2A         ROL A
      324A   1E 10 0C   ASL &0C10,X
@@ -8993,7 +8995,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3268   A9 00      LDA #&00
      326A   8D 10 0C   STA &0C10
      326D   F0 CB      BEQ &323A
-.C326F
+.spac5
      326F   AD 49 0C   LDA &0C49
      3272   18         CLC
      3273   69 04      ADC #&04
@@ -9004,8 +9006,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      327B   AA         TAX
      327C   68         PLA
      327D   60         RTS
-.L327E
-     327E   20 27 28 ...
+.objBlockNumber
+     327E   20
+     327F   27
+     3280   28
+     3281   29
 .DrawTitleScreen
      3282   8D C5 32   STA &32C5
      3285   A9 80      LDA #&80
@@ -9024,9 +9029,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      32A5   A2 03      LDX #&03
      32A7   A9 00      LDA #&00
      32A9   F0 11      BEQ &32BC
-.C32AB
+.titl1
      32AB   A2 00      LDX #&00
-.loop_C32AD
+.titl2
      32AD   BD C6 32   LDA &32C6,X
      32B0   20 04 32   JSR &3204
      32B3   E8         INX
@@ -9034,14 +9039,14 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      32B6   90 F5      BCC &32AD
      32B8   A2 01      LDX #&01
      32BA   A9 05      LDA #&05
-.C32BC
+.titl3
      32BC   A0 01      LDY #&01
      32BE   20 AB 13   JSR &13AB
      32C1   4E 4B 0C   LSR &0C4B
      32C4   60         RTS
-.L32C5
+.screenType
      32C5   00
-.L32C6
+.titleText
      32C6   88
      32C7   D5
      32C8   54 48 45 
@@ -9053,14 +9058,14 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      32D7   20 42 86   JSR &8642
      32DA   A0 07      LDY #&07
      32DC   A9 20      LDA #&20
-.loop_C32DE
+.rkey1
      32DE   99 F0 0C   STA &0CF0,Y
      32E1   88         DEY
      32E2   10 FA      BPL &32DE
      32E4   20 39 33   JSR &3339
-.loop_C32E7
+.rkey2
      32E7   A0 00      LDY #&00
-.C32E9
+.rkey3
      32E9   20 2C 86   JSR &862C
      32EC   C9 0D      CMP #&0D
      32EE   F0 48      BEQ &3338
@@ -9072,7 +9077,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      32FA   88         DEY
      32FB   30 EA      BMI &32E7
      32FD   A2 00      LDX #&00
-.loop_C32FF
+.rkey4
      32FF   BD F1 0C   LDA &0CF1,X
      3302   9D F0 0C   STA &0CF0,X
      3305   E8         INX
@@ -9081,7 +9086,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      330A   A9 20      LDA #&20
      330C   8D F7 0C   STA &0CF7
      330F   D0 21      BNE &3332
-.C3311
+.rkey5
      3311   C9 3A      CMP #&3A
      3313   B0 D4      BCS &32E9
      3315   C4 74      CPY &74
@@ -9089,35 +9094,35 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3319   A9 07      LDA #&07
      331B   20 EE FF   JSR &FFEE
      331E   4C E9 32   JMP &32E9
-.C3321
+.rkey6
      3321   C8         INY
      3322   48         PHA
      3323   A2 06      LDX #&06
-.loop_C3325
+.rkey7
      3325   BD F0 0C   LDA &0CF0,X
      3328   9D F1 0C   STA &0CF1,X
      332B   CA         DEX
      332C   10 F7      BPL &3325
      332E   68         PLA
      332F   8D F0 0C   STA &0CF0
-.C3332
+.rkey8
      3332   20 39 33   JSR &3339
      3335   4C E9 32   JMP &32E9
-.return_29
+.rkey9
      3338   60         RTS
-.sub_C3339
+.PrintInputBuffer
      3339   38         SEC
      333A   6E 0F 0C   ROR &0C0F
      333D   A6 74      LDX &74
      333F   CA         DEX
-.loop_C3340
+.pinb1
      3340   BD F0 0C   LDA &0CF0,X
      3343   20 F6 31   JSR &31F6
      3346   CA         DEX
      3347   10 F7      BPL &3340
      3349   A6 74      LDX &74
      334B   A9 08      LDA #&08
-.loop_C334D
+.pinb2
      334D   20 F6 31   JSR &31F6
      3350   CA         DEX
      3351   D0 FA      BNE &334D
@@ -9126,7 +9131,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
 .StringToNumber
      3357   A0 00      LDY #&00
      3359   A2 00      LDX #&00
-.loop_C335B
+.snum1
      335B   20 74 33   JSR &3374
      335E   85 74      STA &74
      3360   C8         INY
@@ -9142,7 +9147,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      336F   C0 08      CPY #&08
      3371   D0 E8      BNE &335B
      3373   60         RTS
-.sub_C3374
+.DigitToNumber
      3374   B9 F0 0C   LDA &0CF0,Y
      3377   C0 04      CPY #&04
      3379   90 07      BCC &3382
@@ -9150,15 +9155,15 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      337C   A9 FF      LDA #&FF
      337E   99 F0 0C   STA &0CF0,Y
      3381   68         PLA
-.C3382
+.dnum1
      3382   C9 20      CMP #&20
      3384   D0 02      BNE &3388
      3386   A9 30      LDA #&30
-.C3388
+.dnum2
      3388   38         SEC
      3389   E9 30      SBC #&30
      338B   60         RTS
-.C338C
+.Print2DigitBCD
      338C   48         PHA
      338D   4A         LSR A
      338E   4A         LSR A
@@ -9175,19 +9180,19 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      33A0   C9 0A      CMP #&0A
      33A2   90 02      BCC &33A6
      33A4   E9 06      SBC #&06
-.C33A6
+.rbcd1
      33A6   8D B6 33   STA &33B6
      33A9   68         PLA
      33AA   29 F0      AND #&F0
      33AC   C9 A0      CMP #&A0
      33AE   90 02      BCC &33B2
      33B0   E9 60      SBC #&60
-.C33B2
+.rbcd2
      33B2   0D B6 33   ORA &33B6
      33B5   60         RTS
-.L33B6
+.lowNibbleBCD
      33B6   00
-.sub_C33B7
+.SpawnSecretCode3D
      33B7   A9 80      LDA #&80
      33B9   8D 60 0C   STA &0C60
      33BC   20 04 32   JSR &3204
@@ -9195,12 +9200,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      33C1   20 04 32   JSR &3204
      33C4   4E E6 0C   LSR &0CE6
      33C7   AE E6 0C   LDX &0CE6
-.loop_C33CA
+.dsec1
      33CA   20 9A 33   JSR &339A
      33CD   E0 04      CPX #&04
      33CF   B0 03      BCS &33D4
      33D1   20 8C 33   JSR &338C
-.C33D4
+.dsec2
      33D4   CA         DEX
      33D5   10 F3      BPL &33CA
      33D7   8E E6 0C   STX &0CE6
@@ -9230,16 +9235,16 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3408   69 01      ADC #&01
      340A   C9 09      CMP #&09
      340C   90 02      BCC &3410
-.C340E
+.seed1
      340E   A9 08      LDA #&08
-.C3410
+.seed2
      3410   8D 07 0C   STA &0C07
      3413   60         RTS
-.sub_C3414
+.ProcessCharacter
      3414   C9 C8      CMP #&C8
      3416   B0 03      BCS &341B
      3418   4C 6A AA   JMP &AA6A
-.C341B
+.char1
      341B   E9 C8      SBC #&C8
      341D   AA         TAX
      341E   98         TYA
@@ -9257,23 +9262,23 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      342D   18         CLC
      342E   69 02      ADC #&02
      3430   85 74      STA &74
-.loop_C3432
+.enem1
      3432   20 CA 31   JSR &31CA
      3435   A0 07      LDY #&07
      3437   0A         ASL A
      3438   08         PHP
      3439   F0 06      BEQ &3441
      343B   A0 FF      LDY #&FF
-.loop_C343D
+.enem2
      343D   C8         INY
      343E   0A         ASL A
      343F   90 FC      BCC &343D
-.C3441
+.enem3
      3441   98         TYA
      3442   28         PLP
      3443   90 02      BCC &3447
      3445   49 FF      EOR #&FF
-.C3447
+.enem4
      3447   18         CLC
      3448   65 74      ADC &74
      344A   C9 08      CMP #&08
@@ -9296,12 +9301,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3462   A9 00      LDA #&00
      3464   AE 0A 0C   LDX &0C0A
      3467   F0 06      BEQ &346F
-.loop_C3469
+.plen1
      3469   18         CLC
      346A   69 01      ADC #&01
      346C   CA         DEX
      346D   D0 FA      BNE &3469
-.return_30
+.plen2
      346F   60         RTS
 .MakeSound
      3470   0A         ASL A
@@ -9324,11 +9329,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      348F   B0 0A      BCS &349B
      3491   69 08      ADC #&08
      3493   D0 06      BNE &349B
-.C3495
+.volk1
      3495   C9 00      CMP #&00
      3497   F0 02      BEQ &349B
      3499   E9 08      SBC #&08
-.C349B
+.volk2
      349B   AE DF 0C   LDX &0CDF
      349E   E0 02      CPX #&02
      34A0   B0 DB      BCS &347D
@@ -9342,9 +9347,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      34B0   A9 05      LDA #&05
      34B2   20 70 34   JSR &3470
      34B5   4C 7D 34   JMP &347D
-.return_31
+.volk6
      34B8   60         RTS
-.L34B9
+.volumeLevel
      34B9   78
 .ProcessPauseKeys
      34BA   AD EB 0C   LDA &0CEB
@@ -9355,16 +9360,16 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      34C6   A9 08      LDA #&08
      34C8   20 3F 16   JSR &163F
      34CB   20 1C 35   JSR &351C
-.loop_C34CE
+.paws1
      34CE   AD EB 0C   LDA &0CEB
      34D1   C9 03      CMP #&03
      34D3   D0 F9      BNE &34CE
      34D5   A9 00      LDA #&00
      34D7   20 3F 16   JSR &163F
      34DA   4E 72 0C   LSR &0C72
-.return_32
+.paws2
      34DD   60         RTS
-.C34DE
+.ProcessMusic
      34DE   AE E7 0C   LDX &0CE7
      34E1   30 38      BMI &351B
      34E3   EE E7 0C   INC &0CE7
@@ -9378,7 +9383,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      34F4   0A         ASL A
      34F5   8D 70 0C   STA &0C70
      34F8   4C DE 34   JMP &34DE
-.C34FB
+.musi1
      34FB   8D 1C AC   STA &AC1C
      34FE   AD 70 0C   LDA &0C70
      3501   8D DF 0C   STA &0CDF
@@ -9388,17 +9393,17 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      350A   C9 03      CMP #&03
      350C   90 02      BCC &3510
      350E   A9 00      LDA #&00
-.C3510
+.musi2
      3510   8D 18 AC   STA &AC18
      3513   A9 03      LDA #&03
      3515   4C 70 34   JMP &3470
-.C3518
+.musi3
      3518   8D E7 0C   STA &0CE7
-.return_33
+.musi4
      351B   60         RTS
-.sub_C351C
+.FlushSoundBuffers
      351C   A2 02      LDX #&02
-.loop_C351E
+.fbuf1
      351E   20 27 35   JSR &3527
      3521   CA         DEX
      3522   10 FA      BPL &351E
@@ -9430,11 +9435,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3555   69 01      ADC #&01
      3557   8D DF 0C   STA &0CDF
      355A   CE 74 0C   DEC &0C74
-.return_34
+.psou1
      355D   60         RTS
-.C355E
+.psou2
      355E   4C DE 34   JMP &34DE
-.C3561
+.psou3
      3561   A9 32      LDA #&32
      3563   8D DF 0C   STA &0CDF
      3566   A9 04      LDA #&04
@@ -9448,12 +9453,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3575   A9 80      LDA #&80
      3577   20 6B 9A   JSR &9A6B
      357A   4E FC 0C   LSR &0CFC
-.C357D
+.MainGameLoop
      357D   20 1C 35   JSR &351C
      3580   AD 64 0C   LDA &0C64
      3583   10 03      BPL &3588
      3585   4C 17 10   JMP &1017
-.C3588
+.game1
      3588   AD 4E 0C   LDA &0C4E
      358B   30 67      BMI &35F4
      358D   A9 06      LDA #&06
@@ -9472,22 +9477,22 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      35AD   70 54      BVS &3603
      35AF   20 90 10   JSR &1090
      35B2   4C C9 35   JMP &35C9
-.C35B5
+.game2
      35B5   AD 51 0C   LDA &0C51
      35B8   30 06      BMI &35C0
      35BA   20 5B 24   JSR &245B
      35BD   20 00 37   JSR &3700
-.C35C0
+.game3
      35C0   20 90 10   JSR &1090
      35C3   20 25 26   JSR &2625
      35C6   20 08 95   JSR &9508
-.C35C9
+.game4
      35C9   20 CC 98   JSR &98CC
      35CC   A9 19      LDA #&19
      35CE   85 55      STA &55
      35D0   A9 02      LDA #&02
      35D2   20 93 29   JSR &2993
-.loop_C35D5
+.game5
      35D5   20 2C 35   JSR &352C
      35D8   AD E7 0C   LDA &0CE7
      35DB   10 F8      BPL &35D5
@@ -9500,19 +9505,19 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      35EC   8D 73 0C   STA &0C73
      35EF   A9 05      LDA #&05
      35F1   20 B1 87   JSR &87B1
-.C35F4
+.game6
      35F4   20 4D 11   JSR &114D
      35F7   AC FE 0C   LDY &0CFE
      35FA   AE FD 0C   LDX &0CFD
      35FD   20 ED 33   JSR &33ED
      3600   4C 6C 10   JMP &106C
-.C3603
+.FinishLandscape
      3603   A9 06      LDA #&06
      3605   20 43 86   JSR &8643
      3608   A2 03      LDX #&03
      360A   A9 00      LDA #&00
      360C   8D 73 0C   STA &0C73
-.loop_C360F
+.flan1
      360F   9D 7C 0C   STA &0C7C,X
      3612   CA         DEX
      3613   10 FA      BPL &360F
@@ -9524,7 +9529,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3622   8D DF 0C   STA &0CDF
      3625   A9 42      LDA #&42
      3627   20 8F 88   JSR &888F
-.loop_C362A
+.flan2
      362A   20 2C 35   JSR &352C
      362D   AD E7 0C   LDA &0CE7
      3630   10 F8      BPL &362A
@@ -9533,11 +9538,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3637   20 29 86   JSR &8629
 .flan3
      363A   4C 17 10   JMP &1017
-.C363D
+.game7
      363D   20 7C 12   JSR &127C
      3640   90 03      BCC &3645
      3642   4C 7D 35   JMP &357D
-.C3645
+.game8
      3645   A5 09      LDA &09
      3647   85 08      STA &08
      3649   A9 00      LDA #&00
@@ -9547,13 +9552,13 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3654   30 04      BMI &365A
      3656   38         SEC
      3657   6E 1B 0C   ROR &0C1B
-.C365A
+.game9
      365A   20 B7 10   JSR &10B7
      365D   4E 1B 0C   LSR &0C1B
      3660   AD D1 0C   LDA &0CD1
      3663   8D C1 0C   STA &0CC1
      3666   F0 D5      BEQ &363D
-.loop_C3668
+.game10
      3668   AD D8 0C   LDA &0CD8
      366B   10 13      BPL &3680
      366D   20 C0 96   JSR &96C0
@@ -9568,7 +9573,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3680   AD C1 0C   LDA &0CC1
      3683   D0 E3      BNE &3668
      3685   F0 B6      BEQ &363D
-     3687   00         BRK
+     3687   00
      3688   FF
      3689   FF
      368A   00
@@ -10390,7 +10395,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3AFF   10
 .arctanLo
      3B00   00
-     3B01   29 51 7A 
+     3B01   29
+     3B02   51
+     3B03   7A
      3B04   A3
      3B05   CC
      3B06   F4
@@ -10407,11 +10414,15 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3B11   B4
      3B12   DC
      3B13   05
-     3B14   2D 56 7E 
+     3B14   2D
+     3B15   56
+     3B16   7E
      3B17   A7
      3B18   CF
      3B19   F7
-     3B1A   20 48 70 
+     3B1A   20
+     3B1B   48
+     3B1C   70
      3B1D   99
      3B1E   C1
      3B1F   E9
@@ -10422,7 +10433,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3B24   B1
      3B25   D9
      3B26   01
-     3B27   29 51 78 
+     3B27   29
+     3B28   51
+     3B29   78
      3B2A   A0
      3B2B   C8
      3B2C   EF
@@ -10433,7 +10446,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3B31   B5
      3B32   DC
      3B33   03
-     3B34   2A 51 78 
+     3B34   2A
+     3B35   51
+     3B36   78
      3B37   9F
      3B38   C6
      3B39   ED
@@ -10445,43 +10460,58 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3B3F   D5
      3B40   FB
      3B41   22
-     3B42   48 6E 
+     3B42   48
+     3B43   6E
      3B44   94
      3B45   BA
      3B46   E0
      3B47   06
-     3B48   2C 51 77 
+     3B48   2C
+     3B49   51
+     3B4A   77
      3B4B   9D
      3B4C   C2
      3B4D   E7
      3B4E   0D
-     3B4F   32 57 7C 
+     3B4F   32
+     3B50   57
+     3B51   7C
      3B52   A1
      3B53   C6
      3B54   EB
      3B55   10
-     3B56   34 59 7D 
+     3B56   34
+     3B57   59
+     3B58   7D
      3B59   A2
      3B5A   C6
      3B5B   EA
      3B5C   0F
-     3B5D   33 56 7A 
+     3B5D   33
+     3B5E   56
+     3B5F   7A
      3B60   9E
      3B61   C2
      3B62   E5
      3B63   09
-     3B64   2C 50 73 
+     3B64   2C
+     3B65   50
+     3B66   73
      3B67   96
      3B68   B9
      3B69   DC
      3B6A   FF
-     3B6B   21 44 67 
+     3B6B   21
+     3B6C   44
+     3B6D   67
      3B6E   89
      3B6F   AB
      3B70   CE
      3B71   F0
      3B72   12
-     3B73   34 56 77 
+     3B73   34
+     3B74   56
+     3B75   77
      3B76   99
      3B77   BB
      3B78   DC
@@ -10494,47 +10524,61 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3B7F   C3
      3B80   E4
      3B81   05
-     3B82   25 45 66 
+     3B82   25
+     3B83   45
+     3B84   66
      3B85   86
      3B86   A6
      3B87   C6
      3B88   E6
      3B89   05
-     3B8A   25 44 64 
+     3B8A   25
+     3B8B   44
+     3B8C   64
      3B8D   83
      3B8E   A2
      3B8F   C1
      3B90   E0
      3B91   FF
      3B92   1E
-     3B93   3D 5B 7A 
+     3B93   3D
+     3B94   5B
+     3B95   7A
      3B96   98
      3B97   B7
      3B98   D5
      3B99   F3
      3B9A   11
-     3B9B   2F 4C 6A 
+     3B9B   2F
+     3B9C   4C
+     3B9D   6A
      3B9E   88
      3B9F   A5
      3BA0   C2
      3BA1   E0
      3BA2   FD
      3BA3   1A
-     3BA4   37 54 70 
+     3BA4   37
+     3BA5   54
+     3BA6   70
      3BA7   8D
      3BA8   AA
      3BA9   C6
      3BAA   E2
      3BAB   FE
      3BAC   1B
-     3BAD   37 53 6E 
+     3BAD   37
+     3BAE   53
+     3BAF   6E
      3BB0   8A
      3BB1   A6
      3BB2   C1
      3BB3   DD
      3BB4   F8
      3BB5   13
-     3BB6   2E 49 64 
+     3BB6   2E
+     3BB7   49
+     3BB8   64
      3BB9   7F
      3BBA   9A
      3BBB   B4
@@ -10542,7 +10586,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3BBD   E9
      3BBE   04
      3BBF   1E
-     3BC0   38 52 6C 
+     3BC0   38
+     3BC1   52
+     3BC2   6C
      3BC3   86
      3BC4   9F
      3BC5   B9
@@ -10550,7 +10596,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3BC7   EC
      3BC8   05
      3BC9   1F
-     3BCA   38 51 6A 
+     3BCA   38
+     3BCB   51
+     3BCC   6A
      3BCD   83
      3BCE   9C
      3BCF   B4
@@ -10558,7 +10606,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3BD1   E5
      3BD2   FE
      3BD3   16
-     3BD4   2E 46 5E ...
+     3BD4   2E
+     3BD5   46
+     3BD6   5E
+     3BD7   76
      3BD8   8E
      3BD9   A6
      3BDA   BE
@@ -10566,7 +10617,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3BDC   ED
      3BDD   04
      3BDE   1B
-     3BDF   33 4A 61 ...
+     3BDF   33
+     3BE0   4A
+     3BE1   61
+     3BE2   78
      3BE3   8E
      3BE4   A5
      3BE5   BC
@@ -10574,7 +10628,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3BE7   E9
      3BE8   FF
      3BE9   16
-     3BEA   2C 42 58 ...
+     3BEA   2C
+     3BEB   42
+     3BEC   58
+     3BED   6E
      3BEE   84
      3BEF   9A
      3BF0   B0
@@ -10583,7 +10640,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3BF3   F0
      3BF4   06
      3BF5   1B
-     3BF6   30 45 5A ...
+     3BF6   30
+     3BF7   45
+     3BF8   5A
+     3BF9   6F
      3BFA   84
      3BFB   99
      3BFC   AE
@@ -10849,7 +10909,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3CFF   1F
      3D00   1F
      3D01   20
-.L3D02
+.tanHalfAngle
      3D02   00
      3D03   02
      3D04   04
@@ -10866,11 +10926,58 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3D0F   1A
      3D10   1C
      3D11   1E
-     3D12   20 
+     3D12   20
      3D13   22
-     3D14   24 26 28 ...
-     3D27   49 4A 4C ...
-     3D44   7C 7E 
+     3D14   24
+     3D15   26
+     3D16   28
+     3D17   2A
+     3D18   2C
+     3D19   2E
+     3D1A   30
+     3D1B   32
+     3D1C   33
+     3D1D   35
+     3D1E   37
+     3D1F   39
+     3D20   3B
+     3D21   3D
+     3D22   3F
+     3D23   41
+     3D24   43
+     3D25   45
+     3D26   47
+     3D27   49
+     3D28   4A
+     3D29   4C
+     3D2A   4E
+     3D2B   50
+     3D2C   52
+     3D2D   54
+     3D2E   56
+     3D2F   57
+     3D30   59
+     3D31   5B
+     3D32   5D
+     3D33   5F
+     3D34   60
+     3D35   62
+     3D36   64
+     3D37   66
+     3D38   68
+     3D39   69
+     3D3A   6B
+     3D3B   6D
+     3D3C   6F
+     3D3D   70
+     3D3E   72
+     3D3F   74
+     3D40   75
+     3D41   77
+     3D42   79
+     3D43   7B
+     3D44   7C
+     3D45   7E
      3D46   80
      3D47   81
      3D48   83
@@ -10958,7 +11065,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3D99   C0
      3D9A   00
      3D9B   00
-.L3D9C
+.bufferRowAddrLo
      3D9C   40
      3D9D   80
      3D9E   C0
@@ -11010,7 +11117,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3DCB   FC
      3DCC   FE
      3DCD   E0
-.L3DCE
+.bufferRowAddrHi
      3DCE   E1
      3DCF   E2
      3DD0   E3
@@ -11036,6 +11143,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3DE4   FC
      3DE5   FE
      3DE6   E0
+.sightsByte
      3DE7   00
      3DE8   00
      3DE9   00
@@ -11048,6 +11156,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3DF0   00
      3DF1   00
      3DF2   00
+.sightsByteAddrHi
      3DF3   00
      3DF4   00
      3DF5   00
@@ -11061,7 +11170,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3DFD   00
      3DFE   00
      3DFF   08
-.L3E00
+.edgePixelsLeft
      3E00   00
      3E01   00
      3E02   00
@@ -11126,13 +11235,15 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3E3D   3F
      3E3E   0F
      3E3F   03
-.L3E40
+.edgePixelsRight
      3E40   00
      3E41   00
      3E42   00
      3E43   00
      3E44   00
-     3E45   40 50 54 
+     3E45   40
+     3E46   50
+     3E47   54
      3E48   00
      3E49   80
      3E4A   A0
@@ -11145,7 +11256,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3E51   10
      3E52   04
      3E53   01
-     3E54   40 50 54 ...
+     3E54   40
+     3E55   50
+     3E56   54
+     3E57   55
+     3E58   40
      3E59   90
      3E5A   A4
      3E5B   A9
@@ -11158,7 +11273,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3E62   08
      3E63   02
      3E64   80
-     3E65   60 58 56 
+     3E65   60
+     3E66   58
+     3E67   56
      3E68   80
      3E69   A0
      3E6A   A8
@@ -11172,7 +11289,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3E72   0C
      3E73   03
      3E74   C0
-     3E75   70 5C 57 
+     3E75   70
+     3E76   5C
+     3E77   57
      3E78   C0
      3E79   B0
      3E7A   AC
@@ -11311,6 +11430,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3EFE   FF
      3EFF   FF
 .secretCodeStash
+     3F00
      3F00   20
      3F01   00
      3F02   89
@@ -11569,6 +11689,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3FFF   FF
 Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      80FE   00 81
+.L8100
      8100   00         BRK
      8101   00
      8102   00
@@ -12079,7 +12200,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      83FD   18
      83FE   30
      83FF   00
-     8400   60
+     8400   60         RTS
 .GetObjectAngles
      8401   84 6F      STY &6F
      8403   B9 40 0A   LDA &0A40,Y
@@ -12126,7 +12247,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      845A   85 81      STA &81
      845C   90 02      BCC &8460
      845E   E6 84      INC &84
-.C8460
+.oang1
      8460   A5 7C      LDA &7C
      8462   8D 5D 0C   STA &0C5D
      8465   A5 7D      LDA &7D
@@ -12136,7 +12257,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      846F   A5 84      LDA &84
      8471   8D 5C 0C   STA &0C5C
      8474   60         RTS
-.sub_C8475
+.GetObjPointAngles
      8475   A6 4C      LDX &4C
      8477   A9 40      LDA #&40
      8479   85 21      STA &21
@@ -12144,7 +12265,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      847E   85 4F      STA &4F
      8480   BC A0 9C   LDY &9CA0,X
      8483   84 4E      STY &4E
-.C8485
+.obpt1
      8485   A5 59      LDA &59
      8487   85 74      STA &74
      8489   A5 5A      LDA &5A
@@ -12161,7 +12282,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      84A2   24 67      BIT &67
      84A4   50 03      BVC &84A9
      84A6   20 09 10   JSR &1009
-.C84A9
+.obpt2
      84A9   85 75      STA &75
      84AB   AD 5D 0C   LDA &0C5D
      84AE   18         CLC
@@ -12177,7 +12298,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      84C1   85 82      STA &82
      84C3   A9 00      LDA #&00
      84C5   E5 88      SBC &88
-.C84C7
+.obpt3
      84C7   85 85      STA &85
      84C9   B9 60 A0   LDA &A060,Y
      84CC   85 75      STA &75
@@ -12205,7 +12326,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      84FE   A9 00      LDA #&00
      8500   90 03      BCC &8505
      8502   20 09 10   JSR &1009
-.C8505
+.obpt4
      8505   85 75      STA &75
      8507   A5 74      LDA &74
      8509   18         CLC
@@ -12226,7 +12347,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      852B   C4 4F      CPY &4F
      852D   F0 03      BEQ &8532
      852F   4C 85 84   JMP &8485
-.return_36
+.obpt5
      8532   60         RTS
 .DrawObject
      8533   20 01 84   JSR &8401
@@ -12247,31 +12368,31 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8555   A5 5A      LDA &5A
      8557   69 C0      ADC #&C0
      8559   4C 69 85   JMP &8569
-.C855C
+.drob1
      855C   AD 5C 0C   LDA &0C5C
      855F   D0 06      BNE &8567
      8561   AD 5B 0C   LDA &0C5B
      8564   F0 09      BEQ &856F
      8566   4A         LSR A
-.C8567
+.drob2
      8567   49 80      EOR #&80
-.C8569
+.drob3
      8569   10 04      BPL &856F
      856B   A9 02      LDA #&02
      856D   85 53      STA &53
-.C856F
+.drob4
      856F   A6 4C      LDX &4C
      8571   BD AC 9C   LDA &9CAC,X
      8574   85 4F      STA &4F
      8576   BC AB 9C   LDY &9CAB,X
-.C8579
+.drob5
      8579   84 4E      STY &4E
      857B   B9 A0 A1   LDA &A1A0,Y
      857E   A6 53      LDX &53
      8580   F0 05      BEQ &8587
      8582   4D 47 0C   EOR &0C47
      8585   30 1D      BMI &85A4
-.C8587
+.drob6
      8587   29 3C      AND #&3C
      8589   85 19      STA &19
      858B   B9 A0 A1   LDA &A1A0,Y
@@ -12285,7 +12406,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      859D   85 3D      STA &3D
      859F   20 A9 2A   JSR &2AA9
      85A2   A4 4E      LDY &4E
-.C85A4
+.drob7
      85A4   C8         INY
      85A5   C4 4F      CPY &4F
      85A7   90 D0      BCC &8579
@@ -12295,7 +12416,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      85AF   A9 80      LDA #&80
      85B1   8D 47 0C   STA &0C47
      85B4   30 B9      BMI &856F
-.C85B6
+.drob8
      85B6   A9 40      LDA #&40
      85B8   85 3C      STA &3C
      85BA   A9 0C      LDA #&0C
@@ -12303,7 +12424,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      85BE   4E 7A 0C   LSR &0C7A
      85C1   A4 6F      LDY &6F
      85C3   60         RTS
-.sub_C85C4
+.GetHorizontalDelta
      85C4   A9 00      LDA #&00
      85C6   85 80      STA &80
      85C8   38         SEC
@@ -12316,7 +12437,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      85D7   38         SEC
      85D8   A9 00      LDA #&00
      85DA   E5 86      SBC &86
-.C85DC
+.delt1
      85DC   85 83      STA &83
      85DE   A9 00      LDA #&00
      85E0   85 82      STA &82
@@ -12328,10 +12449,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      85ED   38         SEC
      85EE   A9 00      LDA #&00
      85F0   E5 88      SBC &88
-.C85F2
+.delt2
      85F2   85 85      STA &85
      85F4   60         RTS
-.sub_C85F5
+.GetVerticalDelta
      85F5   B9 00 0A   LDA &0A00,Y
      85F8   38         SEC
      85F9   FD 00 0A   SBC &0A00,X
@@ -12352,18 +12473,18 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8616   60         RTS
 .PrintTextToken
      8617   BC 84 AA   LDY &AA84,X
-.loop_C861A
+.text1
      861A   B9 96 AA   LDA &AA96,Y
      861D   C9 FF      CMP #&FF
      861F   F0 07      BEQ &8628
      8621   20 14 34   JSR &3414
      8624   C8         INY
      8625   4C 1A 86   JMP &861A
-.return_37
+.text2
      8628   60         RTS
 .ReadKeyboard
      8629   20 42 86   JSR &8642
-.C862C
+.ReadCharacter
      862C   20 E0 FF   JSR &FFE0
      862F   90 10      BCC &8641
      8631   C9 1B      CMP #&1B
@@ -12375,9 +12496,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      863C   68         PLA
      863D   A8         TAY
      863E   4C 2C 86   JMP &862C
-.return_38
+.read1
      8641   60         RTS
-.return_28
+.EnableKeyboard
      8642   60         RTS
 .SetColourPalette
      8643   85 74      STA &74
@@ -16561,7 +16682,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9DDA   F0 09      BEQ &9DE5
      9DDC   E0 83      CPX #&83
      9DDE   F0 21      BEQ &9E01
-.L9DE0
+.objPointYaw
      9DE0   CF
      9DE1   31
      9DE2   5F
@@ -16862,7 +16983,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9F1D   4C
      9F1E   9C
      9F1F   9F
-.L9F20
+.objPointHeight
      9F20   F0
      9F21   F0
      9F22   F0
@@ -17151,7 +17272,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A05D   8A
      A05E   F0
      A05F   03
-.LA060
+.objPointDistance
      A060   14
      A061   14
      A062   1B
@@ -17393,7 +17514,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A19D   A5
      A19E   32
      A19F   48
-.LA1A0
+.objPolygonData
      A1A0   15
      A1A1   14
      A1A2   15
@@ -17829,7 +17950,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A41A   A5 40      LDA &40
      A41C   85 41      STA &41
      A41E   A5 3F      LDA &3F
-.CA420
+.objPolygonAddrHi
      A420   A6 A6      LDX &A6
      A422   A6 A6      LDX &A6
      A424   A6 A6      LDX &A6
@@ -18134,7 +18255,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A749   41 46 45 ...
      A766   45 44 4A ...
      A783   54 53 4B ...
-.LA7A0
+.xPolygonPointLo
      A7A0   85
      A7A1   32
      A7A2   A5
@@ -18528,7 +18649,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AA38   00         BRK
      AA39   17
      AA3A   41 63 63 ...
-.CAA44
+.PrintCharacter
      AA44   2C 0F 0C   BIT &0C0F
      AA47   30
 .sub_CAA48
@@ -18556,7 +18677,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AA66   60         RTS
 .CAA67
      AA67   4C EE FF   JMP &FFEE
-.CAA6A
+.PrintVduCharacter
      AA6A   C9 19      CMP #&19
      AA6C   F0 07      BEQ &AA75
      AA6E   4C 44 AA   JMP &AA44
@@ -18572,7 +18693,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AA82   60         RTS
 .LAA83
      AA83   06
-.LAA84
+.tokenOffset
      AA84   17
      AA85   1D
      AA86   30 39 4E ...
@@ -18582,6 +18703,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AA93   A2
      AA94   A8
      AA95   AC
+.tokenBase
 .vduShadowFront
      AA96   43
      AA97   02
@@ -18706,7 +18828,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AB41   FF
      AB42   50 52 45 ...
      AB4F   FF
-.LAB50
+.musicData
      AB50   C8
      AB51   08
      AB52   24
@@ -18830,6 +18952,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      ABFD   95
      ABFE   55
      ABFF   55
+.soundData
      AC00   00
      AC01   81
      AC02   94
@@ -18846,7 +18969,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AC0D   A1
      AC0E   0C
      AC0F   80
-.soundData
      AC10   00
      AC11   81
      AC12   DF

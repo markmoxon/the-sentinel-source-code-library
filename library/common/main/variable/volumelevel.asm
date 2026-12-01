@@ -9,5 +9,13 @@
 
 .volumeLevel
 
+IF _BBC_VERSION
+
  EQUB 88
+
+ELIF _C64_VERSION
+
+ EQUB 120
+
+ENDIF
 

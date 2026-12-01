@@ -21,8 +21,17 @@
                         \ the landscape, so we display the secret code for the
                         \ next landscape and go back to the title screen
 
+IF _BBC_VERSION
+
  LDA #4                 \ Set all four logical colours to physical colour 4
  JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ELIF _C64_VERSION
+
+ LDA #6                 \ Set all four logical colours to physical colour 6
+ JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ENDIF
 
                         \ In order to display the secret code for the next
                         \ landscape we need to generate it, so we now reset the

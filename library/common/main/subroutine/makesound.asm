@@ -36,13 +36,19 @@
 \
 \ ******************************************************************************
 
+IF _BBC_VERSION
+
  STX soundData+4        \ Set the third parameter of sound data block #0 to X,
                         \ to set the pitch of the first sound
 
  STY soundData+12       \ Set the third parameter of sound data block #1 to X,
                         \ to set the pitch of the second sound
 
+ENDIF
+
 .MakeSound
+
+IF _BBC_VERSION
 
  PHA                    \ Store the sound number on the stack
 
@@ -82,9 +88,13 @@
 
 .soun2
 
+ENDIF
+
                         \ At this point we have the number of a soundData block
                         \ in A, in the range 0 to 4, so now we make the sound
                         \ using that sound data
+
+IF _BBC_VERSION
 
  ASL A                  \ Set (Y X) = soundData + A * 8
  ASL A                  \
@@ -95,10 +105,38 @@
                         \ of data, so this sets (Y X) to the address within
                         \ the soundData table of the data block specified in A
 
+
+ELIF _C64_VERSION
+
+ ASL A                  \ Set (Y X) = soundData + A * 8
+ ASL A                  \
+ ASL A                  \ starting with the low byte in X
+ ADC #LO(soundData)
+ TAX                    
+
+ENDIF
+
  LDA #7                 \ Set A = 7 for the OSWORD command to make a sound
+
+IF _BBC_VERSION
 
  BNE MakeSoundEnvelope  \ Jump to MakeSoundEnvelope to set up Y and apply the
                         \ OSWORD command to the (Y X) block, which makes the
                         \ relevant sound (this BNE is effectively a JMP as A is
                         \ never zero)
+
+ELIF _C64_VERSION
+
+ LDY #HI(soundData)     \ Set Y to be the high byte of (Y X) so we get the
+                        \ following:
+                        \
+                        \   (Y X) = soundData + A * 8
+                        \
+                        \ Each sound data block in soundData contains 8 bytes
+                        \ of data, so this sets (Y X) to the address within
+                        \ the soundData table of the data block specified in A
+
+ JMP OSWORD             \ ???
+
+ENDIF
 

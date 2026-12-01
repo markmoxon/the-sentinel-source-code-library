@@ -26,6 +26,8 @@
 
 .edgePixelsLeft
 
+IF _BBC_VERSION
+
  EQUB %00000000         \ Index %000000xx for edge colour 0 then fill colour 0
  EQUB %00000000
  EQUB %00000000
@@ -105,4 +107,88 @@
  EQUB %01110111
  EQUB %00110011
  EQUB %00010001
+
+ELIF _C64_VERSION
+
+ EQUB %00000000         \ Index %000000xx for edge colour 0 then fill colour 0
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00010101         \ Index %000001xx for edge colour 0 then fill colour 1
+ EQUB %00000101
+ EQUB %00000001
+ EQUB %00000000
+
+ EQUB %00101010         \ Index %000010xx for edge colour 0 then fill colour 2
+ EQUB %00001010
+ EQUB %00000010
+ EQUB %00000000
+
+ EQUB %00111111         \ Index %000011xx for edge colour 0 then fill colour 3
+ EQUB %00001111
+ EQUB %00000011
+ EQUB %00000000
+
+ EQUB %01000000         \ Index %000100xx for edge colour 1 then fill colour 0
+ EQUB %00010000
+ EQUB %00000100
+ EQUB %00000001
+
+ EQUB %01010101         \ Index %000101xx for edge colour 1 then fill colour 1
+ EQUB %00010101
+ EQUB %00000101
+ EQUB %00000001
+
+ EQUB %01101010         \ Index %000110xx for edge colour 1 then fill colour 2
+ EQUB %00011010
+ EQUB %00000110
+ EQUB %00000001
+
+ EQUB %01111111         \ Index %000111xx for edge colour 1 then fill colour 3
+ EQUB %00011111
+ EQUB %00000111
+ EQUB %00000001
+
+ EQUB %10000000         \ Index %001000xx for edge colour 2 then fill colour 0
+ EQUB %00100000
+ EQUB %00001000
+ EQUB %00000010
+
+ EQUB %10010101         \ Index %001001xx for edge colour 2 then fill colour 1
+ EQUB %00100101
+ EQUB %00001001
+ EQUB %00000010
+
+ EQUB %10101010         \ Index %001010xx for edge colour 2 then fill colour 2
+ EQUB %00101010
+ EQUB %00001010
+ EQUB %00000010
+
+ EQUB %10111111         \ Index %001011xx for edge colour 2 then fill colour 3
+ EQUB %00101111
+ EQUB %00001011
+ EQUB %00000010
+
+ EQUB %11000000         \ Index %001100xx for edge colour 3 then fill colour 0
+ EQUB %00110000
+ EQUB %00001100
+ EQUB %00000011
+
+ EQUB %11010101         \ Index %001101xx for edge colour 3 then fill colour 1
+ EQUB %00110101
+ EQUB %00001101
+ EQUB %00000011
+
+ EQUB %11101010         \ Index %001110xx for edge colour 3 then fill colour 2
+ EQUB %00111010
+ EQUB %00001110
+ EQUB %00000011
+
+ EQUB %11111111         \ Index %001111xx for edge colour 3 then fill colour 3
+ EQUB %00111111
+ EQUB %00001111
+ EQUB %00000011
+
+ENDIF
 

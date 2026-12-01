@@ -124,6 +124,8 @@
                         \ point where we record the current pixel in the edge
                         \ that we are tracing
 
+IF _BBC_VERSION
+
  STX xPolygonRight+&9F  \ This instruction is modified above to the following:
                         \
                         \   STX into address (xPolygonAddrHi yEdgeStartLo)
@@ -137,6 +139,24 @@
                         \ The original value of xPolygonRight+&9F is just
                         \ workspace noise and has no meaning, as it is modified
                         \ before we get here
+
+ELIF _C64_VERSION
+
+ STX xPolygonLeft       \ This instruction is modified above to the following:
+                        \
+                        \   STX into address (xPolygonAddrHi yEdgeStartLo)
+                        \
+                        \ So this stores the current x-coordinate as we step
+                        \ along the edge, storing the coordinate in either the
+                        \ xPolygonRight or xPolygonLeft table, and storing the
+                        \ coordinate in the offset given by the y-coordinate
+                        \ of the current position along the edge we are tracing
+                        \
+                        \ The original value of xPolygonLeft is just workspace
+                        \ noise and has no meaning, as it is modified before we
+                        \ get here
+
+ENDIF
 
  DEC tred13+1           \ Decrement the low byte of the address in the
                         \ instruction above so that it points to the table

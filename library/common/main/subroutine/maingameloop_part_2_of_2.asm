@@ -97,6 +97,8 @@
                         \ pan keys being held down (so this takes the routine
                         \ back to its default behaviour)
 
+IF _BBC_VERSION
+
  JSR UpdateIconsScanner \ Update the icons in the top-left corner of the screen
                         \ to show the player's current energy level and redraw
                         \ the scanner box
@@ -106,11 +108,38 @@
                         \ it can be refreshed after every scrolling step in the
                         \ interrupt routine
 
+ENDIF
+
  LDA numberOfScrolls    \ Set scrollCounter to the number of scrolls required,
  STA scrollCounter      \ so the interrupt handler will scroll the screen by
                         \ this many steps in the background
 
+IF _C64_VERSION
+
+ BEQ game7              \ ???
+
+ENDIF
+
 .game10
+
+IF _C64_VERSION
+
+ LDA L0CD8              \ ???
+ BPL C3680
+ JSR sub_C96C0
+ JSR sub_CB006
+ LDA activateSentinel
+ BMI C367B
+ JSR sub_C130C
+
+.C367B
+
+ LDA #0
+ STA L0CD8
+
+.C3680
+
+ENDIF
 
  LDA scrollCounter      \ Loop around until scrollCounter is zero, so this waits
  BNE game10             \ until the interrupt handler has finished scrolling the

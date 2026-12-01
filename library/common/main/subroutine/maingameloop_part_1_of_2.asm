@@ -22,7 +22,7 @@
                         \
                         \   * The player has pressed the quit game key
 
- JSR FlushSoundBuffers  \ Flush all four sound channel buffers
+ JSR FlushSoundBuffers  \ Flush all the sound channel buffers
 
  LDA quitGame           \ If bit 7 of quitGame is clear then the player has not
  BPL game1              \ pressed function key f1 to quit the game, so jump to
@@ -56,8 +56,17 @@
                         \ In both cases we need to generate a brand new
                         \ landscape view
 
+IF _BBC_VERSION
+
  LDA #4                 \ Set all four logical colours to physical colour 4
  JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ELIF _C64_VERSION
+
+ LDA #6                 \ Set all four logical colours to physical colour 6
+ JSR SetColourPalette   \ (blue), so this blanks the entire screen to blue
+
+ENDIF
 
  LDA #0                 \ Set screenOrBuffer = 0 to configure the drawing
  STA screenOrBuffer     \ routines to draw directly onto the screen (as opposed
@@ -76,10 +85,20 @@
  STA sightsAreVisible   \ Clear bit 7 of sightsAreVisible to indicate that the
                         \ sights are not visible
 
+IF _BBC_VERSION
+
  JSR SetScannerAndPause \ Set scannerUpdate to zero to prevent scanner updates
                         \
                         \ This routine also performs a delay of 40 empty loops
                         \ of 256 iterations each (i.e. 10,240 loops)
+
+ELIF _C64_VERSION
+
+ STA scannerUpdate      \ Set scannerUpdate to zero to prevent scanner updates
+
+ STA &D015              \ ???
+
+ENDIF
 
  LDA playerObject       \ Set viewingObject to the object number of the player,
  STA viewingObject      \ so the landscape view gets drawn from the perspective
@@ -119,6 +138,12 @@
                         \ player can see that tile, to speed up the process of
                         \ drawing the landscape
 
+IF _C64_VERSION
+
+ JSR sub_C3700          \ ???
+
+ENDIF
+
 .game3
 
  JSR ClearScreen        \ Clear the screen
@@ -130,6 +155,12 @@
                         \ the scanner box
 
 .game4
+
+IF _C64_VERSION
+
+ JSR sub_C98CC          \ ???
+
+ENDIF
 
  LDA #25                \ Set screenOrBuffer = 25 to configure the drawing
  STA screenOrBuffer     \ routines to draw into the screen buffer (as opposed

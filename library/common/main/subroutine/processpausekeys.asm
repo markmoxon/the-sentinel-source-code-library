@@ -33,7 +33,7 @@
                         \ is updated irrespective of whether the scanner is
                         \ currently enabled in-game)
 
- JSR FlushSoundBuffers  \ Flush all four sound channel buffers
+ JSR FlushSoundBuffers  \ Flush all the sound channel buffers
 
 .paws1
 

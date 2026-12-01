@@ -207,6 +207,8 @@
                         \ of the landscape, so the Sentinel and sentries all
                         \ neatly look out of the screen in the preview
 
+IF _BBC_VERSION
+
  LDA #128               \ Set objectGazeYaw(Hi Lo) = (128 0)
  STA objectGazeYawHi    \
  LDA #0                 \ The degree system in the Sentinel looks like this:
@@ -237,6 +239,41 @@
                         \ clearly in the landscape preview (the tower is the
                         \ biggest object by far, so doubling its size would
                         \ make it too large)
+
+ELIF _C64_VERSION
+
+ CPY #63                \ If we are analysing object #63, then this is either
+ BEQ oang1              \ a block of 3D text or the Sentinel's tower, and the
+                        \ landscape preview doesn't use 3D text so it must be
+                        \ the Sentinel's tower, so jump to oang1 to skip the
+                        \ following
+                        \
+                        \ This ensures that all objects apart from the tower
+                        \ are drawn at double size, so they stand out more
+                        \ clearly in the landscape preview (the tower is the
+                        \ biggest object by far, so doubling its size would
+                        \ make it too large)
+
+ LDA #128               \ Set objectGazeYaw(Hi Lo) = (128 0)
+ STA objectGazeYawHi    \
+ LDA #0                 \ The degree system in the Sentinel looks like this:
+ STA objectGazeYawLo    \
+                        \            0
+                        \      -32   |   +32         Overhead view of object
+                        \         \  |  /
+                        \          \ | /             0 = looking straight ahead
+                        \           \|/              +64 = looking sharp right
+                        \   -64 -----+----- +64      -64 = looking sharp left
+                        \           /|\
+                        \          / | \
+                        \         /  |  \
+                        \      -96   |   +96
+                        \           128
+                        \
+                        \ So this makes the object face directly out of the
+                        \ screen
+
+ENDIF
 
  LSR hypotenuseHi       \ Halve the hypotenuse length to make the object appear
  ROR hypotenuseLo       \ to be half the distance away, so it is drawn at twice

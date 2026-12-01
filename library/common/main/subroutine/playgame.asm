@@ -43,6 +43,13 @@
                         \ press before starting the game, following the "PRESS
                         \ ANY KEY" message on the landscape preview screen)
 
+IF _C64_VERSION
+
+ LDA #&80               \ ???
+ JSR sub_C9A6B
+
+ENDIF
+
  LSR gameInProgress     \ Clear bit 7 of gameInProgress to indicate that a game
                         \ now in progress and we are no longer in the title and
                         \ preview screens (so the interrupt handler can now

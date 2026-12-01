@@ -98,14 +98,32 @@
                         \ In each case we make an error sound and return from
                         \ the subroutine
 
+IF _BBC_VERSION
+
  LDA #170               \ Set the third parameter of sound data block #3 (the
  STA soundData+28       \ pitch) to 170
+
+ELIF _C64_VERSION
+
+ LDA #170               \ Set the third parameter of sound data block #3 (the
+ STA soundData+44       \ pitch) to 170 ???
+
+ENDIF
 
  LDA #5                 \ Make sound #5 (ping)
  JSR MakeSound
 
+IF _BBC_VERSION
+
  LDA #144               \ Set the third parameter of sound data block #3 (the
  STA soundData+28       \ pitch) to 144
+
+ELIF _C64_VERSION
+
+ LDA #144               \ Set the third parameter of sound data block #3 (the
+ STA soundData+44       \ pitch) to 144 ???
+
+ENDIF
 
  SEC                    \ Set the C flag to denote that no object has been added
                         \ or removed by the routine

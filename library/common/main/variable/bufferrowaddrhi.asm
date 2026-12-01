@@ -43,5 +43,13 @@
  EQUB HI(screenBufferRow22)
  EQUB HI(screenBufferRow23)
 
+IF _BBC_VERSION
+
  EQUB HI(screenBufferRow23 + 320)   \ This part of the screen buffer is unused
+
+ELIF _C64_VERSION
+
+ EQUB HI(&E000)                     \ This part of the screen buffer is unused
+
+ENDIF
 

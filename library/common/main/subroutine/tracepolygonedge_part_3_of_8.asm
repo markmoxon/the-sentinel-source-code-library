@@ -64,7 +64,7 @@
                         \ polygon
 
  CPX #&CA               \ If we are going to be stepping along the x-axis with a
- BEQ tred20             \ DEX instruction (opcode &DA), jump to tred20 so we can
+ BEQ tred20             \ DEX instruction (opcode &CA), jump to tred20 so we can
                         \ modify the instruction at tred23 to BCC tred25
 
  BNE tred21             \ Otherwise we are going to be stepping along the x-axis
@@ -78,7 +78,7 @@
                         \ polygon
 
  CPX #&CA               \ If we are going to be stepping along the x-axis with a
- BEQ tred21             \ DEX instruction (opcode &DA), jump to tred21 so we can
+ BEQ tred21             \ DEX instruction (opcode &CA), jump to tred21 so we can
                         \ modify the instruction at tred23 to BCC tred24
 
 .tred20
@@ -141,6 +141,8 @@
 
 .tred22
 
+IF _BBC_VERSION
+
  DEX                    \ This instruction is modified above to:
                         \
                         \   * INX (if we are stepping right along the x-axis)
@@ -150,11 +152,26 @@
                         \ So in either case this steps us along the x-axis by
                         \ one pixel
 
+ELIF _C64_VERSION
+
+ INX                    \ This instruction is modified above to:
+                        \
+                        \   * INX (if we are stepping right along the x-axis)
+                        \
+                        \   * DEX (if we are stepping left along the x-axis)
+                        \
+                        \ So in either case this steps us along the x-axis by
+                        \ one pixel
+
+ENDIF
+
  ADC yEdgeDeltaLo       \ Add the y-axis delta to the slope error in A, so we
                         \ keep track of the slope error as we move along the
                         \ x-axis
 
 .tred23
+
+IF _BBC_VERSION
 
  BCC tred25             \ This instruction is modified above to:
                         \
@@ -189,6 +206,43 @@
                         \ pixel for each step (so we store the leftmost pixels
                         \ from this edge, which is what we want)
 
+ELIF _C64_VERSION
+
+ BCC tred24             \ This instruction is modified above to:
+                        \
+                        \   * BCC tred24 when we are tracing a right edge with
+                        \     INX or a left edge with DEX
+                        \
+                        \   * BCC tred25 when we are tracing a right edge with
+                        \     DEX or a left edge with INX
+                        \
+                        \ So if the addition didn't overflow then we have not
+                        \ moved into a new y-coordinate with this step along the
+                        \ x-axis, so jump to tred24 or tred25 so we do not move
+                        \ along the y-axis
+                        \
+                        \ The difference in the two branches is as follows:
+                        \
+                        \   * BCC tred24 stores the coordinate
+                        \
+                        \   * BCC tred25 does not store the coordinate
+                        \
+                        \ So when we are tracing a right edge with DEX and we
+                        \ are moving left along the x-axis, then we only
+                        \ update the coordinate when the slope error overflows,
+                        \ so we store the x-coordinate for the rightmost pixel
+                        \ there is more than one pixel along the x-axis for this
+                        \ step (so we store the rightmost pixels from the edge,
+                        \ which is what we want)
+                        \
+                        \ The same is true when we are tracing a left edge with
+                        \ INX and we are moving right along the x-axis, but in
+                        \ this case we store the x-coordinate for the leftmost
+                        \ pixel for each step (so we store the leftmost pixels
+                        \ from this edge, which is what we want)
+
+ENDIF
+
  SBC xEdgeDelta         \ Set A = A - xEdgeDelta
                         \
                         \ This updates the slope error in A
@@ -206,6 +260,8 @@
 
 .tred24
 
+IF _BBC_VERSION
+
  STX xPolygonRight+&9E  \ This instruction is modified above to the following:
                         \
                         \   STX into address (xPolygonAddrHi yEdgeStartLo)
@@ -219,6 +275,12 @@
                         \ The original value of xPolygonRight+&9E is just
                         \ workspace noise and has no meaning, as it is modified
                         \ before we get here
+
+ELIF _C64_VERSION
+
+ STX xPolygonLeft       \ ???
+
+ENDIF
 
 .tred25
 

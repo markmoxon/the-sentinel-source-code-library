@@ -47,7 +47,7 @@
                         \ top of the character block (as each row is eight pixel
                         \ bytes high)
 
- IF _BBC_VERSION
+IF _BBC_VERSION
 
  CMP #&53               \ If the result of the addition is less than &5300, then
  BNE dpol4              \ we have not reached the end of row 15 in the screen
