@@ -38,7 +38,7 @@
 IF _C64_VERSION
 
  LDA #1                 \ ???
- STA LAC18
+ STA soundData+24
 
 ENDIF
 

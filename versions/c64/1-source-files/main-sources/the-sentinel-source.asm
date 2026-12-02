@@ -3436,7 +3436,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
 .StartScrollingView
  STA numberOfScrolls                              ; 9943: 8D D1 0C    ...
-.sub_C9946
+.SetBufferAddress
  LDA L993B,Y                            ; 9946: B9 3B 99    .;.
  STA screenBufferAddr                              ; 9949: 8D 95 20    ..
  LDA L9937,Y                            ; 994C: B9 37 99    .7.
@@ -3474,7 +3474,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 .C997C
  JMP DrawSights                              ; 997C: 4C F6 99    L..
 
-.sub_C997F
+.MoveSightsSideways
  LDX keyLogger                              ; 997F: AE E8 0C    ...
  BMI return_42                          ; 9982: 30 15       0.
  BNE C999A                              ; 9984: D0 14       ..
@@ -3504,7 +3504,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA xSights                              ; 99AA: 8D C6 0C    ...
  RTS                                    ; 99AD: 60          `
 
-.sub_C99AE
+.MoveSightsUpDown
  LDX playerObject                              ; 99AE: A6 0B       ..
  LDY objectPitchAngle,X                            ; 99B0: BC 40 01    .@.
  LDX keyLogger+2                              ; 99B3: AE EA 0C    ...
@@ -3576,7 +3576,10 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  RTS                                    ; 9A2F: 60          `
 
 .L9A30
- EQUB 0, &3F, &CF, &F3, &FC, &40, &10   ; 9A30: 00 3F CF... .?.
+ EQUB 0
+
+
+ EQUB &3F, &CF, &F3, &FC, &40, &10   ; 9A30: 00 3F CF... .?.
  EQUB 4,   1, &80, &20,   8,   2,   0   ; 9A37: 04 01 80... ...
  EQUB 0,   0, &FB,   2,   2,   2,   2   ; 9A3E: 00 00 FB... ...
  EQUB 2, &FB,   0,   0,   0,   2,   2   ; 9A45: 02 FB 00... ...
@@ -3821,11 +3824,11 @@ INCLUDE "library/common/main/variable/sightsbyteaddrlo.asm"
 INCLUDE "library/common/main/variable/objmeanie.asm"
 INCLUDE "library/common/main/variable/enemyyawstep.asm"
 
- EQUB &30, &DF, &A5, &2D, &C5, &2C, &D0, &D6    \ These values are workspace
- EQUB &A8, &F0, &04, &C9, &FF, &D0, &CF, &45    \ noise and have no meaning
- EQUB &2B, &30, &CB, &20, &1D, &9E, &86, &27
- EQUB &A8, &F0, &DF, &30, &B5, &A5, &2D, &C5
- EQUB &2C, &D0, &AC, &A8, &F0, &04, &C9, &FF
+ EQUB &30, &DF, &A5, &2D, &C5, &2C, &D0, &D6    \ These bytes appear to be
+ EQUB &A8, &F0, &04, &C9, &FF, &D0, &CF, &45    \ unused
+ EQUB &2B, &30, &CB, &20, &1D, &9E, &86, &27    \
+ EQUB &A8, &F0, &DF, &30, &B5, &A5, &2D, &C5    \ These values are workspace
+ EQUB &2C, &D0, &AC, &A8, &F0, &04, &C9, &FF    \ noise and have no meaning
  EQUB &D0, &A5, &45, &2B, &30, &A1, &A5, &2D
  EQUB &48, &20, &71, &AD, &A2, &39, &20, &44
  EQUB &BE, &20, &EA, &BD, &68, &45, &2D, &85
@@ -3845,11 +3848,11 @@ INCLUDE "library/common/main/variable/enemyyawstep.asm"
 
 INCLUDE "library/common/main/variable/objpointyaw.asm"
 
- EQUB &A7, &20, &56, &A6, &A9, &FF, &D0, &9B    \ These values are workspace
- EQUB &20, &81, &A3, &20, &99, &A6, &D0, &DC    \ noise and have no meaning
- EQUB &98, &10, &03, &20, &E4, &A3, &A2, &00
- EQUB &A0, &00, &B9, &2A, &00, &48, &29, &0F
- EQUB &95, &3F, &68, &4A, &4A, &4A, &4A, &E8
+ EQUB &A7, &20, &56, &A6, &A9, &FF, &D0, &9B    \ These bytes appear to be
+ EQUB &20, &81, &A3, &20, &99, &A6, &D0, &DC    \ unused
+ EQUB &98, &10, &03, &20, &E4, &A3, &A2, &00    \
+ EQUB &A0, &00, &B9, &2A, &00, &48, &29, &0F    \ These values are workspace
+ EQUB &95, &3F, &68, &4A, &4A, &4A, &4A, &E8    \ noise and have no meaning
  EQUB &95, &3F, &E8, &C8, &C0, &04, &D0, &EA
  EQUB &CA, &F0, &04, &B5, &3F, &F0, &F9, &B5
  EQUB &3F, &C9, &0A, &90, &02, &69, &06, &69
@@ -3868,11 +3871,11 @@ INCLUDE "library/common/main/variable/objpointyaw.asm"
 
 INCLUDE "library/common/main/variable/objpointheight.asm"
 
- EQUB &98, &D0, &23, &A5, &37, &C9, &02, &F0    \ These values are workspace
- EQUB &06, &A9, &01, &C0, &FF, &D0, &17, &A9    \ noise and have no meaning
- EQUB &30, &20, &66, &A0, &A9, &2E, &20, &66
- EQUB &A0, &A9, &30, &E6, &49, &F0, &05, &20
- EQUB &66, &A0, &D0, &F7, &A9, &80, &85, &4E
+ EQUB &98, &D0, &23, &A5, &37, &C9, &02, &F0    \ These bytes appear to be
+ EQUB &06, &A9, &01, &C0, &FF, &D0, &17, &A9    \ unused
+ EQUB &30, &20, &66, &A0, &A9, &2E, &20, &66    \
+ EQUB &A0, &A9, &30, &E6, &49, &F0, &05, &20    \ These values are workspace
+ EQUB &66, &A0, &D0, &F7, &A9, &80, &85, &4E    \ noise and have no meaning
  EQUB &20, &40, &A0, &C6, &4E, &D0, &05, &A9
  EQUB &2E, &20, &66, &A0, &C6, &38, &D0, &F0
  EQUB &A4, &37, &88, &F0, &18, &88, &F0, &11
@@ -3891,11 +3894,11 @@ INCLUDE "library/common/main/variable/objpointheight.asm"
 
 INCLUDE "library/common/main/variable/objpointdistance.asm"
 
- EQUB &03, &A3, &A5, &49, &30, &0B, &F0, &10    \ These values are workspace
- EQUB &20, &F4, &A1, &C6, &49, &D0, &F9, &F0    \ noise and have no meaning
- EQUB &07, &20, &4D, &A2, &E6, &49, &D0, &F9
- EQUB &20, &5C, &A6, &38, &A9, &FF, &60, &A5
- EQUB &32, &85, &2D, &29, &80, &05, &31, &D0
+ EQUB &03, &A3, &A5, &49, &30, &0B, &F0, &10    \ These bytes appear to be
+ EQUB &20, &F4, &A1, &C6, &49, &D0, &F9, &F0    \ unused
+ EQUB &07, &20, &4D, &A2, &E6, &49, &D0, &F9    \
+ EQUB &20, &5C, &A6, &38, &A9, &FF, &60, &A5    \ These values are workspace
+ EQUB &32, &85, &2D, &29, &80, &05, &31, &D0    \ noise and have no meaning
  EQUB &CC, &A5, &35, &85, &2A, &A5, &34, &85
  EQUB &2B, &A5, &33, &85, &2C, &A9, &40, &38
  EQUB &60, &20, &4B, &A1, &49, &FF, &38, &60
@@ -3914,11 +3917,11 @@ INCLUDE "library/common/main/variable/objpointdistance.asm"
 
 INCLUDE "library/common/main/variable/objpolygondata.asm"
 
- EQUB &1E, &A2, &46, &3E, &66, &3F, &66, &40    \ These values are workspace
- EQUB &66, &41, &66, &42, &60, &38, &A5, &30    \ noise and have no meaning
- EQUB &E9, &04, &85, &30, &B0, &02, &C6, &2F
- EQUB &20, &3F, &A2, &20, &08, &A2, &20, &3F
- EQUB &A2, &20, &42, &A2, &20, &42, &A2, &20
+ EQUB &1E, &A2, &46, &3E, &66, &3F, &66, &40    \ These bytes appear to be
+ EQUB &66, &41, &66, &42, &60, &38, &A5, &30    \ unused
+ EQUB &E9, &04, &85, &30, &B0, &02, &C6, &2F    \
+ EQUB &20, &3F, &A2, &20, &08, &A2, &20, &3F    \ These values are workspace
+ EQUB &A2, &20, &42, &A2, &20, &42, &A2, &20    \ noise and have no meaning
  EQUB &42, &A2, &20, &08, &A2, &A9, &00, &85
  EQUB &3E, &A5, &31, &85, &3F, &A5, &32, &85
  EQUB &40, &A5, &33, &85, &41, &A5, &34, &85
@@ -3937,11 +3940,11 @@ INCLUDE "library/common/main/variable/objpolygondata.asm"
 
 INCLUDE "library/common/main/variable/objpolygonaddrlo.asm"
 
- EQUB &06, &A9, &76, &D0, &02, &A9, &6C, &85    \ These values are workspace
- EQUB &4B, &A9, &04, &85, &4C, &A0, &00, &A5    \ noise and have no meaning
- EQUB &30, &91, &4B, &C8, &A5, &2E, &29, &80
- EQUB &85, &2E, &A5, &31, &29, &7F, &05, &2E
- EQUB &91, &4B, &A5, &32, &C8, &91, &4B, &A5
+ EQUB &06, &A9, &76, &D0, &02, &A9, &6C, &85    \ These bytes appear to be
+ EQUB &4B, &A9, &04, &85, &4C, &A0, &00, &A5    \ unused
+ EQUB &30, &91, &4B, &C8, &A5, &2E, &29, &80    \
+ EQUB &85, &2E, &A5, &31, &29, &7F, &05, &2E    \ These values are workspace
+ EQUB &91, &4B, &A5, &32, &C8, &91, &4B, &A5    \ noise and have no meaning
  EQUB &33, &C8, &91, &4B, &A5, &34, &C8, &91
  EQUB &4B, &60, &20, &F5, &A7, &A0, &04, &B1
  EQUB &4B, &85, &34, &88, &B1, &4B, &85, &33
@@ -3960,11 +3963,11 @@ INCLUDE "library/common/main/variable/objpolygonaddrlo.asm"
 
 INCLUDE "library/common/main/variable/objpolygonaddrhi.asm"
 
- EQUB &D0, &04, &E6, &31, &F0, &8A, &60, &20    \ These values are workspace
- EQUB &6C, &A4, &20, &B6, &A4, &4C, &6C, &A4    \ noise and have no meaning
- EQUB &20, &FD, &A4, &4C, &7E, &AD, &20, &4E
- EQUB &A3, &20, &8D, &A3, &A5, &3B, &85, &2E
- EQUB &A5, &3C, &85, &2F, &A5, &3D, &85, &30
+ EQUB &D0, &04, &E6, &31, &F0, &8A, &60, &20    \ These bytes appear to be
+ EQUB &6C, &A4, &20, &B6, &A4, &4C, &6C, &A4    \ unused
+ EQUB &20, &FD, &A4, &4C, &7E, &AD, &20, &4E    \
+ EQUB &A3, &20, &8D, &A3, &A5, &3B, &85, &2E    \ These values are workspace
+ EQUB &A5, &3C, &85, &2F, &A5, &3D, &85, &30    \ noise and have no meaning
  EQUB &A5, &3E, &85, &31, &A5, &3F, &85, &32
  EQUB &A5, &40, &85, &33, &A5, &41, &85, &34
  EQUB &A5, &42, &85, &35, &60, &20, &7E, &AD
@@ -4103,7 +4106,7 @@ INCLUDE "library/common/main/variable/drawviewyawhi.asm"
  JSR &A500                              ; A92A: 20 00 A5     ..
  JSR &AA4C                              ; A92D: 20 4C AA     L.
  JSR &A500                              ; A930: 20 00 A5     ..
- JMP LAD7E                              ; A933: 4C 7E AD    L~.
+ JMP &AD7E                              ; A933: 4C 7E AD    L~.
 
 .CA936
  LDA yVectorLo                              ; A936: A5 30       .0
@@ -4146,7 +4149,7 @@ INCLUDE "library/common/main/variable/drawviewyawhi.asm"
  AND #2                                 ; A9A0: 29 02       ).
  BEQ CA9AA                              ; A9A2: F0 06       ..
  JSR &A9AA                              ; A9A4: 20 AA A9     ..
- JMP LAD7E                              ; A9A7: 4C 7E AD    L~.
+ JMP &AD7E                              ; A9A7: 4C 7E AD    L~.
 
 .CA9AA
  LSR polygonEdge                              ; A9AA: 46 4A       FJ
@@ -4168,7 +4171,6 @@ INCLUDE "library/common/main/variable/drawviewyawhi.asm"
  JSR &A897                          ; A9CD: 20 97 A8     ..
  JMP &AAD1                              ; A9D0: 4C D1 AA    L..
 
-.sub_CA9D3
  LDA yVectorLo                              ; A9D3: A5 30       .0
  CMP #&98                               ; A9D5: C9 98       ..
  BCS CAA38                              ; A9D7: B0 5F       ._
@@ -4256,39 +4258,6 @@ INCLUDE "library/common/main/variable/token15.asm"
 INCLUDE "library/common/main/variable/token16.asm"
 INCLUDE "library/common/main/variable/token17.asm"
 INCLUDE "library/common/main/variable/musicdata.asm"
-
-.LABB0
-LAC18 = LABB0+104
-LAC1C = LABB0+108
-LAC2C = LABB0+124
-LAC34 = LABB0+132
-LAC80 = LABB0+208
-LAD00 = LABB0+336
-LAD01 = LABB0+337
-LAD02 = LABB0+338
-LAD03 = LABB0+339
-LAD2E = LABB0+382
-LAD40 = LABB0+400
-LAD71 = LABB0+449
-LAD7E = LABB0+462
-LAD93 = LABB0+483
-LAE00 = LABB0+592
-LAE07 = LABB0+599
-LAE08 = LABB0+600
-LAE09 = LABB0+601
-LAE0F = LABB0+607
-LAE10 = LABB0+608
-LAE11 = LABB0+609
-LAE17 = LABB0+615
-LAE18 = LABB0+616
-LAE19 = LABB0+617
-LAE60 = LABB0+688
-LAEA0 = LABB0+752
-LAF56 = LABB0+934
-LB000 = LABB0+1104
-LB004 = LABB0+1108
-LB005 = LABB0+1109
-
 INCLUDE "library/common/main/variable/icondata.asm"
 
 .soundData
@@ -4347,10 +4316,11 @@ INCLUDE "library/common/main/variable/maxaltitude.asm"
 INCLUDE "library/common/main/variable/xtilemaxaltitude.asm"
 INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &BF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These bytes appear to be
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ unused
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \
+ EQUB &FF, &FF, &00, &00, &FF, &BF, &00, &00    \ These values are workspace
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise and have no meaning
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
@@ -4382,8 +4352,18 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
- EQUB &00, &06, &12, &0C, &00, &00      
+
+.LB000
+
+ EQUB &00, &06, &12, &0C
+
+.LB004
+
+ EQUB &00
+
+.LB005
+
+ EQUB &00      
 
 .sub_CB006
  LDA L0094                              ; B006: A5 94       ..
@@ -4986,31 +4966,31 @@ LB437 = sub_CB436+1
  STA L7FE8                              ; B538: 8D E8 7F    ...
  RTS                                    ; B53B: 60          `
 
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B53C: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B544: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B54C: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B554: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B55C: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B564: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B56C: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B574: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B57C: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B584: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B58C: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B594: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B59C: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5A4: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5AC: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5B4: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5BC: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5C4: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5CC: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5D4: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5DC: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5E4: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5EC: 00 00 FF... ...
- EQUB 0,   0, &FF, &FF, 0, 0, &FF, &FF  ; B5F4: 00 00 FF... ...
- EQUB 0, &40, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These values are workspace
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise and have no meaning
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &40, &FF, &FF
 
 \ ******************************************************************************
 \

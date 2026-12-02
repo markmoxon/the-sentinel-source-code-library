@@ -350,7 +350,7 @@ ELIF _C64_VERSION
 .updo4
 
  LDY #0
- JSR sub_C9946
+ JSR SetBufferAddress
  LDA #2
  STA screenBufferType
  LDA L211C

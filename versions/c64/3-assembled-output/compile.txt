@@ -15925,7 +15925,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9942   F4
 .StartScrollingView
      9943   8D D1 0C   STA &0CD1
-.sub_C9946
+.SetBufferAddress
      9946   B9 3B 99   LDA &993B,Y
      9949   8D 95 20   STA &2095
      994C   B9 37 99   LDA &9937,Y
@@ -15960,7 +15960,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9979   20 AE 99   JSR &99AE
 .C997C
      997C   4C F6 99   JMP &99F6
-.sub_C997F
+.MoveSightsSideways
      997F   AE E8 0C   LDX &0CE8
      9982   30 15      BMI &9999
      9984   D0 14      BNE &999A
@@ -15988,7 +15988,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
 .C99AA
      99AA   8D C6 0C   STA &0CC6
      99AD   60         RTS
-.sub_C99AE
+.MoveSightsUpDown
      99AE   A6 0B      LDX &0B
      99B0   BC 40 01   LDY &0140,X
      99B3   AE EA 0C   LDX &0CEA
@@ -19935,7 +19935,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A9CB   A0 AA      LDY #&AA
      A9CD   20 97 A8   JSR &A897
      A9D0   4C D1 AA   JMP &AAD1
-.sub_CA9D3
      A9D3   A5 30      LDA &30
      A9D5   C9 98      CMP #&98
      A9D7   B0 5F      BCS &AA38
@@ -20277,7 +20276,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      ABAD   24
      ABAE   24
      ABAF   FF
-.LABB0
 .iconData
      ABB0   55
      ABB1   55
@@ -21392,11 +21390,14 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AFFD   00
      AFFE   FF
      AFFF   FF
+.LB000
      B000   00
      B001   06
      B002   12
      B003   0C
+.LB004
      B004   00
+.LB005
      B005   00
 .sub_CB006
      B006   A5 94      LDA &94

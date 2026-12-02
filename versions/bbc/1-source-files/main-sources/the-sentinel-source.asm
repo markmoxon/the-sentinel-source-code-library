@@ -509,8 +509,8 @@ INCLUDE "library/common/main/variable/sin.asm"
 INCLUDE "library/common/main/variable/iconbuffer.asm"
 INCLUDE "library/common/main/variable/xpolygonleft.asm"
 
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These bytes appear to be
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ unused
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
