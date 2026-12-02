@@ -35,14 +35,40 @@
 
  JSR FlushSoundBuffers  \ Flush all the sound channel buffers
 
+IF _BBC_VERSION
+
  JSR ClearIconsScanner  \ Clear the energy icon and scanner row at the top of
                         \ the screen
+
+ELIF _C64_VERSION
+
+ LDA #0                 \ ???
+ STA &D015
+ LDX #&27
+ LDA #&F0
+
+.loop_C87BE
+
+ STA L7C00,X
+ DEX
+ BPL loop_C87BE
+
+ENDIF
 
  LDA #6                 \ Set soundEffect = 6 so the sound is processed as the
  STA soundEffect        \ game over sound
 
+IF _BBC_VERSION
+
  LDA #250               \ Set gameOverSoundPitch = 250 to start the sound effect
  STA gameOverSoundPitch \ processing for the game over sound
+
+ELIF _C64_VERSION
+
+ LDA #230               \ Set gameOverSoundPitch = 230 to start the sound effect
+ STA gameOverSoundPitch \ processing for the game over sound
+
+ENDIF
 
  PLA                    \ Retrieve the argument A from the stack, so it contains
                         \ the number of black dots to draw on the screen

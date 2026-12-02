@@ -15,11 +15,27 @@
                         \ graphics cursor and set the background colour to
                         \ colour 1 (black)
 
+IF _BBC_VERSION
+
  EQUB 200 + 9           \ Text token 9: Move the graphics cursor to (192, 64)
+
+ELIF _C64_VERSION
+
+ EQUB 200 + 9           \ Text token 9: Move the text cursor to (3, 24)
+
+ENDIF
 
  EQUB 200 + 17          \ Text token 17: Print "PRESS ANY KEY"
 
+IF _BBC_VERSION
+
  EQUB 200 + 7           \ Text token 7: Move the graphics cursor to (64, 768)
+
+ELIF _C64_VERSION
+
+ EQUB 200 + 7           \ Text token 7: Move the text cursor to (1, 2)
+
+ENDIF
 
  EQUB 9, 9              \ VDU 9, 9
                         \

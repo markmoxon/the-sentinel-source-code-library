@@ -54,7 +54,17 @@
 
 .colourPalettes
 
+IF _BBC_VERSION
+
  EQUB 4, 0, 6, 3        \ Palette with SetColourPalette offset 3
 
  EQUB 4, 0, 1, 3        \ Palette with SetColourPalette offset 7
+
+ELIF _C64_VERSION
+
+ EQUB 6, 0, 3, 7        \ Palette with SetColourPalette offset 3 ???
+
+ EQUB 6, 0, 2, 7        \ Palette with SetColourPalette offset 7
+
+ENDIF
 

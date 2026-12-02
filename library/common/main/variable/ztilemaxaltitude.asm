@@ -30,6 +30,8 @@
 
 .zTileMaxAltitude
 
+IF _BBC_VERSION
+
  EQUB &20, &20, &20, &53, &45, &43, &3A, &4A    \ These values are workspace
  EQUB &4D, &50, &20, &74, &61, &6B, &33, &0D    \ noise and have no meaning
  EQUB &14, &F0, &05, &20, &0D, &14, &FA, &05    \
@@ -39,12 +41,16 @@
  EQUB &54, &0D, &15, &0E, &05, &20, &0D, &15
  EQUB &18, &1F, &20, &20, &20, &20, &20, &20
 
- EQUB &4C, &44, &41, &20, &4F, &42, &54, &59    \ These bytes appear to be
- EQUB &50, &45, &2C, &58, &3A, &42, &4E, &45    \ unused
- EQUB &20, &74, &61, &6B, &34, &0D, &15, &22    \
- EQUB &05, &20, &0D, &15, &2C, &1E, &20, &5C    \ These values are workspace
-                                                \ noise and have no meaning
-                                                \
-                                                \ They actually contain snippets
-                                                \ of the original source code
+ELIF _C64_VERSION
+
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+
+ENDIF
 

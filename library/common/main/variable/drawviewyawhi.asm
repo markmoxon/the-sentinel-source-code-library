@@ -17,6 +17,8 @@
 
 .drawViewYawHi
 
+IF _BBC_VERSION
+
  EQUB &01, &01, &02, &02, &03, &03, &04, &04    \ These values are workspace
  EQUB &05, &05, &06, &06, &07, &07, &08, &08    \ noise and have no meaning
  EQUB &09, &09, &0A, &0A, &0B, &0B, &0C, &0C
@@ -29,4 +31,21 @@
  EQUB &14, &15, &14, &12, &12, &13, &12, &11
  EQUB &11, &12, &11, &11, &10, &13, &11, &11
  EQUB &12, &11, &12, &11, &11, &12, &FF, &FF
+
+ELIF _C64_VERSION
+
+ EQUB &92, &20, &DA, &A1, &F0, &02, &10, &0C    \ These values are workspace
+ EQUB &00, &16, &4C, &6F, &67, &20, &72, &61    \ noise and have no meaning
+ EQUB &6E, &67, &65, &00, &20, &53, &A4, &A0
+ EQUB &80, &84, &3B, &84, &3E, &C8, &84, &3D
+ EQUB &A6, &30, &F0, &06, &A5, &31, &C9, &B5
+ EQUB &90, &02, &E8, &88, &8A, &48, &84, &30
+ EQUB &20, &05, &A5, &A9, &7B, &20, &87, &A3
+ EQUB &A9, &73, &A0, &A8, &20, &97, &A8, &20
+ EQUB &E9, &A7, &20, &56, &A6, &20, &56, &A6
+ EQUB &20, &00, &A5, &20, &85, &A3, &68, &38
+ EQUB &E9, &81, &20, &ED, &A2, &A9, &6E, &85
+ EQUB &4B, &A9, &A8, &85, &4C, &20, &56, &A6
+
+ENDIF
 

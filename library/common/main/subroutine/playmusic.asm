@@ -35,5 +35,12 @@
  STA soundEffect        \ that this is music and should therefore be processed
                         \ using the ProcessMusic routine
 
+IF _C64_VERSION
+
+ LDA #1                 \ ???
+ STA LAC18
+
+ENDIF
+
  RTS                    \ Return from the subroutine
 

@@ -63,6 +63,8 @@
 
 .pall2
 
+IF _BBC_VERSION
+
  LDA #19                \ Start a VDU 19 command, which sets a logical colour to
  JSR OSWRCH             \ a physical colour using the following format:
                         \
@@ -92,6 +94,58 @@
  DEX                    \ Decrement the byte counter
 
  BNE pall3              \ Loop back until we have output the whole VDU command
+
+ELIF _C64_VERSION
+
+ LDA U                  \ ???
+ BNE C865D
+ STX &D021
+ JMP C8696
+
+.C865D
+
+ CMP #2
+ BNE C866A
+ STX L869C
+ STX &D023
+ JMP C8696
+
+.C866A
+
+ BCC C867A
+ TXA
+ BIT L9B10
+ BPL C8674
+ ORA #8
+
+.C8674
+
+ JSR sub_C9AFE
+ JMP C8696
+
+.C867A
+
+ TXA
+ STA &D022
+ ASL A
+ ASL A
+ ASL A
+ ASL A
+ ORA L869C
+ LDX #0
+
+.loop_C8687
+
+ STA &CC00,X
+ STA &CD00,X
+ STA &CE00,X
+ STA &CF00,X
+ DEX
+ BNE loop_C8687
+
+.C8696
+
+ENDIF
 
  DEY                    \ Decrement the colourPalettes index in Y
 

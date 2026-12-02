@@ -12506,11 +12506,11 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8647   A8         TAY
      8648   A9 03      LDA #&03
      864A   85 75      STA &75
-.C864C
+.pall1
      864C   A6 74      LDX &74
      864E   10 03      BPL &8653
      8650   BE 9D 86   LDX &869D,Y
-.C8653
+.pall2
      8653   A5 75      LDA &75
      8655   D0 06      BNE &865D
      8657   8E 21 D0   STX &D021
@@ -12569,12 +12569,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      86AC   E9 01      SBC #&01
      86AE   F0 09      BEQ &86B9
      86B0   A0 FF      LDY #&FF
-.loop_C86B2
+.dith1
      86B2   0A         ASL A
      86B3   C8         INY
      86B4   90 FC      BCC &86B2
      86B6   B9 C4 15   LDA &15C4,Y
-.C86B9
+.dith2
      86B9   8D CF 0C   STA &0CCF
 .C86BC
      86BC   A9 60      LDA #&60
@@ -12750,12 +12750,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      87F9   20 9F 1F   JSR &1F9F
      87FC   A9 1E      LDA #&1E
      87FE   4C 01 88   JMP &8801
-.C8801
+.DecayScreenToBlack
      8801   85 1E      STA &1E
-.loop_C8803
+.deca1
      8803   A9 1E      LDA #&1E
      8805   85 15      STA &15
-.loop_C8807
+.deca2
      8807   20 5F 94   JSR &945F
      880A   20 2C 35   JSR &352C
      880D   C6 15      DEC &15
@@ -12764,8 +12764,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8813   D0 EE      BNE &8803
      8815   60         RTS
 .JumpToPreview
-     8816   4C 30 3F 
-.sub_C8819
+     8816   4C
+     8817   30 3F      BMI &8858
+.SpawnTitleObject
      8819   8D 41 0A   STA &0A41
      881C   B9 55 88   LDA &8855,Y
      881F   18         CLC
@@ -12789,10 +12790,11 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8850   A2 02      LDX #&02
      8852   86 6E      STX &6E
      8854   60         RTS
-.L8855
+.zTitleObject
      8855   05
      8856   07
      8857   07
+.PreviewLandscape
      8858   20 20 14   JSR &1420
      885B   A2 03      LDX #&03
      885D   A0 00      LDY #&00
@@ -12803,19 +12805,19 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8869   20 E1 33   JSR &33E1
      886C   20 50 14   JSR &1450
      886F   4C 74 10   JMP &1074
-.L8872
+.titleViewerPitch
      8872   F4
      8873   FB
      8874   FB
-.L8875
+.yTitleObject
      8875   00
      8876   01
      8877   00
-.L8878
+.titleObjectYaw
      8878   80
      8879   8E
      887A   CE
-.L887B
+.titleViewerYaw
      887B   00
      887C   F8
      887D   F8
@@ -12824,7 +12826,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8880   20 87 88   JSR &8887
      8883   A0 02      LDY #&02
      8885   A9 06      LDA #&06
-.sub_C8887
+.DrawTitleObject
      8887   20 19 88   JSR &8819
      888A   A0 01      LDY #&01
      888C   4C 33 85   JMP &8533
@@ -12934,6 +12936,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      88FD   BF
      88FE   00
      88FF   00
+.L8900
      8900   78         SEI
      8901   A9 2F      LDA #&2F
      8903   85 00      STA &00
@@ -15174,7 +15177,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      945C   10
      945D   04
      945E   01
-.sub_C945F
+.DrawBlackDots
      945F   A9 1B      LDA #&1B
 .sub_C9461
      9461   8D 59 94   STA &9459
@@ -15289,7 +15292,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      94FD   BF
      94FE   00
      94FF   00
-.L9500
+.clearPixelMask
      9500   3F
      9501   CF
      9502   F3
@@ -16474,7 +16477,8 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9C45   E0 2B      CPX #&2B
      9C47   F0 05      BEQ &9C4E
      9C49   E0 2D      CPX #&2D
-     9C4B   F0 68      BEQ &9CB5
+     9C4B   F0
+     9C4C   68
      9C4D   60         RTS
 .C9C4E
      9C4E   A8         TAY
@@ -16483,7 +16487,8 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9C53   20 CE 9D   JSR &9DCE
      9C56   A8         TAY
      9C57   F0 2F      BEQ &9C88
-     9C59   30 4C      BMI &9CA7
+     9C59   30
+     9C5A   4C
      9C5B   A0 00      LDY #&00
      9C5D   18         CLC
      9C5E   B1 04      LDA (&04),Y
@@ -16521,25 +16526,34 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9C98   20 BE A2   JSR &A2BE
 .C9C9B
      9C9B   20 7E BD   JSR &BD7E
-.sub_C9C9E
-     9C9E   20 00 00   JSR &0000
-.C9CA1
-     9CA1   1D 33 44   ORA &4433,X
-     9CA4   4C 5E 7C   JMP &7C5E
-.C9CA7
-     9CA7   88         DEY
-     9CA8   90 98      BCC &9C42
-.sub_C9CAA
-     9CAA   A0 00      LDY #&00
-.L9CAC
+     9C9E   20
+     9C9F   00
+.objPointRange
+     9CA0   00
+     9CA1   1D
+     9CA2   33
+     9CA3   44
+     9CA4   4C
+     9CA5   5E
+     9CA6   7C
+     9CA7   88
+     9CA8   90
+     9CA9   98
+     9CAA   A0
+.objPolygonRange
+     9CAB   00
      9CAC   1B
-     9CAD   34 43 4D ...
+     9CAD   34
+     9CAE   43
+     9CAF   4D
+     9CB0   66
      9CB1   89
      9CB2   94
      9CB3   98
      9CB4   9C
-.C9CB5
-     9CB5   A0 03      LDY #&03
+     9CB5   A0
+.objPolygonPhases
+     9CB6   03
      9CB7   03
      9CB8   00
      9CB9   00
@@ -16550,6 +16564,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9CBE   00
      9CBF   00
      9CC0   00
+.sightsByteAddrLo
      9CC1   00
      9CC2   00
      9CC3   00
@@ -16562,137 +16577,319 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9CCA   2A
      9CCB   C8
      9CCC   B1
-     9CCD   47 4C 4B ...
-     9CEA   45 44 48 ...
-     9D07   47 4B 4E ...
-.L9D0E
-     9D0E   4F 4C 4C 
-.L9D11
-     9D11   4F 4E 4B ...
-.C9D1D
-     9D1D   4A         LSR A
-     9D1E   50 49      BVC &9D69
-.loop_C9D20
-     9D20   4A         LSR A
-     9D21   48         PHA
-     9D22   51 4D      EOR (&4D),Y
-     9D24   48         PHA
-     9D25   4A         LSR A
-     9D26   4E 50 4A   LSR &4A50
-     9D29   4D 51 4F   EOR &4F51
-     9D2C   4D 49 50   EOR &5049
-     9D2F   51 48      EOR (&48),Y
-     9D31   49 4F      EOR #&4F
-     9D33   51 50      EOR (&50),Y
-.sub_C9D35
-     9D35   4E 4F D4   LSR &D44F
+.objMeanie
+.objPolygon077
+     9CCD   47
+     9CCE   4C
+     9CCF   4B
+     9CD0   46
+     9CD1   47
+.objPolygon078
+     9CD2   40
+     9CD3   45
+     9CD4   42
+     9CD5   40
+.objPolygon079
+     9CD6   41
+     9CD7   44
+     9CD8   40
+     9CD9   41
+.objPolygon080
+     9CDA   40
+     9CDB   44
+     9CDC   43
+     9CDD   40
+.objPolygon081
+     9CDE   40
+     9CDF   43
+     9CE0   45
+     9CE1   40
+.objPolygon082
+     9CE2   42
+     9CE3   45
+     9CE4   44
+     9CE5   41
+     9CE6   42
+.objPolygon083
+     9CE7   45
+     9CE8   46
+     9CE9   49
+     9CEA   45
+.objPolygon084
+     9CEB   44
+     9CEC   48
+     9CED   47
+     9CEE   44
+.objPolygon085
+     9CEF   45
+     9CF0   49
+     9CF1   48
+     9CF2   44
+     9CF3   45
+.objPolygon086
+     9CF4   43
+     9CF5   46
+     9CF6   45
+     9CF7   43
+.objPolygon087
+     9CF8   44
+     9CF9   47
+     9CFA   43
+     9CFB   44
+.objPolygon088
+     9CFC   43
+     9CFD   47
+     9CFE   46
+     9CFF   43
+.objPolygon089
+     9D00   4B
+     9D01   4A
+     9D02   46
+     9D03   4B
+.objPolygon090
+     9D04   47
+     9D05   4D
+     9D06   4C
+     9D07   47
+.objPolygon091
+     9D08   4B
+     9D09   4E
+     9D0A   4A
+     9D0B   4B
+.objPolygon092
+     9D0C   4C
+     9D0D   4D
+     9D0E   4F
+     9D0F   4C
+.objPolygon093
+     9D10   4C
+     9D11   4F
+     9D12   4E
+     9D13   4B
+     9D14   4C
+.objPolygon094
+     9D15   46
+     9D16   4A
+     9D17   49
+     9D18   46
+.objPolygon095
+     9D19   47
+     9D1A   48
+     9D1B   4D
+     9D1C   47
+.objPolygon096
+     9D1D   4A
+     9D1E   50
+     9D1F   49
+     9D20   4A
+.objPolygon097
+     9D21   48
+     9D22   51
+     9D23   4D
+     9D24   48
+.objPolygon098
+     9D25   4A
+     9D26   4E
+     9D27   50
+     9D28   4A
+.objPolygon099
+     9D29   4D
+     9D2A   51
+     9D2B   4F
+     9D2C   4D
+.objPolygon100
+     9D2D   49
+     9D2E   50
+     9D2F   51
+     9D30   48
+     9D31   49
+.objPolygon101
+     9D32   4F
+     9D33   51
+     9D34   50
+     9D35   4E
+     9D36   4F
+.enemyYawStep
+     9D37   D4
      9D38   9D
-.C9D39
-     9D39   4C 0E 8C   JMP &8C0E
-.C9D3C
-     9D3C   A8         TAY
-     9D3D   F0 FA      BEQ &9D39
-     9D3F   30 DF      BMI &9D20
-     9D41   A5 2D      LDA &2D
-     9D43   C5 2C      CMP &2C
-     9D45   D0 D6      BNE &9D1D
-     9D47   A8         TAY
-     9D48   F0 04      BEQ &9D4E
-     9D4A   C9 FF      CMP #&FF
-     9D4C   D0 CF      BNE &9D1D
-.C9D4E
-     9D4E   45 2B      EOR &2B
-     9D50   30 CB      BMI &9D1D
-     9D52   20 1D 9E   JSR &9E1D
-     9D55   86 27      STX &27
-     9D57   A8         TAY
-     9D58   F0 DF      BEQ &9D39
-     9D5A   30 B5      BMI &9D11
-     9D5C   A5 2D      LDA &2D
-     9D5E   C5 2C      CMP &2C
-     9D60   D0 AC      BNE &9D0E
-     9D62   A8         TAY
-     9D63   F0 04      BEQ &9D69
-     9D65   C9 FF      CMP #&FF
-     9D67   D0 A5      BNE &9D0E
-.C9D69
-     9D69   45 2B      EOR &2B
-     9D6B   30 A1      BMI &9D0E
-     9D6D   A5 2D      LDA &2D
-     9D6F   48         PHA
-     9D70   20 71 AD   JSR &AD71
-     9D73   A2 39      LDX #&39
-     9D75   20 44 BE   JSR &BE44
-     9D78   20 EA BD   JSR &BDEA
-     9D7B   68         PLA
-     9D7C   45 2D      EOR &2D
-     9D7E   85 37      STA &37
-     9D80   20 71 AD   JSR &AD71
-     9D83   A0 00      LDY #&00
-     9D85   A2 00      LDX #&00
-     9D87   84 3F      STY &3F
-     9D89   84 40      STY &40
-.C9D8B
-     9D8B   46 3A      LSR &3A
-     9D8D   66 39      ROR &39
-     9D8F   90 15      BCC &9DA6
-     9D91   18         CLC
-     9D92   98         TYA
-     9D93   65 2A      ADC &2A
-     9D95   A8         TAY
-     9D96   8A         TXA
-     9D97   65 2B      ADC &2B
-     9D99   AA         TAX
-     9D9A   A5 3F      LDA &3F
-     9D9C   65 2C      ADC &2C
-     9D9E   85 3F      STA &3F
-     9DA0   A5 40      LDA &40
-     9DA2   65 2D      ADC &2D
-     9DA4   85 40      STA &40
-.C9DA6
-     9DA6   06 2A      ASL &2A
-     9DA8   26 2B      ROL &2B
-     9DAA   26 2C      ROL &2C
-     9DAC   26 2D      ROL &2D
-     9DAE   A5 39      LDA &39
-     9DB0   05 3A      ORA &3A
-     9DB2   D0 D7      BNE &9D8B
-     9DB4   84 3D      STY &3D
-     9DB6   86 3E      STX &3E
-     9DB8   A5 37      LDA &37
-     9DBA   08         PHP
-     9DBB   A2 3D      LDX #&3D
-     9DBD   20 56 AF   JSR &AF56
-     9DC0   28         PLP
-     9DC1   10 03      BPL &9DC6
-     9DC3   20 93 AD   JSR &AD93
-.C9DC6
-     9DC6   A6 27      LDX &27
-     9DC8   4C D4 9D   JMP &9DD4
-.loop_C9DCB
-     9DCB   4C 3C 9D   JMP &9D3C
-.sub_C9DCE
-     9DCE   20 94 BD   JSR &BD94
-.sub_C9DD1
-     9DD1   20 20 9E   JSR &9E20
-.C9DD4
-     9DD4   E0 2A      CPX #&2A
-     9DD6   F0 F3      BEQ &9DCB
-     9DD8   E0 2F      CPX #&2F
-     9DDA   F0 09      BEQ &9DE5
-     9DDC   E0 83      CPX #&83
-     9DDE   F0 21      BEQ &9E01
+     9D39   4C
+     9D3A   0E
+     9D3B   8C
+     9D3C   A8
+     9D3D   F0
+     9D3E   FA
+     9D3F   30
+     9D40   DF
+     9D41   A5
+     9D42   2D
+     9D43   C5
+     9D44   2C
+     9D45   D0
+     9D46   D6
+     9D47   A8
+     9D48   F0
+     9D49   04
+     9D4A   C9
+     9D4B   FF
+     9D4C   D0
+     9D4D   CF
+     9D4E   45
+     9D4F   2B
+     9D50   30
+     9D51   CB
+     9D52   20
+     9D53   1D
+     9D54   9E
+     9D55   86
+     9D56   27
+     9D57   A8
+     9D58   F0
+     9D59   DF
+     9D5A   30
+     9D5B   B5
+     9D5C   A5
+     9D5D   2D
+     9D5E   C5
+     9D5F   2C
+     9D60   D0
+     9D61   AC
+     9D62   A8
+     9D63   F0
+     9D64   04
+     9D65   C9
+     9D66   FF
+     9D67   D0
+     9D68   A5
+     9D69   45
+     9D6A   2B
+     9D6B   30
+     9D6C   A1
+     9D6D   A5
+     9D6E   2D
+     9D6F   48
+     9D70   20
+     9D71   71
+     9D72   AD
+     9D73   A2
+     9D74   39
+     9D75   20
+     9D76   44
+     9D77   BE
+     9D78   20
+     9D79   EA
+     9D7A   BD
+     9D7B   68
+     9D7C   45
+     9D7D   2D
+     9D7E   85
+     9D7F   37
+     9D80   20
+     9D81   71
+     9D82   AD
+     9D83   A0
+     9D84   00
+     9D85   A2
+     9D86   00
+     9D87   84
+     9D88   3F
+     9D89   84
+     9D8A   40
+     9D8B   46
+     9D8C   3A
+     9D8D   66
+     9D8E   39
+     9D8F   90
+     9D90   15
+     9D91   18
+     9D92   98
+     9D93   65
+     9D94   2A
+     9D95   A8
+     9D96   8A
+     9D97   65
+     9D98   2B
+     9D99   AA
+     9D9A   A5
+     9D9B   3F
+     9D9C   65
+     9D9D   2C
+     9D9E   85
+     9D9F   3F
+     9DA0   A5
+     9DA1   40
+     9DA2   65
+     9DA3   2D
+     9DA4   85
+     9DA5   40
+     9DA6   06
+     9DA7   2A
+     9DA8   26
+     9DA9   2B
+     9DAA   26
+     9DAB   2C
+     9DAC   26
+     9DAD   2D
+     9DAE   A5
+     9DAF   39
+     9DB0   05
+     9DB1   3A
+     9DB2   D0
+     9DB3   D7
+     9DB4   84
+     9DB5   3D
+     9DB6   86
+     9DB7   3E
+     9DB8   A5
+     9DB9   37
+     9DBA   08
+     9DBB   A2
+     9DBC   3D
+     9DBD   20
+     9DBE   56
+     9DBF   AF
+     9DC0   28
+     9DC1   10
+     9DC2   03
+     9DC3   20
+     9DC4   93
+     9DC5   AD
+     9DC6   A6
+     9DC7   27
+     9DC8   4C
+     9DC9   D4
+     9DCA   9D
+     9DCB   4C
+     9DCC   3C
+     9DCD   9D
+     9DCE   20
+     9DCF   94
+     9DD0   BD
+     9DD1   20
+     9DD2   20
+     9DD3   9E
+     9DD4   E0
+     9DD5   2A
+     9DD6   F0
+     9DD7   F3
+     9DD8   E0
+     9DD9   2F
+     9DDA   F0
+     9DDB   09
+     9DDC   E0
+     9DDD   83
+     9DDE   F0
+     9DDF   21
 .objPointYaw
      9DE0   CF
      9DE1   31
      9DE2   5F
      9DE3   A1
      9DE4   D9
-.L9DE5
      9DE5   27
      9DE6   57
-     9DE7   A9 CB      LDA #&CB
-     9DE9   00         BRK
+     9DE7   A9
+     9DE8   CB
+     9DE9   00
      9DEA   35
      9DEB   55
      9DEC   AB
@@ -16716,9 +16913,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9DFE   26
      9DFF   5A
      9E00   A6
-.C9E01
-     9E01   F5 0B      SBC &0B,X
-     9E03   40         RTI
+     9E01   F5
+     9E02   0B
+     9E03   40
      9E04   5A
      9E05   A6
      9E06   C0
@@ -16744,15 +16941,17 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9E1A   A0
      9E1B   00
      9E1C   20
-.sub_C9E1D
-     9E1D   40         RTI
+     9E1D   40
      9E1E   60
      9E1F   80
-.sub_C9E20
-     9E20   A0 C0      LDY #&C0
-     9E22   E0 00      CPX #&00
-     9E24   00         BRK
-     9E25   20 40 60 
+     9E20   A0
+     9E21   C0
+     9E22   E0
+     9E23   00
+     9E24   00
+     9E25   20
+     9E26   40
+     9E27   60
      9E28   80
      9E29   A0
      9E2A   C0
@@ -16812,7 +17011,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9E60   D4
      9E61   EC
      9E62   14
-     9E63   2C 54 6C 
+     9E63   2C
+     9E64   54
+     9E65   6C
      9E66   94
      9E67   AC
      9E68   E0
@@ -16824,9 +17025,13 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9E6E   83
      9E6F   A0
      9E70   03
-     9E71   20 60 7D 
+     9E71   20
+     9E72   60
+     9E73   7D
      9E74   03
-     9E75   20 60 7D 
+     9E75   20
+     9E76   60
+     9E77   7D
      9E78   E0
      9E79   20
      9E7A   60
@@ -16868,7 +17073,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9E9E   29
      9E9F   0F
      9EA0   95
-     9EA1   3F 68 4A ...
+     9EA1   3F
+     9EA2   68
+     9EA3   4A
+     9EA4   4A
+     9EA5   4A
+     9EA6   4A
      9EA7   E8
      9EA8   95
      9EA9   3F
@@ -16893,7 +17103,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9EBC   02
      9EBD   69
      9EBE   06
-     9EBF   69 30 20 ...
+     9EBF   69
+     9EC0   30
+     9EC1   20
+     9EC2   66
      9EC3   A0
      9EC4   CA
      9EC5   10
@@ -16904,7 +17117,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9ECA   A9
      9ECB   2D
      9ECC   85
-     9ECD   2E 20 66 
+     9ECD   2E
+     9ECE   20
+     9ECF   66
      9ED0   A0
      9ED1   A5
      9ED2   30
@@ -16978,7 +17193,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9F16   D0
      9F17   05
      9F18   A9
-     9F19   30 4C 66 
+     9F19   30
+     9F1A   4C
+     9F1B   66
      9F1C   A0
      9F1D   4C
      9F1E   9C
@@ -17104,7 +17321,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9F95   11
      9F96   18
      9F97   18
-     9F98   27 27 27 ...
+     9F98   27
+     9F99   27
+     9F9A   27
+     9F9B   27
      9F9C   F0
      9F9D   F0
      9F9E   F0
@@ -17121,17 +17341,26 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9FA9   F0
      9FAA   F0
      9FAB   F0
-     9FAC   70 70 70 ...
+     9FAC   70
+     9FAD   70
+     9FAE   70
+     9FAF   70
      9FB0   F0
      9FB1   F0
      9FB2   F0
      9FB3   F0
-     9FB4   70 70 70 ...
+     9FB4   70
+     9FB5   70
+     9FB6   70
+     9FB7   70
      9FB8   F0
      9FB9   F0
      9FBA   F0
      9FBB   F0
-     9FBC   70 70 70 ...
+     9FBC   70
+     9FBD   70
+     9FBE   70
+     9FBF   70
      9FC0   98
      9FC1   D0
      9FC2   23
@@ -17148,10 +17377,14 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9FCD   D0
      9FCE   17
      9FCF   A9
-     9FD0   30 20 66 
+     9FD0   30
+     9FD1   20
+     9FD2   66
      9FD3   A0
      9FD4   A9
-     9FD5   2E 20 66 
+     9FD5   2E
+     9FD6   20
+     9FD7   66
      9FD8   A0
      9FD9   A9
      9FDA   30
@@ -17167,14 +17400,18 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9FE4   A9
      9FE5   80
      9FE6   85
-     9FE7   4E 20 40 
+     9FE7   4E
+     9FE8   20
+     9FE9   40
      9FEA   A0
      9FEB   C6
      9FEC   4E
      9FED   D0
      9FEE   05
      9FEF   A9
-     9FF0   2E 20 66 
+     9FF0   2E
+     9FF1   20
+     9FF2   66
      9FF3   A0
      9FF4   C6
      9FF5   38
@@ -17210,20 +17447,26 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A013   F0
      A014   2A
      A015   A9
-     A016   45 20 66 
+     A016   45
+     A017   20
+     A018   66
      A019   A0
      A01A   A5
      A01B   49
      A01C   10
      A01D   0A
      A01E   A9
-     A01F   2D 20 66 
+     A01F   2D
+     A020   20
+     A021   66
      A022   A0
      A023   38
      A024   A9
      A025   00
      A026   E5
-     A027   49 20 52 
+     A027   49
+     A028   20
+     A029   52
      A02A   A0
      A02B   A5
      A02C   37
@@ -17247,7 +17490,13 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A03E   A0
      A03F   60
      A040   A5
-     A041   31 4A 4A ...
+     A041   31
+     A042   4A
+     A043   4A
+     A044   4A
+     A045   4A
+     A046   20
+     A047   64
      A048   A0
      A049   A5
      A04A   31
@@ -17279,7 +17528,17 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A063   1B
      A064   1F
      A065   1F
-     A066   23 23 2A ...
+     A066   23
+     A067   23
+     A068   2A
+     A069   20
+     A06A   2A
+     A06B   30
+     A06C   30
+     A06D   34
+     A06E   34
+     A06F   38
+     A070   38
      A071   00
      A072   13
      A073   13
@@ -17291,12 +17550,25 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A079   13
      A07A   1C
      A07B   1C
-     A07C   20 2A 2A ...
+     A07C   20
+     A07D   2A
+     A07E   2A
+     A07F   2A
+     A080   2A
+     A081   32
+     A082   32
+     A083   36
+     A084   2A
+     A085   2A
+     A086   36
      A087   22
      A088   22
      A089   22
      A08A   22
-     A08B   40 40 3F ...
+     A08B   40
+     A08C   40
+     A08D   3F
+     A08E   3F
      A08F   22
      A090   22
      A091   1F
@@ -17309,9 +17581,26 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A098   18
      A099   18
      A09A   18
-     A09B   68 68 68 ...
+     A09B   68
+     A09C   68
+     A09D   68
+     A09E   68
+     A09F   68
+     A0A0   68
+     A0A1   68
+     A0A2   68
      A0A3   00
-     A0A4   70 70 70 ...
+     A0A4   70
+     A0A5   70
+     A0A6   70
+     A0A7   70
+     A0A8   70
+     A0A9   70
+     A0AA   70
+     A0AB   70
+     A0AC   34
+     A0AD   44
+     A0AE   44
      A0AF   1A
      A0B0   29
      A0B1   29
@@ -17319,17 +17608,38 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A0B3   0C
      A0B4   17
      A0B5   17
-     A0B6   2E 36 36 ...
+     A0B6   2E
+     A0B7   36
+     A0B8   36
+     A0B9   2E
+     A0BA   3A
+     A0BB   3A
      A0BC   22
      A0BD   22
-     A0BE   38 38 38 ...
-     A0C7   32 36 2A ...
+     A0BE   38
+     A0BF   38
+     A0C0   38
+     A0C1   38
+     A0C2   2A
+     A0C3   2A
+     A0C4   2A
+     A0C5   2A
+     A0C6   32
+     A0C7   32
+     A0C8   36
+     A0C9   2A
+     A0CA   2A
+     A0CB   36
      A0CC   22
      A0CD   22
      A0CE   22
      A0CF   22
-     A0D0   40 
-     A0D1   40 46 46 ...
+     A0D0   40
+     A0D1   40
+     A0D2   46
+     A0D3   46
+     A0D4   3F
+     A0D5   3F
      A0D6   22
      A0D7   22
      A0D8   13
@@ -17426,7 +17736,11 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A133   85
      A134   2C
      A135   A9
-     A136   40 38 60 ...
+     A136   40
+     A137   38
+     A138   60
+     A139   20
+     A13A   4B
      A13B   A1
      A13C   49
      A13D   FF
@@ -17477,7 +17791,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A16A   65
      A16B   4A
      A16C   0A
-     A16D   65 43 60 
+     A16D   65
+     A16E   43
+     A16F   60
      A170   A5
      A171   4A
      A172   18
@@ -17487,25 +17803,37 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A176   18
      A177   60
      A178   A5
-     A179   35 65 42 
+     A179   35
+     A17A   65
+     A17B   42
      A17C   85
      A17D   35
      A17E   A5
-     A17F   34 65 41 
+     A17F   34
+     A180   65
+     A181   41
      A182   85
      A183   34
      A184   A5
-     A185   33 65 40 
+     A185   33
+     A186   65
+     A187   40
      A188   85
      A189   33
      A18A   A5
-     A18B   32 65 3F 
+     A18B   32
+     A18C   65
+     A18D   3F
      A18E   85
      A18F   32
      A190   A5
-     A191   31 65 3E 
+     A191   31
+     A192   65
+     A193   3E
      A194   85
-     A195   31 60 48 
+     A195   31
+     A196   60
+     A197   48
      A198   A6
      A199   34
      A19A   A5
@@ -17573,8 +17901,8 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A1D7   15
      A1D8   19
      A1D9   19
-.sub_CA1DA
-     A1DA   15 18      ORA &18,X
+     A1DA   15
+     A1DB   18
      A1DC   1C
      A1DD   18
      A1DE   1C
@@ -17613,29 +17941,36 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A1FF   18
      A200   14
      A201   14
-     A202   3C 3C 35 ...
+     A202   3C
+     A203   3C
+     A204   35
+     A205   35
      A206   15
      A207   14
-.LA208
      A208   14
      A209   95
      A20A   A9
-.CA20B
-     A20B   95 95      STA &95,X
-     A20D   95 95      STA &95,X
-     A20F   94 94      STY &94,X
-     A211   95 A8      STA &A8,X
-     A213   A8         TAY
-     A214   A8         TAY
-     A215   A8         TAY
-     A216   A8         TAY
-     A217   A8         TAY
-     A218   A9 94      LDA #&94
-     A21A   94 BC      STY &BC,X
+     A20B   95
+     A20C   95
+     A20D   95
+     A20E   95
+     A20F   94
+     A210   94
+     A211   95
+     A212   A8
+     A213   A8
+     A214   A8
+     A215   A8
+     A216   A8
+     A217   A8
+     A218   A9
+     A219   94
+     A21A   94
+     A21B   BC
      A21C   BC
      A21D   95
-.CA21E
-     A21E   15 15      ORA &15,X
+     A21E   15
+     A21F   15
      A220   14
      A221   14
      A222   1D
@@ -17648,7 +17983,14 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A229   15
      A22A   29
      A22B   15
-     A22C   29 3C 3C ...
+     A22C   29
+     A22D   3C
+     A22E   3C
+     A22F   3C
+     A230   3C
+     A231   3D
+     A232   3D
+     A233   3D
      A234   15
      A235   15
      A236   29
@@ -17660,92 +18002,172 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A23C   15
      A23D   15
      A23E   29
-.sub_CA23F
-     A23F   3D 1E A2   AND &A21E,X
-.sub_CA242
-     A242   46 3E      LSR &3E
-     A244   66 3F      ROR &3F
-     A246   66 40      ROR &40
-     A248   66 41      ROR &41
-     A24A   66 42      ROR &42
-     A24C   60         RTS
+     A23F   3D
+     A240   1E
+     A241   A2
+     A242   46
+     A243   3E
+     A244   66
+     A245   3F
+     A246   66
+     A247   40
+     A248   66
+     A249   41
+     A24A   66
+     A24B   42
+     A24C   60
      A24D   38
-     A24E   A5 30      LDA &30
-     A250   E9 04      SBC #&04
-     A252   85 30      STA &30
-     A254   B0 02      BCS &A258
-     A256   C6 2F      DEC &2F
-.CA258
-     A258   20 3F A2   JSR &A23F
-     A25B   20 08 A2   JSR &A208
-     A25E   20 3F A2   JSR &A23F
-     A261   20 42 A2   JSR &A242
-     A264   20 42 A2   JSR &A242
-     A267   20 42 A2   JSR &A242
-     A26A   20 08 A2   JSR &A208
-     A26D   A9 00      LDA #&00
-     A26F   85 3E      STA &3E
-     A271   A5 31      LDA &31
-     A273   85 3F      STA &3F
-     A275   A5 32      LDA &32
-     A277   85 40      STA &40
-     A279   A5 33      LDA &33
-     A27B   85 41      STA &41
-     A27D   A5 34      LDA &34
-     A27F   85 42      STA &42
-     A281   A5 35      LDA &35
-     A283   2A         ROL A
-     A284   20 08 A2   JSR &A208
-     A287   A9 00      LDA #&00
-     A289   85 3E      STA &3E
-     A28B   85 3F      STA &3F
-     A28D   A5 31      LDA &31
-     A28F   85 40      STA &40
-     A291   A5 32      LDA &32
-     A293   85 41      STA &41
-     A295   A5 33      LDA &33
-     A297   85 42      STA &42
-     A299   A5 34      LDA &34
-     A29B   2A         ROL A
-     A29C   20 08 A2   JSR &A208
-     A29F   A5 32      LDA &32
-     A2A1   2A         ROL A
-     A2A2   A5 31      LDA &31
-     A2A4   65 35      ADC &35
-     A2A6   85 35      STA &35
-     A2A8   90 13      BCC &A2BD
-     A2AA   E6 34      INC &34
-     A2AC   D0 0F      BNE &A2BD
-     A2AE   E6 33      INC &33
-     A2B0   D0 0B      BNE &A2BD
-     A2B2   E6 32      INC &32
-     A2B4   D0 07      BNE &A2BD
-     A2B6   E6 31      INC &31
-     A2B8   D0 03      BNE &A2BD
-     A2BA   4C 0B A2   JMP &A20B
-.return_44
-     A2BD   60         RTS
-.sub_CA2BE
-     A2BE   A2 00      LDX #&00
-     A2C0   86 35      STX &35
-     A2C2   86 2F      STX &2F
-     A2C4   A5 2D      LDA &2D
-     A2C6   10 05      BPL &A2CD
-     A2C8   20 93 AD   JSR &AD93
-     A2CB   A2 FF      LDX #&FF
-.CA2CD
-     A2CD   86 2E      STX &2E
-     A2CF   A5 2A      LDA &2A
-     A2D1   85 34      STA &34
-     A2D3   A5 2B      LDA &2B
-     A2D5   85 33      STA &33
-     A2D7   A5 2C      LDA &2C
-     A2D9   85 32      STA &32
-     A2DB   A5 2D      LDA &2D
-     A2DD   85 31      STA &31
-.sub_CA2DF
-     A2DF   A9 B4      LDA #&B4
-     A2E1   B9 BD C2   LDA &C2BD,Y
+     A24E   A5
+     A24F   30
+     A250   E9
+     A251   04
+     A252   85
+     A253   30
+     A254   B0
+     A255   02
+     A256   C6
+     A257   2F
+     A258   20
+     A259   3F
+     A25A   A2
+     A25B   20
+     A25C   08
+     A25D   A2
+     A25E   20
+     A25F   3F
+     A260   A2
+     A261   20
+     A262   42
+     A263   A2
+     A264   20
+     A265   42
+     A266   A2
+     A267   20
+     A268   42
+     A269   A2
+     A26A   20
+     A26B   08
+     A26C   A2
+     A26D   A9
+     A26E   00
+     A26F   85
+     A270   3E
+     A271   A5
+     A272   31
+     A273   85
+     A274   3F
+     A275   A5
+     A276   32
+     A277   85
+     A278   40
+     A279   A5
+     A27A   33
+     A27B   85
+     A27C   41
+     A27D   A5
+     A27E   34
+     A27F   85
+     A280   42
+     A281   A5
+     A282   35
+     A283   2A
+     A284   20
+     A285   08
+     A286   A2
+     A287   A9
+     A288   00
+     A289   85
+     A28A   3E
+     A28B   85
+     A28C   3F
+     A28D   A5
+     A28E   31
+     A28F   85
+     A290   40
+     A291   A5
+     A292   32
+     A293   85
+     A294   41
+     A295   A5
+     A296   33
+     A297   85
+     A298   42
+     A299   A5
+     A29A   34
+     A29B   2A
+     A29C   20
+     A29D   08
+     A29E   A2
+     A29F   A5
+     A2A0   32
+     A2A1   2A
+     A2A2   A5
+     A2A3   31
+     A2A4   65
+     A2A5   35
+     A2A6   85
+     A2A7   35
+     A2A8   90
+     A2A9   13
+     A2AA   E6
+     A2AB   34
+     A2AC   D0
+     A2AD   0F
+     A2AE   E6
+     A2AF   33
+     A2B0   D0
+     A2B1   0B
+     A2B2   E6
+     A2B3   32
+     A2B4   D0
+     A2B5   07
+     A2B6   E6
+     A2B7   31
+     A2B8   D0
+     A2B9   03
+     A2BA   4C
+     A2BB   0B
+     A2BC   A2
+     A2BD   60
+     A2BE   A2
+     A2BF   00
+     A2C0   86
+     A2C1   35
+     A2C2   86
+     A2C3   2F
+     A2C4   A5
+     A2C5   2D
+     A2C6   10
+     A2C7   05
+     A2C8   20
+     A2C9   93
+     A2CA   AD
+     A2CB   A2
+     A2CC   FF
+     A2CD   86
+     A2CE   2E
+     A2CF   A5
+     A2D0   2A
+     A2D1   85
+     A2D2   34
+     A2D3   A5
+     A2D4   2B
+     A2D5   85
+     A2D6   33
+     A2D7   A5
+     A2D8   2C
+     A2D9   85
+     A2DA   32
+     A2DB   A5
+     A2DC   2D
+     A2DD   85
+     A2DE   31
+     A2DF   A9
+.objPolygonAddrLo
+     A2E0   B4
+     A2E1   B9
+     A2E2   BD
+     A2E3   C2
      A2E4   C7
      A2E5   CC
      A2E6   D1
@@ -17755,16 +18177,39 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A2EA   E5
      A2EB   E9
      A2EC   ED
-.sub_CA2ED
-     A2ED   F1 F5      SBC (&F5),Y
-     A2EF   F9 FD 01   SBC &01FD,Y
-     A2F2   05 09      ORA &09
-     A2F4   0E 12 16   ASL &1612
+     A2ED   F1
+     A2EE   F5
+     A2EF   F9
+     A2F0   FD
+     A2F1   01
+     A2F2   05
+     A2F3   09
+     A2F4   0E
+     A2F5   12
+     A2F6   16
      A2F7   1B
-     A2F8   20 25 2A ...
-.sub_CA303
-     A303   51 55      EOR (&55),Y
-     A305   5A 5E 62 ...
+     A2F8   20
+     A2F9   25
+     A2FA   2A
+     A2FB   2F
+     A2FC   34
+     A2FD   38
+     A2FE   3C
+     A2FF   41
+     A300   45
+     A301   49
+     A302   4D
+     A303   51
+     A304   55
+     A305   5A
+     A306   5E
+     A307   62
+     A308   67
+     A309   6B
+     A30A   6F
+     A30B   73
+     A30C   78
+     A30D   7D
      A30E   82
      A30F   87
      A310   8C
@@ -17778,7 +18223,24 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A318   14
      A319   19
      A31A   1E
-     A31B   23 27 2B ...
+     A31B   23
+     A31C   27
+     A31D   2B
+     A31E   2F
+     A31F   33
+     A320   37
+     A321   3B
+     A322   3F
+     A323   43
+     A324   47
+     A325   4B
+     A326   4F
+     A327   53
+     A328   57
+     A329   5B
+     A32A   5F
+     A32B   63
+     A32C   68
      A32D   CD
      A32E   D2
      A32F   D6
@@ -17799,10 +18261,21 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A33E   15
      A33F   19
      A340   1D
-     A341   21 25 29 ...
+     A341   21
+     A342   25
+     A343   29
+     A344   2D
+     A345   32
+     A346   60
+     A347   65
+     A348   69
+     A349   6D
+     A34A   72
+     A34B   77
+     A34C   7C
      A34D   81
-.sub_CA34E
-     A34E   86 8B      STX &8B
+     A34E   86
+     A34F   8B
      A350   8F
      A351   93
      A352   98
@@ -17828,7 +18301,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A366   F0
      A367   F5
      A368   FA
-     A369   6D 72 77 ...
+     A369   6D
+     A36A   72
+     A36B   77
+     A36C   7C
      A36D   81
      A36E   85
      A36F   89
@@ -17845,71 +18321,109 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A37A   AA
      A37B   AF
      A37C   A0
-.sub_CA37D
-     A37D   A5 AA      LDA &AA
+     A37D   A5
+     A37E   AA
      A37F   AF
      A380   06
-.sub_CA381
-     A381   A9 76      LDA #&76
-     A383   D0 02      BNE &A387
-.sub_CA385
-     A385   A9 6C      LDA #&6C
-.CA387
-     A387   85 4B      STA &4B
-     A389   A9 04      LDA #&04
-     A38B   85 4C      STA &4C
-.sub_CA38D
-     A38D   A0 00      LDY #&00
-     A38F   A5 30      LDA &30
-     A391   91 4B      STA (&4B),Y
-     A393   C8         INY
-     A394   A5 2E      LDA &2E
-     A396   29 80      AND #&80
-     A398   85 2E      STA &2E
-     A39A   A5 31      LDA &31
-     A39C   29 7F      AND #&7F
-     A39E   05 2E      ORA &2E
-     A3A0   91 4B      STA (&4B),Y
-     A3A2   A5 32      LDA &32
-     A3A4   C8         INY
-     A3A5   91 4B      STA (&4B),Y
-     A3A7   A5 33      LDA &33
-     A3A9   C8         INY
-     A3AA   91 4B      STA (&4B),Y
-     A3AC   A5 34      LDA &34
-     A3AE   C8         INY
-     A3AF   91 4B      STA (&4B),Y
-     A3B1   60         RTS
-.CA3B2
-     A3B2   20 F5 A7   JSR &A7F5
-.sub_CA3B5
-     A3B5   A0 04      LDY #&04
-     A3B7   B1 4B      LDA (&4B),Y
-     A3B9   85 34      STA &34
-     A3BB   88         DEY
-     A3BC   B1 4B      LDA (&4B),Y
-     A3BE   85 33      STA &33
-     A3C0   88         DEY
-     A3C1   B1 4B      LDA (&4B),Y
-     A3C3   85 32      STA &32
-     A3C5   88         DEY
-     A3C6   B1 4B      LDA (&4B),Y
-     A3C8   85 2E      STA &2E
-     A3CA   88         DEY
-     A3CB   B1 4B      LDA (&4B),Y
-     A3CD   85 30      STA &30
-     A3CF   84 35      STY &35
-     A3D1   84 2F      STY &2F
-     A3D3   05 2E      ORA &2E
-     A3D5   05 32      ORA &32
-     A3D7   05 33      ORA &33
-     A3D9   05 34      ORA &34
-     A3DB   F0 04      BEQ &A3E1
-     A3DD   A5 2E      LDA &2E
-     A3DF   09 80      ORA #&80
-.CA3E1
-     A3E1   85 31      STA &31
-     A3E3   60         RTS
+     A381   A9
+     A382   76
+     A383   D0
+     A384   02
+     A385   A9
+     A386   6C
+     A387   85
+     A388   4B
+     A389   A9
+     A38A   04
+     A38B   85
+     A38C   4C
+     A38D   A0
+     A38E   00
+     A38F   A5
+     A390   30
+     A391   91
+     A392   4B
+     A393   C8
+     A394   A5
+     A395   2E
+     A396   29
+     A397   80
+     A398   85
+     A399   2E
+     A39A   A5
+     A39B   31
+     A39C   29
+     A39D   7F
+     A39E   05
+     A39F   2E
+     A3A0   91
+     A3A1   4B
+     A3A2   A5
+     A3A3   32
+     A3A4   C8
+     A3A5   91
+     A3A6   4B
+     A3A7   A5
+     A3A8   33
+     A3A9   C8
+     A3AA   91
+     A3AB   4B
+     A3AC   A5
+     A3AD   34
+     A3AE   C8
+     A3AF   91
+     A3B0   4B
+     A3B1   60
+     A3B2   20
+     A3B3   F5
+     A3B4   A7
+     A3B5   A0
+     A3B6   04
+     A3B7   B1
+     A3B8   4B
+     A3B9   85
+     A3BA   34
+     A3BB   88
+     A3BC   B1
+     A3BD   4B
+     A3BE   85
+     A3BF   33
+     A3C0   88
+     A3C1   B1
+     A3C2   4B
+     A3C3   85
+     A3C4   32
+     A3C5   88
+     A3C6   B1
+     A3C7   4B
+     A3C8   85
+     A3C9   2E
+     A3CA   88
+     A3CB   B1
+     A3CC   4B
+     A3CD   85
+     A3CE   30
+     A3CF   84
+     A3D0   35
+     A3D1   84
+     A3D2   2F
+     A3D3   05
+     A3D4   2E
+     A3D5   05
+     A3D6   32
+     A3D7   05
+     A3D8   33
+     A3D9   05
+     A3DA   34
+     A3DB   F0
+     A3DC   04
+     A3DD   A5
+     A3DE   2E
+     A3DF   09
+     A3E0   80
+     A3E1   85
+     A3E2   31
+     A3E3   60
      A3E4   20
      A3E5   FE
      A3E6   A3
@@ -17930,36 +18444,65 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A3F5   85
      A3F6   2A
      A3F7   60
-.loop_CA3F8
-     A3F8   20 1E A2   JSR &A21E
-     A3FB   4C 86 A6   JMP &A686
-.sub_CA3FE
-     A3FE   A5 30      LDA &30
-     A400   10 F6      BPL &A3F8
-     A402   20 53 A4   JSR &A453
-     A405   20 DA A1   JSR &A1DA
-     A408   D0 32      BNE &A43C
-     A40A   F0 5C      BEQ &A468
-     A40C   A5 30      LDA &30
-     A40E   C9 A0      CMP #&A0
-     A410   B0 54      BCS &A466
-     A412   C9 99      CMP #&99
-     A414   B0 26      BCS &A43C
-     A416   69 08      ADC #&08
-     A418   85 30      STA &30
-     A41A   A5 40      LDA &40
-     A41C   85 41      STA &41
-     A41E   A5 3F      LDA &3F
+     A3F8   20
+     A3F9   1E
+     A3FA   A2
+     A3FB   4C
+     A3FC   86
+     A3FD   A6
+     A3FE   A5
+     A3FF   30
+     A400   10
+     A401   F6
+     A402   20
+     A403   53
+     A404   A4
+     A405   20
+     A406   DA
+     A407   A1
+     A408   D0
+     A409   32
+     A40A   F0
+     A40B   5C
+     A40C   A5
+     A40D   30
+     A40E   C9
+     A40F   A0
+     A410   B0
+     A411   54
+     A412   C9
+     A413   99
+     A414   B0
+     A415   26
+     A416   69
+     A417   08
+     A418   85
+     A419   30
+     A41A   A5
+     A41B   40
+     A41C   85
+     A41D   41
+     A41E   A5
+     A41F   3F
 .objPolygonAddrHi
-     A420   A6 A6      LDX &A6
-     A422   A6 A6      LDX &A6
-     A424   A6 A6      LDX &A6
-     A426   A6 A6      LDX &A6
-     A428   A6 A6      LDX &A6
-     A42A   A6 A6      LDX &A6
-     A42C   A6 A6      LDX &A6
-     A42E   A6 A6      LDX &A6
-     A430   A6 A7      LDX &A7
+     A420   A6
+     A421   A6
+     A422   A6
+     A423   A6
+     A424   A6
+     A425   A6
+     A426   A6
+     A427   A6
+     A428   A6
+     A429   A6
+     A42A   A6
+     A42B   A6
+     A42C   A6
+     A42D   A6
+     A42E   A6
+     A42F   A6
+     A430   A6
+     A431   A7
      A432   A7
      A433   A7
      A434   A7
@@ -17970,7 +18513,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A439   A7
      A43A   A7
      A43B   A7
-.LA43C
      A43C   A7
      A43D   A7
      A43E   A7
@@ -17994,7 +18536,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A450   A7
      A451   A7
      A452   A7
-.LA453
      A453   A7
      A454   A6
      A455   A6
@@ -18014,13 +18555,14 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A463   A6
      A464   A6
      A465   A6
-.CA466
-     A466   A6 A6      LDX &A6
-.CA468
-     A468   A6 A6      LDX &A6
-     A46A   A6 A6      LDX &A6
-.sub_CA46C
-     A46C   A6 9C      LDX &9C
+     A466   A6
+     A467   A6
+     A468   A6
+     A469   A6
+     A46A   A6
+     A46B   A6
+     A46C   A6
+     A46D   9C
      A46E   9C
      A46F   9C
      A470   9C
@@ -18109,7 +18651,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A4C3   31
      A4C4   F0
      A4C5   8A
-     A4C6   60 20 6C 
+     A4C6   60
+     A4C7   20
+     A4C8   6C
      A4C9   A4
      A4CA   20
      A4CB   B6
@@ -18117,207 +18661,960 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A4CD   4C
      A4CE   6C
      A4CF   A4
-.sub_CA4D0
-     A4D0   20 FD A4   JSR &A4FD
-     A4D3   4C 7E AD   JMP &AD7E
+     A4D0   20
+     A4D1   FD
+     A4D2   A4
+     A4D3   4C
+     A4D4   7E
+     A4D5   AD
      A4D6   20
      A4D7   4E
      A4D8   A3
      A4D9   20
      A4DA   8D
      A4DB   A3
-.CA4DC
-     A4DC   A5 3B      LDA &3B
-     A4DE   85 2E      STA &2E
-     A4E0   A5 3C      LDA &3C
-     A4E2   85 2F      STA &2F
-     A4E4   A5 3D      LDA &3D
-     A4E6   85 30      STA &30
-     A4E8   A5 3E      LDA &3E
-     A4EA   85 31      STA &31
-     A4EC   A5 3F      LDA &3F
-     A4EE   85 32      STA &32
-     A4F0   A5 40      LDA &40
-     A4F2   85 33      STA &33
-     A4F4   A5 41      LDA &41
-     A4F6   85 34      STA &34
-     A4F8   A5 42      LDA &42
-     A4FA   85 35      STA &35
-.return_45
-     A4FC   60         RTS
-.sub_CA4FD
-     A4FD   20 7E AD   JSR &AD7E
-.CA500
-     A500   20 4E A3   JSR &A34E
-     A503   F0 F7      BEQ &A4FC
-.sub_CA505
-     A505   20 0B A5   JSR &A50B
-     A508   4C 5C A6   JMP &A65C
-.sub_CA50B
-     A50B   20 DA A1   JSR &A1DA
-     A50E   F0 CC      BEQ &A4DC
-     A510   A0 00      LDY #&00
-     A512   38         SEC
-     A513   A5 30      LDA &30
-     A515   E5 3D      SBC &3D
-     A517   F0 77      BEQ &A590
-     A519   90 37      BCC &A552
-     A51B   C9 25      CMP #&25
-     A51D   B0 DD      BCS &A4FC
-     A51F   48         PHA
-     A520   29 38      AND #&38
-     A522   F0 19      BEQ &A53D
-     A524   4A         LSR A
-     A525   4A         LSR A
-     A526   4A         LSR A
-     A527   AA         TAX
-.loop_CA528
-     A528   A5 41      LDA &41
-     A52A   85 42      STA &42
-     A52C   A5 40      LDA &40
-     A52E   85 41      STA &41
-     A530   A5 3F      LDA &3F
-     A532   85 40      STA &40
-     A534   A5 3E      LDA &3E
-     A536   85 3F      STA &3F
-     A538   84 3E      STY &3E
-     A53A   CA         DEX
-     A53B   D0 EB      BNE &A528
-.CA53D
-     A53D   68         PLA
-     A53E   29 07      AND #&07
-     A540   F0 4E      BEQ &A590
-     A542   AA         TAX
-.loop_CA543
-     A543   46 3E      LSR &3E
-     A545   66 3F      ROR &3F
-     A547   66 40      ROR &40
-     A549   66 41      ROR &41
-     A54B   66 42      ROR &42
-     A54D   CA         DEX
-     A54E   D0 F3      BNE &A543
-     A550   F0 3E      BEQ &A590
-.CA552
-     A552   38         SEC
-     A553   A5 3D      LDA &3D
-     A555   E5 30      SBC &30
-     A557   C9 25      CMP #&25
-     A559   B0 81      BCS &A4DC
-     A55B   48         PHA
-     A55C   29 38      AND #&38
-     A55E   F0 19      BEQ &A579
-     A560   54 50 51 ...
-.LA579
-     A579   47 43 40 ...
-.CA590
-     A590   4A         LSR A
-     A591   45 46      EOR &46
-     A593   45 49      EOR &49
-     A595   48         PHA
-     A596   44 45 47 ...
-     A5B3   4B 4C 4D ...
-     A5D0   5D 5C 54 ...
-     A5ED   56 52 53 ...
-     A60A   4A 4D 4C ...
-     A627   49 50 48 ...
-     A644   40 47 41 ...
-.sub_CA656
-     A656   41 43      EOR (&43,X)
-     A658   44 42 43 ...
-.CA65C
-     A65C   46 44      LSR &44
-     A65E   45 47      EOR &47
-     A660   40         RTI
-     A661   46 47 41 ...
-     A67E   4B 43 40 ...
-.LA686
-     A686   47 46 41 ...
-.sub_CA699
-     A699   45 46      EOR &46
-     A69B   45 4A      EOR &4A
-     A69D   4B 44 45 ...
-.LA6A5
-     A6A5   42 46 45 ...
-.sub_CA6AD
-     A6AD   40         RTI
-     A6AE   41 45 46 ...
-     A6CB   42 43 47 ...
-.sub_CA6E7
-     A6E7   49 4A      EOR #&4A
-     A6E9   49 5C      EOR #&5C
-     A6EB   48         PHA
-     A6EC   49 4A      EOR #&4A
-     A6EE   4E 5C 4A   LSR &4A5C
-     A6F1   48         PHA
-     A6F2   5C 4D 48 ...
-     A70F   5B 55 52 ...
-     A72C   56 5B 5A ...
-     A749   41 46 45 ...
-     A766   45 44 4A ...
-     A783   54 53 4B ...
+     A4DC   A5
+     A4DD   3B
+     A4DE   85
+     A4DF   2E
+     A4E0   A5
+     A4E1   3C
+     A4E2   85
+     A4E3   2F
+     A4E4   A5
+     A4E5   3D
+     A4E6   85
+     A4E7   30
+     A4E8   A5
+     A4E9   3E
+     A4EA   85
+     A4EB   31
+     A4EC   A5
+     A4ED   3F
+     A4EE   85
+     A4EF   32
+     A4F0   A5
+     A4F1   40
+     A4F2   85
+     A4F3   33
+     A4F4   A5
+     A4F5   41
+     A4F6   85
+     A4F7   34
+     A4F8   A5
+     A4F9   42
+     A4FA   85
+     A4FB   35
+     A4FC   60
+     A4FD   20
+     A4FE   7E
+     A4FF   AD
+     A500   20
+     A501   4E
+     A502   A3
+     A503   F0
+     A504   F7
+     A505   20
+     A506   0B
+     A507   A5
+     A508   4C
+     A509   5C
+     A50A   A6
+     A50B   20
+     A50C   DA
+     A50D   A1
+     A50E   F0
+     A50F   CC
+     A510   A0
+     A511   00
+     A512   38
+     A513   A5
+     A514   30
+     A515   E5
+     A516   3D
+     A517   F0
+     A518   77
+     A519   90
+     A51A   37
+     A51B   C9
+     A51C   25
+     A51D   B0
+     A51E   DD
+     A51F   48
+     A520   29
+     A521   38
+     A522   F0
+     A523   19
+     A524   4A
+     A525   4A
+     A526   4A
+     A527   AA
+     A528   A5
+     A529   41
+     A52A   85
+     A52B   42
+     A52C   A5
+     A52D   40
+     A52E   85
+     A52F   41
+     A530   A5
+     A531   3F
+     A532   85
+     A533   40
+     A534   A5
+     A535   3E
+     A536   85
+     A537   3F
+     A538   84
+     A539   3E
+     A53A   CA
+     A53B   D0
+     A53C   EB
+     A53D   68
+     A53E   29
+     A53F   07
+     A540   F0
+     A541   4E
+     A542   AA
+     A543   46
+     A544   3E
+     A545   66
+     A546   3F
+     A547   66
+     A548   40
+     A549   66
+     A54A   41
+     A54B   66
+     A54C   42
+     A54D   CA
+     A54E   D0
+     A54F   F3
+     A550   F0
+     A551   3E
+     A552   38
+     A553   A5
+     A554   3D
+     A555   E5
+     A556   30
+     A557   C9
+     A558   25
+     A559   B0
+     A55A   81
+     A55B   48
+     A55C   29
+     A55D   38
+     A55E   F0
+     A55F   19
+.objSentinel
+.objPolygon102
+     A560   54
+     A561   50
+     A562   51
+     A563   55
+     A564   54
+.objPolygon103
+     A565   51
+     A566   4E
+     A567   55
+     A568   51
+.objPolygon104
+     A569   54
+     A56A   4F
+     A56B   50
+     A56C   54
+.objPolygon105
+     A56D   4F
+     A56E   53
+     A56F   52
+     A570   4E
+     A571   4F
+.objPolygon106
+     A572   43
+     A573   47
+     A574   46
+     A575   42
+     A576   43
+.objPolygon107
+     A577   40
+     A578   44
+     A579   47
+     A57A   43
+     A57B   40
+.objPolygon108
+     A57C   42
+     A57D   46
+     A57E   45
+     A57F   41
+     A580   42
+.objPolygon109
+     A581   41
+     A582   45
+     A583   44
+     A584   40
+     A585   41
+.objPolygon110
+     A586   47
+     A587   4C
+     A588   4B
+     A589   46
+     A58A   47
+.objPolygon111
+     A58B   44
+     A58C   4D
+     A58D   47
+     A58E   44
+.objPolygon112
+     A58F   46
+     A590   4A
+     A591   45
+     A592   46
+.objPolygon113
+     A593   45
+     A594   49
+     A595   48
+     A596   44
+     A597   45
+.objPolygon114
+     A598   47
+     A599   4D
+     A59A   4C
+     A59B   47
+.objPolygon115
+     A59C   46
+     A59D   4B
+     A59E   4A
+     A59F   46
+.objPolygon116
+     A5A0   44
+     A5A1   48
+     A5A2   4D
+     A5A3   44
+.objPolygon117
+     A5A4   45
+     A5A5   4A
+     A5A6   49
+     A5A7   45
+.objPolygon118
+     A5A8   4D
+     A5A9   51
+     A5AA   4C
+     A5AB   4D
+.objPolygon119
+     A5AC   4B
+     A5AD   50
+     A5AE   4A
+     A5AF   4B
+.objPolygon120
+     A5B0   4C
+     A5B1   51
+     A5B2   50
+     A5B3   4B
+     A5B4   4C
+.objPolygon121
+     A5B5   4D
+     A5B6   4E
+     A5B7   51
+     A5B8   4D
+.objPolygon122
+     A5B9   4A
+     A5BA   50
+     A5BB   4F
+     A5BC   4A
+.objPolygon123
+     A5BD   48
+     A5BE   4E
+     A5BF   4D
+     A5C0   48
+.objPolygon124
+     A5C1   49
+     A5C2   4A
+     A5C3   4F
+     A5C4   49
+.objPolygon125
+     A5C5   49
+     A5C6   4F
+     A5C7   4E
+     A5C8   48
+     A5C9   49
+.objPolygon126
+     A5CA   59
+     A5CB   5B
+     A5CC   5A
+     A5CD   58
+     A5CE   59
+.objPolygon127
+     A5CF   55
+     A5D0   5D
+     A5D1   5C
+     A5D2   54
+     A5D3   55
+.objPolygon128
+     A5D4   4E
+     A5D5   58
+     A5D6   55
+     A5D7   4E
+.objPolygon129
+     A5D8   54
+     A5D9   59
+     A5DA   4F
+     A5DB   54
+.objPolygon130
+     A5DC   52
+     A5DD   56
+     A5DE   58
+     A5DF   4E
+     A5E0   52
+.objPolygon131
+     A5E1   4F
+     A5E2   59
+     A5E3   57
+     A5E4   53
+     A5E5   4F
+.objPolygon132
+     A5E6   57
+     A5E7   59
+     A5E8   58
+     A5E9   56
+     A5EA   57
+.objPolygon133
+     A5EB   53
+     A5EC   57
+     A5ED   56
+     A5EE   52
+     A5EF   53
+.objPolygon134
+     A5F0   5B
+     A5F1   5C
+     A5F2   5D
+     A5F3   5A
+     A5F4   5B
+.objPolygon135
+     A5F5   58
+     A5F6   5A
+     A5F7   5D
+     A5F8   55
+     A5F9   58
+.objPolygon136
+     A5FA   54
+     A5FB   5C
+     A5FC   5B
+     A5FD   59
+     A5FE   54
+     A5FF   3E
+.objTree
+.objPolygon052
+     A600   48
+     A601   4F
+     A602   4E
+     A603   49
+     A604   48
+.objPolygon053
+     A605   49
+     A606   4E
+     A607   4D
+     A608   4A
+     A609   49
+.objPolygon054
+     A60A   4A
+     A60B   4D
+     A60C   4C
+     A60D   4B
+     A60E   4A
+.objPolygon055
+     A60F   41
+     A610   45
+     A611   44
+     A612   40
+     A613   41
+.objPolygon056
+     A614   42
+     A615   46
+     A616   45
+     A617   41
+     A618   42
+.objPolygon057
+     A619   40
+     A61A   44
+     A61B   47
+     A61C   43
+     A61D   40
+.objPolygon058
+     A61E   43
+     A61F   47
+     A620   46
+     A621   42
+     A622   43
+.objPolygon059
+     A623   48
+     A624   50
+     A625   4F
+     A626   48
+.objPolygon060
+     A627   49
+     A628   50
+     A629   48
+     A62A   49
+.objPolygon061
+     A62B   4A
+     A62C   50
+     A62D   49
+     A62E   4A
+.objPolygon062
+     A62F   4B
+     A630   50
+     A631   4A
+     A632   4B
+.objPolygon063
+     A633   4C
+     A634   50
+     A635   4B
+     A636   4C
+.objPolygon064
+     A637   4D
+     A638   50
+     A639   4C
+     A63A   4D
+.objPolygon065
+     A63B   4E
+     A63C   50
+     A63D   4D
+     A63E   4E
+.objPolygon066
+     A63F   4F
+     A640   50
+     A641   4E
+     A642   4F
+.objBoulder
+.objPolygon067
+     A643   41
+     A644   40
+     A645   47
+     A646   41
+.objPolygon068
+     A647   43
+     A648   42
+     A649   41
+     A64A   43
+.objPolygon069
+     A64B   45
+     A64C   44
+     A64D   43
+     A64E   45
+.objPolygon070
+     A64F   47
+     A650   46
+     A651   45
+     A652   47
+.objPolygon071
+     A653   41
+     A654   42
+     A655   40
+     A656   41
+.objPolygon072
+     A657   43
+     A658   44
+     A659   42
+     A65A   43
+.objPolygon073
+     A65B   45
+     A65C   46
+     A65D   44
+     A65E   45
+.objPolygon074
+     A65F   47
+     A660   40
+     A661   46
+     A662   47
+.objPolygon075
+     A663   41
+     A664   47
+     A665   45
+     A666   43
+     A667   41
+.objPolygon076
+     A668   40
+     A669   42
+     A66A   44
+     A66B   46
+     A66C   40
+.objTower
+.objPolygon137
+     A66D   41
+     A66E   46
+     A66F   45
+     A670   40
+     A671   41
+.objPolygon138
+     A672   42
+     A673   48
+     A674   47
+     A675   41
+     A676   42
+.objPolygon139
+     A677   43
+     A678   4A
+     A679   49
+     A67A   42
+     A67B   43
+.objPolygon140
+     A67C   40
+     A67D   44
+     A67E   4B
+     A67F   43
+     A680   40
+.objPolygon141
+     A681   40
+     A682   45
+     A683   44
+     A684   40
+.objPolygon142
+     A685   41
+     A686   47
+     A687   46
+     A688   41
+.objPolygon143
+     A689   42
+     A68A   49
+     A68B   48
+     A68C   42
+.objPolygon144
+     A68D   43
+     A68E   4B
+     A68F   4A
+     A690   43
+.objPolygon145
+     A691   46
+     A692   47
+     A693   48
+     A694   49
+     A695   46
+.objPolygon146
+     A696   46
+     A697   49
+     A698   4A
+     A699   45
+     A69A   46
+.objPolygon147
+     A69B   45
+     A69C   4A
+     A69D   4B
+     A69E   44
+     A69F   45
+.objTextBlock
+.objPolygon148
+     A6A0   40
+     A6A1   44
+     A6A2   47
+     A6A3   43
+     A6A4   40
+.objPolygon149
+     A6A5   42
+     A6A6   46
+     A6A7   45
+     A6A8   41
+     A6A9   42
+.objPolygon150
+     A6AA   41
+     A6AB   45
+     A6AC   44
+     A6AD   40
+     A6AE   41
+.objPolygon151
+     A6AF   45
+     A6B0   46
+     A6B1   47
+     A6B2   44
+     A6B3   45
+.objRobot
+.objPolygon000
+     A6B4   4B
+     A6B5   4A
+     A6B6   48
+     A6B7   4C
+     A6B8   4B
+.objPolygon001
+     A6B9   4A
+     A6BA   49
+     A6BB   48
+     A6BC   4A
+.objPolygon002
+     A6BD   54
+     A6BE   53
+     A6BF   52
+     A6C0   55
+     A6C1   54
+.objPolygon003
+     A6C2   40
+     A6C3   44
+     A6C4   47
+     A6C5   43
+     A6C6   40
+.objPolygon004
+     A6C7   42
+     A6C8   46
+     A6C9   45
+     A6CA   41
+     A6CB   42
+.objPolygon005
+     A6CC   43
+     A6CD   47
+     A6CE   46
+     A6CF   42
+     A6D0   43
+.objPolygon006
+     A6D1   41
+     A6D2   45
+     A6D3   44
+     A6D4   40
+     A6D5   41
+.objPolygon007
+     A6D6   48
+     A6D7   4D
+     A6D8   50
+     A6D9   4C
+     A6DA   48
+.objPolygon008
+     A6DB   4B
+     A6DC   4F
+     A6DD   4E
+     A6DE   4A
+     A6DF   4B
+.objPolygon009
+     A6E0   4C
+     A6E1   50
+     A6E2   4F
+     A6E3   4B
+     A6E4   4C
+.objPolygon010
+     A6E5   4A
+     A6E6   5C
+     A6E7   49
+     A6E8   4A
+.objPolygon011
+     A6E9   49
+     A6EA   5C
+     A6EB   48
+     A6EC   49
+.objPolygon012
+     A6ED   4A
+     A6EE   4E
+     A6EF   5C
+     A6F0   4A
+.objPolygon013
+     A6F1   48
+     A6F2   5C
+     A6F3   4D
+     A6F4   48
+.objPolygon014
+     A6F5   4E
+     A6F6   51
+     A6F7   5C
+     A6F8   4E
+.objPolygon015
+     A6F9   5C
+     A6FA   51
+     A6FB   4D
+     A6FC   5C
+.objPolygon016
+     A6FD   4F
+     A6FE   51
+     A6FF   4E
+     A700   4F
+.objPolygon017
+     A701   4D
+     A702   51
+     A703   50
+     A704   4D
+.objPolygon018
+     A705   50
+     A706   51
+     A707   4F
+     A708   50
+.objPolygon019
+     A709   53
+     A70A   5A
+     A70B   5B
+     A70C   52
+     A70D   53
+.objPolygon020
+     A70E   52
+     A70F   5B
+     A710   55
+     A711   52
+.objPolygon021
+     A712   54
+     A713   5A
+     A714   53
+     A715   54
+.objPolygon022
+     A716   5B
+     A717   56
+     A718   59
+     A719   55
+     A71A   5B
+.objPolygon023
+     A71B   54
+     A71C   58
+     A71D   57
+     A71E   5A
+     A71F   54
+.objPolygon024
+     A720   55
+     A721   59
+     A722   58
+     A723   54
+     A724   55
+.objPolygon025
+     A725   57
+     A726   58
+     A727   59
+     A728   56
+     A729   57
+.objPolygon026
+     A72A   5A
+     A72B   57
+     A72C   56
+     A72D   5B
+     A72E   5A
+.objSentry
+.objPolygon027
+     A72F   43
+     A730   48
+     A731   47
+     A732   42
+     A733   43
+.objPolygon028
+     A734   40
+     A735   49
+     A736   43
+     A737   40
+.objPolygon029
+     A738   42
+     A739   46
+     A73A   41
+     A73B   42
+.objPolygon030
+     A73C   41
+     A73D   45
+     A73E   44
+     A73F   40
+     A740   41
+.objPolygon031
+     A741   43
+     A742   49
+     A743   48
+     A744   43
+.objPolygon032
+     A745   42
+     A746   47
+     A747   46
+     A748   42
+.objPolygon033
+     A749   41
+     A74A   46
+     A74B   45
+     A74C   41
+.objPolygon034
+     A74D   40
+     A74E   44
+     A74F   49
+     A750   40
+.objPolygon035
+     A751   49
+     A752   4D
+     A753   48
+     A754   49
+.objPolygon036
+     A755   48
+     A756   4D
+     A757   4C
+     A758   47
+     A759   48
+.objPolygon037
+     A75A   47
+     A75B   4C
+     A75C   46
+     A75D   47
+.objPolygon038
+     A75E   46
+     A75F   4B
+     A760   45
+     A761   46
+.objPolygon039
+     A762   45
+     A763   4B
+     A764   4A
+     A765   44
+     A766   45
+.objPolygon040
+     A767   44
+     A768   4A
+     A769   49
+     A76A   44
+.objPolygon041
+     A76B   49
+     A76C   4A
+     A76D   4D
+     A76E   49
+.objPolygon042
+     A76F   46
+     A770   4C
+     A771   4B
+     A772   46
+.objPolygon043
+     A773   4B
+     A774   4F
+     A775   4E
+     A776   4A
+     A777   4B
+.objPolygon044
+     A778   4D
+     A779   55
+     A77A   54
+     A77B   4C
+     A77C   4D
+.objPolygon045
+     A77D   4A
+     A77E   52
+     A77F   55
+     A780   4D
+     A781   4A
+.objPolygon046
+     A782   4C
+     A783   54
+     A784   53
+     A785   4B
+     A786   4C
+.objPolygon047
+     A787   53
+     A788   54
+     A789   55
+     A78A   52
+     A78B   53
+.objPolygon048
+     A78C   51
+     A78D   53
+     A78E   52
+     A78F   50
+     A790   51
+.objPolygon049
+     A791   4E
+     A792   50
+     A793   52
+     A794   4A
+     A795   4E
+.objPolygon050
+     A796   4B
+     A797   53
+     A798   51
+     A799   4F
+     A79A   4B
+.objPolygon051
+     A79B   4F
+     A79C   51
+     A79D   50
+     A79E   4E
+     A79F   4F
+.LA7A0
 .xPolygonPointLo
      A7A0   85
      A7A1   32
      A7A2   A5
      A7A3   43
      A7A4   85
-     A7A5   31 4C 59 
+     A7A5   31
+     A7A6   4C
+     A7A7   59
      A7A8   A6
-.loop_CA7A9
-     A7A9   00         BRK
+     A7A9   00
      A7AA   15
-     A7AB   2D 76 65 ...
+     A7AB   2D
+     A7AC   76
+     A7AD   65
+     A7AE   20
+     A7AF   72
+     A7B0   6F
+     A7B1   6F
+     A7B2   74
      A7B3   00
      A7B4   20
      A7B5   FA
      A7B6   92
-.CA7B7
-     A7B7   20 DA A1   JSR &A1DA
-     A7BA   F0 2A      BEQ &A7E6
-     A7BC   30 EB      BMI &A7A9
-     A7BE   20 85 A3   JSR &A385
-     A7C1   A5 30      LDA &30
-     A7C3   4A         LSR A
-     A7C4   69 40      ADC #&40
-     A7C6   85 30      STA &30
-     A7C8   A9 05      LDA #&05
-     A7CA   85 4A      STA &4A
-     A7CC   20 ED A7   JSR &A7ED
-.loop_CA7CF
-     A7CF   20 8D A3   JSR &A38D
-     A7D2   A9 6C      LDA #&6C
-     A7D4   85 4B      STA &4B
-     A7D6   20 AD A6   JSR &A6AD
-     A7D9   A9 71      LDA #&71
-     A7DB   85 4B      STA &4B
-     A7DD   20 00 A5   JSR &A500
-     A7E0   C6 30      DEC &30
-     A7E2   C6 4A      DEC &4A
-     A7E4   D0 E9      BNE &A7CF
-.CA7E6
-     A7E6   A9 FF      LDA #&FF
-     A7E8   60         RTS
-.sub_CA7E9
-     A7E9   A9 7B      LDA #&7B
-     A7EB   D0 0A      BNE &A7F7
-.sub_CA7ED
-     A7ED   A9 71      LDA #&71
-     A7EF   D0 06      BNE &A7F7
-.sub_CA7F1
-     A7F1   A9 76      LDA #&76
-     A7F3   D0 02      BNE &A7F7
-.sub_CA7F5
-     A7F5   A9 6C      LDA #&6C
-.CA7F7
-     A7F7   85 4B      STA &4B
-     A7F9   A9 04      LDA #&04
-     A7FB   85 4C      STA &4C
-     A7FD   60         RTS
+     A7B7   20
+     A7B8   DA
+     A7B9   A1
+     A7BA   F0
+     A7BB   2A
+     A7BC   30
+     A7BD   EB
+     A7BE   20
+     A7BF   85
+     A7C0   A3
+     A7C1   A5
+     A7C2   30
+     A7C3   4A
+     A7C4   69
+     A7C5   40
+     A7C6   85
+     A7C7   30
+     A7C8   A9
+     A7C9   05
+     A7CA   85
+     A7CB   4A
+     A7CC   20
+     A7CD   ED
+     A7CE   A7
+     A7CF   20
+     A7D0   8D
+     A7D1   A3
+     A7D2   A9
+     A7D3   6C
+     A7D4   85
+     A7D5   4B
+     A7D6   20
+     A7D7   AD
+     A7D8   A6
+     A7D9   A9
+     A7DA   71
+     A7DB   85
+     A7DC   4B
+     A7DD   20
+     A7DE   00
+     A7DF   A5
+     A7E0   C6
+     A7E1   30
+     A7E2   C6
+     A7E3   4A
+     A7E4   D0
+     A7E5   E9
+     A7E6   A9
+     A7E7   FF
+     A7E8   60
+     A7E9   A9
+     A7EA   7B
+     A7EB   D0
+     A7EC   0A
+     A7ED   A9
+     A7EE   71
+     A7EF   D0
+     A7F0   06
+     A7F1   A9
+     A7F2   76
+     A7F3   D0
+     A7F4   02
+     A7F5   A9
+     A7F6   6C
+     A7F7   85
+     A7F8   4B
+     A7F9   A9
+     A7FA   04
+     A7FB   85
+     A7FC   4C
+     A7FD   60
      A7FE   20
      A7FF   FA
 .drawViewYawHi
      A800   92
-.LA801
      A801   20
      A802   DA
      A803   A1
@@ -18327,7 +19624,15 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A807   0C
      A808   00
      A809   16
-     A80A   4C 6F 67 ...
+     A80A   4C
+     A80B   6F
+     A80C   67
+     A80D   20
+     A80E   72
+     A80F   61
+     A810   6E
+     A811   67
+     A812   65
      A813   00
      A814   20
      A815   53
@@ -18341,43 +19646,71 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      A81D   C8
      A81E   84
      A81F   3D
-.LA820
      A820   A6
-.LA821
      A821   30
      A822   F0
      A823   06
-     A824   A5 31      LDA &31
-     A826   C9 B5      CMP #&B5
-     A828   90 02      BCC &A82C
-     A82A   E8         INX
-     A82B   88         DEY
-.CA82C
-     A82C   8A         TXA
-     A82D   48         PHA
-     A82E   84 30      STY &30
-     A830   20 05 A5   JSR &A505
-     A833   A9 7B      LDA #&7B
-     A835   20 87 A3   JSR &A387
-     A838   A9 73      LDA #&73
-     A83A   A0 A8      LDY #&A8
-     A83C   20 97 A8   JSR &A897
-     A83F   20 E9 A7   JSR &A7E9
-     A842   20 56 A6   JSR &A656
-     A845   20 56 A6   JSR &A656
-     A848   20 00 A5   JSR &A500
-     A84B   20 85 A3   JSR &A385
-     A84E   68         PLA
-     A84F   38         SEC
-     A850   E9 81      SBC #&81
-     A852   20 ED A2   JSR &A2ED
-     A855   A9 6E      LDA #&6E
-     A857   85 4B      STA &4B
-     A859   A9 A8      LDA #&A8
-     A85B   85 4C      STA &4C
+     A824   A5
+     A825   31
+     A826   C9
+     A827   B5
+     A828   90
+     A829   02
+     A82A   E8
+     A82B   88
+     A82C   8A
+     A82D   48
+     A82E   84
+     A82F   30
+     A830   20
+     A831   05
+     A832   A5
+     A833   A9
+     A834   7B
+     A835   20
+     A836   87
+     A837   A3
+     A838   A9
+     A839   73
+     A83A   A0
+     A83B   A8
+     A83C   20
+     A83D   97
+     A83E   A8
+     A83F   20
+     A840   E9
+     A841   A7
+     A842   20
+     A843   56
+     A844   A6
+     A845   20
+     A846   56
+     A847   A6
+     A848   20
+     A849   00
+     A84A   A5
+     A84B   20
+     A84C   85
+     A84D   A3
+     A84E   68
+     A84F   38
+     A850   E9
+     A851   81
+     A852   20
+     A853   ED
+     A854   A2
+     A855   A9
+     A856   6E
+     A857   85
+     A858   4B
+     A859   A9
+     A85A   A8
+     A85B   85
+     A85C   4C
      A85D   20
      A85E   56
-     A85F   A6 20      LDX &20
+     A85F   A6
+     A860   20
      A861   F5 A7      SBC &A7,X
      A863   20 00 A5   JSR &A500
      A866   A9 FF      LDA #&FF
@@ -18651,23 +19984,17 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AA3A   41 63 63 ...
 .PrintCharacter
      AA44   2C 0F 0C   BIT &0C0F
-     AA47   30
-.sub_CAA48
-     AA48   1E
-     AA49   C9
-     AA4A   20
-.sub_CAA4B
+     AA47   30 1E      BMI &AA67
+     AA49   C9 20      CMP #&20
      AA4B   90 1A      BCC &AA67
      AA4D   C9 7F      CMP #&7F
      AA4F   B0 16      BCS &AA67
      AA51   8D 96 AA   STA &AA96
-     AA54   8D
-.sub_CAA55
-     AA55   A1 AA      LDA (&AA,X)
+     AA54   8D A1 AA   STA &AAA1
      AA57   8A         TXA
      AA58   48         PHA
      AA59   A2 16      LDX #&16
-.loop_CAA5B
+.byte1
      AA5B   BD 96 AA   LDA &AA96,X
      AA5E   20 EE FF   JSR &FFEE
      AA61   CA         DEX
@@ -18675,28 +20002,37 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AA64   68         PLA
      AA65   AA         TAX
      AA66   60         RTS
-.CAA67
+.byte2
      AA67   4C EE FF   JMP &FFEE
 .PrintVduCharacter
      AA6A   C9 19      CMP #&19
      AA6C   F0 07      BEQ &AA75
      AA6E   4C 44 AA   JMP &AA44
-.loop_CAA71
+.prin1
      AA71   C8         INY
      AA72   B9 96 AA   LDA &AA96,Y
-.CAA75
+.prin2
      AA75   20 EE FF   JSR &FFEE
      AA78   CE 83 AA   DEC &AA83
      AA7B   D0 F4      BNE &AA71
      AA7D   A9 06      LDA #&06
      AA7F   8D 83 AA   STA &AA83
      AA82   60         RTS
-.LAA83
+.vduCounter
      AA83   06
 .tokenOffset
      AA84   17
      AA85   1D
-     AA86   30 39 4E ...
+     AA86   30
+     AA87   39
+     AA88   4E
+     AA89   57
+     AA8A   5D
+     AA8B   60
+     AA8C   67
+     AA8D   6E
+     AA8E   75
+     AA8F   7A
      AA90   7F
      AA91   86
      AA92   90
@@ -18705,36 +20041,36 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AA95   AC
 .tokenBase
 .vduShadowFront
-     AA96   43
+     AA96   43 
      AA97   02
      AA98   00
      AA99   12
      AA9A   00
      AA9B   04
-     AA9C   00
-     AA9D   00
+     AA9C   00 00
      AA9E   00
      AA9F   19
      AAA0   08
 .vduShadowRear
-     AAA1   43
+     AAA1   43 
      AAA2   03
      AAA3   00
      AAA4   12
      AAA5   FF
      AAA6   FC
-     AAA7   00
-     AAA8   00
+     AAA7   00 00
      AAA9   00
      AAAA   19
      AAAB   7F
-     AAAC   20
+     AAAC   20 
+.token0
      AAAD   D2
      AAAE   D4
      AAAF   D9
      AAB0   11
      AAB1   81
      AAB2   FF
+.token1
      AAB3   D4
      AAB4   D7
      AAB5   D7
@@ -18747,21 +20083,24 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AAC3   05
      AAC4   15
      AAC5   FF
+.token2
      AAC6   D2
      AAC7   CF
      AAC8   D6
-     AAC9   3F
+     AAC9   3F 
      AACA   04
      AACB   1F
      AACC   03
      AACD   15
      AACE   FF
+.token3
      AACF   D2
      AAD0   CF
-.LAAD1
      AAD1   57 52 4F ...
+     AADE   43 4F 44 ...
      AAE2   C8
      AAE3   FF
+.token4
      AAE4   D3
      AAE5   D1
      AAE6   D9
@@ -18771,15 +20110,18 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AAEA   D5
      AAEB   09
      AAEC   FF
+.token5
      AAED   CF
      AAEE   D6
      AAEF   D0
      AAF0   D5
      AAF1   09
      AAF2   FF
+.token6
      AAF3   D4
      AAF4   D9
      AAF5   FF
+.token7
      AAF6   1F
      AAF7   01
      AAF8   02
@@ -18787,6 +20129,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AAFA   00
      AAFB   00
      AAFC   00
+.token8
      AAFD   1F
      AAFE   03
      AAFF   04
@@ -18794,6 +20137,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AB01   00
      AB02   00
      AB03   00
+.token9
      AB04   1F
      AB05   03
      AB06   18
@@ -18801,16 +20145,19 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AB08   00
      AB09   00
      AB0A   00
+.token10
      AB0B   05
      AB0C   12
      AB0D   00
      AB0E   80
      AB0F   FF
+.token11
      AB10   05
      AB11   12
      AB12   00
      AB13   81
      AB14   FF
+.token12
      AB15   1F
      AB16   01
      AB17   15
@@ -18818,14 +20165,19 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AB19   00
      AB1A   00
      AB1B   00
+.token13
      AB1C   4C 41 4E ...
      AB25   FF
+.token14
      AB26   53 45 43 ...
      AB37   FF
+.token15
      AB38   20 20 20 ...
      AB3D   FF
+.token16
      AB3E   20 20 20 
      AB41   FF
+.token17
      AB42   50 52 45 ...
      AB4F   FF
 .musicData
@@ -18881,11 +20233,17 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AB81   FF
      AB82   CD
      AB83   08
-     AB84   24 40 44 
+     AB84   24
+     AB85   40
+     AB86   44
      AB87   DA
      AB88   54
      AB89   C9
-     AB8A   68 54 44 ...
+     AB8A   68
+     AB8B   54
+     AB8C   44
+     AB8D   40
+     AB8E   24
      AB8F   D6
      AB90   08
      AB91   FF
@@ -18920,27 +20278,76 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      ABAE   24
      ABAF   FF
 .LABB0
-     ABB0   55 55 55 ...
+.iconData
+     ABB0   55
+     ABB1   55
+     ABB2   55
+     ABB3   55
+     ABB4   55
+     ABB5   55
+     ABB6   55
+     ABB7   55
+     ABB8   7D
+     ABB9   55
      ABBA   00
      ABBB   14
-     ABBC   41 41 55 ...
+     ABBC   41
+     ABBD   41
+     ABBE   55
+     ABBF   55
+     ABC0   5D
+     ABC1   5D
+     ABC2   6E
+     ABC3   6E
      ABC4   EE
-     ABC5   59 55 55 ...
+     ABC5   59
+     ABC6   55
+     ABC7   55
+     ABC8   55
+     ABC9   55
+     ABCA   55
+     ABCB   55
      ABCC   D5
-     ABCD   55 55 55 ...
+     ABCD   55
+     ABCE   55
+     ABCF   55
+     ABD0   55
+     ABD1   55
+     ABD2   6A
      ABD3   A6
      ABD4   95
      ABD5   95
-     ABD6   55 55 55 ...
+     ABD6   55
+     ABD7   55
+     ABD8   55
+     ABD9   55
+     ABDA   55
      ABDB   95
      ABDC   95
      ABDD   95
-     ABDE   55 55 7D ...
+     ABDE   55
+     ABDF   55
+     ABE0   7D
+     ABE1   55
      ABE2   FF
      ABE3   D7
-     ABE4   7D 7D 55 ...
+     ABE4   7D
+     ABE5   7D
+     ABE6   55
+     ABE7   55
+     ABE8   56
+     ABE9   56
+     ABEA   56
+     ABEB   56
+     ABEC   56
+     ABED   56
+     ABEE   55
+     ABEF   55
      ABF0   AA
-     ABF1   55 55 55 ...
+     ABF1   55
+     ABF2   55
+     ABF3   55
+     ABF4   55
      ABF5   AA
      ABF6   55
      ABF7   55
@@ -18977,12 +20384,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AC15   08
      AC16   FF
      AC17   80
-.LAC18
      AC18   01
      AC19   21
      AC1A   0B
      AC1B   2B
-.LAC1C
      AC1C   22
      AC1D   08
      AC1E   3E
@@ -18999,7 +20404,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AC29   41
      AC2A   08
      AC2B   00
-.LAC2C
      AC2C   90
      AC2D   08
      AC2E   14
@@ -19008,7 +20412,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AC31   81
      AC32   02
      AC33   00
-.LAC34
      AC34   9A
      AC35   98
      AC36   01
@@ -19073,7 +20476,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AC71   8F
      AC72   AD
      AC73   85
-     AC74   27 4C 23 
+     AC74   27
+     AC75   4C
+     AC76   23
      AC77   AC
      AC78   20
      AC79   EC
@@ -19096,8 +20501,37 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AC89   1C
      AC8A   1F
      AC8B   22
-     AC8C   26 29 2C ...
-     ACA4   6D 70 73 ...
+     AC8C   26
+     AC8D   29
+     AC8E   2C
+     AC8F   2F
+     AC90   32
+     AC91   35
+     AC92   38
+     AC93   3B
+     AC94   3E
+     AC95   41
+     AC96   44
+     AC97   47
+     AC98   4A
+     AC99   4D
+     AC9A   50
+     AC9B   53
+     AC9C   56
+     AC9D   59
+     AC9E   5C
+     AC9F   5F
+     ACA0   62
+     ACA1   65
+     ACA2   68
+     ACA3   6B
+     ACA4   6D
+     ACA5   70
+     ACA6   73
+     ACA7   76
+     ACA8   79
+     ACA9   7B
+     ACAA   7E
      ACAB   81
      ACAC   84
      ACAD   86
@@ -19186,11 +20620,8 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
 .stripData
 .xPolygonLeft
      AD00   00
-.LAD01
      AD01   00
-.LAD02
      AD02   FF
-.LAD03
      AD03   FF
      AD04   00
      AD05   00
@@ -19234,7 +20665,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AD2B   FF
      AD2C   00
      AD2D   00
-.LAD2E
      AD2E   FF
      AD2F   FF
      AD30   00
@@ -19303,8 +20733,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AD6E   FF
      AD6F   FF
      AD70   00
-.sub_CAD71
-     AD71   00         BRK
+     AD71   00
      AD72   FF
      AD73   FF
      AD74   00
@@ -19317,7 +20746,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AD7B   FF
      AD7C   00
      AD7D   00
-.LAD7E
      AD7E   FF
      AD7F   FF
      AD80   00
@@ -19339,7 +20767,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AD90   00
      AD91   00
      AD92   FF
-.LAD93
      AD93   FF
      AD94   00
      AD95   00
@@ -19457,33 +20884,25 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AE04   FF
      AE05   FF
      AE06   00
-.LAE07
      AE07   00
-.LAE08
      AE08   FF
-.LAE09
      AE09   FF
      AE0A   00
      AE0B   00
      AE0C   FF
      AE0D   FF
      AE0E   00
-.LAE0F
      AE0F   00
 .maxAltitude
      AE10   FF
-.LAE11
      AE11   FF
      AE12   00
      AE13   00
      AE14   FF
      AE15   FF
      AE16   00
-.LAE17
      AE17   00
-.LAE18
      AE18   FF
-.LAE19
      AE19   FF
      AE1A   00
      AE1B   00
@@ -19803,7 +21222,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AF53   FF
      AF54   00
      AF55   00
-.LAF56
      AF56   FF
      AF57   FF
      AF58   00
@@ -19974,14 +21392,11 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AFFD   00
      AFFE   FF
      AFFF   FF
-.LB000
      B000   00
      B001   06
      B002   12
      B003   0C
-.LB004
      B004   00
-.LB005
      B005   00
 .sub_CB006
      B006   A5 94      LDA &94

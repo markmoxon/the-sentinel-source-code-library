@@ -11,8 +11,19 @@
 
 .enemyYawStep
 
+IF _BBC_VERSION
+
  EQUB &00, &00
  EQUB &00, &00
  EQUB &00, &00
  EQUB &00, &00
+
+ELIF _C64_VERSION
+
+ EQUB &D4, &9D          \ These values are workspace noise and have no meaning
+ EQUB &4C, &0E
+ EQUB &8C, &A8
+ EQUB &F0, &FA
+
+ENDIF
 

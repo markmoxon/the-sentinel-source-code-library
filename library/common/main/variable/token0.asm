@@ -15,7 +15,15 @@
                         \ graphics cursor and set the background colour to
                         \ colour 0 (blue)
 
- EQUB 200 + 12          \ Text token 12: Move graphics cursor to (64, 100)
+IF _BBC_VERSION
+
+ EQUB 200 + 12          \ Text token 12: Move the graphics cursor to (64, 100)
+
+ELIF _C64_VERSION
+
+ EQUB 200 + 12          \ Text token 12: Move the text cursor to (1, 21)
+
+ENDIF
 
  EQUB 200 + 17          \ Text token 17: Print "PRESS ANY KEY"
 

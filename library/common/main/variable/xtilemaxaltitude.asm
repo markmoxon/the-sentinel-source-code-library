@@ -30,6 +30,8 @@
 
 .xTileMaxAltitude
 
+IF _BBC_VERSION
+
  EQUB &42, &43, &23, &31, &3A, &53, &54, &41    \ These values are workspace
  EQUB &20, &45, &4E, &45, &52, &47, &59, &0D    \ noise and have no meaning
  EQUB &14, &D2, &12, &20, &20, &20, &20, &20    \
@@ -38,4 +40,17 @@
  EQUB &20, &20, &20, &4C, &44, &41, &23, &35
  EQUB &3A, &4A, &53, &52, &20, &56, &49, &50
  EQUB &4F, &0D, &14, &E6, &16, &20, &20, &20
+
+ELIF _C64_VERSION
+
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+
+ENDIF
 

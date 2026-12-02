@@ -69,9 +69,19 @@ ENDIF
 
  JSR ResetVariables     \ Reset all the game's main variables
 
+IF _BBC_VERSION
+
  LDX #1                 \ Print text token 1: Print 13 spaces at (64, 100),
  JSR PrintTextToken     \ print "LANDSCAPE NUMBER?" at (64, 768), switch to text
                         \ cursor, move text cursor to (5, 27)
+
+ELIF _C64_VERSION
+
+ LDX #1                 \ Print text token 1: Print 13 spaces at (64, 100),
+ JSR PrintTextToken     \ print "LANDSCAPE NUMBER?" at (64, 768), switch to text
+                        \ cursor, move text cursor to (5, 21)
+
+ENDIF
 
  LDA #4                 \ Read a four-digit number from the keyboard into the
  JSR ReadNumber         \ input buffer, showing the key presses on-screen and
@@ -115,9 +125,19 @@ ENDIF
 
 .main3
 
+IF _BBC_VERSION
+
  LDX #2                 \ Print text token 2: Background colour blue, print
  JSR PrintTextToken     \ "SECRET ENTRY CODE?" at (64, 768), switch to text
-                        \ cursor, move text cursor to (2, 27)
+                        \ cursor, move text cursor to (3, 27)
+
+ELIF _C64_VERSION
+
+ LDX #2                 \ Print text token 2: Background colour blue, print
+ JSR PrintTextToken     \ "SECRET ENTRY CODE?" at (64, 768), switch to text
+                        \ cursor, move text cursor to (3, 21)
+
+ENDIF
 
  LDA #8                 \ Read an eight-digit number from the keyboard into the
  JSR ReadNumber         \ input buffer, showing the key presses on-screen and

@@ -32,10 +32,21 @@
 \
 \ ******************************************************************************
 
+IF _BBC_VERSION
+
  EQUB &AA, &14, &2E, &54, &41, &4B, &45, &20    \ These values are workspace
  EQUB &4C, &44, &58, &20, &50, &45, &52, &53    \ noise and have no meaning
 
+ELIF _C64_VERSION
+
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
+
+ENDIF
+
 .maxAltitude
+
+IF _BBC_VERSION
 
  EQUB &4F, &4E, &0D, &14, &B4, &22, &20, &20    \ These values are workspace
  EQUB &20, &20, &20, &20, &43, &50, &58, &20    \ noise and have no meaning
@@ -46,6 +57,16 @@
  EQUB &41, &20, &45, &4E, &45, &52, &47, &59
  EQUB &3A, &42, &45, &51, &20, &74, &61, &6B
 
- EQUB &35, &0D, &14, &C8, &1E, &20, &20, &20    \ These bytes appear to be
- EQUB &20, &20, &20, &53, &45, &43, &3A, &53    \ unused
+ELIF _C64_VERSION
+
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+
+ENDIF
 

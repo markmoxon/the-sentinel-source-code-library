@@ -10,6 +10,8 @@
 
 .EnableKeyboard
 
+IF _BBC_VERSION
+
  LDA #2                 \ Call OSBYTE with A = 2 and X = 0 to select the
  LDX #0                 \ keyboard as the input stream and disable the RS423
  JSR OSBYTE
@@ -18,4 +20,10 @@
 
  JMP FlushBuffer        \ Call FlushBuffer to flush the keyboard buffer and
                         \ return from the subroutine using a tail call
+
+ELIF _C64_VERSION
+
+ RTS                    \ Return from the subroutine
+
+ENDIF
 
