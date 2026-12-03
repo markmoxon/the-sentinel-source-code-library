@@ -7,6 +7,14 @@
 \             panning to the left or right if they go past the screen edges
 \  Deep dive: The crosshair sights
 \
+IF _C64_VERSION
+\ ------------------------------------------------------------------------------
+\
+\ Other entry points:
+\
+\   sisd4               Contains an RTS
+\
+ENDIF
 \ ******************************************************************************
 
 .MoveSightsSideways
@@ -29,6 +37,12 @@
  LDA xSights            \ Increment xSights to move the sights right
  CLC
  ADC #1
+
+IF _C64_VERSION
+
+ STA xSightsSprite      \ ???
+
+ENDIF
 
  CMP #144               \ If xSights < 144 then skip the following, as the
  BCC sisd1              \ sights have not moved off the right edge of the screen
@@ -56,6 +70,8 @@
  STA xSights            \ Update the x-coordinate of the sights to the updated
                         \ value in A
 
+IF _BBC_VERSION
+
  AND #%00000011         \ If the x-coordinate is now a multiple of four then the
  BEQ SetSightsAddress   \ sights just moved right into the next character block
                         \ (as each block is four pixels wide), so jump to
@@ -63,6 +79,14 @@
                         \ variables for the sights
 
  JMP sisd4              \ Otherwise jump to sisd4 to return from the subroutine
+
+ELIF _C64_VERSION
+
+.sisd4
+
+ RTS                    \ Return from the subroutine
+
+ENDIF
 
 .sisd2
 
@@ -72,6 +96,12 @@
  LDA xSights            \ Decrement xSights to move the sights left
  SEC
  SBC #1
+
+IF _C64_VERSION
+
+ STA xSightsSprite      \ ???
+
+ENDIF
 
  CMP #16                \ If xSights >= 16 then skip the following, as the
  BCS sisd3              \ sights have not moved off the left edge of the screen
@@ -99,6 +129,8 @@
  STA xSights            \ Update the x-coordinate of the sights to the updated
                         \ value in A
 
+IF _BBC_VERSION
+
  AND #%00000011         \ If the x-coordinate is now one less than a multiple of
  CMP #%00000011         \ four then the sights just moved left into the previous
  BEQ SetSightsAddress   \ character block (as each block is four pixels wide),
@@ -106,6 +138,8 @@
                         \ variables for the sights
 
 .sisd4
+
+ENDIF
 
  RTS                    \ Return from the subroutine
 

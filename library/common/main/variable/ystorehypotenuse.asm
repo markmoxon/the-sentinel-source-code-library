@@ -10,5 +10,13 @@
 
 .yStoreHypotenuse
 
+IF _BBC_VERSION
+
  EQUB 65                \ This value is workspace noise and has no meaning
+
+ELIF _C64_VERSION
+
+ EQUB 0
+
+ENDIF
 

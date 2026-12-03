@@ -147,7 +147,15 @@
  JSR DrawIcon           \ the icon screen buffer at iconBuffer) and move along
                         \ to the right
 
+IF _BBC_VERSION
+
  JMP ShowIconBuffer     \ Display the contents of the icon screen buffer by
                         \ copying it into screen memory, returning from the
                         \ subroutine using a tail call
+
+ELIF _C64_VERSION
+
+ RTS                    \ Return from the subroutine
+
+ENDIF
 

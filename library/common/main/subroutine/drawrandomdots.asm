@@ -3,7 +3,11 @@
 \       Name: DrawRandomDots
 \       Type: Subroutine
 \   Category: Graphics
+IF _BBC_VERSION
 \    Summary: Draw 80 randomly positioned dots on the screen
+ELIF _C64_VERSION
+\    Summary: Draw 40 randomly positioned dots on the screen
+ENDIF
 \  Deep dive: Dithering to the screen
 \             Random number generation
 \
@@ -25,8 +29,17 @@
                         \ draw coloured dots if bit 7 is set or black dots if
                         \ bit 7 is clear
 
+IF _BBC_VERSION
+
  LDA #80                \ Set dotCounter = 80 so we draw 80 dots on the screen
  STA dotCounter
+
+ELIF _C64_VERSION
+
+ LDA #40                \ Set dotCounter = 40 so we draw 40 dots on the screen
+ STA dotCounter
+
+ENDIF
 
 .dots1
 
@@ -60,10 +73,27 @@
  LDA viewScreenAddr+1
  ADC screenAddr+1
 
+IF _BBC_VERSION
+
  CMP #&80               \ If the high byte in A >= &80 then the new address is
  BCC dots2              \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
+
+ELIF _C64_VERSION
+
+ BMI C9427                              ; 9422: 30 03       0.
+ SEC                                    ; 9424: 38          8
+ SBC #&20 ; ' '                         ; 9425: E9 20       .
+.C9427
+ CMP #&FF                               ; 9427: C9 FF       ..
+ BNE dots2                              ; 9429: D0 08       ..
+ LDA screenAddr                              ; 942B: A5 22       ."
+ CMP #&40 ; '@'                         ; 942D: C9 40       .@
+ BCS dots4                              ; 942F: B0 22       ."
+ LDA #&FF                               ; 9431: A9 FF       ..
+
+ENDIF
 
 .dots2
 
@@ -102,6 +132,12 @@
 
  STA (screenAddr),Y     \ Store the updated pixel byte in screenAddr(1 0) to
                         \ draw a black dot or a coloured star on-screen
+
+IF _C64_VERSION
+
+.dots4
+
+ENDIF
 
  DEC dotCounter         \ Decrement the dot counter
 

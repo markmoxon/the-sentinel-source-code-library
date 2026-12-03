@@ -344,12 +344,7 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
 INCLUDE "library/common/main/subroutine/cleariconsscanner.asm"
 INCLUDE "library/common/main/subroutine/printtexttoken.asm"
 INCLUDE "library/common/main/variable/clearpixelmask.asm"
-
- EQUB %10001000         \ These bytes appear to be unused
- EQUB %01000100
- EQUB %00100010
- EQUB %00010001
-
+INCLUDE "library/common/main/variable/setpixelmask.asm"
 INCLUDE "library/common/main/subroutine/updateiconsscanner.asm"
 INCLUDE "library/common/main/subroutine/drawicon.asm"
 INCLUDE "library/common/main/subroutine/irqhandler.asm"

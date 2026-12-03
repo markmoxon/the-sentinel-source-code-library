@@ -130,7 +130,7 @@ IF _C64_VERSION
  JSR sub_CB006
  LDA activateSentinel
  BMI C367B
- JSR sub_C130C
+ JSR UpdateEnemyTimers
 
 .C367B
 

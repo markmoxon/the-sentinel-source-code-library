@@ -1,448 +1,284 @@
-; Constants
-osbyte_acknowledge_escape = 126
-osbyte_flush_buffer       = 21
-osbyte_inkey              = 129
-osword_read_char          = 10
-osword_sound              = 7
+L0092 = &0092
+L0093 = &0093
+L0094 = &0094
+L0095 = &0095
+L0096 = &0096
+L0097 = &0097
+L0098 = &0098
+L0099 = &0099
+L009A = &009A
+xSightsSprite = &009B
+ySightsSprite = &009C
+L009D = &009D
+L009E = &009E
+L009F = &009F
+L00A1 = &00A1
+shiftGenerator2 = &00A5
+randomGenerator2 = &00A2
+L00A8 = &00A8
+L00A9 = &00A9
+L00AA = &00AA
+L00AB = &00AB
+L00AC = &00AC
+L00AD = &00AD
+L00AE = &00AE
+L00AF = &00AF
+L00B0 = &00B0
+L00B1 = &00B1
+L00B2 = &00B2
+L00B3 = &00B3
+L00F0 = &00F0
+L00F1 = &00F1
+L00F2 = &00F2
+L00F3 = &00F3
+L00F4 = &00F4
+L00F5 = &00F5
+L00F6 = &00F6
+L00F7 = &00F7
 
-; Memory locations
-L0000                = &0000
-L0001                = &0001
-L0022                = &0022
-L0023                = &0023
-L002A                = &002A
-L002B                = &002B
-L0044                = &0044
-L0046                = &0046
-L0047                = &0047
-L0048                = &0048
-L0049                = &0049
-L004D                = &004D
-L005C                = &005C
-L005D                = &005D
-L005F                = &005F
-L007A                = &007A
-L007B                = &007B
-L0087                = &0087
-L0092                = &0092
-L0093                = &0093
-L0094                = &0094
-L0095                = &0095
-L0096                = &0096
-L0097                = &0097
-L0098                = &0098
-L0099                = &0099
-L009A                = &009A
-L009B                = &009B
-L009C                = &009C
-L009D                = &009D
-L009E                = &009E
-L009F                = &009F
-L00A1                = &00A1
-L00A8                = &00A8
-L00A9                = &00A9
-L00AA                = &00AA
-L00AB                = &00AB
-L00AC                = &00AC
-L00AD                = &00AD
-L00AE                = &00AE
-L00AF                = &00AF
-L00B0                = &00B0
-L00B1                = &00B1
-L00B2                = &00B2
-L00B3                = &00B3
-L00BC                = &00BC
-L00F0                = &00F0
-L00F2                = &00F2
-L00F3                = &00F3
-L00F4                = &00F4
-L00F5                = &00F5
-L0142                = &0142
-L01FD                = &01FD
-userv                = &0200
-L05FF                = &05FF
-L0901                = &0901
-L0902                = &0902
-L0910                = &0910
-L093F                = &093F
-L0941                = &0941
-L0942                = &0942
-L097F                = &097F
-L0981                = &0981
-L0982                = &0982
-L0990                = &0990
-L09BF                = &09BF
-L09C1                = &09C1
-L09C2                = &09C2
-L09D0                = &09D0
-L09FF                = &09FF
-L0A01                = &0A01
-L0A02                = &0A02
-L0A3F                = &0A3F
-L0A41                = &0A41
-L0A7F                = &0A7F
-L0A81                = &0A81
-L0AE1                = &0AE1
-L0B00                = &0B00
-L0B01                = &0B01
-L0B56                = &0B56
-L0BAB                = &0BAB
-L0C05                = &0C05
-L0C41                = &0C41
-L0C42                = &0C42
-L0C43                = &0C43
-L0C44                = &0C44
-L0C50                = &0C50
-L0CC2                = &0CC2
-L0CC3                = &0CC3
-L0CD8                = &0CD8
-L0CF7                = &0CF7
-L0F1D                = &0F1D
-L0F36                = &0F36
-sub_C0E4C            = &0E4C
-sub_C1595            = &1595
-L4433                = &4433
-L4780                = &4780
-L4A50                = &4A50
-L4A5C                = &4A5C
-L4F51                = &4F51
-L4F80                = &4F80
-L5049                = &5049
-L5780                = &5780
-L5800                = &5800
-L5900                = &5900
-L5A00                = &5A00
-L5B00                = &5B00
-L5C00                = &5C00
-L5D00                = &5D00
-L5E00                = &5E00
-L5F00                = &5F00
-L5F80                = &5F80
-L6780                = &6780
-L7C00                = &7C00
-L7C01                = &7C01
-L7C02                = &7C02
-L7C03                = &7C03
-L7C04                = &7C04
-L7C05                = &7C05
-L7C06                = &7C06
-L7C07                = &7C07
-L7C08                = &7C08
-L7C09                = &7C09
-L7C0A                = &7C0A
-L7C0B                = &7C0B
-L7C0C                = &7C0C
-L7C0D                = &7C0D
-L7C0E                = &7C0E
-L7C0F                = &7C0F
-L7C10                = &7C10
-L7C11                = &7C11
-L7C12                = &7C12
-L7C13                = &7C13
-L7C14                = &7C14
-L7C15                = &7C15
-L7C16                = &7C16
-L7C17                = &7C17
-L7C18                = &7C18
-L7C19                = &7C19
-L7C1A                = &7C1A
-L7C1B                = &7C1B
-L7C1C                = &7C1C
-L7C1D                = &7C1D
-L7C1E                = &7C1E
-L7C1F                = &7C1F
-L7C20                = &7C20
-L7C21                = &7C21
-L7C22                = &7C22
-L7C23                = &7C23
-L7C24                = &7C24
-L7C25                = &7C25
-L7C26                = &7C26
-L7C27                = &7C27
-L7C5E                = &7C5E
-L7CC8                = &7CC8
-L7CC9                = &7CC9
-L7CCA                = &7CCA
-L7CCB                = &7CCB
-L7CCC                = &7CCC
-L7CCD                = &7CCD
-L7CCE                = &7CCE
-L7CCF                = &7CCF
-L7CD0                = &7CD0
-L7CD1                = &7CD1
-L7CD2                = &7CD2
-L7CD3                = &7CD3
-L7CD4                = &7CD4
-L7CD5                = &7CD5
-L7CD6                = &7CD6
-L7CD7                = &7CD7
-L7CD8                = &7CD8
-L7CD9                = &7CD9
-L7CDA                = &7CDA
-L7CDB                = &7CDB
-L7CDC                = &7CDC
-L7CDD                = &7CDD
-L7CDE                = &7CDE
-L7CDF                = &7CDF
-L7CE0                = &7CE0
-L7CE1                = &7CE1
-L7CE2                = &7CE2
-L7CE3                = &7CE3
-L7CE4                = &7CE4
-L7CE5                = &7CE5
-L7CE6                = &7CE6
-L7CE7                = &7CE7
-L7CE8                = &7CE8
-L7CE9                = &7CE9
-L7CEA                = &7CEA
-L7CEB                = &7CEB
-L7CEC                = &7CEC
-L7CED                = &7CED
-L7CEE                = &7CEE
-L7CEF                = &7CEF
-L7CF0                = &7CF0
-L7D90                = &7D90
-L7D91                = &7D91
-L7D92                = &7D92
-L7D93                = &7D93
-L7D94                = &7D94
-L7D95                = &7D95
-L7D96                = &7D96
-L7D97                = &7D97
-L7D98                = &7D98
-L7D99                = &7D99
-L7D9A                = &7D9A
-L7D9B                = &7D9B
-L7D9C                = &7D9C
-L7D9D                = &7D9D
-L7D9E                = &7D9E
-L7D9F                = &7D9F
-L7DA0                = &7DA0
-L7DA1                = &7DA1
-L7DA2                = &7DA2
-L7DA3                = &7DA3
-L7DA4                = &7DA4
-L7DA5                = &7DA5
-L7DA6                = &7DA6
-L7DA7                = &7DA7
-L7DA8                = &7DA8
-L7DA9                = &7DA9
-L7DAA                = &7DAA
-L7DAB                = &7DAB
-L7DAC                = &7DAC
-L7DAD                = &7DAD
-L7DAE                = &7DAE
-L7DAF                = &7DAF
-L7DB0                = &7DB0
-L7DB1                = &7DB1
-L7DB2                = &7DB2
-L7DB3                = &7DB3
-L7DB4                = &7DB4
-L7DB5                = &7DB5
-L7DB6                = &7DB6
-L7DB7                = &7DB7
-L7E58                = &7E58
-L7E59                = &7E59
-L7E5A                = &7E5A
-L7E5B                = &7E5B
-L7E5C                = &7E5C
-L7E5D                = &7E5D
-L7E5E                = &7E5E
-L7E5F                = &7E5F
-L7E60                = &7E60
-L7E61                = &7E61
-L7E62                = &7E62
-L7E63                = &7E63
-L7E64                = &7E64
-L7E65                = &7E65
-L7E66                = &7E66
-L7E67                = &7E67
-L7E68                = &7E68
-L7E69                = &7E69
-L7E6A                = &7E6A
-L7E6B                = &7E6B
-L7E6C                = &7E6C
-L7E6D                = &7E6D
-L7E6E                = &7E6E
-L7E6F                = &7E6F
-L7E70                = &7E70
-L7E71                = &7E71
-L7E72                = &7E72
-L7E73                = &7E73
-L7E74                = &7E74
-L7E75                = &7E75
-L7E76                = &7E76
-L7E77                = &7E77
-L7E78                = &7E78
-L7E79                = &7E79
-L7E7A                = &7E7A
-L7E7B                = &7E7B
-L7E7C                = &7E7C
-L7E7D                = &7E7D
-L7E7E                = &7E7E
-L7E7F                = &7E7F
-L7F20                = &7F20
-L7F21                = &7F21
-L7F22                = &7F22
-L7F23                = &7F23
-L7F24                = &7F24
-L7F25                = &7F25
-L7F26                = &7F26
-L7F27                = &7F27
-L7F28                = &7F28
-L7F29                = &7F29
-L7F2A                = &7F2A
-L7F2B                = &7F2B
-L7F2C                = &7F2C
-L7F2D                = &7F2D
-L7F2E                = &7F2E
-L7F2F                = &7F2F
-L7F30                = &7F30
-L7F31                = &7F31
-L7F32                = &7F32
-L7F33                = &7F33
-L7F34                = &7F34
-L7F35                = &7F35
-L7F36                = &7F36
-L7F37                = &7F37
-L7F38                = &7F38
-L7F39                = &7F39
-L7F3A                = &7F3A
-L7F3B                = &7F3B
-L7F3C                = &7F3C
-L7F3D                = &7F3D
-L7F3E                = &7F3E
-L7F3F                = &7F3F
-L7F40                = &7F40
-L7F41                = &7F41
-L7F42                = &7F42
-L7F43                = &7F43
-L7F44                = &7F44
-L7F45                = &7F45
-L7F46                = &7F46
-L7F47                = &7F47
-L7F98                = &7F98
-L7FE8                = &7FE8
-LBD51                = &BD51
-LBD7E                = &BD7E
-LBD94                = &BD94
-LBDB2                = &BDB2
-LBDCB                = &BDCB
-LBDEA                = &BDEA
-LBE44                = &BE44
-LC2BD                = &C2BD
-LCC00                = &CC00
-LCD00                = &CD00
-LCE00                = &CE00
-LCF00                = &CF00
-LD000                = &D000
-LD001                = &D001
-LD010                = &D010
-LD011                = &D011
-LD012                = &D012
-LD015                = &D015
-LD016                = &D016
-LD017                = &D017
-LD018                = &D018
-LD019                = &D019
-LD01A                = &D01A
-LD01D                = &D01D
-LD020                = &D020
-LD021                = &D021
-LD022                = &D022
-LD023                = &D023
-LD025                = &D025
-LD026                = &D026
-LD027                = &D027
-LD404                = &D404
-LD40B                = &D40B
-LD412                = &D412
-LD415                = &D415
-LD416                = &D416
-LD417                = &D417
-LD418                = &D418
-LD44F                = &D44F
-LD800                = &D800
-LD900                = &D900
-LDA00                = &DA00
-LDB00                = &DB00
-LDC0D                = &DC0D
-LDD00                = &DD00
-LDD02                = &DD02
-LDD0D                = &DD0D
-LE000                = &E000
-LE0A0                = &E0A0
-LE140                = &E140
-LE190                = &E190
-LE1E0                = &E1E0
-LE230                = &E230
-LE280                = &E280
-LE2D0                = &E2D0
-LE320                = &E320
-LE370                = &E370
-LE3C0                = &E3C0
-LE410                = &E410
-LE460                = &E460
-LE4B0                = &E4B0
-LE500                = &E500
-LE550                = &E550
-LE5A0                = &E5A0
-LE5F0                = &E5F0
-LE640                = &E640
-LE690                = &E690
-LE6E0                = &E6E0
-LE730                = &E730
-LE780                = &E780
-LE7D0                = &E7D0
-LE820                = &E820
-LE870                = &E870
-LE8C0                = &E8C0
-LE910                = &E910
-LE960                = &E960
-LE9B0                = &E9B0
-LEA00                = &EA00
-LEA50                = &EA50
-LEAA0                = &EAA0
-LEAF0                = &EAF0
-LEB40                = &EB40
-LEC80                = &EC80
-LEDC0                = &EDC0
-LEF00                = &EF00
-LF040                = &F040
-LF0A8                = &F0A8
-LF180                = &F180
-LF2C0                = &F2C0
-LF400                = &F400
-LF540                = &F540
-LF680                = &F680
-LF7C0                = &F7C0
-LF900                = &F900
-LFA40                = &FA40
-LFB80                = &FB80
-LFCC0                = &FCC0
-LFE00 = &FE00
-gsinit               = &FFC2
-LFFC3                = &FFC3
-LFFC4                = &FFC4
-gsread               = &FFC5
-LFFC6                = &FFC6
-LFFC7                = &FFC7
-osrdch               = &FFE0
-LFFE1                = &FFE1
-LFFE2                = &FFE2
-oswrch               = &FFEE
-LFFEF                = &FFEF
-LFFF0                = &FFF0
-osword               = &FFF1
-LFFF2                = &FFF2
-LFFF3                = &FFF3
-osbyte               = &FFF4
-LFFF5                = &FFF5
-LFFF6                = &FFF6
-LFFFA                = &FFFA
-LFFFB                = &FFFB
-LFFFE                = &FFFE
-LFFFF                = &FFFF
+L0CD8 = &0CD8
+
+L4780 = &4780
+L4A50 = &4A50
+L4A5C = &4A5C
+L4F51 = &4F51
+L4F80 = &4F80
+L5049 = &5049
+L5780 = &5780
+L5800 = &5800
+L5900 = &5900
+L5A00 = &5A00
+L5B00 = &5B00
+L5C00 = &5C00
+L5D00 = &5D00
+L5E00 = &5E00
+L5F00 = &5F00
+L5F80 = &5F80
+L6780 = &6780
+L7C00 = &7C00
+L7C01 = &7C01
+L7C02 = &7C02
+L7C03 = &7C03
+L7C04 = &7C04
+L7C05 = &7C05
+L7C06 = &7C06
+L7C07 = &7C07
+L7C08 = &7C08
+L7C09 = &7C09
+L7C0A = &7C0A
+L7C0B = &7C0B
+L7C0C = &7C0C
+L7C0D = &7C0D
+L7C0E = &7C0E
+L7C0F = &7C0F
+L7C10 = &7C10
+L7C11 = &7C11
+L7C12 = &7C12
+L7C13 = &7C13
+L7C14 = &7C14
+L7C15 = &7C15
+L7C16 = &7C16
+L7C17 = &7C17
+L7C18 = &7C18
+L7C19 = &7C19
+L7C1A = &7C1A
+L7C1B = &7C1B
+L7C1C = &7C1C
+L7C1D = &7C1D
+L7C1E = &7C1E
+L7C1F = &7C1F
+L7C20 = &7C20
+L7C21 = &7C21
+L7C22 = &7C22
+L7C23 = &7C23
+L7C24 = &7C24
+L7C25 = &7C25
+L7C26 = &7C26
+L7C27 = &7C27
+L7C5E = &7C5E
+L7CC8 = &7CC8
+L7CC9 = &7CC9
+L7CCA = &7CCA
+L7CCB = &7CCB
+L7CCC = &7CCC
+L7CCD = &7CCD
+L7CCE = &7CCE
+L7CCF = &7CCF
+L7CD0 = &7CD0
+L7CD1 = &7CD1
+L7CD2 = &7CD2
+L7CD3 = &7CD3
+L7CD4 = &7CD4
+L7CD5 = &7CD5
+L7CD6 = &7CD6
+L7CD7 = &7CD7
+L7CD8 = &7CD8
+L7CD9 = &7CD9
+L7CDA = &7CDA
+L7CDB = &7CDB
+L7CDC = &7CDC
+L7CDD = &7CDD
+L7CDE = &7CDE
+L7CDF = &7CDF
+L7CE0 = &7CE0
+L7CE1 = &7CE1
+L7CE2 = &7CE2
+L7CE3 = &7CE3
+L7CE4 = &7CE4
+L7CE5 = &7CE5
+L7CE6 = &7CE6
+L7CE7 = &7CE7
+L7CE8 = &7CE8
+L7CE9 = &7CE9
+L7CEA = &7CEA
+L7CEB = &7CEB
+L7CEC = &7CEC
+L7CED = &7CED
+L7CEE = &7CEE
+L7CEF = &7CEF
+L7CF0 = &7CF0
+L7D90 = &7D90
+L7D91 = &7D91
+L7D92 = &7D92
+L7D93 = &7D93
+L7D94 = &7D94
+L7D95 = &7D95
+L7D96 = &7D96
+L7D97 = &7D97
+L7D98 = &7D98
+L7D99 = &7D99
+L7D9A = &7D9A
+L7D9B = &7D9B
+L7D9C = &7D9C
+L7D9D = &7D9D
+L7D9E = &7D9E
+L7D9F = &7D9F
+L7DA0 = &7DA0
+L7DA1 = &7DA1
+L7DA2 = &7DA2
+L7DA3 = &7DA3
+L7DA4 = &7DA4
+L7DA5 = &7DA5
+L7DA6 = &7DA6
+L7DA7 = &7DA7
+L7DA8 = &7DA8
+L7DA9 = &7DA9
+L7DAA = &7DAA
+L7DAB = &7DAB
+L7DAC = &7DAC
+L7DAD = &7DAD
+L7DAE = &7DAE
+L7DAF = &7DAF
+L7DB0 = &7DB0
+L7DB1 = &7DB1
+L7DB2 = &7DB2
+L7DB3 = &7DB3
+L7DB4 = &7DB4
+L7DB5 = &7DB5
+L7DB6 = &7DB6
+L7DB7 = &7DB7
+L7E58 = &7E58
+L7E59 = &7E59
+L7E5A = &7E5A
+L7E5B = &7E5B
+L7E5C = &7E5C
+L7E5D = &7E5D
+L7E5E = &7E5E
+L7E5F = &7E5F
+L7E60 = &7E60
+L7E61 = &7E61
+L7E62 = &7E62
+L7E63 = &7E63
+L7E64 = &7E64
+L7E65 = &7E65
+L7E66 = &7E66
+L7E67 = &7E67
+L7E68 = &7E68
+L7E69 = &7E69
+L7E6A = &7E6A
+L7E6B = &7E6B
+L7E6C = &7E6C
+L7E6D = &7E6D
+L7E6E = &7E6E
+L7E6F = &7E6F
+L7E70 = &7E70
+L7E71 = &7E71
+L7E72 = &7E72
+L7E73 = &7E73
+L7E74 = &7E74
+L7E75 = &7E75
+L7E76 = &7E76
+L7E77 = &7E77
+L7E78 = &7E78
+L7E79 = &7E79
+L7E7A = &7E7A
+L7E7B = &7E7B
+L7E7C = &7E7C
+L7E7D = &7E7D
+L7E7E = &7E7E
+L7E7F = &7E7F
+L7F20 = &7F20
+L7F21 = &7F21
+L7F22 = &7F22
+L7F23 = &7F23
+L7F24 = &7F24
+L7F25 = &7F25
+L7F26 = &7F26
+L7F27 = &7F27
+L7F28 = &7F28
+L7F29 = &7F29
+L7F2A = &7F2A
+L7F2B = &7F2B
+L7F2C = &7F2C
+L7F2D = &7F2D
+L7F2E = &7F2E
+L7F2F = &7F2F
+L7F30 = &7F30
+L7F31 = &7F31
+L7F32 = &7F32
+L7F33 = &7F33
+L7F34 = &7F34
+L7F35 = &7F35
+L7F36 = &7F36
+L7F37 = &7F37
+L7F38 = &7F38
+L7F39 = &7F39
+L7F3A = &7F3A
+L7F3B = &7F3B
+L7F3C = &7F3C
+L7F3D = &7F3D
+L7F3E = &7F3E
+L7F3F = &7F3F
+L7F40 = &7F40
+L7F41 = &7F41
+L7F42 = &7F42
+L7F43 = &7F43
+L7F44 = &7F44
+L7F45 = &7F45
+L7F46 = &7F46
+L7F47 = &7F47
+L7F98 = &7F98
+L7FE8 = &7FE8
+LBD51 = &BD51
+LBD7E = &BD7E
+LBD94 = &BD94
+LBDB2 = &BDB2
+LBDCB = &BDCB
+LBDEA = &BDEA
+LBE44 = &BE44
+LC2BD = &C2BD
+LCC00 = &CC00
+LCD00 = &CD00
+LCE00 = &CE00
+LCF00 = &CF00
+
+ COLOUR_RAM = &D800
+ CIA2 = &DD00
+
+ iconBuffer = &E000
+
+ SID2 = &FFC2
+ SID1 = &FFC5
 
  screenBufferRow0  = &E140
  screenBufferRow1  = &E280
@@ -559,13 +395,13 @@ LFFFF                = &FFFF
 
  KERNALLOAD = &FFD5     \ The Kernal function to load a file from a device
 
- OSRDCH = &FFE0         \ The address for the OSRDCH routine
+ OSRDCH = &FFE0         \ The address for the BBC Micro's OSRDCH routine
 
- OSWRCH = &FFEE         \ The address for the OSWRCH routine
+ OSWRCH = &FFEE         \ The address for the BBC Micro's OSWRCH routine
 
- OSBYTE = &FFF4         \ The address for the OSBYTE routine
+ OSBYTE = &FFF4         \ The address for the BBC Micro's OSBYTE routine
 
- OSWORD = &FFF1         \ The address for the OSWORD routine
+ OSWORD = &FFF1         \ The address for the BBC Micro's OSWORD routine
 
 INCLUDE "library/common/main/workspace/zero_page.asm"
 INCLUDE "library/common/main/workspace/stack_variables.asm"
@@ -653,70 +489,53 @@ INCLUDE "library/common/main/subroutine/processgameplay.asm"
 
  EQUB 0                 \ ???
 
-.sub_C130C
- LDA L1335                              ; 130C: AD 35 13    .5.
- CLC                                    ; 130F: 18          .
- ADC #&CD                               ; 1310: 69 CD       i.
- STA L1335                              ; 1312: 8D 35 13    .5.
- BCC return_6                           ; 1315: 90 19       ..
- LDA L0C50                              ; 1317: AD 50 0C    .P.
- BNE C1331                              ; 131A: D0 15       ..
- LDX #&17                               ; 131C: A2 17       ..
-.loop_C131E
- LDA enemyDrainTimer,X                            ; 131E: BD 20 0C    . .
- CMP #2                                 ; 1321: C9 02       ..
- BCC C1328                              ; 1323: 90 03       ..
- DEC enemyDrainTimer,X                            ; 1325: DE 20 0C    . .
-.C1328
- DEX                                    ; 1328: CA          .
- BPL loop_C131E                         ; 1329: 10 F3       ..
- LDA #2                                 ; 132B: A9 02       ..
- STA L0C50                              ; 132D: 8D 50 0C    .P.
-.return_6
- RTS                                    ; 1330: 60          `
-.C1331
- DEC L0C50                              ; 1331: CE 50 0C    .P.
- RTS                                    ; 1334: 60          `
+INCLUDE "library/common/main/subroutine/updateenemytimers.asm"
 
-.L1335
+.timerAdjust
 
- EQUB 0                                 ; 1335: 00          .
+ EQUB 0                 \ ???
 
 .ResetScreenAddress
 
- SEI                                    ; 1336: 78          x
- LDA #&40 ; '@'                         ; 1337: A9 40       .@
- STA L0CC2                              ; 1339: 8D C2 0C    ...
- LDA #&E1                               ; 133C: A9 E1       ..
- STA L0CC3                              ; 133E: 8D C3 0C    ...
- LDA #0                                 ; 1341: A9 00       ..
- STA L0094                              ; 1343: 85 94       ..
- STA L0095                              ; 1345: 85 95       ..
- JSR &9AC6                          ; 1347: 20 C6 9A     ..
- CLI                                    ; 134A: 58          X
- RTS                                    ; 134B: 60          `
+ SEI
+
+ LDA #LO(screenBufferRow0)
+ STA viewScreenAddr
+ LDA #HI(screenBufferRow0)
+ STA viewScreenAddr+1
+
+ LDA #0                 \ ???
+ STA L0094
+ STA L0095
+
+ JSR sub_C9AC6          \ ???
+
+ CLI
+
+ RTS                    \ Return from the subroutine
 
 .InitialiseSights
 
- LDA LD010                              ; 134C: AD 10 D0    ...
- AND #&FE                               ; 134F: 29 FE       ).
- STA LD010                              ; 1351: 8D 10 D0    ...
- LDA #&50 ; 'P'                         ; 1354: A9 50       .P
- STA xSights                              ; 1356: 8D C6 0C    ...
- STA L009B                              ; 1359: 85 9B       ..
- LDA #&5F ; '_'                         ; 135B: A9 5F       ._
- STA ySights                              ; 135D: 8D C7 0C    ...
- STA L009C                              ; 1360: 85 9C       ..
- RTS                                    ; 1362: 60          `
+ LDA VIC+&10            \ ???
+ AND #&FE
+ STA VIC+&10
+
+ LDA #80                \ Set the on-screen x-coordinate of the sights to 80,
+ STA xSights            \ which is in the middle of the 160-pixel wide screen
+
+ STA xSightsSprite      \ ???
+
+ LDA #95                \ Set the on-screen y-coordinate of the sights to 95,
+ STA ySights            \ which is in the middle of the 192-pixel high player's
+                        \ view (which is the whole screen apart from the energy
+                        \ icon and scanner row at the top)
+
+ STA ySightsSprite      \ ???
+
+ RTS                    \ Return from the subroutine
 
 INCLUDE "library/common/main/subroutine/scanforgamekeys.asm"
-
-.gameKeys
-
- EQUB &29, &12, &15, &3D, &11, &37, &0A ; 138D: 29 12 15... )..
- EQUS "2#+"                             ; 1394: 32 23 2B    2#+
- EQUB 3, &1B, &10, &38, &33             ; 1397: 03 1B 10... ...
-
+INCLUDE "library/common/main/variable/gamekeys.asm"
 INCLUDE "library/common/main/variable/keyloggerconfig.asm"
 INCLUDE "library/common/main/subroutine/drawtitleview.asm"
 INCLUDE "library/common/main/variable/ytextviewer.asm"
@@ -747,29 +566,28 @@ INCLUDE "library/common/main/subroutine/updatescanner.asm"
  LDA #&0E                               ; 164A: A9 0E       ..
 .C164C
  STA scannerBlock                              ; 164C: 8D 9F 16    ...
- LDA LD015                              ; 164F: AD 15 D0    ...
+ LDA VIC+&15                              ; 164F: AD 15 D0    ...
  AND #&F1                               ; 1652: 29 F1       ).
  ORA scannerBlock                              ; 1654: 0D 9F 16    ...
- STA LD015                              ; 1657: 8D 15 D0    ...
+ STA VIC+&15                              ; 1657: 8D 15 D0    ...
  LDA #8                                 ; 165A: A9 08       ..
  STA scannerBlock                              ; 165C: 8D 9F 16    ...
 .scan2
  LDX scannerBlock                              ; 165F: AE 9F 16    ...
  LDA L16AD-1,X                            ; 1662: BD AC 16    ...
- STA L0022                              ; 1665: 85 22       ."
+ STA screenAddr                              ; 1665: 85 22       ."
  LDA #&70 ; 'p'                         ; 1667: A9 70       .p
- STA L0023                              ; 1669: 85 23       .#
+ STA screenAddr+1                              ; 1669: 85 23       .#
  LDY #9                                 ; 166B: A0 09       ..
 .loop_C166D
- DEC L1671                              ; 166D: CE 71 16    .q.
-.sub_C1670
-L1671 = sub_C1670+1
- LDA userv                              ; 1670: AD 00 02    ...
+ DEC C1670+1                              ; 166D: CE 71 16    .q.
+.C1670
+ LDA &0200                              ; 1670: AD 00 02    ...
  AND #3                                 ; 1673: 29 03       ).
  ORA scannerState                              ; 1675: 0D A0 16    ...
  TAX                                    ; 1678: AA          .
  LDA scannerPixelByte,X                            ; 1679: BD A1 16    ...
- STA (L0022),Y                          ; 167C: 91 22       ."
+ STA (screenAddr),Y                          ; 167C: 91 22       ."
  DEY                                    ; 167E: 88          .
  DEY                                    ; 167F: 88          .
  DEY                                    ; 1680: 88          .
@@ -792,19 +610,11 @@ L1671 = sub_C1670+1
 INCLUDE "library/common/main/variable/scannerstatic.asm"
 INCLUDE "library/common/main/variable/scannerblock.asm"
 INCLUDE "library/common/main/variable/scannerstate.asm"
-
-.scannerPixelByte
-
- EQUS "UUUU"                            ; 16A1: 55 55 55... UUU
- EQUB &B5                               ; 16A5: B5          .
- EQUS "u[W"                             ; 16A6: 75 5B 57    u[W
- EQUB &FF, &FF, &FF                     ; 16A9: FF FF FF    ...
- EQUB &FF
+INCLUDE "library/common/main/variable/scannerpixelbyte.asm"
 
 .L16AD
 
- EQUB &C1, &C0, &82, &81, &80      ; 16AC: FF C1 C0... ...
- EQUS "BA@"                             ; 16B2: 42 41 40    BA@
+ EQUB &C1, &C0, &82, &81, &80, &42, &41, &40
 
 INCLUDE "library/common/main/subroutine/applyenemytactics.asm"
 INCLUDE "library/common/main/subroutine/moveontonextenemy.asm"
@@ -826,7 +636,7 @@ INCLUDE "library/common/main/subroutine/getplayerdrain.asm"
 
 .L1972
 
- EQUB 0                                 ; 1972: 00          .
+ EQUB 0                 \ ???
 
 INCLUDE "library/common/main/subroutine/resetmeaniescan.asm"
 INCLUDE "library/common/main/subroutine/scanformeanietree.asm"
@@ -870,19 +680,19 @@ INCLUDE "library/common/main/variable/objecthalfwidth.asm"
 
 .L2119
 
- EQUB 0
+ EQUB 0                 \ ???
 
 .L211A
 
- EQUB 0
+ EQUB 0                 \ ???
 
 .L211B
 
- EQUB 0
+ EQUB 0                 \ ???
 
 .L211C
 
- EQUB 0
+ EQUB 0                 \ ???
 
 INCLUDE "library/common/main/subroutine/getobjectnumber.asm"
 INCLUDE "library/common/main/subroutine/updateplayerenergy.asm"
@@ -1005,22 +815,22 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_1_of_2.asm"
 INCLUDE "library/common/main/subroutine/finishlandscape.asm"
 INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
 
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These bytes appear to be
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These values are workspace
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise and have no meaning
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &BF, &00
  EQUB &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
- EQUB &FF, &FF, &00, &00, &FF, &BF, &00, &00
 
 .sub_C3700
  LDX viewingObject                              ; 3700: A6 6E       .n
@@ -1077,7 +887,7 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
  AND #3                                 ; 375A: 29 03       ).
  CLC                                    ; 375C: 18          .
  ADC #4                                 ; 375D: 69 04       i.
- STA L005F                              ; 375F: 85 5F       ._
+ STA tileDataPage+1                              ; 375F: 85 5F       ._
  ADC #&B8                               ; 3761: 69 B8       i.
  STA L00A9                              ; 3763: 85 A9       ..
  ADC #4                                 ; 3765: 69 04       i.
@@ -1164,7 +974,7 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
 .return_35
  RTS                                    ; 37F1: 60          `
 
-.C37F2
+.sub_C37F2
  STY xTile                              ; 37F2: 84 24       .$
  STY playerTileObscured                              ; 37F4: 84 0F       ..
  TYA                                    ; 37F6: 98          .
@@ -1215,7 +1025,7 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
  STA T                              ; 3838: 85 74       .t
  CLC                                    ; 383A: 18          .
  ADC #4                                 ; 383B: 69 04       i.
- STA L005F                              ; 383D: 85 5F       ._
+ STA tileDataPage+1                              ; 383D: 85 5F       ._
  ADC #&B8                               ; 383F: 69 B8       i.
  STA L00A9                              ; 3841: 85 A9       ..
  ADC #4                                 ; 3843: 69 04       i.
@@ -1274,79 +1084,95 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
  CLC                                    ; 38AB: 18          .
  RTS                                    ; 38AC: 60          `
 
-.C38AD
- STA LE140,X                            ; 38AD: 9D 40 E1    .@.
- STA LE190,X                            ; 38B0: 9D 90 E1    ...
- STA LE1E0,X                            ; 38B3: 9D E0 E1    ...
- STA LE230,X                            ; 38B6: 9D 30 E2    .0.
- STA LE280,X                            ; 38B9: 9D 80 E2    ...
- STA LE2D0,X                            ; 38BC: 9D D0 E2    ...
- STA LE320,X                            ; 38BF: 9D 20 E3    . .
- STA LE370,X                            ; 38C2: 9D 70 E3    .p.
- STA LE3C0,X                            ; 38C5: 9D C0 E3    ...
- STA LE410,X                            ; 38C8: 9D 10 E4    ...
- STA LE460,X                            ; 38CB: 9D 60 E4    .`.
- STA LE4B0,X                            ; 38CE: 9D B0 E4    ...
- STA LE500,X                            ; 38D1: 9D 00 E5    ...
- STA LE550,X                            ; 38D4: 9D 50 E5    .P.
- STA LE5A0,X                            ; 38D7: 9D A0 E5    ...
- STA LE5F0,X                            ; 38DA: 9D F0 E5    ...
- STA LE640,X                            ; 38DD: 9D 40 E6    .@.
- STA LE690,X                            ; 38E0: 9D 90 E6    ...
- STA LE6E0,X                            ; 38E3: 9D E0 E6    ...
- STA LE730,X                            ; 38E6: 9D 30 E7    .0.
- STA LE780,X                            ; 38E9: 9D 80 E7    ...
- STA LE7D0,X                            ; 38EC: 9D D0 E7    ...
- STA LE820,X                            ; 38EF: 9D 20 E8    . .
- STA LE870,X                            ; 38F2: 9D 70 E8    .p.
- STA LE8C0,X                            ; 38F5: 9D C0 E8    ...
- STA LE910,X                            ; 38F8: 9D 10 E9    ...
- STA LE960,X                            ; 38FB: 9D 60 E9    .`.
- STA LE9B0,X                            ; 38FE: 9D B0 E9    ...
- STA LEA00,X                            ; 3901: 9D 00 EA    ...
- STA LEA50,X                            ; 3904: 9D 50 EA    .P.
- STA LEAA0,X                            ; 3907: 9D A0 EA    ...
- STA LEAF0,X                            ; 390A: 9D F0 EA    ...
- DEX                                    ; 390D: CA          .
- DEX                                    ; 390E: CA          .
- BPL C38AD                              ; 390F: 10 9C       ..
- RTS                                    ; 3911: 60          `
+.sub_C38AD
 
-.C3912
- STA LE140,X                            ; 3912: 9D 40 E1    .@.
- STA LE280,X                            ; 3915: 9D 80 E2    ...
- STA LE3C0,X                            ; 3918: 9D C0 E3    ...
- STA LE500,X                            ; 391B: 9D 00 E5    ...
- STA LE640,X                            ; 391E: 9D 40 E6    .@.
- STA LE780,X                            ; 3921: 9D 80 E7    ...
- STA LE8C0,X                            ; 3924: 9D C0 E8    ...
- STA LEA00,X                            ; 3927: 9D 00 EA    ...
- STA LEB40,X                            ; 392A: 9D 40 EB    .@.
- STA LEC80,X                            ; 392D: 9D 80 EC    ...
- STA LEDC0,X                            ; 3930: 9D C0 ED    ...
- STA LEF00,X                            ; 3933: 9D 00 EF    ...
- STA LF040,X                            ; 3936: 9D 40 F0    .@.
- STA LF180,X                            ; 3939: 9D 80 F1    ...
- STA LF2C0,X                            ; 393C: 9D C0 F2    ...
- STA LF400,X                            ; 393F: 9D 00 F4    ...
- STA LF540,X                            ; 3942: 9D 40 F5    .@.
- STA LF680,X                            ; 3945: 9D 80 F6    ...
- STA LF7C0,X                            ; 3948: 9D C0 F7    ...
- STA LF900,X                            ; 394B: 9D 00 F9    ...
- STA LFA40,X                            ; 394E: 9D 40 FA    .@.
- STA LFB80,X                            ; 3951: 9D 80 FB    ...
- STA LFCC0,X                            ; 3954: 9D C0 FC    ...
- STA LFE00,X            ; 3957: 9D 00 FE    ...
- DEX                                    ; 395A: CA          .
- DEX                                    ; 395B: CA          .
- BPL C3912                              ; 395C: 10 B4       ..
- RTS                                    ; 395E: 60          `
+ STA screenBufferRow0,X
+ STA screenBufferRow0+80,X
+ STA screenBufferRow0+160,X
+ STA screenBufferRow0+240,X
 
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ STA screenBufferRow1,X
+ STA screenBufferRow1+80,X
+ STA screenBufferRow1+160,X
+ STA screenBufferRow1+240,X
+
+ STA screenBufferRow2,X
+ STA screenBufferRow2+80,X
+ STA screenBufferRow2+160,X
+ STA screenBufferRow2+240,X
+
+ STA screenBufferRow3,X
+ STA screenBufferRow3+80,X
+ STA screenBufferRow3+160,X
+ STA screenBufferRow3+240,X
+
+ STA screenBufferRow4,X
+ STA screenBufferRow4+80,X
+ STA screenBufferRow4+160,X
+ STA screenBufferRow4+240,X
+
+ STA screenBufferRow5,X
+ STA screenBufferRow5+80,X
+ STA screenBufferRow5+160,X
+ STA screenBufferRow5+240,X
+
+ STA screenBufferRow6,X
+ STA screenBufferRow6+80,X
+ STA screenBufferRow6+160,X
+ STA screenBufferRow6+240,X
+
+ STA screenBufferRow7,X
+ STA screenBufferRow7+80,X
+ STA screenBufferRow7+160,X
+ STA screenBufferRow7+240,X
+
+ DEX
+ DEX
+
+ BPL sub_C38AD
+
+ RTS
+
+.sub_C3912
+ STA screenBufferRow0,X
+ STA screenBufferRow1,X
+ STA screenBufferRow2,X
+ STA screenBufferRow3,X
+ STA screenBufferRow4,X
+ STA screenBufferRow5,X
+ STA screenBufferRow6,X
+ STA screenBufferRow7,X
+ STA screenBufferRow8,X
+ STA screenBufferRow9,X
+ STA screenBufferRow10,X
+ STA screenBufferRow11,X
+ STA screenBufferRow12,X
+ STA screenBufferRow13,X
+ STA screenBufferRow14,X
+ STA screenBufferRow15,X
+ STA screenBufferRow16,X
+ STA screenBufferRow17,X
+ STA screenBufferRow18,X
+ STA screenBufferRow19,X
+ STA screenBufferRow20,X
+ STA screenBufferRow21,X
+ STA screenBufferRow22,X
+ STA screenBufferRow23,X
+
+ DEX
+ DEX
+
+ BPL sub_C3912
+
+ RTS
+
+\L395F
+
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These bytes appear to be
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These values are workspace
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise and have no meaning
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
@@ -1365,49 +1191,48 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
  EQUB &FF
 
 .L3A00
- EQUB &40, &80, &C0,   0, &40,   0, &40 ; 3A00: 40 80 C0... @..
- EQUB &80, &C0,   0, &40,   0, &40, &80 ; 3A07: 80 C0 00... ...
- EQUB &C0,   0, &40,   0, &40, &80, &C0 ; 3A0E: C0 00 40... ..@
- EQUB   0, &40, &40,   0, &FF, &FF, &FF ; 3A15: 00 40 40... .@@
- EQUB &FF, &FF, &FF, &FF                ; 3A1C: FF FF FF... ...
+
+ EQUB &40, &80, &C0, &00, &40, &00, &40, &80
+ EQUB &C0, &00, &40, &00, &40, &80, &C0, &00
+ EQUB &40, &00, &40, &80, &C0, &00, &40, &40
+ EQUB &00, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+
 .L3A20
- EQUS "ABCEFHIJKMVPQRS]^XYZcefa@"       ; 3A20: 41 42 43... ABC
- EQUB 0, 0, 0, 0, 0, 0, 0               ; 3A39: 00 00 00... ...
+
+ EQUB &41, &42, &43, &45, &46, &48, &49, &4A
+ EQUB &4B, &4D, &56, &50, &51, &52, &53, &5D
+ EQUB &5E, &58, &59, &5A, &63, &65, &66, &61
+ EQUB &40, &00, &00, &00, &00, &00, &00, &00
+
 .L3A40
- EQUB   0,   0,   0,   0,   8,   0,   0 ; 3A40: 00 00 00... ...
- EQUB   0,   0,   8,   0,   0,   0,   0 ; 3A47: 00 00 08... ...
- EQUB   8,   0,   0,   0,   0,   8,   0 ; 3A4E: 08 00 00... ...
- EQUB   0,   0,   0, &20, &FF, &FF, &FF ; 3A55: 00 00 00... ...
- EQUB &FF, &FF, &FF, &FF                ; 3A5C: FF FF FF... ...
+
+ EQUB &00, &00, &00, &00, &08, &00, &00, &00
+ EQUB &00, &08, &00, &00, &00, &00, &08, &00
+ EQUB &00, &00, &00, &08, &00, &00, &00, &00
+ EQUB &20, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+
 .L3A60
- EQUB 0                                 ; 3A60: 00          .
- EQUS "(Px"                             ; 3A61: 28 50 78    (Px
- EQUB &A0, &C8, 0                       ; 3A64: A0 C8 00    ...
- EQUS "(Px"                             ; 3A67: 28 50 78    (Px
- EQUB &A0, &C8, 0                       ; 3A6A: A0 C8 00    ...
- EQUS "(Px"                             ; 3A6D: 28 50 78    (Px
- EQUB &A0, &C8, 0                       ; 3A70: A0 C8 00    ...
- EQUS "(Px"                             ; 3A73: 28 50 78    (Px
- EQUB &A0, &C8, &28,   0,   0,   0,   8 ; 3A76: A0 C8 28... ..(
- EQUB   0,   0,   0, &FE, &FF, &FF, &FF ; 3A7D: 00 00 00... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3A84: FF FF FF... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3A8B: FF FF FF... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3A92: FF FF FF... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3A99: FF FF FF... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AA0: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AA7: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AAE: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AB5: 00 00 00... ...
- EQUB   0,   0,   0,   0, &FF, &FF, &FF ; 3ABC: 00 00 00... ...
- EQUB &FF, &FF, &7E, &FF, &FF, &FF, &FF ; 3AC3: FF FF 7E... ..~
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3ACA: FF FF FF... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3AD1: FF FF FF... ...
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF ; 3AD8: FF FF FF... ...
- EQUB &FF,   0,   0,   0,   0,   0,   0 ; 3ADF: FF 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AE6: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AED: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 3AF4: 00 00 00... ...
- EQUB   0,   0,   0,   0, &10           ; 3AFB: 00 00 00... ...
+
+ EQUB &00, &28, &50, &78, &A0, &C8, &00, &28
+ EQUB &50, &78, &A0, &C8, &00, &28, &50, &78
+ EQUB &A0, &C8, &00, &28, &50, &78, &A0, &C8
+ EQUB &28, &00, &00, &00, &08, &00, &00, &00
+ EQUB &FE, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &FF, &FF, &FF, &FF, &FF, &7E, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &10
 
 INCLUDE "library/common/main/variable/arctanlo.asm"
 INCLUDE "library/common/main/variable/arctanhi.asm"
@@ -1426,43 +1251,106 @@ INCLUDE "library/common/main/variable/edgepixelsright.asm"
 INCLUDE "library/common/main/variable/tilevisibility.asm"
 INCLUDE "library/common/main/variable/secretcodestash.asm"
 
- EQUB &20,   0, &89, &38, &6E, &FC, &0C ; 3F00: 20 00 89...  ..
- EQUB &78, &A9, &95, &8D, &FF, &FF, &A9 ; 3F07: 78 A9 95... x..
- EQUB &F7, &8D, &FE, &FF, &58, &A2,   0 ; 3F0E: F7 8D FE... ...
- EQUB &A9,   0, &9D,   0, &70, &CA, &D0 ; 3F15: A9 00 9D... ...
- EQUB &FA, &A9, &C0, &8D, &F8, &7F, &A9 ; 3F1C: FA A9 C0... ...
- EQUB &C1, &8D, &F9, &7F, &A9, &C2, &8D ; 3F23: C1 8D F9... ...
- EQUB &FA, &7F, &A9, &C3, &8D, &FB, &7F ; 3F2A: FA 7F A9... ...
- EQUB &A9, &20, &8D,   1, &70, &8D,   7 ; 3F31: A9 20 8D... . .
- EQUB &70, &8D, &0D, &70, &8D, &13, &70 ; 3F38: 70 8D 0D... p..
- EQUB &8D, &19, &70, &8D, &1F, &70, &A9 ; 3F3F: 8D 19 70... ..p
- EQUB &10, &8D,   4, &70, &8D, &0A, &70 ; 3F46: 10 8D 04... ...
- EQUB &8D, &16, &70, &8D, &1C, &70, &A9 ; 3F4D: 8D 16 70... ..p
- EQUB &99, &8D, &0F, &70, &A9, &99, &8D ; 3F54: 99 8D 0F... ...
- EQUB &10, &70, &A9, &98, &8D, &11, &70 ; 3F5B: 10 70 A9... .p.
- EQUB &A9, &0E, &8D, &10, &D0, &A9, &0F ; 3F62: A9 0E 8D... ...
- EQUB &8D, &1C, &D0, &A9,   8, &8D,   2 ; 3F69: 8D 1C D0... ...
- EQUB &D0, &A9, &20, &8D,   4, &D0, &A9 ; 3F70: D0 A9 20... ..
- EQUB &38, &8D,   6, &D0, &A9, &33, &8D ; 3F77: 38 8D 06... 8..
- EQUB   3, &D0, &8D,   5, &D0, &8D,   7 ; 3F7E: 03 D0 8D... ...
- EQUB &D0, &A9, &9A, &8D,   1, &D0, &A9 ; 3F85: D0 A9 9A... ...
- EQUB   1, &8D, &28, &D0, &8D, &29, &D0 ; 3F8C: 01 8D 28... ..(
- EQUB &8D, &2A, &D0, &A2,   4, &A9,   1 ; 3F93: 8D 2A D0... .*.
- EQUB &9D, &7B, &0C, &CA, &10, &FA, &A2 ; 3F9A: 9D 7B 0C... .{.
- EQUB   0, &20, &CA, &31, &CA, &D0, &FA ; 3FA1: 00 20 CA... . .
- EQUB &20, &CA, &31, &9D,   0,   2, &CA ; 3FA8: 20 CA 31...  .1
- EQUB &D0, &F7, &4C, &17, &10,   0,   0 ; 3FAF: D0 F7 4C... ..L
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 3FB6: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 3FBD: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 3FC4: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 3FCB: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 3FD2: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 3FD9: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 3FE0: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 3FE7: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 3FEE: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 3FF5: 00 FF FF... ...
- EQUB   0, &40, &FF, &FF
+.Entry
+
+ JSR ConfigureMachine   \ Call ConfigureMachine to set up the machine, ready for
+                        \ a new game
+
+ SEC                    \ Set bit 7 of gameInProgress to indicate that a game is
+ ROR gameInProgress     \ not currently in progress and that we are in the title
+                        \ and preview screens (so the interrupt handler doesn't
+                        \ progress the game)
+
+ SEI                    \ Disable interrupts while we update the interrupt
+                        \ handler
+
+ LDA #HI(IRQHandler)    \ Set the IRQ interrupt service hardware vector at $FFFE
+ STA &FFFF              \ to point to the IRQHandler routine, so it gets called
+ LDA #LO(IRQHandler)    \ to handle all IRQ interrupts during gameplay
+ STA &FFFE
+
+ CLI                    \ Re-enable interrupts
+
+ LDX #0
+ LDA #0
+.entr1
+ STA &7000,X
+ DEX
+ BNE entr1
+ LDA #&C0
+ STA &7FF8
+ LDA #&C1
+ STA &7FF9
+ LDA #&C2
+ STA &7FFA
+ LDA #&C3
+ STA &7FFB
+ LDA #&20
+ STA &7001
+ STA &7007
+ STA &700D
+ STA &7013
+ STA &7019
+ STA &701F
+ LDA #&10
+ STA &7004
+ STA &700A
+ STA &7016
+ STA &701C
+ LDA #&99
+ STA &700F
+ LDA #&99
+ STA &7010
+ LDA #&98
+ STA &7011
+ LDA #&0E
+ STA VIC+&10
+ LDA #&0F
+ STA VIC+&1C
+ LDA #8
+ STA VIC+&02
+ LDA #&20
+ STA VIC+&04
+ LDA #&38
+ STA VIC+&06
+ LDA #&33
+ STA VIC+&03
+ STA VIC+&05
+ STA VIC+&07
+ LDA #&9A
+ STA VIC+&01
+ LDA #1
+ STA VIC+&28
+ STA VIC+&29
+ STA VIC+&2A
+ LDX #4
+ LDA #1
+.entr2
+ STA &0C7B,X
+ DEX
+ BPL entr2
+ LDX #0
+.entr3
+ JSR GetNextSeedNumber
+ DEX
+ BNE entr3
+.entr4
+ JSR GetNextSeedNumber
+ STA &0200,X
+ DEX
+ BNE entr4
+ JMP MainTitleLoop
+
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These values are workspace
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise and have no meaning
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
+ EQUB &00, &40, &FF, &FF
 
 \ ******************************************************************************
 \
@@ -1483,179 +1371,116 @@ INCLUDE "library/common/main/variable/secretcodestash.asm"
  ORG CODE_2% - 2        \ Add a two-byte PRG header to the start of the file
  EQUW LOAD_2%           \ that contains the load address
 
-.L8100
- BRK                                    ; 8100: 00          .
+\L8100
 
- EQUB   0,   0,   0,   0,   0, 0,   0   ; 8101: 00 00 00... ...
- EQUB &18, &18, &18, &18, &18, 0, &18   ; 8108: 18 18 18... ...
- EQUB   0                               ; 810F: 00          .
- EQUS "lll"                             ; 8110: 6C 6C 6C    lll
- EQUB   0,   0,   0,   0,   0, &36, &36 ; 8113: 00 00 00... ...
- EQUB &7F, &36, &7F, &36, &36,   0, &0C ; 811A: 7F 36 7F... .6.
- EQUS "?h>"                             ; 8121: 3F 68 3E    ?h>
- EQUB &0B, &7E, &18, 0, &60, &66, &0C   ; 8124: 0B 7E 18... .~.
- EQUB &18, &30, &66, 6,   0             ; 812B: 18 30 66... .0f
- EQUS "8ll8mf;"                         ; 8130: 38 6C 6C... 8ll
- EQUB   0, &0C, &18, &30, 0, 0, 0, 0, 0 ; 8137: 00 0C 18... ...
- EQUB &0C, &18                          ; 8140: 0C 18       ..
- EQUS "000"                             ; 8142: 30 30 30    000
- EQUB &18, &0C,   0, &30, &18, &0C, &0C ; 8145: 18 0C 00... ...
- EQUB &0C, &18, &30,   0,   0, &18      ; 814C: 0C 18 30... ..0
- EQUS "~<~"                             ; 8152: 7E 3C 7E    ~<~
- EQUB &18,   0,   0,   0, &18, &18, &7E ; 8155: 18 00 00... ...
- EQUB &18, &18,   0,   0,   0,   0,   0 ; 815C: 18 18 00... ...
- EQUB   0,   0, &18, &18, &30,   0,   0 ; 8163: 00 00 18... ...
- EQUB   0, &7E,   0,   0,   0,   0,   0 ; 816A: 00 7E 00... .~.
- EQUB   0,   0,   0,   0, &18, &18,   0 ; 8171: 00 00 00... ...
- EQUB   0,   6, &0C, &18, &30, &60,   0 ; 8178: 00 06 0C... ...
- EQUB   0                               ; 817F: 00          .
- EQUS "<fn~vf<"                         ; 8180: 3C 66 6E... <fn
- EQUB   0, &18, &38, &18, &18, &18, &18 ; 8187: 00 18 38... ..8
- EQUB &7E,   0, &3C, &66,   6, &0C, &18 ; 818E: 7E 00 3C... ~.<
- EQUB &30, &7E,   0, &3C, &66,   6, &1C ; 8195: 30 7E 00... 0~.
- EQUB   6, &66, &3C,   0, &0C, &1C      ; 819C: 06 66 3C... .f<
- EQUS "<l~"                             ; 81A2: 3C 6C 7E    <l~
- EQUB &0C, &0C, 0                       ; 81A5: 0C 0C 00    ...
- EQUS "~`|"                             ; 81A8: 7E 60 7C    ~`|
- EQUB 6, 6, &66, &3C, 0, &1C            ; 81AB: 06 06 66... ..f
- EQUS "0`|ff<"                          ; 81B1: 30 60 7C... 0`|
- EQUB 0, &7E, 6, &0C, &18               ; 81B7: 00 7E 06... .~.
- EQUS "000"                             ; 81BC: 30 30 30    000
- EQUB 0                                 ; 81BF: 00          .
- EQUS "<ff<ff<"                         ; 81C0: 3C 66 66... <ff
- EQUB 0                                 ; 81C7: 00          .
- EQUS "<ff>"                            ; 81C8: 3C 66 66... <ff
- EQUB   6, &0C, &38,   0,   0,   0, &18 ; 81CC: 06 0C 38... ..8
- EQUB &18,   0, &18, &18,   0,   0,   0 ; 81D3: 18 00 18... ...
- EQUB &18, &18,   0, &18, &18, &30, &0C ; 81DA: 18 18 00... ...
- EQUB &18                               ; 81E1: 18          .
- EQUS "0`0"                             ; 81E2: 30 60 30    0`0
- EQUB &18, &0C,   0,   0,   0, &7E,   0 ; 81E5: 18 0C 00... ...
- EQUB &7E,   0,   0,   0, &30, &18, &0C ; 81EC: 7E 00 00... ~..
- EQUB   6, &0C, &18, &30,   0, &3C, &66 ; 81F3: 06 0C 18... ...
- EQUB &0C, &18, &18,   0, &18,   0      ; 81FA: 0C 18 18... ...
- EQUS "<fnjn`<"                         ; 8200: 3C 66 6E... <fn
- EQUB 0                                 ; 8207: 00          .
- EQUS "<ff~fff"                         ; 8208: 3C 66 66... <ff
- EQUB 0                                 ; 820F: 00          .
- EQUS "|ff|ff|"                         ; 8210: 7C 66 66... |ff
- EQUB 0                                 ; 8217: 00          .
- EQUS "<f```f<"                         ; 8218: 3C 66 60... <f`
- EQUB 0                                 ; 821F: 00          .
- EQUS "xlffflx"                         ; 8220: 78 6C 66... xlf
- EQUB 0                                 ; 8227: 00          .
- EQUS "~``|``~"                         ; 8228: 7E 60 60... ~``
- EQUB 0                                 ; 822F: 00          .
- EQUS "~``|```"                         ; 8230: 7E 60 60... ~``
- EQUB 0                                 ; 8237: 00          .
- EQUS "<f`nff<"                         ; 8238: 3C 66 60... <f`
- EQUB 0                                 ; 823F: 00          .
- EQUS "fff~fff"                         ; 8240: 66 66 66... fff
- EQUB   0, &7E, &18, &18, &18, &18, &18 ; 8247: 00 7E 18... .~.
- EQUB &7E,   0, &3E, &0C, &0C, &0C, &0C ; 824E: 7E 00 3E... ~.>
- EQUB &6C, &38,   0                     ; 8255: 6C 38 00    l8.
- EQUS "flxpxlf"                         ; 8258: 66 6C 78... flx
- EQUB 0                                 ; 825F: 00          .
- EQUS "``````~"                         ; 8260: 60 60 60... ```
- EQUB 0, &63, &77, &7F                  ; 8267: 00 63 77... .cw
- EQUS "kkcc"                            ; 826B: 6B 6B 63... kkc
- EQUB 0                                 ; 826F: 00          .
- EQUS "ffv~nff"                         ; 8270: 66 66 76... ffv
- EQUB 0                                 ; 8277: 00          .
- EQUS "<fffff<"                         ; 8278: 3C 66 66... <ff
- EQUB 0                                 ; 827F: 00          .
- EQUS "|ff|```"                         ; 8280: 7C 66 66... |ff
- EQUB 0                                 ; 8287: 00          .
- EQUS "<fffjl6"                         ; 8288: 3C 66 66... <ff
- EQUB 0                                 ; 828F: 00          .
- EQUS "|ff|lff"                         ; 8290: 7C 66 66... |ff
- EQUB 0                                 ; 8297: 00          .
- EQUS "<f`<"                            ; 8298: 3C 66 60... <f`
- EQUB   6, &66, &3C,   0, &7E, &18, &18 ; 829C: 06 66 3C... .f<
- EQUB &18, &18, &18, &18,   0           ; 82A3: 18 18 18... ...
- EQUS "ffffff<"                         ; 82A8: 66 66 66... fff
- EQUB 0                                 ; 82AF: 00          .
- EQUS "fffff<"                          ; 82B0: 66 66 66... fff
- EQUB &18, 0                            ; 82B6: 18 00       ..
- EQUS "cckk"                            ; 82B8: 63 63 6B... cck
- EQUB &7F, &77, &63, 0                  ; 82BC: 7F 77 63... .wc
- EQUS "ff<"                             ; 82C0: 66 66 3C    ff<
- EQUB &18                               ; 82C3: 18          .
- EQUS "<ff"                             ; 82C4: 3C 66 66    <ff
- EQUB 0                                 ; 82C7: 00          .
- EQUS "fff<"                            ; 82C8: 66 66 66... fff
- EQUB &18, &18, &18, 0, &7E, 6, &0C     ; 82CC: 18 18 18... ...
- EQUB &18                               ; 82D3: 18          .
- EQUS "0`~"                             ; 82D4: 30 60 7E    0`~
- EQUB 0                                 ; 82D7: 00          .
- EQUS "|`````|"                         ; 82D8: 7C 60 60... |``
- EQUB 0, 0, &60, &30, &18, &0C, 6, 0, 0 ; 82DF: 00 00 60... ..`
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &18, &18, &18, &18, &18, &00, &18, &00
+ EQUB &6C, &6C, &6C, &00, &00, &00, &00, &00
+ EQUB &36, &36, &7F, &36, &7F, &36, &36, &00
+ EQUB &0C, &3F, &68, &3E, &0B, &7E, &18, &00
+ EQUB &60, &66, &0C, &18, &30, &66, &06, &00
+ EQUB &38, &6C, &6C, &38, &6D, &66, &3B, &00
+ EQUB &0C, &18, &30, &00, &00, &00, &00, &00
+ EQUB &0C, &18, &30, &30, &30, &18, &0C, &00
+ EQUB &30, &18, &0C, &0C, &0C, &18, &30, &00
+ EQUB &00, &18, &7E, &3C, &7E, &18, &00, &00
+ EQUB &00, &18, &18, &7E, &18, &18, &00, &00
+ EQUB &00, &00, &00, &00, &00, &18, &18, &30
+ EQUB &00, &00, &00, &7E, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &18, &18, &00
+ EQUB &00, &06, &0C, &18, &30, &60, &00, &00
+ EQUB &3C, &66, &6E, &7E, &76, &66, &3C, &00
+ EQUB &18, &38, &18, &18, &18, &18, &7E, &00
+ EQUB &3C, &66, &06, &0C, &18, &30, &7E, &00
+ EQUB &3C, &66, &06, &1C, &06, &66, &3C, &00
+ EQUB &0C, &1C, &3C, &6C, &7E, &0C, &0C, &00
+ EQUB &7E, &60, &7C, &06, &06, &66, &3C, &00
+ EQUB &1C, &30, &60, &7C, &66, &66, &3C, &00
+ EQUB &7E, &06, &0C, &18, &30, &30, &30, &00
+ EQUB &3C, &66, &66, &3C, &66, &66, &3C, &00
+ EQUB &3C, &66, &66, &3E, &06, &0C, &38, &00
+ EQUB &00, &00, &18, &18, &00, &18, &18, &00
+ EQUB &00, &00, &18, &18, &00, &18, &18, &30
+ EQUB &0C, &18, &30, &60, &30, &18, &0C, &00
+ EQUB &00, &00, &7E, &00, &7E, &00, &00, &00
+ EQUB &30, &18, &0C, &06, &0C, &18, &30, &00
+ EQUB &3C, &66, &0C, &18, &18, &00, &18, &00
+ EQUB &3C, &66, &6E, &6A, &6E, &60, &3C, &00
+ EQUB &3C, &66, &66, &7E, &66, &66, &66, &00
+ EQUB &7C, &66, &66, &7C, &66, &66, &7C, &00
+ EQUB &3C, &66, &60, &60, &60, &66, &3C, &00
+ EQUB &78, &6C, &66, &66, &66, &6C, &78, &00
+ EQUB &7E, &60, &60, &7C, &60, &60, &7E, &00
+ EQUB &7E, &60, &60, &7C, &60, &60, &60, &00
+ EQUB &3C, &66, &60, &6E, &66, &66, &3C, &00
+ EQUB &66, &66, &66, &7E, &66, &66, &66, &00
+ EQUB &7E, &18, &18, &18, &18, &18, &7E, &00
+ EQUB &3E, &0C, &0C, &0C, &0C, &6C, &38, &00
+ EQUB &66, &6C, &78, &70, &78, &6C, &66, &00
+ EQUB &60, &60, &60, &60, &60, &60, &7E, &00
+ EQUB &63, &77, &7F, &6B, &6B, &63, &63, &00
+ EQUB &66, &66, &76, &7E, &6E, &66, &66, &00
+ EQUB &3C, &66, &66, &66, &66, &66, &3C, &00
+ EQUB &7C, &66, &66, &7C, &60, &60, &60, &00
+ EQUB &3C, &66, &66, &66, &6A, &6C, &36, &00
+ EQUB &7C, &66, &66, &7C, &6C, &66, &66, &00
+ EQUB &3C, &66, &60, &3C, &06, &66, &3C, &00
+ EQUB &7E, &18, &18, &18, &18, &18, &18, &00
+ EQUB &66, &66, &66, &66, &66, &66, &3C, &00
+ EQUB &66, &66, &66, &66, &66, &3C, &18, &00
+ EQUB &63, &63, &6B, &6B, &7F, &77, &63, &00
+ EQUB &66, &66, &3C, &18, &3C, &66, &66, &00
+ EQUB &66, &66, &66, &3C, &18, &18, &18, &00
+ EQUB &7E, &06, &0C, &18, &30, &60, &7E, &00
+ EQUB &7C, &60, &60, &60, &60, &60, &7C, &00
+ EQUB &00, &60, &30, &18, &0C, &06, &00, &00
+
 .L82E8
- EQUB &3E, 6, 6, 6, 6, 6, &3E, 0, &18   ; 82E8: 3E 06 06... >..
- EQUS "<fB"                             ; 82F1: 3C 66 42    <fB
- EQUB 0, 0, 0, 0                        ; 82F4: 00 00 00... ...
+
+ EQUB &3E, &06, &06, &06, &06, &06, &3E, &00
+ EQUB &18, &3C, &66, &42, &00, &00, &00, &00
+
 .L82F8
- EQUB 0, 0, 0, 0, 0, 0, 0, &FF, &1C     ; 82F8: 00 00 00... ...
- EQUS "60|00~"                          ; 8301: 36 30 7C... 60|
- EQUB 0, 0, 0, &3C, 6                   ; 8307: 00 00 00... ...
- EQUS ">f>"                             ; 830C: 3E 66 3E    >f>
- EQUB 0                                 ; 830F: 00          .
- EQUS "``|fff|"                         ; 8310: 60 60 7C... ``|
- EQUB 0, 0, 0                           ; 8317: 00 00 00    ...
- EQUS "<f`f<"                           ; 831A: 3C 66 60... <f`
- EQUB 0, 6, 6                           ; 831F: 00 06 06    ...
- EQUS ">fff>"                           ; 8322: 3E 66 66... >ff
- EQUB 0, 0, 0                           ; 8327: 00 00 00    ...
- EQUS "<f~`<"                           ; 832A: 3C 66 7E... <f~
- EQUB 0, &1C                            ; 832F: 00 1C       ..
- EQUS "00|000"                          ; 8331: 30 30 7C... 00|
- EQUB 0, 0, 0                           ; 8337: 00 00 00    ...
- EQUS ">ff>"                            ; 833A: 3E 66 66... >ff
- EQUB 6                                 ; 833E: 06          .
- EQUS "<``|ffff"                        ; 833F: 3C 60 60... <``
- EQUB   0, &18,   0, &38, &18, &18, &18 ; 8347: 00 18 00... ...
- EQUB &3C,   0, &18,   0, &38, &18, &18 ; 834E: 3C 00 18... <..
- EQUB &18, &18                          ; 8355: 18 18       ..
- EQUS "p``flxlf"                        ; 8357: 70 60 60... p``
- EQUB   0, &38, &18, &18, &18, &18, &18 ; 835F: 00 38 18... .8.
- EQUB &3C,   0,   0,   0, &36, &7F      ; 8366: 3C 00 00... <..
- EQUS "kkc"                             ; 836C: 6B 6B 63    kkc
- EQUB 0, 0, 0                           ; 836F: 00 00 00    ...
- EQUS "|ffff"                           ; 8372: 7C 66 66... |ff
- EQUB 0, 0, 0                           ; 8377: 00 00 00    ...
- EQUS "<fff<"                           ; 837A: 3C 66 66... <ff
- EQUB 0, 0, 0                           ; 837F: 00 00 00    ...
- EQUS "|ff|``"                          ; 8382: 7C 66 66... |ff
- EQUB 0, 0                              ; 8388: 00 00       ..
- EQUS ">ff>"                            ; 838A: 3E 66 66... >ff
- EQUB 6, 7, 0, 0                        ; 838E: 06 07 00... ...
- EQUS "lv```"                           ; 8392: 6C 76 60... lv`
- EQUB 0, 0, 0                           ; 8397: 00 00 00    ...
- EQUS ">`<"                             ; 839A: 3E 60 3C    >`<
- EQUB 6, &7C, 0                         ; 839D: 06 7C 00    .|.
- EQUS "00|000"                          ; 83A0: 30 30 7C... 00|
- EQUB &1C, 0, 0                         ; 83A6: 1C 00 00    ...
-.L83A9
- EQUB 0                                 ; 83A9: 00          .
- EQUS "ffff>"                           ; 83AA: 66 66 66... fff
- EQUB 0, 0, 0                           ; 83AF: 00 00 00    ...
- EQUS "fff<"                            ; 83B2: 66 66 66... fff
- EQUB &18, 0, 0, 0                      ; 83B6: 18 00 00... ...
- EQUS "ckk"                             ; 83BA: 63 6B 6B    ckk
- EQUB &7F, &36, 0, 0, 0, &66, &3C, &18  ; 83BD: 7F 36 00... .6.
- EQUB &3C, &66, 0, 0, 0                 ; 83C5: 3C 66 00... <f.
- EQUS "fff>"                            ; 83CA: 66 66 66... fff
- EQUB   6, &3C, 0, 0, &7E, &0C, &18     ; 83CE: 06 3C 00... .<.
- EQUB &30, &7E, 0                       ; 83D5: 30 7E 00    0~.
+
+ EQUB &00, &00, &00, &00, &00, &00, &00, &FF
+ EQUB &1C, &36, &30, &7C, &30, &30, &7E, &00
+ EQUB &00, &00, &3C, &06, &3E, &66, &3E, &00
+ EQUB &60, &60, &7C, &66, &66, &66, &7C, &00
+ EQUB &00, &00, &3C, &66, &60, &66, &3C, &00
+ EQUB &06, &06, &3E, &66, &66, &66, &3E, &00
+ EQUB &00, &00, &3C, &66, &7E, &60, &3C, &00
+ EQUB &1C, &30, &30, &7C, &30, &30, &30, &00
+ EQUB &00, &00, &3E, &66, &66, &3E, &06, &3C
+ EQUB &60, &60, &7C, &66, &66, &66, &66, &00
+ EQUB &18, &00, &38, &18, &18, &18, &3C, &00
+ EQUB &18, &00, &38, &18, &18, &18, &18, &70
+ EQUB &60, &60, &66, &6C, &78, &6C, &66, &00
+ EQUB &38, &18, &18, &18, &18, &18, &3C, &00
+ EQUB &00, &00, &36, &7F, &6B, &6B, &63, &00
+ EQUB &00, &00, &7C, &66, &66, &66, &66, &00
+ EQUB &00, &00, &3C, &66, &66, &66, &3C, &00
+ EQUB &00, &00, &7C, &66, &66, &7C, &60, &60
+ EQUB &00, &00, &3E, &66, &66, &3E, &06, &07
+ EQUB &00, &00, &6C, &76, &60, &60, &60, &00
+ EQUB &00, &00, &3E, &60, &3C, &06, &7C, &00
+ EQUB &30, &30, &7C, &30, &30, &30, &1C, &00
+ EQUB &00, &00, &66, &66, &66, &66, &3E, &00
+ EQUB &00, &00, &66, &66, &66, &3C, &18, &00
+ EQUB &00, &00, &63, &6B, &6B, &7F, &36, &00
+ EQUB &00, &00, &66, &3C, &18, &3C, &66, &00
+ EQUB &00, &00, &66, &66, &66, &3E, &06, &3C
+ EQUB &00, &00, &7E, &0C, &18, &30, &7E, &00
+
 .L83D8
- EQUB &0C, &18, &18, &70, &18, &18, &0C ; 83D8: 0C 18 18... ...
- EQUB   0                               ; 83DF: 00          .
+
+ EQUB &0C, &18, &18, &70, &18, &18, &0C, &00
+
 .L83E0
- EQUB &18, &18, &18,   0, &18, &18, &18 ; 83E0: 18 18 18... ...
- EQUB   0, &30, &18, &18, &0E, &18, &18 ; 83E7: 00 30 18... .0.
- EQUB &30,   0, &FB,   0,   0,   0,   0 ; 83EE: 30 00 FB... 0..
- EQUB   0,   0,   0, &30, &18, &0C,   6 ; 83F5: 00 00 00... ...
- EQUB &0C, &18, &30,   0            ; 83FC: 0C 18 30... ..0
+
+ EQUB &18, &18, &18, &00, &18, &18, &18, &00
+ EQUB &30, &18, &18, &0E, &18, &18, &30, &00
+ EQUB &FB, &00, &00, &00, &00, &00, &00, &00
+ EQUB &30, &18, &0C, &06, &0C, &18, &30, &00
 
 INCLUDE "library/common/main/subroutine/getobjectangles.asm"
 INCLUDE "library/common/main/subroutine/getobjpointangles.asm"
@@ -1665,17 +1490,18 @@ INCLUDE "library/common/main/subroutine/getverticaldelta.asm"
 
 .ClearIconsScanner
 
- LDX #&9F                               ; 8607: A2 9F       ..
- LDA #&55 ; 'U'                         ; 8609: A9 55       .U
+ LDX #159               \ Clear 320 bytes
+
+ LDA #%01010101         \ Colour 1
 
 .loop_C860B
 
- STA LE000,X                            ; 860B: 9D 00 E0    ...
- STA LE0A0,X                            ; 860E: 9D A0 E0    ...
- DEX                                    ; 8611: CA          .
- CPX #&FF                               ; 8612: E0 FF       ..
- BNE loop_C860B                         ; 8614: D0 F5       ..
- RTS                                    ; 8616: 60          `
+ STA iconBuffer,X
+ STA iconBuffer+160,X
+ DEX
+ CPX #&FF
+ BNE loop_C860B
+ RTS
 
 INCLUDE "library/common/main/subroutine/printtexttoken.asm"
 INCLUDE "library/common/main/subroutine/readkeyboard.asm"
@@ -1708,42 +1534,40 @@ INCLUDE "library/common/main/variable/colourpalettes.asm"
  STA ditherInnerLoop                              ; 86BE: 8D D2 0C    ...
 .C86C1
 
-shiftGenerator = &00A5
-randomGenerator = &00A2
-
  LDA L87B0                              ; 86C1: AD B0 87    ...
- STA shiftGenerator                              ; 86C4: 85 A5       ..
+ STA shiftGenerator2                              ; 86C4: 85 A5       ..
 
 \ A bit like  of GetRandomNumber
 
- LDA randomGenerator+1                              ; 86C6: A5 A3       ..
- STA shiftGenerator+1                              ; 86C8: 85 A6       ..
- LDA randomGenerator+2                              ; 86CA: A5 A4       ..
- STA shiftGenerator+2                              ; 86CC: 85 A7       ..
+ LDA randomGenerator2+1                              ; 86C6: A5 A3       ..
+ STA shiftGenerator2+1                              ; 86C8: 85 A6       ..
+ LDA randomGenerator2+2                              ; 86CA: A5 A4       ..
+ STA shiftGenerator2+2                              ; 86CC: 85 A7       ..
 
- ASL shiftGenerator     \ Shift shiftGenerator(2 1 0) left by two places
- ROL shiftGenerator+1
- ROL shiftGenerator+2
- ASL shiftGenerator
- ROL shiftGenerator+1
- ROL shiftGenerator+2
+ ASL shiftGenerator2     \ Shift shiftGenerator(2 1 0) left by two places
+ ROL shiftGenerator2+1
+ ROL shiftGenerator2+2
+ ASL shiftGenerator2
+ ROL shiftGenerator2+1
+ ROL shiftGenerator2+2
 
  LDA L87B0                              ; 86DA: AD B0 87    ...
  CLC                                    ; 86DD: 18          .
- ADC shiftGenerator                              ; 86DE: 65 A5       e.
+ ADC shiftGenerator2                              ; 86DE: 65 A5       e.
  STA L87B0                              ; 86E0: 8D B0 87    ...
- LDA randomGenerator+1                              ; 86E3: A5 A3       ..
- ADC shiftGenerator+1                              ; 86E5: 65 A6       e.
- STA randomGenerator+1                              ; 86E7: 85 A3       ..
- LDA randomGenerator+2                              ; 86E9: A5 A4       ..
- ADC shiftGenerator+2                              ; 86EB: 65 A7       e.
- STA randomGenerator+2                              ; 86ED: 85 A4       ..
+ LDA randomGenerator2+1                              ; 86E3: A5 A3       ..
+ ADC shiftGenerator2+1                              ; 86E5: 65 A6       e.
+ STA randomGenerator2+1                              ; 86E7: 85 A3       ..
+ LDA randomGenerator2+2                              ; 86E9: A5 A4       ..
+ ADC shiftGenerator2+2                              ; 86EB: 65 A7       e.
+ STA randomGenerator2+2                              ; 86ED: 85 A4       ..
 
 \ End GetRandomNumber
 
  TAX                                    ; 86EF: AA          .
- LDY randomGenerator+1                              ; 86F0: A4 A3       ..
+ LDY randomGenerator2+1                              ; 86F0: A4 A3       ..
  STY ditherRandom                              ; 86F2: 8C D0 0C    ...
+
  CLC                                    ; 86F5: 18          .
  ADC L009D                              ; 86F6: 65 9D       e.
  AND bitMaskDither                              ; 86F8: 2D CF 0C    -..
@@ -1872,98 +1696,113 @@ INCLUDE "library/common/main/subroutine/drawtitleobjects.asm"
 INCLUDE "library/common/main/subroutine/drawtitleobject.asm"
 INCLUDE "library/common/main/subroutine/playmusic.asm"
 
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 889D: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88A5: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88AD: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88B5: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88BD: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88C5: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88CD: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88D5: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88DD: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88E5: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88ED: FF 00 00... ...
- EQUB &FF, 0, 0, &FF, &FF, 0, 0, &FF    ; 88F5: FF 00 00... ...
- EQUB &BF, 0, 0                         ; 88FD: BF 00 00    ...
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These bytes appear to be
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These values are workspace
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise and have no meaning
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &BF, &00, &00
 
-.L8900
- SEI                                    ; 8900: 78          x
- LDA #&2F ; '/'                         ; 8901: A9 2F       ./
- STA L0000                              ; 8903: 85 00       ..
- LDA #&35 ; '5'                         ; 8905: A9 35       .5
- STA L0001                              ; 8907: 85 01       ..
- LDA #&98                               ; 8909: A9 98       ..
- STA LFFFA                              ; 890B: 8D FA FF    ...
- LDA #&8F                               ; 890E: A9 8F       ..
- STA LFFFB                              ; 8910: 8D FB FF    ...
- LDA #&9E                               ; 8913: A9 9E       ..
- STA LFFFE                              ; 8915: 8D FE FF    ...
- LDA #&8F                               ; 8918: A9 8F       ..
- STA LFFFF                              ; 891A: 8D FF FF    ...
- LDA #&D1                               ; 891D: A9 D1       ..
- STA LFFC3                              ; 891F: 8D C3 FF    ...
- LDA #&8E                               ; 8922: A9 8E       ..
- STA LFFC4                              ; 8924: 8D C4 FF    ...
- LDA #&0C                               ; 8927: A9 0C       ..
- STA LFFC6                              ; 8929: 8D C6 FF    ...
- LDA #&8F                               ; 892C: A9 8F       ..
- STA LFFC7                              ; 892E: 8D C7 FF    ...
- LDA #&6B ; 'k'                         ; 8931: A9 6B       .k
- STA LFFEF                              ; 8933: 8D EF FF    ...
- LDA #&8A                               ; 8936: A9 8A       ..
- STA LFFF0                              ; 8938: 8D F0 FF    ...
- LDA #&2C ; ','                         ; 893B: A9 2C       .,
- STA LFFE1                              ; 893D: 8D E1 FF    ...
- LDA #&8D                               ; 8940: A9 8D       ..
- STA LFFE2                              ; 8942: 8D E2 FF    ...
- LDA #&81                               ; 8945: A9 81       ..
- STA LFFF2                              ; 8947: 8D F2 FF    ...
- LDA #&8D                               ; 894A: A9 8D       ..
- STA LFFF3                              ; 894C: 8D F3 FF    ...
- LDA #&78 ; 'x'                         ; 894F: A9 78       .x
- STA LFFF5                              ; 8951: 8D F5 FF    ...
- LDA #&8F                               ; 8954: A9 8F       ..
- STA LFFF6                              ; 8956: 8D F6 FF    ...
- LDA #&4C ; 'L'                         ; 8959: A9 4C       .L
- STA gsinit                             ; 895B: 8D C2 FF    ...
- STA gsread                             ; 895E: 8D C5 FF    ...
- STA oswrch                             ; 8961: 8D EE FF    ...
- STA osrdch                             ; 8964: 8D E0 FF    ...
- STA osword                             ; 8967: 8D F1 FF    ...
- STA osbyte                             ; 896A: 8D F4 FF    ...
+.ConfigureMachine
+
+ SEI                    \ Disable interrupts while we configure the 6510 port
+                        \ registers and set up various vectors
+
+ LDA #%00101111         \ ???
+ STA L0
+
+ LDA #%00110101         \ ???
+ STA L1
+
+ LDA #LO(IgnoreNMIs)    \ Set the NMI interrupt service hardware vector at $FFFA
+ STA &FFFA              \ to point to the IgnoreNMIs routine, which acknowledges
+ LDA #HI(IgnoreNMIs)    \ NMI interrupts and ignores them
+ STA &FFFB
+
+ LDA #LO(IgnoreIRQs)    \ Set the IRQ interrupt service hardware vector at $FFFE
+ STA &FFFE              \ to point to the IgnoreIRQs routine, which acknowledges
+ LDA #HI(IgnoreIRQs)    \ NMI interrupts and ignores them (we set up the game's
+ STA &FFFF              \ interrupt handler in HandleIRQ when we have finished
+                        \ setting up the machine)
+
+ LDA #LO(HandleSID2)    \ Set the jump address for calls to JSR SID2 to the
+ STA SID2+1             \ HandleSID2 routine
+ LDA #HI(HandleSID2)
+ STA SID2+2
+
+ LDA #LO(HandleSID1)    \ Set the jump address for calls to JSR SID1 to the
+ STA SID1+1             \ HandleSID1 routine
+ LDA #HI(HandleSID1)
+ STA SID1+2
+
+ LDA #LO(HandleOSWRCH)  \ Set the jump address for calls to JSR OSWRCH to the
+ STA OSWRCH+1           \ HandleOSWRCH routine
+ LDA #HI(HandleOSWRCH)
+ STA OSWRCH+2
+
+ LDA #LO(HandleOSRDCH)  \ Set the jump address for calls to JSR OSRDCH to the
+ STA OSRDCH+1           \ HandleOSRDCH routine
+ LDA #HI(HandleOSRDCH)
+ STA OSRDCH+2
+
+ LDA #LO(HandleOSWORD)  \ Set the jump address for calls to JSR OSWORD to the
+ STA OSWORD+1           \ HandleOSWORD routine
+ LDA #HI(HandleOSWORD)
+ STA OSWORD+2
+
+ LDA #LO(HandleOSBYTE)  \ Set the jump address for calls to JSR OSBYTE to the
+ STA OSBYTE+1           \ HandleOSBYTE routine
+ LDA #HI(HandleOSBYTE)
+ STA OSBYTE+2
+
+ LDA #&4C               \ Set the six addresses to JMP instructions by inserting
+ STA SID2               \ opcode &4C before each address, so a JSR OSBYTE call
+ STA SID1             \ will execute a JMP HandleOSBYTE instruction, for
+ STA OSWRCH             \ example
+ STA OSRDCH
+ STA OSWORD
+ STA OSBYTE
+
  LDA #1                                 ; 896D: A9 01       ..
- STA LD01A                              ; 896F: 8D 1A D0    ...
+ STA VIC+&1A                              ; 896F: 8D 1A D0    ...
  LDA #&FF                               ; 8972: A9 FF       ..
- STA LD019                              ; 8974: 8D 19 D0    ...
+ STA VIC+&19                              ; 8974: 8D 19 D0    ...
  LDA #&7F                               ; 8977: A9 7F       ..
- STA LDC0D                              ; 8979: 8D 0D DC    ...
- STA LDD0D                              ; 897C: 8D 0D DD    ...
+ STA &DC0D                              ; 8979: 8D 0D DC    ...
+ STA CIA2+&0D                              ; 897C: 8D 0D DD    ...
  LDA #&64 ; 'd'                         ; 897F: A9 64       .d
- STA LD019                              ; 8981: 8D 19 D0    ...
+ STA VIC+&19                              ; 8981: 8D 19 D0    ...
  LDA #&1B                               ; 8984: A9 1B       ..
- STA LD011                              ; 8986: 8D 11 D0    ...
+ STA VIC+&11                              ; 8986: 8D 11 D0    ...
  LDA #&D8                               ; 8989: A9 D8       ..
- STA LD016                              ; 898B: 8D 16 D0    ...
+ STA VIC+&16                              ; 898B: 8D 16 D0    ...
  LDA #0                                 ; 898E: A9 00       ..
- STA LD015                              ; 8990: 8D 15 D0    ...
- STA LD01D                              ; 8993: 8D 1D D0    ...
- STA LD017                              ; 8996: 8D 17 D0    ...
- STA LD025                              ; 8999: 8D 25 D0    .%.
+ STA VIC+&15                              ; 8990: 8D 15 D0    ...
+ STA VIC+&1D                              ; 8993: 8D 1D D0    ...
+ STA VIC+&17                              ; 8996: 8D 17 D0    ...
+ STA VIC+&25                              ; 8999: 8D 25 D0    .%.
  CLI                                    ; 899C: 58          X
  JSR sub_C89C5                          ; 899D: 20 C5 89     ..
  JSR sub_C8A22                          ; 89A0: 20 22 8A     ".
  JSR sub_C8A36                          ; 89A3: 20 36 8A     6.
  JSR sub_C8A03                          ; 89A6: 20 03 8A     ..
  LDA #8                                 ; 89A9: A9 08       ..
- STA LD404                              ; 89AB: 8D 04 D4    ...
- STA LD40B                              ; 89AE: 8D 0B D4    ...
- STA LD412                              ; 89B1: 8D 12 D4    ...
+ STA &D404                              ; 89AB: 8D 04 D4    ...
+ STA &D40B                              ; 89AE: 8D 0B D4    ...
+ STA &D412                              ; 89B1: 8D 12 D4    ...
  LDA #&0F                               ; 89B4: A9 0F       ..
- STA LD418                              ; 89B6: 8D 18 D4    ...
+ STA &D418                              ; 89B6: 8D 18 D4    ...
  LDA #0                                 ; 89B9: A9 00       ..
- STA LD415                              ; 89BB: 8D 15 D4    ...
- STA LD416                              ; 89BE: 8D 16 D4    ...
- STA LD417                              ; 89C1: 8D 17 D4    ...
+ STA &D415                              ; 89BB: 8D 15 D4    ...
+ STA &D416                              ; 89BE: 8D 16 D4    ...
+ STA &D417                              ; 89C1: 8D 17 D4    ...
  RTS                                    ; 89C4: 60          `
 
 .sub_C89C5
@@ -1982,28 +1821,34 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  RTS                                    ; 89E2: 60          `
 
 .L89E3
- EQUB 0, 8, 4, &3E, 4, 8, 0, 0          ; 89E3: 00 08 04... ...
+
+ EQUB &00, &08, &04, &3E, &04, &08, &00, &00
+
 .L89EB
- EQUB 0, 0, 0, &7C, 0, 0, 0, 0          ; 89EB: 00 00 00... ...
+
+ EQUB &00, &00, &00, &7C, &00, &00, &00, &00
+
 .L89F3
- EQUB &F0, &F0, &0F, &0F, &0F, &F0, &F0 ; 89F3: F0 F0 0F... ...
- EQUB   0                               ; 89FA: 00          .
+
+ EQUB &F0, &F0, &0F, &0F, &0F, &F0, &F0, &00
+
 .L89FB
- EQUB &F0, &F0, 0, 0, 0, &F0, &F0, 0    ; 89FB: F0 F0 00... ...
+
+ EQUB &F0, &F0, &00, &00, &00, &F0, &F0, &00
 
 .sub_C8A03
  LDA #0                                 ; 8A03: A9 00       ..
- STA LD020                              ; 8A05: 8D 20 D0    . .
+ STA VIC+&20                              ; 8A05: 8D 20 D0    . .
  SEI                                    ; 8A08: 78          x
- LDA LDD02                              ; 8A09: AD 02 DD    ...
+ LDA CIA2+&02                              ; 8A09: AD 02 DD    ...
  ORA #3                                 ; 8A0C: 09 03       ..
- STA LDD02                              ; 8A0E: 8D 02 DD    ...
- LDA LDD00                              ; 8A11: AD 00 DD    ...
+ STA CIA2+&02                              ; 8A0E: 8D 02 DD    ...
+ LDA CIA2                              ; 8A11: AD 00 DD    ...
  AND #&FC                               ; 8A14: 29 FC       ).
  ORA #2                                 ; 8A16: 09 02       ..
- STA LDD00                              ; 8A18: 8D 00 DD    ...
+ STA CIA2                              ; 8A18: 8D 00 DD    ...
  LDA #&78 ; 'x'                         ; 8A1B: A9 78       .x
- STA LD018                              ; 8A1D: 8D 18 D0    ...
+ STA VIC+&18                              ; 8A1D: 8D 18 D0    ...
  CLI                                    ; 8A20: 58          X
  RTS                                    ; 8A21: 60          `
 
@@ -2011,21 +1856,21 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  LDX #0                                 ; 8A22: A2 00       ..
  LDA #&0D                               ; 8A24: A9 0D       ..
 .loop_C8A26
- STA LD800,X                            ; 8A26: 9D 00 D8    ...
- STA LD900,X                            ; 8A29: 9D 00 D9    ...
- STA LDA00,X                            ; 8A2C: 9D 00 DA    ...
- STA LDB00,X                            ; 8A2F: 9D 00 DB    ...
+ STA COLOUR_RAM,X
+ STA COLOUR_RAM+256,X
+ STA COLOUR_RAM+512,X
+ STA COLOUR_RAM+768,X
  DEX                                    ; 8A32: CA          .
  BNE loop_C8A26                         ; 8A33: D0 F1       ..
  RTS                                    ; 8A35: 60          `
 
 .sub_C8A36
  LDA #6                                 ; 8A36: A9 06       ..
- STA LD021                              ; 8A38: 8D 21 D0    .!.
+ STA VIC+&21                              ; 8A38: 8D 21 D0    .!.
  LDA #0                                 ; 8A3B: A9 00       ..
- STA LD022                              ; 8A3D: 8D 22 D0    .".
+ STA VIC+&22                              ; 8A3D: 8D 22 D0    .".
  LDA #1                                 ; 8A40: A9 01       ..
- STA LD023                              ; 8A42: 8D 23 D0    .#.
+ STA VIC+&23                              ; 8A42: 8D 23 D0    .#.
  LDX #0                                 ; 8A45: A2 00       ..
 .loop_C8A47
  TXA                                    ; 8A47: 8A          .
@@ -2041,70 +1886,238 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BNE loop_C8A47                         ; 8A61: D0 E4       ..
  RTS                                    ; 8A63: 60          `
 
- EQUB &60,   0, &55, &AA, &FF,   0,   0 ; 8A64: 60 00 55... `.U
- EQUB &8D, &EB, &8C, &8E, &EC, &8C, &8C ; 8A6B: 8D EB 8C... ...
- EQUB &ED, &8C, &AD, &69, &8A, &D0,   6 ; 8A72: ED 8C AD... ...
- EQUB &AD, &EB, &8C, &4C, &13, &8B, &EE ; 8A79: AD EB 8C... ...
- EQUB &6A, &8A, &C9, &19, &D0, &13, &AD ; 8A80: 6A 8A C9... j..
- EQUB &6A, &8A, &C9,   5, &D0,   9, &AD ; 8A87: 6A 8A C9... j..
- EQUB &EB, &8C, &8D, &B5, &8C, &4C, &0B ; 8A8E: EB 8C 8D... ...
- EQUB &8B, &4C, &85, &8C, &C9, &1F, &D0 ; 8A95: 8B 4C 85... .L.
- EQUB &1A, &AD, &6A, &8A, &C9,   2, &F0 ; 8A9C: 1A AD 6A... ..j
- EQUB &0A, &AD, &EB, &8C, &0A, &8D, &E5 ; 8AA3: 0A AD EB... ...
- EQUB &8C, &4C, &10, &8B, &AD, &EB, &8C ; 8AAA: 8C 4C 10... .L.
- EQUB &8D, &E6, &8C, &4C, &0B, &8B, &C9 ; 8AB1: 8D E6 8C... ...
- EQUB &12, &D0, &36, &AD, &6A, &8A, &C9 ; 8AB8: 12 D0 36... ..6
- EQUB   1, &F0, &4E, &AE, &EB, &8C, &10 ; 8ABF: 01 F0 4E... ..N
- EQUB &17, &8A, &29, &7F, &AA, &BD, &65 ; 8AC6: 17 8A 29... ..)
- EQUB &8A, &8D, &B4, &8C, &AE, &AF, &8C ; 8ACD: 8A 8D B4... ...
- EQUB &E0,   5, &D0, &16, &8D, &E4, &8C ; 8AD4: E0 05 D0... ...
- EQUB &4C, &0B, &8B, &BD, &65, &8A, &8D ; 8ADB: 4C 0B 8B... L..
- EQUB &B3, &8C, &AE, &AF, &8C, &E0,   5 ; 8AE2: B3 8C AE... ...
- EQUB &D0,   3, &8D, &E3, &8C, &4C, &0B ; 8AE9: D0 03 8D... ...
- EQUB &8B, &C9, &11, &D0, &16, &AD, &EB ; 8AF0: 8B C9 11... ...
- EQUB &8C, &29, &7F, &AA, &BD, &65, &8A ; 8AF7: 8C 29 7F... .).
- EQUB &8D, &B2, &8C, &AE, &AF, &8C, &E0 ; 8AFE: 8D B2 8C... ...
- EQUB   4, &D0,   3, &8D, &E4, &8C, &A9 ; 8B05: 04 D0 03... ...
- EQUB   0, &8D, &69, &8A, &4C, &85, &8C ; 8B0C: 00 8D 69... ..i
- EQUB &C9, &1F, &F0, &0C, &C9, &12, &F0 ; 8B13: C9 1F F0... ...
- EQUB   8, &C9, &19, &F0,   4, &C9, &11 ; 8B1A: 08 C9 19... ...
- EQUB &D0, &0B, &8D, &69, &8A, &A9,   0 ; 8B21: D0 0B 8D... ...
- EQUB &8D, &6A, &8A, &4C, &85, &8C, &C9 ; 8B28: 8D 6A 8A... .j.
- EQUB   9, &D0, &12, &AD, &E5, &8C, &18 ; 8B2F: 09 D0 12... ...
- EQUB &69,   2, &C9, &28, &90,   2, &A9 ; 8B36: 69 02 C9... i..
- EQUB   0, &8D, &E5, &8C, &4C, &85, &8C ; 8B3D: 00 8D E5... ...
- EQUB &C9,   8, &D0, &1A, &CE, &E5, &8C ; 8B44: C9 08 D0... ...
- EQUB &CE, &E5, &8C, &10, &0F, &CE, &E6 ; 8B4B: CE E5 8C... ...
- EQUB &8C, &10,   5, &A9, &18, &8D, &E6 ; 8B52: 8C 10 05... ...
- EQUB &8C, &A9, &26, &8D, &E5, &8C, &4C ; 8B59: 8C A9 26... ..&
- EQUB &85, &8C, &C9, &0A, &D0,   6, &20 ; 8B60: 85 8C C9... ...
- EQUB &8F, &8C, &4C, &85, &8C, &C9, &0D ; 8B67: 8F 8C 4C... ..L
- EQUB &D0,   8, &A9,   0, &8D, &E5, &8C ; 8B6E: D0 08 A9... ...
- EQUB &4C, &85, &8C, &C9, &20, &B0, &36 ; 8B75: 4C 85 8C... L..
- EQUB &C9,   4, &D0, &17, &8D, &AF, &8C ; 8B7C: C9 04 D0... ...
- EQUB &A9,   0, &8D, &B0, &8C, &AD, &B2 ; 8B83: A9 00 8D... ...
- EQUB &8C, &8D, &E4, &8C, &AD, &B1, &8C ; 8B8A: 8C 8D E4... ...
- EQUB &8D, &E3, &8C, &4C, &85, &8C, &C9 ; 8B91: 8D E3 8C... ...
- EQUB   5, &D0, &14, &8D, &AF, &8C, &A9 ; 8B98: 05 D0 14... ...
- EQUB &FF, &8D, &B0, &8C, &AD, &B4, &8C ; 8B9F: FF 8D B0... ...
- EQUB &8D, &E4, &8C, &AD, &B3, &8C, &8D ; 8BA6: 8D E4 8C... ...
- EQUB &E3, &8C, &4C, &85, &8C, &C9, &7F ; 8BAD: E3 8C 4C... ..L
- EQUB &D0, &1F, &A9,   8, &20, &6B, &8A ; 8BB4: D0 1F A9... ...
- EQUB &AD, &B0, &8C, &48, &A9,   0, &8D ; 8BBB: AD B0 8C... ...
- EQUB &B0, &8C, &A9                     ; 8BC2: B0 8C A9    ...
- EQUS "  k"                             ; 8BC5: 20 20 6B      k
- EQUB &8A, &68, &8D, &B0, &8C, &A9,   8 ; 8BC8: 8A 68 8D... .h.
- EQUB &20, &6B, &8A, &4C, &85, &8C, &C9 ; 8BCF: 20 6B 8A...  k.
- EQUB &80, &90,   3, &4C, &85, &8C, &85 ; 8BD6: 80 90 03... ...
- EQUB &F0, &A9,   0,   6, &F0, &2A,   6 ; 8BDD: F0 A9 00... ...
- EQUB &F0, &2A,   6, &F0, &2A, &18, &69 ; 8BE4: F0 2A 06... .*.
- EQUB &80, &85, &F1, &AD, &E6, &8C, &0A ; 8BEB: 80 85 F1... ...
- EQUB &0A, &18, &6D, &E6, &8C, &8D, &E7 ; 8BF2: 0A 18 6D... ..m
- EQUB &8C, &A9,   0, &0E, &E7, &8C, &2A ; 8BF9: 8C A9 00... ...
- EQUB &0E, &E7, &8C, &2A, &0E, &E7, &8C ; 8C00: 0E E7 8C... ...
- EQUB &2A, &8D, &E8, &8C, &AD, &E7, &8C ; 8C07: 2A 8D E8... *..
+ EQUB &60                               ; 8A64: 60          `
 
-.C8C0E
+.L8A65
+ EQUB &00, &55, &AA, &FF                ; 8A65: 00 55 AA... .U.
+
+.L8A69
+
+ EQUB 0                                 ; 8A69: 00          .
+
+.L8A6A
+
+ EQUB 0                                 ; 8A6A: 00          .
+
+.HandleOSWRCH
+ STA L8CEB                              ; 8A6B: 8D EB 8C    ...
+ STX L8CEC                              ; 8A6E: 8E EC 8C    ...
+ STY L8CED                              ; 8A71: 8C ED 8C    ...
+ LDA L8A69                              ; 8A74: AD 69 8A    .i.
+ BNE C8A7F                              ; 8A77: D0 06       ..
+ LDA L8CEB                              ; 8A79: AD EB 8C    ...
+ JMP C8B13                              ; 8A7C: 4C 13 8B    L..
+
+.C8A7F
+ INC L8A6A                              ; 8A7F: EE 6A 8A    .j.
+ CMP #&19                               ; 8A82: C9 19       ..
+ BNE C8A99                              ; 8A84: D0 13       ..
+ LDA L8A6A                              ; 8A86: AD 6A 8A    .j.
+ CMP #5                                 ; 8A89: C9 05       ..
+ BNE C8A96                              ; 8A8B: D0 09       ..
+ LDA L8CEB                              ; 8A8D: AD EB 8C    ...
+ STA L8CB5                              ; 8A90: 8D B5 8C    ...
+ JMP C8B0B                              ; 8A93: 4C 0B 8B    L..
+
+.C8A96
+ JMP C8C85                              ; 8A96: 4C 85 8C    L..
+
+.C8A99
+ CMP #&1F                               ; 8A99: C9 1F       ..
+ BNE C8AB7                              ; 8A9B: D0 1A       ..
+ LDA L8A6A                              ; 8A9D: AD 6A 8A    .j.
+ CMP #2                                 ; 8AA0: C9 02       ..
+ BEQ C8AAE                              ; 8AA2: F0 0A       ..
+ LDA L8CEB                              ; 8AA4: AD EB 8C    ...
+ ASL A                                  ; 8AA7: 0A          .
+ STA L8CE5                              ; 8AA8: 8D E5 8C    ...
+ JMP C8B10                              ; 8AAB: 4C 10 8B    L..
+
+.C8AAE
+ LDA L8CEB                              ; 8AAE: AD EB 8C    ...
+ STA L8CE6                              ; 8AB1: 8D E6 8C    ...
+ JMP C8B0B                              ; 8AB4: 4C 0B 8B    L..
+
+.C8AB7
+ CMP #&12                               ; 8AB7: C9 12       ..
+ BNE C8AF1                              ; 8AB9: D0 36       .6
+ LDA L8A6A                              ; 8ABB: AD 6A 8A    .j.
+ CMP #1                                 ; 8ABE: C9 01       ..
+ BEQ C8B10                              ; 8AC0: F0 4E       .N
+ LDX L8CEB                              ; 8AC2: AE EB 8C    ...
+ BPL C8ADE                              ; 8AC5: 10 17       ..
+ TXA                                    ; 8AC7: 8A          .
+ AND #&7F                               ; 8AC8: 29 7F       ).
+ TAX                                    ; 8ACA: AA          .
+ LDA L8A65,X                            ; 8ACB: BD 65 8A    .e.
+ STA L8CB4                              ; 8ACE: 8D B4 8C    ...
+ LDX L8CAF                              ; 8AD1: AE AF 8C    ...
+ CPX #5                                 ; 8AD4: E0 05       ..
+ BNE C8AEE                              ; 8AD6: D0 16       ..
+ STA L8CE4                              ; 8AD8: 8D E4 8C    ...
+ JMP C8B0B                              ; 8ADB: 4C 0B 8B    L..
+
+.C8ADE
+ LDA L8A65,X                            ; 8ADE: BD 65 8A    .e.
+ STA L8CB3                              ; 8AE1: 8D B3 8C    ...
+ LDX L8CAF                              ; 8AE4: AE AF 8C    ...
+ CPX #5                                 ; 8AE7: E0 05       ..
+ BNE C8AEE                              ; 8AE9: D0 03       ..
+ STA L8CE3                              ; 8AEB: 8D E3 8C    ...
+.C8AEE
+ JMP C8B0B                              ; 8AEE: 4C 0B 8B    L..
+
+.C8AF1
+ CMP #&11                               ; 8AF1: C9 11       ..
+ BNE C8B0B                              ; 8AF3: D0 16       ..
+ LDA L8CEB                              ; 8AF5: AD EB 8C    ...
+ AND #&7F                               ; 8AF8: 29 7F       ).
+ TAX                                    ; 8AFA: AA          .
+ LDA L8A65,X                            ; 8AFB: BD 65 8A    .e.
+ STA L8CB2                              ; 8AFE: 8D B2 8C    ...
+ LDX L8CAF                              ; 8B01: AE AF 8C    ...
+ CPX #4                                 ; 8B04: E0 04       ..
+ BNE C8B0B                              ; 8B06: D0 03       ..
+ STA L8CE4                              ; 8B08: 8D E4 8C    ...
+.C8B0B
+ LDA #0                                 ; 8B0B: A9 00       ..
+ STA L8A69                              ; 8B0D: 8D 69 8A    .i.
+.C8B10
+ JMP C8C85                              ; 8B10: 4C 85 8C    L..
+
+.C8B13
+ CMP #&1F                               ; 8B13: C9 1F       ..
+ BEQ C8B23                              ; 8B15: F0 0C       ..
+ CMP #&12                               ; 8B17: C9 12       ..
+ BEQ C8B23                              ; 8B19: F0 08       ..
+ CMP #&19                               ; 8B1B: C9 19       ..
+ BEQ C8B23                              ; 8B1D: F0 04       ..
+ CMP #&11                               ; 8B1F: C9 11       ..
+ BNE C8B2E                              ; 8B21: D0 0B       ..
+.C8B23
+ STA L8A69                              ; 8B23: 8D 69 8A    .i.
+ LDA #0                                 ; 8B26: A9 00       ..
+ STA L8A6A                              ; 8B28: 8D 6A 8A    .j.
+ JMP C8C85                              ; 8B2B: 4C 85 8C    L..
+
+.C8B2E
+ CMP #9                                 ; 8B2E: C9 09       ..
+ BNE C8B44                              ; 8B30: D0 12       ..
+ LDA L8CE5                              ; 8B32: AD E5 8C    ...
+ CLC                                    ; 8B35: 18          .
+ ADC #2                                 ; 8B36: 69 02       i.
+ CMP #&28 ; '('                         ; 8B38: C9 28       .(
+ BCC C8B3E                              ; 8B3A: 90 02       ..
+ LDA #0                                 ; 8B3C: A9 00       ..
+.C8B3E
+ STA L8CE5                              ; 8B3E: 8D E5 8C    ...
+ JMP C8C85                              ; 8B41: 4C 85 8C    L..
+
+.C8B44
+ CMP #8                                 ; 8B44: C9 08       ..
+ BNE C8B62                              ; 8B46: D0 1A       ..
+ DEC L8CE5                              ; 8B48: CE E5 8C    ...
+ DEC L8CE5                              ; 8B4B: CE E5 8C    ...
+ BPL C8B5F                              ; 8B4E: 10 0F       ..
+ DEC L8CE6                              ; 8B50: CE E6 8C    ...
+ BPL C8B5A                              ; 8B53: 10 05       ..
+ LDA #&18                               ; 8B55: A9 18       ..
+ STA L8CE6                              ; 8B57: 8D E6 8C    ...
+.C8B5A
+ LDA #&26 ; '&'                         ; 8B5A: A9 26       .&
+ STA L8CE5                              ; 8B5C: 8D E5 8C    ...
+.C8B5F
+ JMP C8C85                              ; 8B5F: 4C 85 8C    L..
+
+.C8B62
+ CMP #&0A                               ; 8B62: C9 0A       ..
+ BNE C8B6C                              ; 8B64: D0 06       ..
+ JSR sub_C8C8F                          ; 8B66: 20 8F 8C     ..
+ JMP C8C85                              ; 8B69: 4C 85 8C    L..
+
+.C8B6C
+ CMP #&0D                               ; 8B6C: C9 0D       ..
+ BNE C8B78                              ; 8B6E: D0 08       ..
+ LDA #0                                 ; 8B70: A9 00       ..
+ STA L8CE5                              ; 8B72: 8D E5 8C    ...
+ JMP C8C85                              ; 8B75: 4C 85 8C    L..
+
+.C8B78
+ CMP #&20 ; ' '                         ; 8B78: C9 20       .
+ BCS C8BB2                              ; 8B7A: B0 36       .6
+ CMP #4                                 ; 8B7C: C9 04       ..
+ BNE C8B97                              ; 8B7E: D0 17       ..
+ STA L8CAF                              ; 8B80: 8D AF 8C    ...
+ LDA #0                                 ; 8B83: A9 00       ..
+ STA L8CB0                              ; 8B85: 8D B0 8C    ...
+ LDA L8CB2                              ; 8B88: AD B2 8C    ...
+ STA L8CE4                              ; 8B8B: 8D E4 8C    ...
+ LDA L8CB1                              ; 8B8E: AD B1 8C    ...
+ STA L8CE3                              ; 8B91: 8D E3 8C    ...
+ JMP C8C85                              ; 8B94: 4C 85 8C    L..
+
+.C8B97
+ CMP #5                                 ; 8B97: C9 05       ..
+ BNE C8BAF                              ; 8B99: D0 14       ..
+ STA L8CAF                              ; 8B9B: 8D AF 8C    ...
+ LDA #&FF                               ; 8B9E: A9 FF       ..
+ STA L8CB0                              ; 8BA0: 8D B0 8C    ...
+ LDA L8CB4                              ; 8BA3: AD B4 8C    ...
+ STA L8CE4                              ; 8BA6: 8D E4 8C    ...
+ LDA L8CB3                              ; 8BA9: AD B3 8C    ...
+ STA L8CE3                              ; 8BAC: 8D E3 8C    ...
+.C8BAF
+ JMP C8C85                              ; 8BAF: 4C 85 8C    L..
+
+.C8BB2
+ CMP #&7F                               ; 8BB2: C9 7F       ..
+ BNE C8BD5                              ; 8BB4: D0 1F       ..
+ LDA #8                                 ; 8BB6: A9 08       ..
+ JSR HandleOSWRCH                          ; 8BB8: 20 6B 8A     k.
+ LDA L8CB0                              ; 8BBB: AD B0 8C    ...
+ PHA                                    ; 8BBE: 48          H
+ LDA #0                                 ; 8BBF: A9 00       ..
+ STA L8CB0                              ; 8BC1: 8D B0 8C    ...
+ LDA #&20 ; ' '                         ; 8BC4: A9 20       .
+ JSR HandleOSWRCH                          ; 8BC6: 20 6B 8A     k.
+ PLA                                    ; 8BC9: 68          h
+ STA L8CB0                              ; 8BCA: 8D B0 8C    ...
+ LDA #8                                 ; 8BCD: A9 08       ..
+ JSR HandleOSWRCH                          ; 8BCF: 20 6B 8A     k.
+ JMP C8C85                              ; 8BD2: 4C 85 8C    L..
+
+.C8BD5
+ CMP #&80                               ; 8BD5: C9 80       ..
+ BCC C8BDC                              ; 8BD7: 90 03       ..
+ JMP C8C85                              ; 8BD9: 4C 85 8C    L..
+
+.C8BDC
+ STA L00F0                              ; 8BDC: 85 F0       ..
+ LDA #0                                 ; 8BDE: A9 00       ..
+ ASL L00F0                              ; 8BE0: 06 F0       ..
+ ROL A                                  ; 8BE2: 2A          *
+ ASL L00F0                              ; 8BE3: 06 F0       ..
+ ROL A                                  ; 8BE5: 2A          *
+ ASL L00F0                              ; 8BE6: 06 F0       ..
+ ROL A                                  ; 8BE8: 2A          *
+ CLC                                    ; 8BE9: 18          .
+ ADC #&80                               ; 8BEA: 69 80       i.
+ STA &00F1                              ; 8BEC: 85 F1       ..
+ LDA L8CE6                              ; 8BEE: AD E6 8C    ...
+ ASL A                                  ; 8BF1: 0A          .
+ ASL A                                  ; 8BF2: 0A          .
+ CLC                                    ; 8BF3: 18          .
+ ADC L8CE6                              ; 8BF4: 6D E6 8C    m..
+ STA L8CE7                              ; 8BF7: 8D E7 8C    ...
+ LDA #0                                 ; 8BFA: A9 00       ..
+ ASL L8CE7                              ; 8BFC: 0E E7 8C    ...
+ ROL A                                  ; 8BFF: 2A          *
+ ASL L8CE7                              ; 8C00: 0E E7 8C    ...
+ ROL A                                  ; 8C03: 2A          *
+ ASL L8CE7                              ; 8C04: 0E E7 8C    ...
+ ROL A                                  ; 8C07: 2A          *
+ STA L8CE8                              ; 8C08: 8D E8 8C    ...
+ LDA L8CE7                              ; 8C0B: AD E7 8C    ...
  CLC                                    ; 8C0E: 18          .
  ADC L8CE5                              ; 8C0F: 6D E5 8C    m..
  STA L8CE1                              ; 8C12: 8D E1 8C    ...
@@ -2168,6 +2181,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  LDA #0                                 ; 8C80: A9 00       ..
 .C8C82
  STA L8CE5                              ; 8C82: 8D E5 8C    ...
+.C8C85
  LDA L8CEB                              ; 8C85: AD EB 8C    ...
  LDX L8CEC                              ; 8C88: AE EC 8C    ...
  LDY L8CED                              ; 8C8B: AC ED 8C    ...
@@ -2185,14 +2199,37 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  RTS                                    ; 8C9E: 60          `
 
 .L8C9F
- EQUB 0, 3, &0C, &0F                    ; 8C9F: 00 03 0C... ...
- EQUS "03<?"                            ; 8CA3: 30 33 3C... 03<
- EQUB &C0, &C3, &CC, &CF, &F0, &F3, &FC ; 8&A7: C0 C3 CC... ...
- EQUB &FF,   4                          ; 8CAE: FF 04       ..
+
+ EQUB &00, &03, &0C, &0F, &30, &33, &3C, &3F
+ EQUB &C0, &C3, &CC, &CF, &F0, &F3, &FC, &FF
+
+.L8CAF
+
+ EQUB 4
+
 .L8CB0
- EQUB 0, &FF, 0, &FF, 0                 ; 8CB0: 00 FF 00... ...
+
+ EQUB 0
+
+.L8CB1
+
+ EQUB &FF
+
+.L8CB2
+
+ EQUB 0
+
+.L8CB3
+
+ EQUB &FF
+
+.L8CB4
+
+ EQUB 0
+
 .L8CB5
- EQUB 0                                 ; 8CB5: 00          .
+
+ EQUB 0
 
 .sub_C8CB6
  LDA L8C9F,X                            ; 8CB6: BD 9F 8C    ...
@@ -2213,541 +2250,595 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  RTS                                    ; 8CE0: 60          `
 
 .L8CE1
- EQUB 0                                 ; 8CE1: 00          .
+
+ EQUB 0
+
 .L8CE2
- EQUB 0                                 ; 8CE2: 00          .
+
+ EQUB 0
+
 .L8CE3
- EQUB &FF                               ; 8CE3: FF          .
+
+ EQUB &FF
+
 .L8CE4
- EQUB 0                                 ; 8CE4: 00          .
+
+ EQUB 0
+
 .L8CE5
- EQUB 0                                 ; 8CE5: 00          .
+
+ EQUB 0
+
 .L8CE6
- EQUB 0                                 ; 8CE6: 00          .
+
+ EQUB 0
+
 .L8CE7
- EQUB 0                                 ; 8CE7: 00          .
+
+ EQUB 0
+
 .L8CE8
- EQUB 0, 0, 0                           ; 8CE8: 00 00 00    ...
+
+ EQUB 0, 0, 0
+
 .L8CEB
- EQUB 0                                 ; 8CEB: 00          .
+
+ EQUB 0
+
 .L8CEC
- EQUB 0                                 ; 8CEC: 00          .
+
+ EQUB 0
+
 .L8CED
- EQUB 0                                 ; 8CED: 00          .
+
+ EQUB 0
+
 .L8CEE
- EQUB   0,   0,   0,   0,   2,   5,   7 ; 8CEE: 00 00 00... ...
- EQUB   6,   4,   3,   1, &78, &A9, &FF ; 8CF5: 06 04 03... ...
- EQUB &8D,   2, &DC, &A9,   0, &8D,   3 ; 8CFC: 8D 02 DC... ...
- EQUB &DC, &8A, &29,   7, &A8, &B9, &24 ; 8D03: DC 8A 29... ..)
- EQUB &8D, &49, &FF, &8D,   0, &DC, &8A ; 8D0A: 8D 49 FF... .I.
- EQUS "JJJ"                             ; 8D11: 4A 4A 4A    JJJ
- EQUB &A8, &A2,   0, &AD,   1, &DC, &49 ; 8D14: A8 A2 00... ...
- EQUB &FF, &39, &24, &8D, &F0,   1, &CA ; 8D1B: FF 39 24... .9$
- EQUB &58, &60,   1,   2,   4,   8, &10 ; 8D22: 58 60 01... X`.
- EQUB &20, &40, &80, &8E, &EC, &8C, &8C ; 8D29: 20 40 80...  @.
- EQUB &ED, &8C, &AE, &F0, &8C, &20, &F9 ; 8D30: ED 8C AE... ...
- EQUB &8C, &30, &F8, &A9,   0, &8D, &EF ; 8D37: 8C 30 F8... .0.
- EQUB &8C, &A2, &39, &20, &F9, &8C, &30 ; 8D3E: 8C A2 39... ..9
- EQUB &0C, &A2, &26, &20, &F9, &8C, &30 ; 8D45: 0C A2 26... ..&
- EQUB   5, &A9, &40, &8D, &EF, &8C, &A2 ; 8D4C: 05 A9 40... ..@
- EQUB &3F, &8E, &E7, &8C, &E0, &39, &F0 ; 8D53: 3F 8E E7... ?..
- EQUB   9, &E0, &26, &F0,   5, &20, &F9 ; 8D5A: 09 E0 26... ..&
- EQUB &8C, &30,   8, &AE, &E7, &8C, &CA ; 8D61: 8C 30 08... .0.
- EQUB &10, &EA, &30, &CE, &AD, &E7, &8C ; 8D68: 10 EA 30... ..0
- EQUB &8D, &F0, &8C, &0D, &EF, &8C, &AA ; 8D6F: 8D F0 8C... ...
- EQUB &BD, &B3, &8F, &AE, &EC, &8C, &AC ; 8D76: BD B3 8F... ...
- EQUB &ED, &8C, &18, &60, &C9, &0A, &F0 ; 8D7D: ED 8C 18... ...
- EQUB   5, &C9,   7, &F0, &2B, &60, &84 ; 8D84: 05 C9 07... ...
- EQUB &F3, &86, &F2, &A0,   0, &B1, &F2 ; 8D8B: F3 86 F2... ...
- EQUB &85, &F0, &A9,   0,   6, &F0, &2A ; 8D92: 85 F0 A9... ...
- EQUB   6, &F0, &2A,   6, &F0, &2A, &18 ; 8D99: 06 F0 2A... ..*
- EQUB &69, &80, &85, &F1, &E6, &F2, &D0 ; 8DA0: 69 80 85... i..
- EQUB   2, &E6, &F3, &A0,   7, &B1, &F0 ; 8DA7: 02 E6 F3... ...
- EQUB &91, &F2, &88, &10, &F9, &60, &86 ; 8DAE: 91 F2 88... ...
- EQUB &F6, &84, &F7, &A0,   0, &B1, &F6 ; 8DB5: F6 84 F7... ...
- EQUB &AA, &8D, &83, &8E, &A9, &80, &9D ; 8DBC: AA 8D 83... ...
- EQUB &96, &8E, &9D, &86, &8E, &BD, &BB ; 8DC3: 96 8E 9D... ...
- EQUB &8E, &AA, &A0,   1, &B1, &F6, &29 ; 8DCA: 8E AA A0... ...
- EQUB &FE, &9D,   4, &D4, &A0,   2, &B1 ; 8DD1: FE 9D 04... ...
- EQUB &F6, &9D,   5, &D4, &A0,   3, &B1 ; 8DD8: F6 9D 05... ...
- EQUB &F6, &9D,   6, &D4, &A9,   0, &9D ; 8DDF: F6 9D 06... ...
- EQUB   2, &D4, &A0,   5, &B1, &F6, &8D ; 8DE6: 02 D4 A0... ...
- EQUB &82, &8E, &29, &0F, &9D,   3, &D4 ; 8DED: 82 8E 29... ..)
- EQUB &A0,   4, &B1, &F6, &A8, &B9, &33 ; 8DF4: A0 04 B1... ...
- EQUB &90, &8D, &80, &8E, &B9, &33, &91 ; 8DFB: 90 8D 80... ...
- EQUB &2C, &82, &8E, &10, &13, &48, &AD ; 8E02: 2C 82 8E... ,..
- EQUB &82, &8E                          ; 8E09: 82 8E       ..
- EQUS "JJJJ)"                           ; 8E0B: 4A 4A 4A... JJJ
- EQUB 7, &A8                            ; 8E10: 07 A8       ..
- EQUS "hJn"                             ; 8E12: 68 4A 6E    hJn
- EQUB &80, &8E, &88, &10, &F9, &9D,   1 ; 8E15: 80 8E 88... ...
- EQUB &D4, &AD, &80, &8E, &9D,   0, &D4 ; 8E1C: D4 AD 80... ...
- EQUB &A0,   1, &B1, &F6, &9D,   4, &D4 ; 8E23: A0 01 B1... ...
- EQUB &AE, &83, &8E, &A0,   1, &B1, &F6 ; 8E2A: AE 83 8E... ...
- EQUB &29, &FE, &9D, &A2, &8E, &A0,   4 ; 8E31: 29 FE 9D... )..
- EQUB &B1, &F6, &9D, &8A, &8E, &A0,   3 ; 8E38: B1 F6 9D... ...
- EQUB &B1, &F6, &29, &0F, &A8, &B9, &C1 ; 8E3F: B1 F6 29... ..)
- EQUB &8E, &9D, &8E, &8E, &A0,   7, &B1 ; 8E46: 8E 9D 8E... ...
- EQUB &F6, &A8, &30, &27, &A9,   0, &9D ; 8E4D: F6 A8 30... ..0
- EQUB &9A, &8E, &9D, &9E, &8E, &A9,   7 ; 8E54: 9A 8E 9D... ...
- EQUB &8D, &84, &8E, &BD, &BE, &8E, &AA ; 8E5B: 8D 84 8E... ...
- EQUB &B9, &40, &AC, &9D, &A6, &8E, &E8 ; 8E62: B9 40 AC... .@.
- EQUB &C8, &CE, &84, &8E, &D0, &F3, &AE ; 8E69: C8 CE 84... ...
- EQUB &83, &8E, &BD, &BE, &8E, &9D, &96 ; 8E70: 83 8E BD... ...
- EQUB &8E, &A0,   6, &B1, &F6, &9D, &86 ; 8E77: 8E A0 06... ...
- EQUB &8E, &60,   0,   0,   0,   0,   0 ; 8E7E: 8E 60 00... .`.
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 8E85: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 8E8C: 00 00 00... ...
- EQUB   0,   0,   0, &FF, &FF, &FF, &FF ; 8E93: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 8E9A: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 8EA1: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 8EA8: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   0 ; 8EAF: 00 00 00... ...
- EQUB   0,   0,   0,   0,   0,   0,   7 ; 8EB6: 00 00 00... ...
- EQUB &0E,   0,   7, &0E,   1,   2,   3 ; 8EBD: 0E 00 07... ...
- EQUB   3,   6,   9, &0B, &0C, &0F      ; 8EC4: 03 06 09... ...
- EQUS "&Kx"                             ; 8ECA: 26 4B 78    &Kx
- EQUB &96, &FF, &FF, &FF, &A2,   2, &BD ; 8ECD: 96 FF FF... ...
- EQUB &86, &8E, &F0, &16, &30, &2E, &DE ; 8ED4: 86 8E F0... ...
- EQUB &86, &8E, &D0, &29, &BC, &BB, &8E ; 8EDB: 86 8E D0... ...
- EQUB &BD, &A2, &8E, &99,   4, &D4, &BD ; 8EE2: BD A2 8E... ...
- EQUB &8E, &8E, &9D, &92, &8E, &BD, &92 ; 8EE9: 8E 8E 9D... ...
- EQUB &8E, &F0, &15, &DE, &92, &8E, &D0 ; 8EF0: 8E F0 15... ...
- EQUB &10, &A9, &80, &9D, &96, &8E, &BC ; 8EF7: 10 A9 80... ...
- EQUB &BB, &8E, &A9,   0, &99,   6, &D4 ; 8EFE: BB 8E A9... ...
- EQUB &99,   4, &D4, &CA, &10, &C8, &60 ; 8F05: 99 04 D4... ...
- EQUB &A2,   2, &8D, &85, &8E, &BC, &96 ; 8F0C: A2 02 8D... ...
- EQUB &8E, &30, &57, &B9, &A6, &8E, &2D ; 8F13: 8E 30 57... .0W
- EQUB &85, &8E, &F0, &4F, &DE, &9A, &8E ; 8F1A: 85 8E F0... ...
- EQUB &30, &14, &D0, &24, &BD, &9E, &8E ; 8F21: 30 14 D0... 0..
- EQUB &18, &69,   1, &C9,   3, &90, &0A ; 8F28: 18 69 01... .i.
- EQUB &BC, &96, &8E, &B9, &A6, &8E, &30 ; 8F2F: BC 96 8E... ...
- EQUB &3A, &A9,   0, &9D, &9E, &8E, &18 ; 8F36: 3A A9 00... :..
- EQUB &7D, &96, &8E, &A8, &B9, &AA, &8E ; 8F3D: 7D 96 8E... }..
- EQUB &9D, &9A, &8E, &F0, &DC, &BD, &9E ; 8F44: 9D 9A 8E... ...
- EQUB &8E, &18, &7D, &96, &8E, &A8, &B9 ; 8F4B: 8E 18 7D... ..}
- EQUB &A7, &8E, &18, &7D, &8A, &8E, &9D ; 8F52: A7 8E 18... ...
- EQUB &8A, &8E, &A8, &B9, &33, &90, &48 ; 8F59: 8A 8E A8... ...
- EQUB &B9, &33, &91, &BC, &BB, &8E, &99 ; 8F60: B9 33 91... .3.
- EQUB   1, &D4, &68, &99,   0, &D4, &CA ; 8F67: 01 D4 68... ..h
- EQUB &10, &A1, &60, &A9, &80, &9D, &96 ; 8F6E: 10 A1 60... ..`
- EQUB &8E, &D0, &F5, &C9, &81, &F0, &19 ; 8F75: 8E D0 F5... ...
- EQUB &C9, &15, &F0,   1, &60, &BC, &BB ; 8F7C: C9 15 F0... ...
- EQUB &8E, &A9, &80, &9D, &96, &8E, &9D ; 8F83: 8E A9 80... ...
- EQUB &86, &8E, &A9,   0, &99,   6, &D4 ; 8F8A: 86 8E A9... ...
- EQUB &99,   4, &D4, &60, &4C, &F9, &8C ; 8F91: 99 04 D4... ...
- EQUB &48, &AD, &0D, &DD                ; 8F98: 48 AD 0D... H..
- EQUS "h@xH"                            ; 8F9C: 68 40 78... h@x
- EQUB &D8, &AD, &0D, &DC, &AD, &0D, &DD ; 8FA0: D8 AD 0D... ...
- EQUB &AD, &19, &D0, &10,   5, &A9, &FF ; 8FA7: AD 19 D0... ...
- EQUB &8D, &19, &D0, &68, &40, &7F      ; 8FAE: 8D 19 D0... ...
- EQUS "3579+\1"                         ; 8FB4: 33 35 37... 357
- EQUB &0D                               ; 8FBB: 0D          .
- EQUS "WRYIP*"                          ; 8FBC: 57 52 59... WRY
- EQUB 0, 0                              ; 8FC2: 00 00       ..
- EQUS "ADGJL;"                          ; 8FC4: 41 44 47... ADG
- EQUB 0, 0                              ; 8FCA: 00 00       ..
- EQUS "4680-"                           ; 8FCC: 34 36 38... 468
- EQUB &1E, &32, 0                       ; 8FD1: 1E 32 00    .2.
- EQUS "ZCBM."                           ; 8FD4: 5A 43 42... ZCB
- EQUB &10, &20, 0                       ; 8FD9: 10 20 00    . .
- EQUS "SFHK:="                          ; 8FDC: 53 46 48... SFH
- EQUB 0, 0                              ; 8FE2: 00 00       ..
- EQUS "ETUO@^Q"                         ; 8FE4: 45 54 55... ETU
- EQUB 0, &10                            ; 8FEB: 00 10       ..
- EQUS "XVN,/"                           ; 8FED: 58 56 4E... XVN
- EQUB 0, &7F                            ; 8FF2: 00 7F       ..
- EQUS "3579+\1"                         ; 8FF4: 33 35 37... 357
- EQUB &0D                               ; 8FFB: 0D          .
- EQUS "wryip*"                          ; 8FFC: 77 72 79... wry
- EQUB 0, 0                              ; 9002: 00 00       ..
- EQUS "adgjl;"                          ; 9004: 61 64 67... adg
- EQUB 0, 0                              ; 900A: 00 00       ..
- EQUS "4680-"                           ; 900C: 34 36 38... 468
- EQUB &1E, &32, 0                       ; 9011: 1E 32 00    .2.
- EQUS "zcbm."                           ; 9014: 7A 63 62... zcb
- EQUB 0, &20, 0                         ; 9019: 00 20 00    . .
- EQUS "sfhk:="                          ; 901C: 73 66 68... sfh
- EQUB 0, 0                              ; 9022: 00 00       ..
- EQUS "etuo@^q"                         ; 9024: 65 74 75... etu
- EQUB 0, 0                              ; 902B: 00 00       ..
- EQUS "xvn,?"                           ; 902D: 78 76 6E... xvn
- EQUB 0                                 ; 9032: 00          .
- EQUS "4Sr"                             ; 9033: 34 53 72    4Sr
- EQUB &91, &B1, &D1, &F2, &13           ; 9036: 91 B1 D1... ...
- EQUS "5Wz"                             ; 903B: 35 57 7A    5Wz
- EQUB &9E, &C1, &E6, &0B                ; 903E: 9E C1 E6... ...
- EQUS "0V|"                             ; 9042: 30 56 7C    0V|
- EQUB &A3, &CB, &F3, &1C, &45, &6F, &9A ; 9045: A3 CB F3... ...
- EQUB &C5, &F1, &1D, &4A, &78, &A7, &D6 ; 904C: C5 F1 1D... ...
- EQUB   6, &36, &67, &99, &CC, &FF, &33 ; 9053: 06 36 67... .6g
- EQUB &68, &9E, &D4, &0B, &43, &7C, &B6 ; 905A: 68 9E D4... h..
- EQUB &F0, &2C, &68, &A5, &E3, &22, &62 ; 9061: F0 2C 68... .,h
- EQUB &A2, &E4, &27, &6A, &AF, &F4, &3B ; 9068: A2 E4 27... ..'
- EQUB &83, &CB, &15, &60, &AC, &F9, &47 ; 906F: 83 CB 15... ...
- EQUB &96, &E6, &38, &8B, &DF, &34, &8A ; 9076: 96 E6 38... ..8
- EQUB &E2, &3B, &95, &F0, &4D, &AB, &0B ; 907D: E2 3B 95... .;.
- EQUB &6C, &CE, &32, &98, &FE, &67, &D0 ; 9084: 6C CE 32... l.2
- EQUB &3C, &A8, &17, &87, &F9, &6C, &E1 ; 908B: 3C A8 17... <..
- EQUB &58, &D0, &4A, &C6, &44, &C3, &45 ; 9092: 58 D0 4A... X.J
- EQUB &C8, &4E, &D5, &5E, &E9, &76,   5 ; 9099: C8 4E D5... .N.
- EQUB &97, &2A, &C0, &57, &F1, &8D, &2C ; 90A0: 97 2A C0... .*.
- EQUB &CD, &70, &15, &BD, &67, &14, &C3 ; 90A7: CD 70 15... .p.
- EQUB &75, &2A, &E1, &9B, &57, &16, &D8 ; 90AE: 75 2A E1... u*.
- EQUB &9D, &65, &2F, &FD, &CD, &A1      ; 90B5: 9D 65 2F... .e/
- EQUS "wQ."                             ; 90BB: 77 51 2E    wQ.
- EQUB &0E, &F1, &D8, &C2, &AF, &A0, &94 ; 90BE: 0E F1 D8... ...
- EQUB &8C, &88, &87, &8A, &91, &9B, &A9 ; 90C5: 8C 88 87... ...
- EQUB &BC, &D2, &EC, &0B, &2D, &54, &7F ; 90CC: BC D2 EC... ...
- EQUB &AF, &E3, &1B, &58, &99, &DF, &2A ; 90D3: AF E3 1B... ...
- EQUB &7A, &CF, &28, &87, &EB, &54, &C2 ; 90DA: 7A CF 28... z.(
- EQUB &35, &AE, &2C, &B0, &3A, &C9, &5E ; 90E1: 35 AE 2C... 5.,
- EQUB &F9, &9A, &41, &EE, &A2, &5B, &1B ; 90E8: F9 9A 41... ..A
- EQUB &E2, &AF, &83                     ; 90EF: E2 AF 83    ...
- EQUS "^@)"                             ; 90F2: 5E 40 29    ^@)
- EQUB &19, &10, &0E, &14                ; 90F5: 19 10 0E... ...
- EQUS "!6Sw"                            ; 90F9: 21 36 53... !6S
- EQUB &A4, &D8, &15, &5B, &A8, &FE, &5D ; 90FD: A4 D8 15... ...
- EQUB &C5, &36, &B0, &33, &BF, &55, &F4 ; 9104: C5 36 B0... .6.
- EQUB &9E, &51, &0E, &D5, &A7, &83      ; 910B: 9E 51 0E... .Q.
- EQUS "j\Y`t"                           ; 9111: 6A 5C 59... j\Y
- EQUB &92, &BC, &F2, &34, &82, &DC, &43 ; 9116: 92 BC F2... ...
- EQUB &B7, &37, &C4, &5F,   7, &BD, &80 ; 911D: B7 37 C4... .7.
- EQUB &51, &31, &1F, &1C                ; 9124: 51 31 1F... Q1.
- EQUS "'Bl"                             ; 9128: 27 42 6C    'Bl
- EQUB &A5, &EF, &48, &B1, &2B, &B5, &50 ; 912B: A5 EF 48... ..H
- EQUB &FD,   8,   8,   8,   8,   8,   8 ; 9132: FD 08 08... ...
- EQUB   8,   9,   9,   9,   9,   9,   9 ; 9139: 08 09 09... ...
- EQUB   9, &0A, &0A, &0A, &0A, &0A, &0A ; 9140: 09 0A 0A... ...
- EQUB &0A, &0B, &0B, &0B, &0B, &0B, &0B ; 9147: 0A 0B 0B... ...
- EQUB &0C, &0C, &0C, &0C, &0C, &0D, &0D ; 914E: 0C 0C 0C... ...
- EQUB &0D, &0D, &0D, &0D, &0E, &0E, &0E ; 9155: 0D 0D 0D... ...
- EQUB &0E, &0F, &0F, &0F, &0F, &0F, &10 ; 915C: 0E 0F 0F... ...
- EQUB &10, &10, &10, &11, &11, &11, &11 ; 9163: 10 10 10... ...
- EQUB &12, &12, &12, &12, &13, &13, &13 ; 916A: 12 12 12... ...
- EQUB &14, &14, &14, &14, &15, &15, &15 ; 9171: 14 14 14... ...
- EQUB &16, &16, &16, &17, &17, &17, &18 ; 9178: 16 16 16... ...
- EQUB &18, &18, &19, &19, &1A, &1A, &1A ; 917F: 18 18 19... ...
- EQUB &1B, &1B, &1B, &1C, &1C, &1D, &1D ; 9186: 1B 1B 1B... ...
- EQUB &1E, &1E, &1E, &1F, &1F           ; 918D: 1E 1E 1E... ...
- EQUS "  !!", '"', '"', "##$$%%&''(("   ; 9192: 20 20 21...   !
- EQUS "))*++,--.//0112344567789:;<=="   ; 91A3: 29 29 2A... ))*
- EQUS ">?@ABCDEFGHIJKLNOPQRSUVWXZ[\^"   ; 91C0: 3E 3F 40... >?@
- EQUS "_`bcefhiklnoqstvxz{}"            ; 91DD: 5F 60 62... _`b
- EQUB &7F, &81, &83, &85, &87, &89, &8B ; 91F1: 7F 81 83... ...
- EQUB &8D, &8F, &91, &93, &95, &97, &99 ; 91F8: 8D 8F 91... ...
- EQUB &9C, &9E, &A0, &A2, &A5, &A7, &AA ; 91FF: 9C 9E A0... ...
- EQUB &AC, &AF, &B1, &B4, &B6, &B9, &BC ; 9206: AC AF B1... ...
- EQUB &BF, &C1, &C4, &C7, &CA, &CD, &D0 ; 920D: BF C1 C4... ...
- EQUB &D3, &D6, &D9, &DC, &DF, &E3, &E6 ; 9214: D3 D6 D9... ...
- EQUB &E9, &ED, &F0, &F4, &F7, &FB, &FF ; 921B: E9 ED F0... ...
- EQUB   2,   6, &0A, &0E, &12, &16, &1A ; 9222: 02 06 0A... ...
- EQUB &1E                               ; 9229: 1E          .
- EQUS '"', "&*/38<AE"                   ; 922A: 22 26 2A... "&*
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 9233: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 923B: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 9243: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 924B: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 9253: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 925B: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 9263: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 926B: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0, &FF, &FF, 0    ; 9273: 00 FF FF... ...
- EQUB 0, &FF, &FF, 0, 0                 ; 927B: 00 FF FF... ...
+ EQUB 0                                 ; 8CEE: 00          .
+.L8CEF
+ EQUB 0                                 ; 8CEF: 00          .
+.L8CF0
+ EQUB 0, 0, 2, 5, 7, 6, 4, 3, 1         ; 8CF0: 00 00 02... ...
 
-.C9280
- STA angleTangent                              ; 9280: 85 7E       .~
- STA angleLo                              ; 9282: 85 8A       ..
- STA angleHi                              ; 9284: 85 8B       ..
- RTS                                    ; 9286: 60          `
+.sub_C8CF9
+ SEI                                    ; 8CF9: 78          x
+ LDA #&FF                               ; 8CFA: A9 FF       ..
+ STA &DC02                              ; 8CFC: 8D 02 DC    ...
+ LDA #0                                 ; 8CFF: A9 00       ..
+ STA &DC03                              ; 8D01: 8D 03 DC    ...
+ TXA                                    ; 8D04: 8A          .
+ AND #7                                 ; 8D05: 29 07       ).
+ TAY                                    ; 8D07: A8          .
+ LDA L8D24,Y                            ; 8D08: B9 24 8D    .$.
+ EOR #&FF                               ; 8D0B: 49 FF       I.
+ STA &DC00                              ; 8D0D: 8D 00 DC    ...
+ TXA                                    ; 8D10: 8A          .
+ LSR A                                  ; 8D11: 4A          J
+ LSR A                                  ; 8D12: 4A          J
+ LSR A                                  ; 8D13: 4A          J
+ TAY                                    ; 8D14: A8          .
+ LDX #0                                 ; 8D15: A2 00       ..
+ LDA &DC01                              ; 8D17: AD 01 DC    ...
+ EOR #&FF                               ; 8D1A: 49 FF       I.
+ AND L8D24,Y                            ; 8D1C: 39 24 8D    9$.
+ BEQ C8D22                              ; 8D1F: F0 01       ..
+ DEX                                    ; 8D21: CA          .              ; X=&FF
+.C8D22
+ CLI                                    ; 8D22: 58          X
+ RTS                                    ; 8D23: 60          `
 
-.GetHypotenuseAngle
- LDA zDeltaAbsoluteHi                              ; 9287: A5 85       ..
- CMP xDeltaAbsoluteHi                              ; 9289: C5 83       ..
- BCC C9295                              ; 928B: 90 08       ..
- BNE C92A8                              ; 928D: D0 19       ..
- LDA zDeltaLo                              ; 928F: A5 82       ..
- CMP xDeltaLo                              ; 9291: C5 80       ..
- BCS C92A8                              ; 9293: B0 13       ..
-.C9295
- LDA zDeltaAbsoluteHi                              ; 9295: A5 85       ..
- STA L005D                              ; 9297: 85 5D       .]
- LDA zDeltaLo                              ; 9299: A5 82       ..
- STA L005C                              ; 929B: 85 5C       .\
- LDA xDeltaLo                              ; 929D: A5 80       ..
- STA L007A                              ; 929F: 85 7A       .z
- LDA xDeltaAbsoluteHi                              ; 92A1: A5 83       ..
- STA L007B                              ; 92A3: 85 7B       .{
- JMP C92C5                              ; 92A5: 4C C5 92    L..
+.L8D24
 
-.C92A8
- LDA xDeltaAbsoluteHi                              ; 92A8: A5 83       ..
- STA L005D                              ; 92AA: 85 5D       .]
- LDA xDeltaLo                              ; 92AC: A5 80       ..
- STA L005C                              ; 92AE: 85 5C       .\
- LDA zDeltaLo                              ; 92B0: A5 82       ..
- STA L007A                              ; 92B2: 85 7A       .z
- LDA zDeltaAbsoluteHi                              ; 92B4: A5 85       ..
- STA L007B                              ; 92B6: 85 7B       .{
- ORA zDeltaLo                              ; 92B8: 05 82       ..
- BEQ C9280                              ; 92BA: F0 C4       ..
- LDA zDeltaAbsoluteHi                              ; 92BC: A5 85       ..
- JMP C9303                              ; 92BE: 4C 03 93    L..
+ EQUB &01, &02, &04, &08, &10, &20, &40, &80
 
-.loop_C92C1
- ASL zDeltaLo                              ; 92C1: 06 82       ..
- ROL zDeltaAbsoluteHi                              ; 92C3: 26 85       &.
-.C92C5
- ASL xDeltaLo                              ; 92C5: 06 80       ..
- ROL A                                  ; 92C7: 2A          *
- BCC loop_C92C1                         ; 92C8: 90 F7       ..
- ROR A                                  ; 92CA: 6A          j
- ROR xDeltaLo                              ; 92CB: 66 80       f.
- STA V                              ; 92CD: 85 76       .v
- LDA zDeltaLo                              ; 92CF: A5 82       ..
- STA T                              ; 92D1: 85 74       .t
- LDA xDeltaLo                              ; 92D3: A5 80       ..
- AND #&FC                               ; 92D5: 29 FC       ).
- STA W                              ; 92D7: 85 77       .w
- LDA zDeltaAbsoluteHi                              ; 92D9: A5 85       ..
- JSR GetAngleFromCoords                          ; 92DB: 20 4A 0D     J.
- LDA xVectorHi                              ; 92DE: A5 86       ..
- EOR zDeltaHi                              ; 92E0: 45 88       E.
- BMI C92F1                              ; 92E2: 30 0D       0.
- LDA #0                                 ; 92E4: A9 00       ..
- SEC                                    ; 92E6: 38          8
- SBC angleLo                              ; 92E7: E5 8A       ..
- STA angleLo                              ; 92E9: 85 8A       ..
- LDA #0                                 ; 92EB: A9 00       ..
- SBC angleHi                              ; 92ED: E5 8B       ..
- STA angleHi                              ; 92EF: 85 8B       ..
-.C92F1
- LDA #&40 ; '@'                         ; 92F1: A9 40       .@
- BIT xVectorHi                              ; 92F3: 24 86       $.
- BPL C92F9                              ; 92F5: 10 02       ..
- LDA #&C0                               ; 92F7: A9 C0       ..
-.C92F9
- CLC                                    ; 92F9: 18          .
-.sub_C92FA
- ADC angleHi                              ; 92FA: 65 8B       e.
- STA angleHi                              ; 92FC: 85 8B       ..
- RTS                                    ; 92FE: 60          `
+.HandleOSRDCH
 
-.loop_C92FF
- ASL xDeltaLo                              ; 92FF: 06 80       ..
- ROL xDeltaAbsoluteHi                              ; 9301: 26 83       &.
-.C9303
- ASL zDeltaLo                              ; 9303: 06 82       ..
- ROL A                                  ; 9305: 2A          *
- BCC loop_C92FF                         ; 9306: 90 F7       ..
- ROR A                                  ; 9308: 6A          j
- ROR zDeltaLo                              ; 9309: 66 82       f.
- STA V                              ; 930B: 85 76       .v
- LDA xDeltaLo                              ; 930D: A5 80       ..
- STA T                              ; 930F: 85 74       .t
- LDA zDeltaLo                              ; 9311: A5 82       ..
- AND #&FC                               ; 9313: 29 FC       ).
- STA W                              ; 9315: 85 77       .w
- LDA xDeltaAbsoluteHi                              ; 9317: A5 83       ..
- JSR GetAngleFromCoords                          ; 9319: 20 4A 0D     J.
- LDA xVectorHi                              ; 931C: A5 86       ..
- EOR zDeltaHi                              ; 931E: 45 88       E.
- BPL C932F                              ; 9320: 10 0D       ..
- LDA #0                                 ; 9322: A9 00       ..
- SEC                                    ; 9324: 38          8
- SBC angleLo                              ; 9325: E5 8A       ..
- STA angleLo                              ; 9327: 85 8A       ..
- LDA #0                                 ; 9329: A9 00       ..
- SBC angleHi                              ; 932B: E5 8B       ..
- STA angleHi                              ; 932D: 85 8B       ..
-.C932F
- LDA #0                                 ; 932F: A9 00       ..
- BIT zDeltaHi                              ; 9331: 24 88       $.
- BPL C9337                              ; 9333: 10 02       ..
- LDA #&80                               ; 9335: A9 80       ..
-.C9337
- CLC                                    ; 9337: 18          .
- ADC angleHi                              ; 9338: 65 8B       e.
- STA angleHi                              ; 933A: 85 8B       ..
- RTS                                    ; 933C: 60          `
+ STX L8CEC                              ; 8D2C: 8E EC 8C    ...
+ STY L8CED                              ; 8D2F: 8C ED 8C    ...
+.loop_C8D32
+ LDX L8CF0                              ; 8D32: AE F0 8C    ...
+ JSR sub_C8CF9                              ; 8D35: 20 F9 8C     ..
+ BMI loop_C8D32                         ; 8D38: 30 F8       0.
+.C8D3A
+ LDA #0                                 ; 8D3A: A9 00       ..
+ STA L8CEF                              ; 8D3C: 8D EF 8C    ...
+ LDX #&39 ; '9'                         ; 8D3F: A2 39       .9
+ JSR sub_C8CF9                              ; 8D41: 20 F9 8C     ..
+ BMI C8D52                              ; 8D44: 30 0C       0.
+ LDX #&26 ; '&'                         ; 8D46: A2 26       .&
+ JSR sub_C8CF9                              ; 8D48: 20 F9 8C     ..
+ BMI C8D52                              ; 8D4B: 30 05       0.
+ LDA #&40 ; '@'                         ; 8D4D: A9 40       .@
+ STA L8CEF                              ; 8D4F: 8D EF 8C    ...
+.C8D52
+ LDX #&3F ; '?'                         ; 8D52: A2 3F       .?
+.loop_C8D54
+ STX L8CE7                              ; 8D54: 8E E7 8C    ...
+ CPX #&39 ; '9'                         ; 8D57: E0 39       .9
+ BEQ C8D64                              ; 8D59: F0 09       ..
+ CPX #&26 ; '&'                         ; 8D5B: E0 26       .&
+ BEQ C8D64                              ; 8D5D: F0 05       ..
+ JSR sub_C8CF9                              ; 8D5F: 20 F9 8C     ..
+ BMI C8D6C                              ; 8D62: 30 08       0.
+.C8D64
+ LDX L8CE7                              ; 8D64: AE E7 8C    ...
+ DEX                                    ; 8D67: CA          .
+ BPL loop_C8D54                         ; 8D68: 10 EA       ..
+ BMI C8D3A                              ; 8D6A: 30 CE       0.             ; ALWAYS branch
 
-.GetPitchAngleDelta
- STA xVectorHi                              ; 933D: 85 86       ..
- TAY                                    ; 933F: A8          .
- BPL C934D                              ; 9340: 10 0B       ..
- LDA #0                                 ; 9342: A9 00       ..
- SEC                                    ; 9344: 38          8
- SBC xDeltaLo                              ; 9345: E5 80       ..
- STA xDeltaLo                              ; 9347: 85 80       ..
- LDA #0                                 ; 9349: A9 00       ..
- SBC xVectorHi                              ; 934B: E5 86       ..
-.C934D
- STA xDeltaAbsoluteHi                              ; 934D: 85 83       ..
- LDA hypotenuseLo                              ; 934F: A5 7C       .|
- STA zDeltaLo                              ; 9351: 85 82       ..
- LDA hypotenuseHi                              ; 9353: A5 7D       .}
- STA zDeltaAbsoluteHi                              ; 9355: 85 85       ..
- LDA #0                                 ; 9357: A9 00       ..
- STA zDeltaHi                              ; 9359: 85 88       ..
- JSR GetHypotenuseAngle                          ; 935B: 20 87 92     ..
- LDA angleLo                              ; 935E: A5 8A       ..
- SEC                                    ; 9360: 38          8
- SBC #&20 ; ' '                         ; 9361: E9 20       .
- STA pitchDeltaLo                              ; 9363: 85 50       .P
- LDA angleHi                              ; 9365: A5 8B       ..
- SBC objectPitchAngle,X                            ; 9367: FD 40 01    .@.
- PHP                                    ; 936A: 08          .
- LSR A                                  ; 936B: 4A          J
- ROR pitchDeltaLo                              ; 936C: 66 50       fP
- LSR A                                  ; 936E: 4A          J
- ROR pitchDeltaLo                              ; 936F: 66 50       fP
- LSR A                                  ; 9371: 4A          J
- ROR pitchDeltaLo                              ; 9372: 66 50       fP
- LSR A                                  ; 9374: 4A          J
- ROR pitchDeltaLo                              ; 9375: 66 50       fP
- PLP                                    ; 9377: 28          (
- BPL C937C                              ; 9378: 10 02       ..
- ORA #&F0                               ; 937A: 09 F0       ..
-.C937C
- STA pitchDeltaHi                              ; 937C: 85 8D       ..
- RTS                                    ; 937E: 60          `
+.C8D6C
+ LDA L8CE7                              ; 8D6C: AD E7 8C    ...
+ STA L8CF0                              ; 8D6F: 8D F0 8C    ...
+ ORA L8CEF                              ; 8D72: 0D EF 8C    ...
+ TAX                                    ; 8D75: AA          .
+ LDA L8FB3,X                            ; 8D76: BD B3 8F    ...
+ LDX L8CEC                              ; 8D79: AE EC 8C    ...
+ LDY L8CED                              ; 8D7C: AC ED 8C    ...
+ CLC                                    ; 8D7F: 18          .
+ RTS                                    ; 8D80: 60          `
 
-.GetHypotenuse
- STY L93AD                              ; 937F: 8C AD 93    ...
- LDA angleTangent                              ; 9382: A5 7E       .~
- LSR A                                  ; 9384: 4A          J
- ADC #0                                 ; 9385: 69 00       i.
- TAY                                    ; 9387: A8          .
- LDA tanHalfAngle,Y                            ; 9388: B9 02 3D    ..=
- STA U                              ; 938B: 85 75       .u
- LDA L005C                              ; 938D: A5 5C       .\
- STA T                              ; 938F: 85 74       .t
- LDA L005D                              ; 9391: A5 5D       .]
- STA V                              ; 9393: 85 76       .v
- JSR Multiply8x16                          ; 9395: 20 4A 0F     J.
- LSR U                              ; 9398: 46 75       Fu
- ROR T                              ; 939A: 66 74       ft
- LDA T                              ; 939C: A5 74       .t
- CLC                                    ; 939E: 18          .
- ADC L007A                              ; 939F: 65 7A       ez
- STA hypotenuseLo                              ; 93A1: 85 7C       .|
- LDA U                              ; 93A3: A5 75       .u
- ADC L007B                              ; 93A5: 65 7B       e{
- STA hypotenuseHi                              ; 93A7: 85 7D       .}
- LDY L93AD                              ; 93A9: AC AD 93    ...
- RTS                                    ; 93AC: 60          `
+.HandleOSWORD
 
-.L93AD
- EQUB 0                                 ; 93AD: 00          .
+ CMP #&0A                               ; 8D81: C9 0A       ..
+ BEQ C8D8A                              ; 8D83: F0 05       ..
+ CMP #7                                 ; 8D85: C9 07       ..
+ BEQ C8DB4                              ; 8D87: F0 2B       .+
+ RTS                                    ; 8D89: 60          `
 
-.sub_C93AE
- LDA L93EF                              ; 93AE: AD EF 93    ...
- STA L93F2                              ; 93B1: 8D F2 93    ...
- LDA L93F0                              ; 93B4: AD F0 93    ...
- STA L93F3                              ; 93B7: 8D F3 93    ...
- LDA L93F1                              ; 93BA: AD F1 93    ...
- STA L93F4                              ; 93BD: 8D F4 93    ...
- ASL L93F2                              ; 93C0: 0E F2 93    ...
- ROL L93F3                              ; 93C3: 2E F3 93    ...
- ROL L93F4                              ; 93C6: 2E F4 93    ...
- ASL L93F2                              ; 93C9: 0E F2 93    ...
- ROL L93F3                              ; 93CC: 2E F3 93    ...
- ROL L93F4                              ; 93CF: 2E F4 93    ...
- LDA L93EF                              ; 93D2: AD EF 93    ...
- CLC                                    ; 93D5: 18          .
- ADC L93F2                              ; 93D6: 6D F2 93    m..
- STA L93EF                              ; 93D9: 8D EF 93    ...
- LDA L93F0                              ; 93DC: AD F0 93    ...
- ADC L93F3                              ; 93DF: 6D F3 93    m..
- STA L93F0                              ; 93E2: 8D F0 93    ...
- LDA L93F1                              ; 93E5: AD F1 93    ...
- ADC L93F4                              ; 93E8: 6D F4 93    m..
- STA L93F1                              ; 93EB: 8D F1 93    ...
- RTS                                    ; 93EE: 60          `
+.C8D8A
+ STY L00F3                              ; 8D8A: 84 F3       ..
+ STX L00F2                        ; 8D8C: 86 F2       ..
+ LDY #0                                 ; 8D8E: A0 00       ..
+ LDA (L00F2),Y                    ; 8D90: B1 F2       ..
+ STA L00F0                              ; 8D92: 85 F0       ..
+ LDA #0                                 ; 8D94: A9 00       ..
+ ASL L00F0                              ; 8D96: 06 F0       ..
+ ROL A                                  ; 8D98: 2A          *
+ ASL L00F0                              ; 8D99: 06 F0       ..
+ ROL A                                  ; 8D9B: 2A          *
+ ASL L00F0                              ; 8D9C: 06 F0       ..
+ ROL A                                  ; 8D9E: 2A          *
+ CLC                                    ; 8D9F: 18          .
+ ADC #&80                               ; 8DA0: 69 80       i.
+ STA L00F1                              ; 8DA2: 85 F1       ..
+ INC L00F2                        ; 8DA4: E6 F2       ..
+ BNE C8DAA                              ; 8DA6: D0 02       ..
+ INC L00F3                              ; 8DA8: E6 F3       ..
+.C8DAA
+ LDY #7                                 ; 8DAA: A0 07       ..
+.loop_C8DAC
+ LDA (L00F0),Y                          ; 8DAC: B1 F0       ..
+ STA (L00F2),Y                    ; 8DAE: 91 F2       ..
+ DEY                                    ; 8DB0: 88          .
+ BPL loop_C8DAC                         ; 8DB1: 10 F9       ..
+ RTS                                    ; 8DB3: 60          `
 
-.L93EF
- EQUB 1                                 ; 93EF: 01          .
-.L93F0
- EQUB 0                                 ; 93F0: 00          .
-.L93F1
- EQUB 0                                 ; 93F1: 00          .
-.L93F2
- EQUB 1                                 ; 93F2: 01          .
-.L93F3
- EQUB 0                                 ; 93F3: 00          .
-.L93F4
- EQUB 0                                 ; 93F4: 00          .
+.C8DB4
+ STX L00F6                         ; 8DB4: 86 F6       ..
+ STY L00F7                              ; 8DB6: 84 F7       ..
+ LDY #0                                 ; 8DB8: A0 00       ..
+ LDA (L00F6),Y                     ; 8DBA: B1 F6       ..
+ TAX                                    ; 8DBC: AA          .
+ STA L8E83                              ; 8DBD: 8D 83 8E    ...
+ LDA #&80                               ; 8DC0: A9 80       ..
+ STA L8E96,X                            ; 8DC2: 9D 96 8E    ...
+ STA L8E86,X                            ; 8DC5: 9D 86 8E    ...
+ LDA L8EBB,X                            ; 8DC8: BD BB 8E    ...
+ TAX                                    ; 8DCB: AA          .
+ LDY #1                                 ; 8DCC: A0 01       ..
+ LDA (L00F6),Y                     ; 8DCE: B1 F6       ..
+ AND #&FE                               ; 8DD0: 29 FE       ).
+ STA &D404,X                            ; 8DD2: 9D 04 D4    ...
+ LDY #2                                 ; 8DD5: A0 02       ..
+ LDA (L00F6),Y                     ; 8DD7: B1 F6       ..
+ STA &D405,X                            ; 8DD9: 9D 05 D4    ...
+ LDY #3                                 ; 8DDC: A0 03       ..
+ LDA (L00F6),Y                     ; 8DDE: B1 F6       ..
+ STA &D406,X                            ; 8DE0: 9D 06 D4    ...
+ LDA #0                                 ; 8DE3: A9 00       ..
+ STA &D402,X                            ; 8DE5: 9D 02 D4    ...
+ LDY #5                                 ; 8DE8: A0 05       ..
+ LDA (L00F6),Y                     ; 8DEA: B1 F6       ..
+ STA L8E82                              ; 8DEC: 8D 82 8E    ...
+ AND #&0F                               ; 8DEF: 29 0F       ).
+ STA &D403,X                            ; 8DF1: 9D 03 D4    ...
+ LDY #4                                 ; 8DF4: A0 04       ..
+ LDA (L00F6),Y                     ; 8DF6: B1 F6       ..
+ TAY                                    ; 8DF8: A8          .
+ LDA L9033,Y                            ; 8DF9: B9 33 90    .3.
+ STA L8E80                              ; 8DFC: 8D 80 8E    ...
+ LDA L9133,Y                            ; 8DFF: B9 33 91    .3.
+ BIT L8E82                              ; 8E02: 2C 82 8E    ,..
+ BPL C8E1A                              ; 8E05: 10 13       ..
+ PHA                                    ; 8E07: 48          H
+ LDA L8E82                              ; 8E08: AD 82 8E    ...
+ LSR A                                  ; 8E0B: 4A          J
+ LSR A                                  ; 8E0C: 4A          J
+ LSR A                                  ; 8E0D: 4A          J
+ LSR A                                  ; 8E0E: 4A          J
+ AND #7                                 ; 8E0F: 29 07       ).
+ TAY                                    ; 8E11: A8          .
+ PLA                                    ; 8E12: 68          h
+.loop_C8E13
+ LSR A                                  ; 8E13: 4A          J
+ ROR L8E80                              ; 8E14: 6E 80 8E    n..
+ DEY                                    ; 8E17: 88          .
+ BPL loop_C8E13                         ; 8E18: 10 F9       ..
+.C8E1A
+ STA &D401,X                            ; 8E1A: 9D 01 D4    ...
+ LDA L8E80                              ; 8E1D: AD 80 8E    ...
+ STA &D400,X                            ; 8E20: 9D 00 D4    ...
+ LDY #1                                 ; 8E23: A0 01       ..
+ LDA (L00F6),Y                     ; 8E25: B1 F6       ..
+ STA &D404,X                            ; 8E27: 9D 04 D4    ...
+ LDX L8E83                              ; 8E2A: AE 83 8E    ...
+ LDY #1                                 ; 8E2D: A0 01       ..
+ LDA (L00F6),Y                     ; 8E2F: B1 F6       ..
+ AND #&FE                               ; 8E31: 29 FE       ).
+ STA L8EA2,X                            ; 8E33: 9D A2 8E    ...
+ LDY #4                                 ; 8E36: A0 04       ..
+ LDA (L00F6),Y                     ; 8E38: B1 F6       ..
+ STA L8E8A,X                            ; 8E3A: 9D 8A 8E    ...
+ LDY #3                                 ; 8E3D: A0 03       ..
+ LDA (L00F6),Y                     ; 8E3F: B1 F6       ..
+ AND #&0F                               ; 8E41: 29 0F       ).
+ TAY                                    ; 8E43: A8          .
+ LDA L8EC1,Y                            ; 8E44: B9 C1 8E    ...
+ STA L8E8E,X                            ; 8E47: 9D 8E 8E    ...
+ LDY #7                                 ; 8E4A: A0 07       ..
+ LDA (L00F6),Y                     ; 8E4C: B1 F6       ..
+ TAY                                    ; 8E4E: A8          .
+ BMI C8E78                              ; 8E4F: 30 27       0'
+ LDA #0                                 ; 8E51: A9 00       ..
+ STA L8E9A,X                            ; 8E53: 9D 9A 8E    ...
+ STA L8E9E,X                            ; 8E56: 9D 9E 8E    ...
+ LDA #7                                 ; 8E59: A9 07       ..
+ STA L8E84                              ; 8E5B: 8D 84 8E    ...
+ LDA L8EBE,X                            ; 8E5E: BD BE 8E    ...
+ TAX                                    ; 8E61: AA          .
+.loop_C8E62
+ LDA LAC40,Y                            ; 8E62: B9 40 AC    .@.
+ STA L8EA6,X                            ; 8E65: 9D A6 8E    ...
+ INX                                    ; 8E68: E8          .
+ INY                                    ; 8E69: C8          .
+ DEC L8E84                              ; 8E6A: CE 84 8E    ...
+ BNE loop_C8E62                         ; 8E6D: D0 F3       ..
+ LDX L8E83                              ; 8E6F: AE 83 8E    ...
+ LDA L8EBE,X                            ; 8E72: BD BE 8E    ...
+ STA L8E96,X                            ; 8E75: 9D 96 8E    ...
+.C8E78
+ LDY #6                                 ; 8E78: A0 06       ..
+ LDA (L00F6),Y                     ; 8E7A: B1 F6       ..
+ STA L8E86,X                            ; 8E7C: 9D 86 8E    ...
+ RTS                                    ; 8E7F: 60          `
 
-.DrawStars
- LDA #&80                               ; 93F5: A9 80       ..
- BNE C93FB                              ; 93F7: D0 02       ..             ; ALWAYS branch
+.L8E80
+ EQUB 0, 0                              ; 8E80: 00 00       ..
+.L8E82
+ EQUB 0                                 ; 8E82: 00          .
+.L8E83
+ EQUB 0                                 ; 8E83: 00          .
+.L8E84
+ EQUB 0                                 ; 8E84: 00          .
 
- LDA #0                                 ; 93F9: A9 00       ..
-.C93FB
- STA L945A                              ; 93FB: 8D 5A 94    .Z.
- LDA #&28 ; '('                         ; 93FE: A9 28       .(
- STA L9459                              ; 9400: 8D 59 94    .Y.
-.C9403
- JSR &93AE                          ; 9403: 20 AE 93     ..
- STA L0022                              ; 9406: 85 22       ."
- LDA L93F0                              ; 9408: AD F0 93    ...
- STA L002A                              ; 940B: 85 2A       .*
- AND #&1F                               ; 940D: 29 1F       ).
- CMP #&1E                               ; 940F: C9 1E       ..
- BCS C9403                              ; 9411: B0 F0       ..
- STA L0023                              ; 9413: 85 23       .#
- LDA L0CC2                              ; 9415: AD C2 0C    ...
- CLC                                    ; 9418: 18          .
- ADC L0022                              ; 9419: 65 22       e"
- STA L0022                              ; 941B: 85 22       ."
- LDA L0CC3                              ; 941D: AD C3 0C    ...
- ADC L0023                              ; 9420: 65 23       e#
- BMI C9427                              ; 9422: 30 03       0.
- SEC                                    ; 9424: 38          8
- SBC #&20 ; ' '                         ; 9425: E9 20       .
-.C9427
- CMP #&FF                               ; 9427: C9 FF       ..
- BNE C9433                              ; 9429: D0 08       ..
- LDA L0022                              ; 942B: A5 22       ."
- CMP #&40 ; '@'                         ; 942D: C9 40       .@
- BCS C9453                              ; 942F: B0 22       ."
- LDA #&FF                               ; 9431: A9 FF       ..
-.C9433
- STA L0023                              ; 9433: 85 23       .#
- LDA L002A                              ; 9435: A5 2A       .*
- ROL A                                  ; 9437: 2A          *
- ROL A                                  ; 9438: 2A          *
- ROL A                                  ; 9439: 2A          *
- AND #3                                 ; 943A: 29 03       ).
- TAX                                    ; 943C: AA          .
- LDY #0                                 ; 943D: A0 00       ..
- LDA pixelBitMask,X                            ; 943F: BD 8E 22    .."
- EOR #&FF                               ; 9442: 49 FF       I.
- AND (L0022),Y                          ; 9444: 31 22       1"
- ORA L945B,X                            ; 9446: 1D 5B 94    .[.
- BIT L945A                              ; 9449: 2C 5A 94    ,Z.
- BPL C9451                              ; 944C: 10 03       ..
- EOR pixelBitMask,X                            ; 944E: 5D 8E 22    ]."
-.C9451
- STA (L0022),Y                          ; 9451: 91 22       ."
-.C9453
- DEC L9459                              ; 9453: CE 59 94    .Y.
- BNE C9403                              ; 9456: D0 AB       ..
- RTS                                    ; 9458: 60          `
 
-.L9459
- EQUB 0                                 ; 9459: 00          .
-.L945A
- EQUB 0                                 ; 945A: 00          .
-.L945B
- EQUB &40, &10, 4, 1                    ; 945B: 40 10 04... @..
+.L8E85
+
+ EQUB 0
+
+.L8E86
+
+ EQUB 0, 0, 0, 0
+
+.L8E8A
+
+ EQUB 0, 0, 0, 0
+
+.L8E8E
+
+ EQUB 0, 0, 0, 0
+
+.L8E92
+
+ EQUB 0, 0, 0, 0
+
+.L8E96
+
+ EQUB &FF, &FF, &FF, &FF
+
+.L8E9A
+
+ EQUB 0, 0, 0, 0
+
+.L8E9E
+
+ EQUB 0, 0, 0, 0
+
+.L8EA2
+
+ EQUB 0, 0, 0, 0
+
+.L8EA6
+
+ EQUB 0
+
+.L8EA7
+
+ EQUB 0, 0, 0
+
+.L8EAA
+
+ EQUB 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+ EQUB 0, 0, 0, 0, 0, 0
+
+.L8EBB
+
+ EQUB &00, &07, &0E
+
+.L8EBE
+
+ EQUB &00, &07, &0E
+
+.L8EC1
+
+ EQUB &01, &02
+ EQUB &03, &03, &06, &09, &0B, &0C, &0F, &26
+ EQUB &4B, &78, &96, &FF, &FF, &FF
+
+.HandleSID2
+
+ LDX #2                                 ; 8ED1: A2 02       ..
+.C8ED3
+ LDA L8E86,X                            ; 8ED3: BD 86 8E    ...
+ BEQ C8EEE                              ; 8ED6: F0 16       ..
+ BMI C8F08                              ; 8ED8: 30 2E       0.
+ DEC L8E86,X                            ; 8EDA: DE 86 8E    ...
+ BNE C8F08                              ; 8EDD: D0 29       .)
+ LDY L8EBB,X                            ; 8EDF: BC BB 8E    ...
+ LDA L8EA2,X                            ; 8EE2: BD A2 8E    ...
+ STA &D404,Y                            ; 8EE5: 99 04 D4    ...
+ LDA L8E8E,X                            ; 8EE8: BD 8E 8E    ...
+ STA L8E92,X                            ; 8EEB: 9D 92 8E    ...
+.C8EEE
+ LDA L8E92,X                            ; 8EEE: BD 92 8E    ...
+ BEQ C8F08                              ; 8EF1: F0 15       ..
+ DEC L8E92,X                            ; 8EF3: DE 92 8E    ...
+ BNE C8F08                              ; 8EF6: D0 10       ..
+ LDA #&80                               ; 8EF8: A9 80       ..
+ STA L8E96,X                            ; 8EFA: 9D 96 8E    ...
+ LDY L8EBB,X                            ; 8EFD: BC BB 8E    ...
+ LDA #0                                 ; 8F00: A9 00       ..
+ STA &D406,Y                            ; 8F02: 99 06 D4    ...
+ STA &D404,Y                            ; 8F05: 99 04 D4    ...
+.C8F08
+ DEX                                    ; 8F08: CA          .
+ BPL C8ED3                              ; 8F09: 10 C8       ..
+ RTS                                    ; 8F0B: 60          `
+
+.HandleSID1
+ LDX #2                                 ; 8F0C: A2 02       ..
+ STA L8E85                              ; 8F0E: 8D 85 8E    ...
+.C8F11
+ LDY L8E96,X                            ; 8F11: BC 96 8E    ...
+ BMI C8F6D                              ; 8F14: 30 57       0W
+ LDA L8EA6,Y                            ; 8F16: B9 A6 8E    ...
+ AND L8E85                              ; 8F19: 2D 85 8E    -..
+ BEQ C8F6D                              ; 8F1C: F0 4F       .O
+ DEC L8E9A,X                            ; 8F1E: DE 9A 8E    ...
+ BMI C8F37                              ; 8F21: 30 14       0.
+ BNE C8F49                              ; 8F23: D0 24       .$
+.C8F25
+ LDA L8E9E,X                            ; 8F25: BD 9E 8E    ...
+ CLC                                    ; 8F28: 18          .
+ ADC #1                                 ; 8F29: 69 01       i.
+ CMP #3                                 ; 8F2B: C9 03       ..
+ BCC C8F39                              ; 8F2D: 90 0A       ..
+ LDY L8E96,X                            ; 8F2F: BC 96 8E    ...
+ LDA L8EA6,Y                            ; 8F32: B9 A6 8E    ...
+ BMI C8F71                              ; 8F35: 30 3A       0:
+.C8F37
+ LDA #0                                 ; 8F37: A9 00       ..
+.C8F39
+ STA L8E9E,X                            ; 8F39: 9D 9E 8E    ...
+ CLC                                    ; 8F3C: 18          .
+ ADC L8E96,X                            ; 8F3D: 7D 96 8E    }..
+ TAY                                    ; 8F40: A8          .
+ LDA L8EAA,Y                            ; 8F41: B9 AA 8E    ...
+ STA L8E9A,X                            ; 8F44: 9D 9A 8E    ...
+ BEQ C8F25                              ; 8F47: F0 DC       ..
+.C8F49
+ LDA L8E9E,X                            ; 8F49: BD 9E 8E    ...
+ CLC                                    ; 8F4C: 18          .
+ ADC L8E96,X                            ; 8F4D: 7D 96 8E    }..
+ TAY                                    ; 8F50: A8          .
+ LDA L8EA7,Y                            ; 8F51: B9 A7 8E    ...
+ CLC                                    ; 8F54: 18          .
+ ADC L8E8A,X                            ; 8F55: 7D 8A 8E    }..
+ STA L8E8A,X                            ; 8F58: 9D 8A 8E    ...
+ TAY                                    ; 8F5B: A8          .
+ LDA L9033,Y                            ; 8F5C: B9 33 90    .3.
+ PHA                                    ; 8F5F: 48          H
+ LDA L9133,Y                            ; 8F60: B9 33 91    .3.
+ LDY L8EBB,X                            ; 8F63: BC BB 8E    ...
+ STA &D401,Y                            ; 8F66: 99 01 D4    ...
+ PLA                                    ; 8F69: 68          h
+ STA &D400,Y                            ; 8F6A: 99 00 D4    ...
+.C8F6D
+ DEX                                    ; 8F6D: CA          .
+ BPL C8F11                              ; 8F6E: 10 A1       ..
+ RTS                                    ; 8F70: 60          `
+
+.C8F71
+ LDA #&80                               ; 8F71: A9 80       ..
+ STA L8E96,X                            ; 8F73: 9D 96 8E    ...
+ BNE C8F6D                              ; 8F76: D0 F5       ..             ; ALWAYS branch
+
+.HandleOSBYTE
+
+ CMP #&81                               ; 8F78: C9 81       ..
+ BEQ C8F95                              ; 8F7A: F0 19       ..
+ CMP #&15                               ; 8F7C: C9 15       ..
+ BEQ C8F81                              ; 8F7E: F0 01       ..
+ RTS                                    ; 8F80: 60          `
+
+.C8F81
+ LDY L8EBB,X                            ; 8F81: BC BB 8E    ...
+ LDA #&80                               ; 8F84: A9 80       ..
+ STA L8E96,X                            ; 8F86: 9D 96 8E    ...
+ STA L8E86,X                            ; 8F89: 9D 86 8E    ...
+ LDA #0                                 ; 8F8C: A9 00       ..
+ STA &D406,Y                            ; 8F8E: 99 06 D4    ...
+ STA &D404,Y                            ; 8F91: 99 04 D4    ...
+ RTS                                    ; 8F94: 60          `
+
+.C8F95
+
+ JMP sub_C8CF9
+
+.IgnoreNMIs
+
+ PHA                                    ; 8F98: 48          H
+ LDA CIA2+&0D                              ; 8F99: AD 0D DD    ...
+ PLA                                    ; 8F9C: 68          h
+ RTI                                    ; 8F9D: 40          @
+
+.IgnoreIRQs
+
+ SEI                                    ; 8F9E: 78          x
+ PHA                                    ; 8F9F: 48          H
+ CLD                                    ; 8FA0: D8          .
+ LDA &DC0D                              ; 8FA1: AD 0D DC    ...
+ LDA &DD0D                              ; 8FA4: AD 0D DD    ...
+ LDA VIC+&19                              ; 8FA7: AD 19 D0    ...
+ BPL C8FB1                              ; 8FAA: 10 05       ..
+ LDA #&FF                               ; 8FAC: A9 FF       ..
+ STA VIC+&19                              ; 8FAE: 8D 19 D0    ...
+.C8FB1
+ PLA                                    ; 8FB1: 68          h
+ RTI                                    ; 8FB2: 40          @
+
+.L8FB3
+
+ EQUB &7F, &33, &35, &37, &39, &2B, &5C, &31
+ EQUB &0D, &57, &52, &59, &49, &50, &2A, &00
+ EQUB &00, &41, &44, &47, &4A, &4C, &3B, &00
+ EQUB &00, &34, &36, &38, &30, &2D, &1E, &32
+ EQUB &00, &5A, &43, &42, &4D, &2E, &10, &20
+ EQUB &00, &53, &46, &48, &4B, &3A, &3D, &00
+ EQUB &00, &45, &54, &55, &4F, &40, &5E, &51
+ EQUB &00, &10, &58, &56, &4E, &2C, &2F, &00
+ EQUB &7F, &33, &35, &37, &39, &2B, &5C, &31
+ EQUB &0D, &77, &72, &79, &69, &70, &2A, &00
+ EQUB &00, &61, &64, &67, &6A, &6C, &3B, &00
+ EQUB &00, &34, &36, &38, &30, &2D, &1E, &32
+ EQUB &00, &7A, &63, &62, &6D, &2E, &00, &20
+ EQUB &00, &73, &66, &68, &6B, &3A, &3D, &00
+ EQUB &00, &65, &74, &75, &6F, &40, &5E, &71
+ EQUB &00, &00, &78, &76, &6E, &2C, &3F, &00
+
+.L9033
+
+ EQUB &34, &53, &72, &91, &B1, &D1, &F2, &13
+ EQUB &35, &57, &7A, &9E, &C1, &E6, &0B, &30
+ EQUB &56, &7C, &A3, &CB, &F3, &1C, &45, &6F
+ EQUB &9A, &C5, &F1, &1D, &4A, &78, &A7, &D6
+ EQUB &06, &36, &67, &99, &CC, &FF, &33, &68
+ EQUB &9E, &D4, &0B, &43, &7C, &B6, &F0, &2C
+ EQUB &68, &A5, &E3, &22, &62, &A2, &E4, &27
+ EQUB &6A, &AF, &F4, &3B, &83, &CB, &15, &60
+ EQUB &AC, &F9, &47, &96, &E6, &38, &8B, &DF
+ EQUB &34, &8A, &E2, &3B, &95, &F0, &4D, &AB
+ EQUB &0B, &6C, &CE, &32, &98, &FE, &67, &D0
+ EQUB &3C, &A8, &17, &87, &F9, &6C, &E1, &58
+ EQUB &D0, &4A, &C6, &44, &C3, &45, &C8, &4E
+ EQUB &D5, &5E, &E9, &76, &05, &97, &2A, &C0
+ EQUB &57, &F1, &8D, &2C, &CD, &70, &15, &BD
+ EQUB &67, &14, &C3, &75, &2A, &E1, &9B, &57
+ EQUB &16, &D8, &9D, &65, &2F, &FD, &CD, &A1
+ EQUB &77, &51, &2E, &0E, &F1, &D8, &C2, &AF
+ EQUB &A0, &94, &8C, &88, &87, &8A, &91, &9B
+ EQUB &A9, &BC, &D2, &EC, &0B, &2D, &54, &7F
+ EQUB &AF, &E3, &1B, &58, &99, &DF, &2A, &7A
+ EQUB &CF, &28, &87, &EB, &54, &C2, &35, &AE
+ EQUB &2C, &B0, &3A, &C9, &5E, &F9, &9A, &41
+ EQUB &EE, &A2, &5B, &1B, &E2, &AF, &83, &5E
+ EQUB &40, &29, &19, &10, &0E, &14, &21, &36
+ EQUB &53, &77, &A4, &D8, &15, &5B, &A8, &FE
+ EQUB &5D, &C5, &36, &B0, &33, &BF, &55, &F4
+ EQUB &9E, &51, &0E, &D5, &A7, &83, &6A, &5C
+ EQUB &59, &60, &74, &92, &BC, &F2, &34, &82
+ EQUB &DC, &43, &B7, &37, &C4, &5F, &07, &BD
+ EQUB &80, &51, &31, &1F, &1C, &27, &42, &6C
+ EQUB &A5, &EF, &48, &B1, &2B, &B5, &50, &FD
+
+.L9133
+
+ EQUB &08, &08, &08, &08, &08, &08, &08, &09
+ EQUB &09, &09, &09, &09, &09, &09, &0A, &0A
+ EQUB &0A, &0A, &0A, &0A, &0A, &0B, &0B, &0B
+ EQUB &0B, &0B, &0B, &0C, &0C, &0C, &0C, &0C
+ EQUB &0D, &0D, &0D, &0D, &0D, &0D, &0E, &0E
+ EQUB &0E, &0E, &0F, &0F, &0F, &0F, &0F, &10
+ EQUB &10, &10, &10, &11, &11, &11, &11, &12
+ EQUB &12, &12, &12, &13, &13, &13, &14, &14
+ EQUB &14, &14, &15, &15, &15, &16, &16, &16
+ EQUB &17, &17, &17, &18, &18, &18, &19, &19
+ EQUB &1A, &1A, &1A, &1B, &1B, &1B, &1C, &1C
+ EQUB &1D, &1D, &1E, &1E, &1E, &1F, &1F, &20
+ EQUB &20, &21, &21, &22, &22, &23, &23, &24
+ EQUB &24, &25, &25, &26, &27, &27, &28, &28
+ EQUB &29, &29, &2A, &2B, &2B, &2C, &2D, &2D
+ EQUB &2E, &2F, &2F, &30, &31, &31, &32, &33
+ EQUB &34, &34, &35, &36, &37, &37, &38, &39
+ EQUB &3A, &3B, &3C, &3D, &3D, &3E, &3F, &40
+ EQUB &41, &42, &43, &44, &45, &46, &47, &48
+ EQUB &49, &4A, &4B, &4C, &4E, &4F, &50, &51
+ EQUB &52, &53, &55, &56, &57, &58, &5A, &5B
+ EQUB &5C, &5E, &5F, &60, &62, &63, &65, &66
+ EQUB &68, &69, &6B, &6C, &6E, &6F, &71, &73
+ EQUB &74, &76, &78, &7A, &7B, &7D, &7F, &81
+ EQUB &83, &85, &87, &89, &8B, &8D, &8F, &91
+ EQUB &93, &95, &97, &99, &9C, &9E, &A0, &A2
+ EQUB &A5, &A7, &AA, &AC, &AF, &B1, &B4, &B6
+ EQUB &B9, &BC, &BF, &C1, &C4, &C7, &CA, &CD
+ EQUB &D0, &D3, &D6, &D9, &DC, &DF, &E3, &E6
+ EQUB &E9, &ED, &F0, &F4, &F7, &FB, &FF, &02
+ EQUB &06, &0A, &0E, &12, &16, &1A, &1E, &22
+ EQUB &26, &2A, &2F, &33, &38, &3C, &41, &45
+
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00
+
+INCLUDE "library/common/main/subroutine/gethypotenuseangle.asm"
+INCLUDE "library/common/main/subroutine/getpitchangledelta.asm"
+INCLUDE "library/common/main/subroutine/gethypotenuse.asm"
+INCLUDE "library/common/main/variable/ystorehypotenuse.asm"
+INCLUDE "library/common/main/subroutine/getrandomnumber.asm"
+INCLUDE "library/common/main/variable/randomgenerator.asm"
+INCLUDE "library/common/main/variable/shiftgenerator.asm"
+INCLUDE "library/common/main/subroutine/drawstars.asm"
+
+ LDA #0                 \ Left over from DrawBlackDots in BBC ???
+
+INCLUDE "library/common/main/subroutine/drawrandomdots.asm"
+INCLUDE "library/common/main/variable/dotcounter.asm"
+INCLUDE "library/common/main/variable/dotcolour.asm"
+INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 
 .DrawBlackDots
  LDA #&1B                               ; 945F: A9 1B       ..
 .sub_C9461
- STA L9459                              ; 9461: 8D 59 94    .Y.
+ STA dotCounter                              ; 9461: 8D 59 94    .Y.
 .C9464
- JSR &93AE                          ; 9464: 20 AE 93     ..
+ JSR GetRandomNumber                ; 9464: 20 AE 93     ..
  AND #&0F                               ; 9467: 29 0F       ).
  CLC                                    ; 9469: 18          .
  ADC L94CF                              ; 946A: 6D CF 94    m..
@@ -2763,7 +2854,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  SBC #&19                               ; 947D: E9 19       ..
 .C947F
  TAX                                    ; 947F: AA          .
- LDA L93F0                              ; 9480: AD F0 93    ...
+ LDA randomGenerator+1                              ; 9480: AD F0 93    ...
  AND #&3F ; '?'                         ; 9483: 29 3F       )?
  CLC                                    ; 9485: 18          .
  ADC L94D0                              ; 9486: 6D D0 94    m..
@@ -2776,15 +2867,15 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA L94D0                              ; 9491: 8D D0 94    ...
  CLC                                    ; 9494: 18          .
  ADC L3A00,X                            ; 9495: 7D 00 3A    }.:
- STA L0022                              ; 9498: 85 22       ."
+ STA screenAddr                              ; 9498: 85 22       ."
  STA L00A1                              ; 949A: 85 A1       ..
  LDA L3A20,X                            ; 949C: BD 20 3A    . :
  ADC #0                                 ; 949F: 69 00       i.
- STA L0023                              ; 94A1: 85 23       .#
+ STA screenAddr+1                              ; 94A1: 85 23       .#
  CLC                                    ; 94A3: 18          .
  ADC L3A40,X                            ; 94A4: 7D 40 3A    }@:
- STA randomGenerator                              ; 94A7: 85 A2       ..
- LDA L93F1                              ; 94A9: AD F1 93    ...
+ STA randomGenerator2                              ; 94A7: 85 A2       ..
+ LDA randomGenerator+2                              ; 94A9: AD F1 93    ...
  ASL A                                  ; 94AC: 0A          .
  ROL A                                  ; 94AD: 2A          *
  ROL A                                  ; 94AE: 2A          *
@@ -2792,10 +2883,10 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  TAX                                    ; 94B1: AA          .
  LDY #&F0                               ; 94B2: A0 F0       ..
 .loop_C94B4
- LDA (L0022),Y                          ; 94B4: B1 22       ."
+ LDA (screenAddr),Y                          ; 94B4: B1 22       ."
  AND clearPixelMask,X                            ; 94B6: 3D 00 95    =..
- ORA L945B,X                            ; 94B9: 1D 5B 94    .[.
- STA (L0022),Y                          ; 94BC: 91 22       ."
+ ORA pixelByteColour1,X                            ; 94B9: 1D 5B 94    .[.
+ STA (screenAddr),Y                          ; 94BC: 91 22       ."
  STA (L00A1),Y                          ; 94BE: 91 A1       ..
  TYA                                    ; 94C0: 98          .
  SEC                                    ; 94C1: 38          8
@@ -2803,101 +2894,56 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  TAY                                    ; 94C4: A8          .
  CPY #&B0                               ; 94C5: C0 B0       ..
  BNE loop_C94B4                         ; 94C7: D0 EB       ..
- DEC L9459                              ; 94C9: CE 59 94    .Y.
+ DEC dotCounter                              ; 94C9: CE 59 94    .Y.
  BNE C9464                              ; 94CC: D0 96       ..
  RTS                                    ; 94CE: 60          `
 
 .L94CF
- EQUB 0                                 ; 94CF: 00          .
+
+ EQUB 0
+
 .L94D0
- EQUB   0, &FF, 0, 0, &FF, &FF, 0, 0    ; 94D0: 00 FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 94D8: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 94E0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 94E8: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &FF, 0, 0    ; 94F0: FF FF 00... ...
- EQUB &FF, &FF, 0, 0, &FF, &BF, 0, 0    ; 94F8: FF FF 00... ...
-.clearPixelMask
- EQUB &3F, &CF, &F3, &FC, &C0, &30, &0C ; 9500: 3F CF F3... ?..
- EQUB   3                               ; 9507: 03          .
 
-.UpdateIconsScanner
- LDA #0                                 ; 9508: A9 00       ..
- STA L0C05                              ; 950A: 8D 05 0C    ...
- JSR &9579                          ; 950D: 20 79 95     y.
- LDA playerEnergy                              ; 9510: AD 0A 0C    ...
- STA loopCounter                              ; 9513: 85 15       ..
-.loop_C9515
- LDA loopCounter                              ; 9515: A5 15       ..
- CMP #&0F                               ; 9517: C9 0F       ..
- BCC C952C                              ; 9519: 90 11       ..
- SBC #&0F                               ; 951B: E9 0F       ..
- STA loopCounter                              ; 951D: 85 15       ..
- LDA #6                                 ; 951F: A9 06       ..
- JSR &9579                          ; 9521: 20 79 95     y.
- LDA #0                                 ; 9524: A9 00       ..
- JSR &9579                          ; 9526: 20 79 95     y.
- JMP loop_C9515                         ; 9529: 4C 15 95    L..
+ EQUB &00, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &BF, &00, &00
 
-.C952C
- LDA loopCounter                              ; 952C: A5 15       ..
- CMP #3                                 ; 952E: C9 03       ..
- BCC C9543                              ; 9530: 90 11       ..
- SBC #3                                 ; 9532: E9 03       ..
- STA loopCounter                              ; 9534: 85 15       ..
- LDA #1                                 ; 9536: A9 01       ..
- JSR &9579                          ; 9538: 20 79 95     y.
- LDA #0                                 ; 953B: A9 00       ..
- JSR &9579                          ; 953D: 20 79 95     y.
- JMP C952C                              ; 9540: 4C 2C 95    L,.
+INCLUDE "library/common/main/variable/clearpixelmask.asm"
+INCLUDE "library/common/main/variable/setpixelmask.asm"
+INCLUDE "library/common/main/subroutine/updateiconsscanner.asm"
 
-.C9543
- CMP #1                                 ; 9543: C9 01       ..
- BCC C9551                              ; 9545: 90 0A       ..
- ASL A                                  ; 9547: 0A          .
- JSR &9579                          ; 9548: 20 79 95     y.
- CLC                                    ; 954B: 18          .
- ADC #1                                 ; 954C: 69 01       i.
- JSR &9579                          ; 954E: 20 79 95     y.
-.C9551
- LDA #0                                 ; 9551: A9 00       ..
- JSR &9579                          ; 9553: 20 79 95     y.
- LDA L0C05                              ; 9556: AD 05 0C    ...
- CMP #&1D                               ; 9559: C9 1D       ..
- BCC C9551                              ; 955B: 90 F4       ..
- LDA #7                                 ; 955D: A9 07       ..
- JSR &9579                          ; 955F: 20 79 95     y.
-.loop_C9562
- LDA #8                                 ; 9562: A9 08       ..
- JSR &9579                          ; 9564: 20 79 95     y.
- LDA L0C05                              ; 9567: AD 05 0C    ...
- CMP #&26 ; '&'                         ; 956A: C9 26       .&
- BCC loop_C9562                         ; 956C: 90 F4       ..
- LDA #9                                 ; 956E: A9 09       ..
- JSR &9579                          ; 9570: 20 79 95     y.
- LDA #0                                 ; 9573: A9 00       ..
- JSR &9579                          ; 9575: 20 79 95     y.
- RTS                                    ; 9578: 60          `
-
-.sub_C9579
+.DrawIcon
  PHA                                    ; 9579: 48          H
- LDX L0C05                              ; 957A: AE 05 0C    ...
+ LDX xIconCounter                              ; 957A: AE 05 0C    ...
  CLC                                    ; 957D: 18          .
  ADC #&F0                               ; 957E: 69 F0       i.
  STA L7C00,X                            ; 9580: 9D 00 7C    ..|
- INC L0C05                              ; 9583: EE 05 0C    ...
+ INC xIconCounter                              ; 9583: EE 05 0C    ...
  PLA                                    ; 9586: 68          h
  RTS                                    ; 9587: 60          `
 
 .L9588
- EQUB 0                                 ; 9588: 00          .
+
+ EQUB 0
+
 .L9589
- EQUB &35, &D5, &AD, &85, &5D           ; 9589: 35 D5 AD... 5..
+
+ EQUB &35, &D5, &AD, &85, &5D
+
 .L958E
- EQUB &F8, &F6, &F4, &F2, &F0           ; 958E: F8 F6 F4... ...
+
+ EQUB &F8, &F6, &F4, &F2, &F0
+
 .L9593
- EQUB 2                                 ; 9593: 02          .
+
+ EQUB 2
+
 .L9594
- EQUB 0, 0                              ; 9594: 00 00       ..
+
+ EQUB 0, 0
 
 .sub_C9596
  LDX #0                                 ; 9596: A2 00       ..
@@ -2937,12 +2983,12 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  LDX L9594                              ; 95C7: AE 94 95    ...
  STX L9588                              ; 95CA: 8E 88 95    ...
  LDA L9589,X                            ; 95CD: BD 89 95    ...
- STA LD012                              ; 95D0: 8D 12 D0    ...
- LDA LD011                              ; 95D3: AD 11 D0    ...
+ STA VIC+&12                              ; 95D0: 8D 12 D0    ...
+ LDA VIC+&11                              ; 95D3: AD 11 D0    ...
  AND #&7F                               ; 95D6: 29 7F       ).
- STA LD011                              ; 95D8: 8D 11 D0    ...
+ STA VIC+&11                              ; 95D8: 8D 11 D0    ...
  LDA L958E,X                            ; 95DB: BD 8E 95    ...
- STA LD018                              ; 95DE: 8D 18 D0    ...
+ STA VIC+&18                              ; 95DE: 8D 18 D0    ...
  TXA                                    ; 95E1: 8A          .
  CLC                                    ; 95E2: 18          .
  ADC #2                                 ; 95E3: 69 02       i.
@@ -2954,17 +3000,19 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  RTS                                    ; 95EE: 60          `
 
 .loop_C95EF
- LDA LDC0D                              ; 95EF: AD 0D DC    ...
- LDA LDD0D                              ; 95F2: AD 0D DD    ...
+ LDA &DC0D                              ; 95EF: AD 0D DC    ...
+ LDA CIA2+&0D                              ; 95F2: AD 0D DD    ...
  PLA                                    ; 95F5: 68          h
  RTI                                    ; 95F6: 40          @
 
+.IRQHandler
+
  SEI                                    ; 95F7: 78          x
  PHA                                    ; 95F8: 48          H
- LDA LD019                              ; 95F9: AD 19 D0    ...
+ LDA VIC+&19                              ; 95F9: AD 19 D0    ...
  BPL loop_C95EF                         ; 95FC: 10 F1       ..
  LDA #1                                 ; 95FE: A9 01       ..
- STA LD019                              ; 9600: 8D 19 D0    ...
+ STA VIC+&19                              ; 9600: 8D 19 D0    ...
  TXA                                    ; 9603: 8A          .
  PHA                                    ; 9604: 48          H
  TYA                                    ; 9605: 98          .
@@ -2979,12 +3027,12 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 .C9615
  STX L9588                              ; 9615: 8E 88 95    ...
  LDA L9589,X                            ; 9618: BD 89 95    ...
- STA LD012                              ; 961B: 8D 12 D0    ...
- LDA LD011                              ; 961E: AD 11 D0    ...
+ STA VIC+&12                              ; 961B: 8D 12 D0    ...
+ LDA VIC+&11                              ; 961E: AD 11 D0    ...
  AND #&7F                               ; 9621: 29 7F       ).
- STA LD011                              ; 9623: 8D 11 D0    ...
+ STA VIC+&11                              ; 9623: 8D 11 D0    ...
  LDA L958E,X                            ; 9626: BD 8E 95    ...
- STA LD018                              ; 9629: 8D 18 D0    ...
+ STA VIC+&18                              ; 9629: 8D 18 D0    ...
  CPX L9593                              ; 962C: EC 93 95    ...
  BEQ C963E                              ; 962F: F0 0D       ..
  LDA drawLandscape                              ; 9631: AD 4D 0C    .M.
@@ -3004,8 +3052,8 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  INC soundCounter                              ; 964B: EE DF 0C    ...
 .C964E
  LDA #3                                 ; 964E: A9 03       ..
- JSR gsread                             ; 9650: 20 C5 FF     ..
- JSR gsinit                             ; 9653: 20 C2 FF     ..
+ JSR SID1                             ; 9650: 20 C5 FF     ..
+ JSR SID2                             ; 9653: 20 C2 FF     ..
  LDA gameInProgress                              ; 9656: AD FC 0C    ...
  BMI C96B0                              ; 9659: 30 55       0U
  LDA sentinelHasWon                              ; 965B: AD 4E 0C    .N.
@@ -3021,7 +3069,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BMI C967F                              ; 9672: 30 0B       0.
  LDA L0CD8                              ; 9674: AD D8 0C    ...
  BMI C967F                              ; 9677: 30 06       0.
- JSR sub_C130C                          ; 9679: 20 0C 13     ..
+ JSR UpdateEnemyTimers                          ; 9679: 20 0C 13     ..
  JSR UpdateScanner                          ; 967C: 20 35 16     5.
 .C967F
  LDA focusOnKeyAction                              ; 967F: AD E4 0C    ...
@@ -3062,9 +3110,12 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  RTI                                    ; 96B9: 40          @
 
 .L96BA
- EQUB &F8, 8, 8, &F8                    ; 96BA: F8 08 08... ...
+
+ EQUB &F8, 8, 8, &F8
+
 .L96BE
- EQUB &FF, 0                            ; 96BE: FF 00       ..
+
+ EQUB &FF, 0
 
 .sub_C96C0
  LDY lastPanKeyPressed                              ; 96C0: A4 08       ..
@@ -3072,7 +3123,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BCS C970C                              ; 96C4: B0 46       .F
  LDA L0094                              ; 96C6: A5 94       ..
  CLC                                    ; 96C8: 18          .
- ADC L992B,Y                            ; 96C9: 79 2B 99    y+.
+ ADC updateOffsetHi,Y                            ; 96C9: 79 2B 99    y+.
  BPL C96D2                              ; 96CC: 10 04       ..
  LDA #&27 ; '''                         ; 96CE: A9 27       .'
  BNE C96D8                              ; 96D0: D0 06       ..             ; ALWAYS branch
@@ -3084,7 +3135,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 .C96D8
  STA L0094                              ; 96D8: 85 94       ..
  CLC                                    ; 96DA: 18          .
- ADC L9927,Y                            ; 96DB: 79 27 99    y'.
+ ADC updateOffsetLo,Y                            ; 96DB: 79 27 99    y'.
  CMP #&28 ; '('                         ; 96DE: C9 28       .(
  BCC C96E4                              ; 96E0: 90 02       ..
  SBC #&28 ; '('                         ; 96E2: E9 28       .(
@@ -3095,23 +3146,23 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BIT sightsAreVisible                              ; 96EA: 2C 5F 0C    ,_.
  BPL C9709                              ; 96ED: 10 1A       ..
  SEI                                    ; 96EF: 78          x
- LDA LD000                              ; 96F0: AD 00 D0    ...
+ LDA VIC+&00                              ; 96F0: AD 00 D0    ...
  CLC                                    ; 96F3: 18          .
  ADC L96BA,Y                            ; 96F4: 79 BA 96    y..
- STA LD000                              ; 96F7: 8D 00 D0    ...
- LDA LD010                              ; 96FA: AD 10 D0    ...
+ STA VIC+&00                              ; 96F7: 8D 00 D0    ...
+ LDA VIC+&10                              ; 96FA: AD 10 D0    ...
  ADC L96BE,Y                            ; 96FD: 79 BE 96    y..
- STA LD010                              ; 9700: 8D 10 D0    ...
+ STA VIC+&10                              ; 9700: 8D 10 D0    ...
  CLI                                    ; 9703: 58          X
  LDA xSights                              ; 9704: AD C6 0C    ...
- STA L009B                              ; 9707: 85 9B       ..
+ STA xSightsSprite                              ; 9707: 85 9B       ..
 .C9709
  JMP C9744                              ; 9709: 4C 44 97    LD.
 
 .C970C
  LDA L0095                              ; 970C: A5 95       ..
  CLC                                    ; 970E: 18          .
- ADC L992B,Y                            ; 970F: 79 2B 99    y+.
+ ADC updateOffsetHi,Y                            ; 970F: 79 2B 99    y+.
  BPL C9718                              ; 9712: 10 04       ..
  LDA #&18                               ; 9714: A9 18       ..
  BNE C971E                              ; 9716: D0 06       ..             ; ALWAYS branch
@@ -3123,7 +3174,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 .C971E
  STA L0095                              ; 971E: 85 95       ..
  CLC                                    ; 9720: 18          .
- ADC L9927,Y                            ; 9721: 79 27 99    y'.
+ ADC updateOffsetLo,Y                            ; 9721: 79 27 99    y'.
  CMP #&19                               ; 9724: C9 19       ..
  BCC C972A                              ; 9726: 90 02       ..
  SBC #&19                               ; 9728: E9 19       ..
@@ -3133,30 +3184,22 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA L0096                              ; 972E: 85 96       ..
  BIT sightsAreVisible                              ; 9730: 2C 5F 0C    ,_.
  BPL C9744                              ; 9733: 10 0F       ..
- LDA LD001                              ; 9735: AD 01 D0    ...
+ LDA VIC+&01                              ; 9735: AD 01 D0    ...
  CLC                                    ; 9738: 18          .
  ADC L96BA,Y                            ; 9739: 79 BA 96    y..
- STA LD001                              ; 973C: 8D 01 D0    ...
+ STA VIC+&01                              ; 973C: 8D 01 D0    ...
  LDA ySights                              ; 973F: AD C7 0C    ...
- STA L009C                              ; 9742: 85 9C       ..
+ STA ySightsSprite                              ; 9742: 85 9C       ..
 .C9744
  DEC scrollCounter                              ; 9744: CE C1 0C    ...
  RTS                                    ; 9747: 60          `
 
 .sub_C9748
  LDY lastPanKeyPressed                              ; 9748: A4 08       ..
-.ShowScreenBuffer
- LDA screenBufferAddr                              ; 974A: AD 95 20    ..
- CLC                                    ; 974D: 18          .
- ADC L992F,Y                            ; 974E: 79 2F 99    y/.
- STA screenBufferAddr                              ; 9751: 8D 95 20    ..
- STA fromAddr                              ; 9754: 85 62       .b
- LDA screenBufferAddr+1                              ; 9756: AD 96 20    ..
- ADC L9933,Y                            ; 9759: 79 33 99    y3.
- STA screenBufferAddr+1                              ; 975C: 8D 96 20    ..
- STA fromAddr+1                              ; 975F: 85 63       .c
- CPY #2                                 ; 9761: C0 02       ..
- BCS C97B7                              ; 9763: B0 52       .R
+
+INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
+
+.ShowBufferColumn
  LDA L0096                              ; 9765: A5 96       ..
  ASL A                                  ; 9767: 0A          .
  ASL A                                  ; 9768: 0A          .
@@ -3204,7 +3247,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BNE C9777                              ; 97B4: D0 C1       ..
  RTS                                    ; 97B6: 60          `
 
-.C97B7
+.ShowBufferRow
  LDA L0096                              ; 97B7: A5 96       ..
  ASL A                                  ; 97B9: 0A          .
  ASL A                                  ; 97BA: 0A          .
@@ -3228,7 +3271,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  SEC                                    ; 97DD: 38          8
  SBC L0096                              ; 97DE: E5 96       ..
  TAX                                    ; 97E0: AA          .
- JSR C9870                              ; 97E1: 20 70 98     p.
+ JSR sub_C9870                              ; 97E1: 20 70 98     p.
  LDX L0096                              ; 97E4: A6 96       ..
  BEQ return_40                          ; 97E6: F0 10       ..
  LDA toAddr                              ; 97E8: A5 64       .d
@@ -3238,7 +3281,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  LDA toAddr+1                              ; 97EF: A5 65       .e
  SBC #1                                 ; 97F1: E9 01       ..
  STA toAddr+1                              ; 97F3: 85 65       .e
- JSR C9870                              ; 97F5: 20 70 98     p.
+ JSR sub_C9870                              ; 97F5: 20 70 98     p.
 .return_40
  RTS                                    ; 97F8: 60          `
 
@@ -3316,7 +3359,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BNE C982C                              ; 986D: D0 BD       ..
  RTS                                    ; 986F: 60          `
 
-.C9870
+.sub_C9870
  LDA (fromAddr),Y                          ; 9870: B1 62       .b
  STA (toAddr),Y                          ; 9872: 91 64       .d
  INY                                    ; 9874: C8          .
@@ -3346,35 +3389,10 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  INC toAddr+1                              ; 989C: E6 65       .e
 .C989E
  DEX                                    ; 989E: CA          .
- BNE C9870                              ; 989F: D0 CF       ..
+ BNE sub_C9870                              ; 989F: D0 CF       ..
  RTS                                    ; 98A1: 60          `
 
-.sub_C98A2
- LDY #0                                 ; 98A2: A0 00       ..
- LDA (fromAddr),Y                          ; 98A4: B1 62       .b
- STA (toAddr),Y                          ; 98A6: 91 64       .d
- INY                                    ; 98A8: C8          .              ; Y=&01
- LDA (fromAddr),Y                          ; 98A9: B1 62       .b
- STA (toAddr),Y                          ; 98AB: 91 64       .d
- INY                                    ; 98AD: C8          .              ; Y=&02
- LDA (fromAddr),Y                          ; 98AE: B1 62       .b
- STA (toAddr),Y                          ; 98B0: 91 64       .d
- INY                                    ; 98B2: C8          .              ; Y=&03
- LDA (fromAddr),Y                          ; 98B3: B1 62       .b
- STA (toAddr),Y                          ; 98B5: 91 64       .d
- INY                                    ; 98B7: C8          .              ; Y=&04
- LDA (fromAddr),Y                          ; 98B8: B1 62       .b
- STA (toAddr),Y                          ; 98BA: 91 64       .d
- INY                                    ; 98BC: C8          .              ; Y=&05
- LDA (fromAddr),Y                          ; 98BD: B1 62       .b
- STA (toAddr),Y                          ; 98BF: 91 64       .d
- INY                                    ; 98C1: C8          .              ; Y=&06
- LDA (fromAddr),Y                          ; 98C2: B1 62       .b
- STA (toAddr),Y                          ; 98C4: 91 64       .d
- INY                                    ; 98C6: C8          .              ; Y=&07
- LDA (fromAddr),Y                          ; 98C7: B1 62       .b
- STA (toAddr),Y                          ; 98C9: 91 64       .d
- RTS                                    ; 98CB: 60          `
+INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 
 .sub_C98CC
  LDA #0                                 ; 98CC: A9 00       ..
@@ -3384,8 +3402,8 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA L0095                              ; 98D4: 85 95       ..
  JSR &9596                          ; 98D6: 20 96 95     ..
  LDA #6                                 ; 98D9: A9 06       ..
- STA LD027                              ; 98DB: 8D 27 D0    .'.
- STA LD025                              ; 98DE: 8D 25 D0    .%.
+ STA VIC+&27                              ; 98DB: 8D 27 D0    .'.
+ STA VIC+&25                              ; 98DE: 8D 25 D0    .%.
  JSR InitialiseSights                          ; 98E1: 20 4C 13     L.
  JSR DrawSights                              ; 98E4: 20 F6 99     ..
 .loop_C98E7
@@ -3397,7 +3415,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA fromAddr                              ; 98F0: 85 62       .b
  LDA screenRowAddrHi,X                            ; 98F2: BD B5 3D    ..=
  STA fromAddr+1                              ; 98F5: 85 63       .c
- JSR C97B7                              ; 98F7: 20 B7 97     ..
+ JSR ShowBufferRow                              ; 98F7: 20 B7 97     ..
  INC L0097                              ; 98FA: E6 97       ..
  LDX L0097                              ; 98FC: A6 97       ..
  CPX #&19                               ; 98FE: E0 19       ..
@@ -3414,230 +3432,122 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BPL loop_C9904                         ; 9917: 10 EB       ..
  JSR RemoveSights                          ; 9919: 20 56 9A     V.
  LDA #1                                 ; 991C: A9 01       ..
- STA LD027                              ; 991E: 8D 27 D0    .'.
+ STA VIC+&27                              ; 991E: 8D 27 D0    .'.
  LDA #0                                 ; 9921: A9 00       ..
- STA LD025                              ; 9923: 8D 25 D0    .%.
+ STA VIC+&25                              ; 9923: 8D 25 D0    .%.
  RTS                                    ; 9926: 60          `
 
-.L9927
- EQUB &27, 0, 0, &17                    ; 9927: 27 00 00... '..
-.L992B
- EQUB 1, &FF, &FF, 1                    ; 992B: 01 FF FF... ...
-.L992F
- EQUB 8, &F8, &C0, &40                  ; 992F: 08 F8 C0... ...
-.L9933
- EQUB 0, &FF, &FE, 1                    ; 9933: 00 FF FE... ...
-.L9937
- EQUB &E1, &E1, &EB, &E0                ; 9937: E1 E1 EB... ...
-.L993B
- EQUB &38, &C0, &40, 0                  ; 993B: 38 C0 40... 8.@
-.panAngleToUpdate
- EQUB &14, &F8, 4, &F4                  ; 993F: 14 F8 04... ...
-
-.StartScrollingView
- STA numberOfScrolls                              ; 9943: 8D D1 0C    ...
-.SetBufferAddress
- LDA L993B,Y                            ; 9946: B9 3B 99    .;.
- STA screenBufferAddr                              ; 9949: 8D 95 20    ..
- LDA L9937,Y                            ; 994C: B9 37 99    .7.
- STA screenBufferAddr+1                              ; 994F: 8D 96 20    ..
- RTS                                    ; 9952: 60          `
-
-.UseRowBuffer
- LDA #0                                 ; 9953: A9 00       ..
- JSR ConfigureBuffer                          ; 9955: 20 93 29     .)
- LDY #0                                 ; 9958: A0 00       ..
-.loop_C995A
- LDA L9965,Y                            ; 995A: B9 65 99    .e.
- STA maxPitchAngle                              ; 995D: 85 51       .Q
- LDA L9967,Y                            ; 995F: B9 67 99    .g.
- STA minPitchAngle                              ; 9962: 85 52       .R
- RTS                                    ; 9964: 60          `
-
-.L9965
- EQUB &F0, &F0                          ; 9965: F0 F0       ..
-.L9967
- EQUB &B0, &30                          ; 9967: B0 30       .0
-
-.UseColumnBuffer
- LDA #2                                 ; 9969: A9 02       ..
- JSR ConfigureBuffer                          ; 996B: 20 93 29     .)
-.SetColumnBufferMax
- LDY #1                                 ; 996E: A0 01       ..
- BNE loop_C995A                         ; 9970: D0 E8       ..             ; ALWAYS branch
-
-.MoveSights
- JSR &997F                          ; 9972: 20 7F 99     ..
- LDA panKeyBeingPressed                              ; 9975: A5 09       ..
- BPL C997C                              ; 9977: 10 03       ..
- JSR &99AE                          ; 9979: 20 AE 99     ..
-.C997C
- JMP DrawSights                              ; 997C: 4C F6 99    L..
-
-.MoveSightsSideways
- LDX keyLogger                              ; 997F: AE E8 0C    ...
- BMI return_42                          ; 9982: 30 15       0.
- BNE C999A                              ; 9984: D0 14       ..
- LDA xSights                              ; 9986: AD C6 0C    ...
- CLC                                    ; 9989: 18          .
- ADC #1                                 ; 998A: 69 01       i.
- STA L009B                              ; 998C: 85 9B       ..
- CMP #&90                               ; 998E: C9 90       ..
- BCC C9996                              ; 9990: 90 04       ..
- SBC #&40 ; '@'                         ; 9992: E9 40       .@
- STX panKeyBeingPressed                              ; 9994: 86 09       ..
-.C9996
- STA xSights                              ; 9996: 8D C6 0C    ...
-.return_42
- RTS                                    ; 9999: 60          `
-
-.C999A
- LDA xSights                              ; 999A: AD C6 0C    ...
- SEC                                    ; 999D: 38          8
- SBC #1                                 ; 999E: E9 01       ..
- STA L009B                              ; 99A0: 85 9B       ..
- CMP #&10                               ; 99A2: C9 10       ..
- BCS C99AA                              ; 99A4: B0 04       ..
- ADC #&40 ; '@'                         ; 99A6: 69 40       i@
- STX panKeyBeingPressed                              ; 99A8: 86 09       ..
-.C99AA
- STA xSights                              ; 99AA: 8D C6 0C    ...
- RTS                                    ; 99AD: 60          `
-
-.MoveSightsUpDown
- LDX playerObject                              ; 99AE: A6 0B       ..
- LDY objectPitchAngle,X                            ; 99B0: BC 40 01    .@.
- LDX keyLogger+2                              ; 99B3: AE EA 0C    ...
- BMI return_42                          ; 99B6: 30 E1       0.
- CPX #2                                 ; 99B8: E0 02       ..
- BNE C99D6                              ; 99BA: D0 1A       ..
- LDA ySights                              ; 99BC: AD C7 0C    ...
- CLC                                    ; 99BF: 18          .
- ADC #1                                 ; 99C0: 69 01       i.
- STA L009C                              ; 99C2: 85 9C       ..
- CMP #&A0                               ; 99C4: C9 A0       ..
- BCC C99D2                              ; 99C6: 90 0A       ..
- CPY highestPitchAngle                              ; 99C8: CC 4B 11    .K.
- BEQ C99F0                              ; 99CB: F0 23       .#
- SEC                                    ; 99CD: 38          8
- SBC #&40 ; '@'                         ; 99CE: E9 40       .@
- STX panKeyBeingPressed                              ; 99D0: 86 09       ..
-.C99D2
- STA ySights                              ; 99D2: 8D C7 0C    ...
- RTS                                    ; 99D5: 60          `
-
-.C99D6
- LDA ySights                              ; 99D6: AD C7 0C    ...
- SEC                                    ; 99D9: 38          8
- SBC #1                                 ; 99DA: E9 01       ..
- STA L009C                              ; 99DC: 85 9C       ..
- CMP #&20 ; ' '                         ; 99DE: C9 20       .
- BCS C99EC                              ; 99E0: B0 0A       ..
- CPY lowestPitchAngle                              ; 99E2: CC 4C 11    .L.
- BEQ C99F0                              ; 99E5: F0 09       ..
- CLC                                    ; 99E7: 18          .
- ADC #&40 ; '@'                         ; 99E8: 69 40       i@
- STX panKeyBeingPressed                              ; 99EA: 86 09       ..
-.C99EC
- STA ySights                              ; 99EC: 8D C7 0C    ...
- RTS                                    ; 99EF: 60          `
-
-.C99F0
- LDA ySights                              ; 99F0: AD C7 0C    ...
- STA L009C                              ; 99F3: 85 9C       ..
- RTS                                    ; 99F5: 60          `
+INCLUDE "library/common/main/variable/updateoffsetlo.asm"
+INCLUDE "library/common/main/variable/updateoffsethi.asm"
+INCLUDE "library/common/main/variable/scrollscreenlo.asm"
+INCLUDE "library/common/main/variable/scrollscreenhi.asm"
+INCLUDE "library/common/main/variable/screenbufferhi.asm"
+INCLUDE "library/common/main/variable/screenbufferlo.asm"
+INCLUDE "library/common/main/variable/panangletoupdate.asm"
+INCLUDE "library/common/main/subroutine/startscrollingview.asm"
+INCLUDE "library/common/main/subroutine/setbufferaddress.asm"
+INCLUDE "library/common/main/subroutine/userowbuffer.asm"
+INCLUDE "library/common/main/variable/buffermaxpitch.asm"
+INCLUDE "library/common/main/variable/bufferminpitch.asm"
+INCLUDE "library/common/main/subroutine/usecolumnbuffer.asm"
+INCLUDE "library/common/main/subroutine/setcolumnbuffermax.asm"
+INCLUDE "library/common/main/subroutine/movesights.asm"
+INCLUDE "library/common/main/subroutine/movesightssideways.asm"
+INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
 
 .DrawSights
  LDA doNotDrawSights                              ; 99F6: AD D7 0C    ...
  BMI return_43                          ; 99F9: 30 34       04
  LDA #&F9                               ; 99FB: A9 F9       ..
  SEC                                    ; 99FD: 38          8
- SBC L009C                              ; 99FE: E5 9C       ..
- STA LD001                              ; 9A00: 8D 01 D0    ...
+ SBC ySightsSprite                              ; 99FE: E5 9C       ..
+ STA VIC+&01                              ; 9A00: 8D 01 D0    ...
  LDA #0                                 ; 9A03: A9 00       ..
  STA L9A30                              ; 9A05: 8D 30 9A    .0.
- LDA L009B                              ; 9A08: A5 9B       ..
+ LDA xSightsSprite                              ; 9A08: A5 9B       ..
  ASL A                                  ; 9A0A: 0A          .
  ROL L9A30                              ; 9A0B: 2E 30 9A    .0.
  CLC                                    ; 9A0E: 18          .
  ADC #&0E                               ; 9A0F: 69 0E       i.
- STA LD000                              ; 9A11: 8D 00 D0    ...
+ STA VIC+&00                              ; 9A11: 8D 00 D0    ...
  LDA L9A30                              ; 9A14: AD 30 9A    .0.
  ADC #0                                 ; 9A17: 69 00       i.
  STA L9A30                              ; 9A19: 8D 30 9A    .0.
- LDA LD010                              ; 9A1C: AD 10 D0    ...
+ LDA VIC+&10                              ; 9A1C: AD 10 D0    ...
  AND #&FE                               ; 9A1F: 29 FE       ).
  ORA L9A30                              ; 9A21: 0D 30 9A    .0.
- STA LD010                              ; 9A24: 8D 10 D0    ...
- LDA LD015                              ; 9A27: AD 15 D0    ...
+ STA VIC+&10                              ; 9A24: 8D 10 D0    ...
+ LDA VIC+&15                              ; 9A27: AD 15 D0    ...
  ORA #1                                 ; 9A2A: 09 01       ..
- STA LD015                              ; 9A2C: 8D 15 D0    ...
+ STA VIC+&15                              ; 9A2C: 8D 15 D0    ...
 .return_43
  RTS                                    ; 9A2F: 60          `
 
 .L9A30
  EQUB 0
 
-
- EQUB &3F, &CF, &F3, &FC, &40, &10   ; 9A30: 00 3F CF... .?.
- EQUB 4,   1, &80, &20,   8,   2,   0   ; 9A37: 04 01 80... ...
- EQUB 0,   0, &FB,   2,   2,   2,   2   ; 9A3E: 00 00 FB... ...
- EQUB 2, &FB,   0,   0,   0,   2,   2   ; 9A45: 02 FB 00... ...
- EQUB 1,   0,   0,   0,   0,   0,   1   ; 9A4C: 01 00 00... ...
- EQUB 2,   2, &80                       ; 9A53: 02 02 80    ...
+ EQUB &3F, &CF, &F3, &FC, &40, &10, &04, &01
+ EQUB &80, &20, &08, &02, &00, &00, &00, &FB
+ EQUB &02, &02, &02, &02, &02, &FB, &00, &00
+ EQUB &00, &02, &02, &01, &00, &00, &00, &00
+ EQUB &00, &01, &02, &02, &80
 
 .RemoveSights
- LDA LD015                              ; 9A56: AD 15 D0    ...
+ LDA VIC+&15                              ; 9A56: AD 15 D0    ...
  AND #&FE                               ; 9A59: 29 FE       ).
- STA LD015                              ; 9A5B: 8D 15 D0    ...
+ STA VIC+&15                              ; 9A5B: 8D 15 D0    ...
  RTS                                    ; 9A5E: 60          `
 
- EQUB   8, &F8, &FF,   1, &C7, &39, 0   ; 9A5F: 08 F8 FF... ...
- EQUB &FF, &FF,   0, &FE,   1           ; 9A66: FF FF 00... ...
+\L9A5F
+
+ EQUB &08, &F8, &FF, &01, &C7, &39, &00, &FF
+ EQUB &FF, &00, &FE, &01
 
 .sub_C9A6B
  STA L9B10                              ; 9A6B: 8D 10 9B    ...
  TAX                                    ; 9A6E: AA          .
  BMI C9A9B                              ; 9A6F: 30 2A       0*
  SEI                                    ; 9A71: 78          x
- LDA LDD02                              ; 9A72: AD 02 DD    ...
+ LDA CIA2+&02                              ; 9A72: AD 02 DD    ...
  ORA #3                                 ; 9A75: 09 03       ..
- STA LDD02                              ; 9A77: 8D 02 DD    ...
- LDA LDD00                              ; 9A7A: AD 00 DD    ...
+ STA CIA2+&02                              ; 9A77: 8D 02 DD    ...
+ LDA CIA2                              ; 9A7A: AD 00 DD    ...
  AND #&FC                               ; 9A7D: 29 FC       ).
- STA LDD00                              ; 9A7F: 8D 00 DD    ...
+ STA CIA2                              ; 9A7F: 8D 00 DD    ...
  LDA #&3B ; ';'                         ; 9A82: A9 3B       .;
- STA LD011                              ; 9A84: 8D 11 D0    ...
+ STA VIC+&11                              ; 9A84: 8D 11 D0    ...
  LDA #&38 ; '8'                         ; 9A87: A9 38       .8
- STA LD018                              ; 9A89: 8D 18 D0    ...
+ STA VIC+&18                              ; 9A89: 8D 18 D0    ...
  CLI                                    ; 9A8C: 58          X
- LDA LD800                              ; 9A8D: AD 00 D8    ...
+ LDA COLOUR_RAM                              ; 9A8D: AD 00 D8    ...
  AND #7                                 ; 9A90: 29 07       ).
  JSR &9AFE                          ; 9A92: 20 FE 9A     ..
  LDA #&64 ; 'd'                         ; 9A95: A9 64       .d
- STA LD012                              ; 9A97: 8D 12 D0    ...
+ STA VIC+&12                              ; 9A97: 8D 12 D0    ...
  RTS                                    ; 9A9A: 60          `
 
 .C9A9B
  SEI                                    ; 9A9B: 78          x
- LDA LDD02                              ; 9A9C: AD 02 DD    ...
+ LDA CIA2+&02                              ; 9A9C: AD 02 DD    ...
  ORA #3                                 ; 9A9F: 09 03       ..
- STA LDD02                              ; 9AA1: 8D 02 DD    ...
- LDA LDD00                              ; 9AA4: AD 00 DD    ...
+ STA CIA2+&02                              ; 9AA1: 8D 02 DD    ...
+ LDA CIA2                              ; 9AA4: AD 00 DD    ...
  AND #&FC                               ; 9AA7: 29 FC       ).
  ORA #2                                 ; 9AA9: 09 02       ..
- STA LDD00                              ; 9AAB: 8D 00 DD    ...
+ STA CIA2                              ; 9AAB: 8D 00 DD    ...
  LDA #&1B                               ; 9AAE: A9 1B       ..
- STA LD011                              ; 9AB0: 8D 11 D0    ...
+ STA VIC+&11                              ; 9AB0: 8D 11 D0    ...
  LDA #&F0                               ; 9AB3: A9 F0       ..
- STA LD018                              ; 9AB5: 8D 18 D0    ...
+ STA VIC+&18                              ; 9AB5: 8D 18 D0    ...
  CLI                                    ; 9AB8: 58          X
- LDA LD800                              ; 9AB9: AD 00 D8    ...
+ LDA COLOUR_RAM                              ; 9AB9: AD 00 D8    ...
  ORA #8                                 ; 9ABC: 09 08       ..
  JSR &9AFE                          ; 9ABE: 20 FE 9A     ..
  LDA #5                                 ; 9AC1: A9 05       ..
- STA LD026                              ; 9AC3: 8D 26 D0    .&.
+ STA VIC+&26                              ; 9AC3: 8D 26 D0    .&.
+
 .sub_C9AC6
+
  LDA #4                                 ; 9AC6: A9 04       ..
  STA T                              ; 9AC8: 85 74       .t
  LDA #0                                 ; 9ACA: A9 00       ..
@@ -3675,144 +3585,68 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 .sub_C9AFE
  LDX #0                                 ; 9AFE: A2 00       ..
 .loop_C9B00
- STA LD800,X                            ; 9B00: 9D 00 D8    ...
- STA LD900,X                            ; 9B03: 9D 00 D9    ...
- STA LDA00,X                            ; 9B06: 9D 00 DA    ...
- STA LDB00,X                            ; 9B09: 9D 00 DB    ...
+ STA COLOUR_RAM,X
+ STA COLOUR_RAM+256,X
+ STA COLOUR_RAM+512,X
+ STA COLOUR_RAM+768,X
  DEX                                    ; 9B0C: CA          .
  BNE loop_C9B00                         ; 9B0D: D0 F1       ..
  RTS                                    ; 9B0F: 60          `
 
 .L9B10
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9B10: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9B17: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9B1E: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9B25: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9B2C: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9B33: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9B3A: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9B41: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9B48: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9B4F: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9B56: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9B5D: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9B64: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9B6B: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9B72: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9B79: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9B80: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9B87: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9B8E: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9B95: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9B9C: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9BA3: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9BAA: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9BB1: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9BB8: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9BBF: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9BC6: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9BCD: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9BD4: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0,   0 ; 9BDB: FF 00 00... ...
- EQUB &FF, &FF,   0,   0, &FF, &FF,   0 ; 9BE2: FF FF 00... ...
- EQUB   0, &FF, &FF,   0,   0, &FF, &FF ; 9BE9: 00 FF FF... ...
- EQUB   0,   0, &FF, &FF,   0,   0, &FF ; 9BF0: 00 00 FF... ...
- EQUB &FF,   0,   0, &FF, &FF,   0, &40 ; 9BF7: FF 00 00... ...
- EQUB &FF, &FF, &B3, &90, &B2           ; 9BFE: FF FF B3... ...
 
-.C9C03
- BRK                                    ; 9C03: 00          .
+ EQUB &00
 
- EQUB &13                               ; 9C04: 13          .
- EQUS "String too long"                 ; 9C05: 53 74 72... Str
- EQUB 0                                 ; 9C14: 00          .
-
-.C9C15
- JSR LBDB2                              ; 9C15: 20 B2 BD     ..
- JSR &9E20                          ; 9C18: 20 20 9E      .
- TAY                                    ; 9C1B: A8          .
- BNE C9C88                              ; 9C1C: D0 6A       .j
- CLC                                    ; 9C1E: 18          .
- STX xCoordLo                              ; 9C1F: 86 37       .7
- LDY #0                                 ; 9C21: A0 00       ..
- LDA (yPolygonBottom),Y                          ; 9C23: B1 04       ..
- ADC zCoordBot                              ; 9C25: 65 36       e6
- BCS C9C03                              ; 9C27: B0 DA       ..
- TAX                                    ; 9C29: AA          .
- PHA                                    ; 9C2A: 48          H
- LDY zCoordBot                              ; 9C2B: A4 36       .6
-.loop_C9C2D
- LDA L05FF,Y                            ; 9C2D: B9 FF 05    ...
- STA L05FF,X                            ; 9C30: 9D FF 05    ...
- DEX                                    ; 9C33: CA          .
- DEY                                    ; 9C34: 88          .
- BNE loop_C9C2D                         ; 9C35: D0 F6       ..
- JSR LBDCB                              ; 9C37: 20 CB BD     ..
- PLA                                    ; 9C3A: 68          h
- STA zCoordBot                              ; 9C3B: 85 36       .6
- LDX xCoordLo                              ; 9C3D: A6 37       .7
- TYA                                    ; 9C3F: 98          .
- BEQ C9C45                              ; 9C40: F0 03       ..
-.C9C42
- JSR &9DD1                          ; 9C42: 20 D1 9D     ..
-.C9C45
- CPX #&2B ; '+'                         ; 9C45: E0 2B       .+
- BEQ C9C4E                              ; 9C47: F0 05       ..
- CPX #&2D ; '-'                         ; 9C49: E0 2D       .-
-\BEQ C9CB5                              ; 9C4B: F0 68       .h
- EQUB &F0, &68
- RTS                                    ; 9C4D: 60          `
-
-.C9C4E
- TAY                                    ; 9C4E: A8          .
- BEQ C9C15                              ; 9C4F: F0 C4       ..
- BMI C9C8B                              ; 9C51: 30 38       08
- JSR &9DCE                          ; 9C53: 20 CE 9D     ..
- TAY                                    ; 9C56: A8          .
- BEQ C9C88                              ; 9C57: F0 2F       ./
-\BMI C9&A7                              ; 9C59: 30 4C       0L
- EQUB &30, &4C
-
- LDY #0                                 ; 9C5B: A0 00       ..
- CLC                                    ; 9C5D: 18          .
- LDA (yPolygonBottom),Y                          ; 9C5E: B1 04       ..
- ADC L002A                              ; 9C60: 65 2A       e*
- STA L002A                              ; 9C62: 85 2A       .*
- INY                                    ; 9C64: C8          .              ; Y=&01
- LDA (yPolygonBottom),Y                          ; 9C65: B1 04       ..
- ADC L002B                              ; 9C67: 65 2B       e+
- STA L002B                              ; 9C69: 85 2B       .+
- INY                                    ; 9C6B: C8          .              ; Y=&02
- LDA (yPolygonBottom),Y                          ; 9C6C: B1 04       ..
- ADC xVectorBot                              ; 9C6E: 65 2C       e,
- STA xVectorBot                              ; 9C70: 85 2C       .,
- INY                                    ; 9C72: C8          .              ; Y=&03
- LDA (yPolygonBottom),Y                          ; 9C73: B1 04       ..
- ADC yVectorBot                              ; 9C75: 65 2D       e-
- STA yVectorBot                              ; 9C77: 85 2D       .-
- CLC                                    ; 9C79: 18          .
- LDA yPolygonBottom                              ; 9C7A: A5 04       ..
- ADC #4                                 ; 9C7C: 69 04       i.
- STA yPolygonBottom                              ; 9C7E: 85 04       ..
- LDA #&40 ; '@'                         ; 9C80: A9 40       .@
- BCC C9C45                              ; 9C82: 90 C1       ..
- INC drawingTableOffset                              ; 9C84: E6 05       ..
- BCS C9C45                              ; 9C86: B0 BD       ..             ; ALWAYS branch
-
-.C9C88
- JMP C8C0E                              ; 9C88: 4C 0E 8C    L..
-
-.C9C8B
- JSR LBD51                              ; 9C8B: 20 51 BD     Q.
- JSR &9DD1                          ; 9C8E: 20 D1 9D     ..
- TAY                                    ; 9C91: A8          .
- BEQ C9C88                              ; 9C92: F0 F4       ..
- STX bitMask                              ; 9C94: 86 27       .'
- BMI C9C9B                              ; 9C96: 30 03       0.
- JSR &A2BE                          ; 9C98: 20 BE A2     ..
-.C9C9B
- JSR LBD7E                              ; 9C9B: 20 7E BD     ~.
- EQUB &20, 0
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These bytes appear to be
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These values are workspace
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise and have no meaning
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &40, &FF, &FF, &B3
+ EQUB &90, &B2, &00, &13, &53, &74, &72, &69
+ EQUB &6E, &67, &20, &74, &6F, &6F, &20, &6C
+ EQUB &6F, &6E, &67, &00, &20, &B2, &BD, &20
+ EQUB &20, &9E, &A8, &D0, &6A, &18, &86, &37
+ EQUB &A0, &00, &B1, &04, &65, &36, &B0, &DA
+ EQUB &AA, &48, &A4, &36, &B9, &FF, &05, &9D
+ EQUB &FF, &05, &CA, &88, &D0, &F6, &20, &CB
+ EQUB &BD, &68, &85, &36, &A6, &37, &98, &F0
+ EQUB &03, &20, &D1, &9D, &E0, &2B, &F0, &05
+ EQUB &E0, &2D, &F0, &68, &60, &A8, &F0, &C4
+ EQUB &30, &38, &20, &CE, &9D, &A8, &F0, &2F
+ EQUB &30, &4C, &A0, &00, &18, &B1, &04, &65
+ EQUB &2A, &85, &2A, &C8, &B1, &04, &65, &2B
+ EQUB &85, &2B, &C8, &B1, &04, &65, &2C, &85
+ EQUB &2C, &C8, &B1, &04, &65, &2D, &85, &2D
+ EQUB &18, &A5, &04, &69, &04, &85, &04, &A9
+ EQUB &40, &90, &C1, &E6, &05, &B0, &BD, &4C
+ EQUB &0E, &8C, &20, &51, &BD, &20, &D1, &9D
+ EQUB &A8, &F0, &F4, &86, &27, &30, &03, &20
+ EQUB &BE, &A2, &20, &7E, &BD, &20, &00
 
 INCLUDE "library/common/main/variable/objpointrange.asm"
 INCLUDE "library/common/main/variable/objpolygonrange.asm"
@@ -3995,231 +3829,72 @@ INCLUDE "library/common/main/variable/objtextblock.asm"
 INCLUDE "library/common/main/variable/objrobot.asm"
 INCLUDE "library/common/main/variable/objsentry.asm"
 
-.LA7A0
-LA7B7 = LA7A0+23
-LA7ED = LA7A0+77
-LA7F1 = LA7A0+81
-LA7F5 = LA7A0+85
-LA800 = LA7A0+96
-LA801 = LA7A0+97
-LA820 = LA7A0+128
-LA821 = LA7A0+129
-
 INCLUDE "library/common/main/variable/xpolygonpointlo.asm"
 INCLUDE "library/common/main/variable/drawviewyawhi.asm"
 
- EQUB &20
- SBC shiftGenerator+2,X                            ; A861: F5 A7       ..
- JSR &A500                              ; A863: 20 00 A5     ..
- LDA #&FF                               ; A866: A9 FF       ..
- RTS                                    ; A868: 60          `
+\ LA860
 
- EQUB &7F, &5E, &5B, &D8, &AA, &80, &31 ; A869: 7F 5E 5B... .^[
- EQUB &72, &17, &F8,   6, &7A, &12, &38 ; A870: 72 17 F8... r..
- EQUB &A5, &0B, &88, &79, &0E, &9F, &F3 ; A877: A5 0B 88... ...
- EQUB &7C, &2A, &AC, &3F, &B5, &86, &34 ; A87E: 7C 2A AC... |*.
- EQUB   1, &A2, &7A, &7F, &63, &8E, &37 ; A885: 01 A2 7A... ..z
- EQUB &EC, &82, &3F, &FF, &FF, &C1, &7F ; A88C: EC 82 3F... ..?
- EQUB &FF, &FF, &FF, &FF                ; A893: FF FF FF... ...
-
-.sub_CA897
- STA L004D                              ; A897: 85 4D       .M
- STY pointNumber                              ; A899: 84 4E       .N
- JSR &A385                          ; A89B: 20 85 A3     ..
- LDY #0                                 ; A89E: A0 00       ..
- LDA (L004D),Y                          ; A8A0: B1 4D       .M
- STA L0048                              ; A8A2: 85 48       .H
- INC L004D                              ; A8A4: E6 4D       .M
- BNE CA8AA                              ; A8A6: D0 02       ..
- INC pointNumber                              ; A8A8: E6 4E       .N
-.CA8AA
- LDA L004D                              ; A8AA: A5 4D       .M
- STA viewingQuadrantOpp                              ; A8AC: 85 4B       .K
- LDA pointNumber                              ; A8AE: A5 4E       .N
- STA objTypeToAnalyse                              ; A8B0: 85 4C       .L
- JSR &A3B5                          ; A8B2: 20 B5 A3     ..
-.loop_CA8B5
- JSR &A7F5                          ; A8B5: 20 F5 A7     ..
- JSR &A6AD                          ; A8B8: 20 AD A6     ..
- CLC                                    ; A8BB: 18          .
- LDA L004D                              ; A8BC: A5 4D       .M
- ADC #5                                 ; A8BE: 69 05       i.
- STA L004D                              ; A8C0: 85 4D       .M
- STA viewingQuadrantOpp                              ; A8C2: 85 4B       .K
- LDA pointNumber                              ; A8C4: A5 4E       .N
- ADC #0                                 ; A8C6: 69 00       i.
- STA pointNumber                              ; A8C8: 85 4E       .N
- STA objTypeToAnalyse                              ; A8CA: 85 4C       .L
- JSR &A500                              ; A8CC: 20 00 A5     ..
- DEC L0048                              ; A8CF: C6 48       .H
- BNE loop_CA8B5                         ; A8D1: D0 E2       ..
- RTS                                    ; A8D3: 60          `
-
- JSR &A8DA                          ; A8D4: 20 DA A8     ..
- JMP &A927                              ; A8D7: 4C 27 A9    L'.
-
-.sub_CA8DA
- JSR &92FA                          ; A8DA: 20 FA 92     ..
- JSR &A1DA                          ; A8DD: 20 DA A1     ..
- BPL CA8EA                              ; A8E0: 10 08       ..
- LSR zVectorBot                              ; A8E2: 46 2E       F.
- JSR &A8EA                              ; A8E4: 20 EA A8     ..
- JMP &A916                              ; A8E7: 4C 16 A9    L..
-
-.CA8EA
- JSR &A381                          ; A8EA: 20 81 A3     ..
- JSR &A9B1                          ; A8ED: 20 B1 A9     ..
- JSR &A1DA                          ; A8F0: 20 DA A1     ..
- BEQ CA8FE                              ; A8F3: F0 09       ..
- JSR &A7F1                          ; A8F5: 20 F1 A7     ..
- JSR &A6AD                          ; A8F8: 20 AD A6     ..
- JMP &A90A                              ; A8FB: 4C 0A A9    L..
-
-.CA8FE
- JSR &AA55                          ; A8FE: 20 55 AA     U.
- JSR &A3B5                          ; A901: 20 B5 A3     ..
-.CA904
- LDA #&FF                               ; A904: A9 FF       ..
- RTS                                    ; A906: 60          `
-
- EQUB &20, &FA, &92                     ; A907: 20 FA 92     ..
-
-.CA90A
- JSR &A1DA                          ; A90A: 20 DA A1     ..
- BEQ CA904                              ; A90D: F0 F5       ..
- BPL CA91B                              ; A90F: 10 0A       ..
- LSR zVectorBot                              ; A911: 46 2E       F.
- JSR &A91B                              ; A913: 20 1B A9     ..
-.CA916
- LDA #&80                               ; A916: A9 80       ..
- STA zVectorBot                              ; A918: 85 2E       ..
- RTS                                    ; A91A: 60          `
-
-.CA91B
- LDA yVectorLo                              ; A91B: A5 30       .0
- CMP #&81                               ; A91D: C9 81       ..
- BCC CA936                              ; A91F: 90 15       ..
- JSR &A6A5                              ; A921: 20 A5 A6     ..
- JSR &A936                              ; A924: 20 36 A9     6.
-.CA927
- JSR &AA48                          ; A927: 20 48 AA     H.
- JSR &A500                              ; A92A: 20 00 A5     ..
- JSR &AA4C                              ; A92D: 20 4C AA     L.
- JSR &A500                              ; A930: 20 00 A5     ..
- JMP &AD7E                              ; A933: 4C 7E AD    L~.
-
-.CA936
- LDA yVectorLo                              ; A936: A5 30       .0
- CMP #&73 ; 's'                         ; A938: C9 73       .s
- BCC CA904                              ; A93A: 90 C8       ..
- JSR &A381                          ; A93C: 20 81 A3     ..
- JSR &A453                              ; A93F: 20 53 A4     S.
- LDA #&80                               ; A942: A9 80       ..
- STA vectorYawAngleLo                              ; A944: 85 3D       .=
- STA vectorYawAngleHi                              ; A946: 85 3E       .>
- STA yCoordHi                              ; A948: 85 3B       .;
- JSR &A505                          ; A94A: 20 05 A5     ..
- LDA #&5A ; 'Z'                         ; A94D: A9 5A       .Z
- LDY #&A9                               ; A94F: A0 A9       ..
- JSR &A897                          ; A951: 20 97 A8     ..
- JSR &AAD1                              ; A954: 20 D1 AA     ..
- LDA #&FF                               ; A957: A9 FF       ..
- RTS                                    ; A959: 60          `
-
- EQUB   9, &85, &A3, &59, &E8, &67, &80 ; A95A: 09 85 A3... ...
- EQUB &1C, &9D,   7, &36, &80, &57, &BB ; A961: 1C 9D 07... ...
- EQUB &78, &DF, &80, &CA, &9A, &0E, &83 ; A968: 78 DF 80... x..
- EQUB &84, &8C, &BB, &CA, &6E, &81, &95 ; A96F: 84 8C BB... ...
- EQUB &96,   6, &DE, &81, &0A, &C7, &6C ; A976: 96 06 DE... ...
- EQUB &52, &7F, &7D, &AD, &90, &A1, &82 ; A97D: 52 7F 7D... R.}
- EQUB &FB                               ; A984: FB          .
- EQUS "bW/"                             ; A985: 62 57 2F    bW/
- EQUB &80                               ; A988: 80          .
- EQUS "mc8, "                           ; A989: 6D 63 38... mc8
- EQUB &FA, &92                          ; A98E: FA 92       ..
-
- JSR &A9D3                          ; A990: 20 D3 A9     ..
- INC polygonEdge                              ; A993: E6 4A       .J
- JMP &A99E                              ; A995: 4C 9E A9    L..
-
- JSR &92FA                          ; A998: 20 FA 92     ..
- JSR &A9D3                          ; A99B: 20 D3 A9     ..
-.CA99E
- LDA polygonEdge                              ; A99E: A5 4A       .J
- AND #2                                 ; A9A0: 29 02       ).
- BEQ CA9AA                              ; A9A2: F0 06       ..
- JSR &A9AA                              ; A9A4: 20 AA A9     ..
- JMP &AD7E                              ; A9A7: 4C 7E AD    L~.
-
-.CA9AA
- LSR polygonEdge                              ; A9AA: 46 4A       FJ
- BCC CA9C3                              ; A9AC: 90 15       ..
- JSR &A9C3                              ; A9AE: 20 C3 A9     ..
-.sub_CA9B1
- JSR &A385                          ; A9B1: 20 85 A3     ..
- JSR &A656                          ; A9B4: 20 56 A6     V.
- JSR &A38D                          ; A9B7: 20 8D A3     ..
- JSR &A699                          ; A9BA: 20 99 A6     ..
- JSR &A4D0                          ; A9BD: 20 D0 A4     ..
- JMP &A7B7                              ; A9C0: 4C B7 A7    L..
-
-.CA9C3
- JSR &A381                          ; A9C3: 20 81 A3     ..
- JSR &A656                          ; A9C6: 20 56 A6     V.
- LDA #&72 ; 'r'                         ; A9C9: A9 72       .r
- LDY #&AA                               ; A9CB: A0 AA       ..
- JSR &A897                          ; A9CD: 20 97 A8     ..
- JMP &AAD1                              ; A9D0: 4C D1 AA    L..
-
- LDA yVectorLo                              ; A9D3: A5 30       .0
- CMP #&98                               ; A9D5: C9 98       ..
- BCS CAA38                              ; A9D7: B0 5F       ._
- JSR &A385                          ; A9D9: 20 85 A3     ..
- JSR &AA55                          ; A9DC: 20 55 AA     U.
- JSR &A34E                          ; A9DF: 20 4E A3     N.
- LDA zVectorBot                              ; A9E2: A5 2E       ..
- STA yCoordHi                              ; A9E4: 85 3B       .;
- DEC vectorYawAngleLo                              ; A9E6: C6 3D       .=
- JSR &A505                          ; A9E8: 20 05 A5     ..
- JSR &A6E7                          ; A9EB: 20 E7 A6     ..
- JSR &A3FE                          ; A9EE: 20 FE A3     ..
- LDA xCoordBot                              ; A9F1: A5 34       .4
- STA polygonEdge                              ; A9F3: 85 4A       .J
- ORA cosVectorPitchHi                              ; A9F5: 05 33       .3
- ORA cosVectorPitchLo                              ; A9F7: 05 32       .2
- ORA zVectorLo                              ; A9F9: 05 31       .1
- BEQ CAA35                              ; A9FB: F0 38       .8
- LDA #&A0                               ; A9FD: A9 A0       ..
- STA yVectorLo                              ; A9FF: 85 30       .0
- LDY #0                                 ; AA01: A0 00       ..
- STY yCoordBot                              ; AA03: 84 35       .5
- LDA zVectorLo                              ; AA05: A5 31       .1
- STA zVectorBot                              ; AA07: 85 2E       ..
- BPL CAA0E                              ; AA09: 10 03       ..
- JSR &A46C                          ; AA0B: 20 6C A4     l.
-.CAA0E
- JSR &A303                          ; AA0E: 20 03 A3     ..
- JSR &A37D                          ; AA11: 20 7D A3     }.
- JSR &AA48                          ; AA14: 20 48 AA     H.
- JSR &A656                          ; AA17: 20 56 A6     V.
- JSR &A7F5                          ; AA1A: 20 F5 A7     ..
- JSR &A500                              ; AA1D: 20 00 A5     ..
- JSR &A38D                          ; AA20: 20 8D A3     ..
- JSR &A7ED                          ; AA23: 20 ED A7     ..
- JSR &A3B5                          ; AA26: 20 B5 A3     ..
- JSR &AA4C                              ; AA29: 20 4C AA     L.
- JSR &A656                          ; AA2C: 20 56 A6     V.
- JSR &A7F5                          ; AA2F: 20 F5 A7     ..
- JMP &A500                              ; AA32: 4C 00 A5    L..
-
-.CAA35
- JMP &A3B2                              ; AA35: 4C B2 A3    L..
-
-.CAA38
- BRK                                    ; AA38: 00          .
-
- EQUB &17                               ; AA39: 17          .
- EQUS "Accuracy l"                      ; AA3A: 41 63 63... Acc
+ EQUB &20, &F5, &A7, &20, &00, &A5, &A9, &FF    \ These bytes appear to be
+ EQUB &60, &7F, &5E, &5B, &D8, &AA, &80, &31    \ unused
+ EQUB &72, &17, &F8, &06, &7A, &12, &38, &A5    \
+ EQUB &0B, &88, &79, &0E, &9F, &F3, &7C, &2A    \ These values are workspace
+ EQUB &AC, &3F, &B5, &86, &34, &01, &A2, &7A    \ noise and have no meaning
+ EQUB &7F, &63, &8E, &37, &EC, &82, &3F, &FF
+ EQUB &FF, &C1, &7F, &FF, &FF, &FF, &FF, &85
+ EQUB &4D, &84, &4E, &20, &85, &A3, &A0, &00
+ EQUB &B1, &4D, &85, &48, &E6, &4D, &D0, &02
+ EQUB &E6, &4E, &A5, &4D, &85, &4B, &A5, &4E
+ EQUB &85, &4C, &20, &B5, &A3, &20, &F5, &A7
+ EQUB &20, &AD, &A6, &18, &A5, &4D, &69, &05
+ EQUB &85, &4D, &85, &4B, &A5, &4E, &69, &00
+ EQUB &85, &4E, &85, &4C, &20, &00, &A5, &C6
+ EQUB &48, &D0, &E2, &60, &20, &DA, &A8, &4C
+ EQUB &27, &A9, &20, &FA, &92, &20, &DA, &A1
+ EQUB &10, &08, &46, &2E, &20, &EA, &A8, &4C
+ EQUB &16, &A9, &20, &81, &A3, &20, &B1, &A9
+ EQUB &20, &DA, &A1, &F0, &09, &20, &F1, &A7
+ EQUB &20, &AD, &A6, &4C, &0A, &A9, &20, &55
+ EQUB &AA, &20, &B5, &A3, &A9, &FF, &60, &20
+ EQUB &FA, &92, &20, &DA, &A1, &F0, &F5, &10
+ EQUB &0A, &46, &2E, &20, &1B, &A9, &A9, &80
+ EQUB &85, &2E, &60, &A5, &30, &C9, &81, &90
+ EQUB &15, &20, &A5, &A6, &20, &36, &A9, &20
+ EQUB &48, &AA, &20, &00, &A5, &20, &4C, &AA
+ EQUB &20, &00, &A5, &4C, &7E, &AD, &A5, &30
+ EQUB &C9, &73, &90, &C8, &20, &81, &A3, &20
+ EQUB &53, &A4, &A9, &80, &85, &3D, &85, &3E
+ EQUB &85, &3B, &20, &05, &A5, &A9, &5A, &A0
+ EQUB &A9, &20, &97, &A8, &20, &D1, &AA, &A9
+ EQUB &FF, &60, &09, &85, &A3, &59, &E8, &67
+ EQUB &80, &1C, &9D, &07, &36, &80, &57, &BB
+ EQUB &78, &DF, &80, &CA, &9A, &0E, &83, &84
+ EQUB &8C, &BB, &CA, &6E, &81, &95, &96, &06
+ EQUB &DE, &81, &0A, &C7, &6C, &52, &7F, &7D
+ EQUB &AD, &90, &A1, &82, &FB, &62, &57, &2F
+ EQUB &80, &6D, &63, &38, &2C, &20, &FA, &92
+ EQUB &20, &D3, &A9, &E6, &4A, &4C, &9E, &A9
+ EQUB &20, &FA, &92, &20, &D3, &A9, &A5, &4A
+ EQUB &29, &02, &F0, &06, &20, &AA, &A9, &4C
+ EQUB &7E, &AD, &46, &4A, &90, &15, &20, &C3
+ EQUB &A9, &20, &85, &A3, &20, &56, &A6, &20
+ EQUB &8D, &A3, &20, &99, &A6, &20, &D0, &A4
+ EQUB &4C, &B7, &A7, &20, &81, &A3, &20, &56
+ EQUB &A6, &A9, &72, &A0, &AA, &20, &97, &A8
+ EQUB &4C, &D1, &AA, &A5, &30, &C9, &98, &B0
+ EQUB &5F, &20, &85, &A3, &20, &55, &AA, &20
+ EQUB &4E, &A3, &A5, &2E, &85, &3B, &C6, &3D
+ EQUB &20, &05, &A5, &20, &E7, &A6, &20, &FE
+ EQUB &A3, &A5, &34, &85, &4A, &05, &33, &05
+ EQUB &32, &05, &31, &F0, &38, &A9, &A0, &85
+ EQUB &30, &A0, &00, &84, &35, &A5, &31, &85
+ EQUB &2E, &10, &03, &20, &6C, &A4, &20, &03
+ EQUB &A3, &20, &7D, &A3, &20, &48, &AA, &20
+ EQUB &56, &A6, &20, &F5, &A7, &20, &00, &A5
+ EQUB &20, &8D, &A3, &20, &ED, &A7, &20, &B5
+ EQUB &A3, &20, &4C, &AA, &20, &56, &A6, &20
+ EQUB &F5, &A7, &4C, &00, &A5, &4C, &B2, &A3
+ EQUB &00, &17, &41, &63, &63, &75, &72, &61
+ EQUB &63, &79, &20, &6C
 
 INCLUDE "library/common/main/subroutine/printcharacter.asm"
 INCLUDE "library/common/main/subroutine/printvducharacter.asm"
@@ -4270,6 +3945,9 @@ INCLUDE "library/common/main/variable/icondata.asm"
  EQUB &02, &41, &08, &00, &90, &08, &14, &0E
  EQUB &00, &81, &02, &00, &9A, &98, &01, &80
  EQUB &99, &00, &06, &A5, &19, &48, &A5, &1A
+
+.LAC40
+
  EQUB &02, &01, &FF, &00, &01, &01, &08, &01
  EQUB &06, &FA, &00, &01, &01, &00, &82, &01
  EQUB &FF, &00, &02, &01, &07, &F0, &0F, &C9

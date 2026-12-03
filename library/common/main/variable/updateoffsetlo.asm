@@ -10,8 +10,19 @@
 
 .updateOffsetLo
 
+IF _BBC_VERSION
+
  EQUB LO(320 - 8)       \ Direction 0 = 320 - 8 (pan right, scroll left)
  EQUB LO(0)             \ Direction 1 = 0 (pan left, scroll right)
  EQUB LO(0)             \ Direction 2 = 0 (pan up, scroll down)
  EQUB LO(320 * 23)      \ Direction 3 = 320 * 23 (pan down, scroll up)
+
+ELIF _C64_VERSION
+
+ EQUB LO(295)           \ Direction 0 = 295 (pan right, scroll left) ???
+ EQUB LO(-256)          \ Direction 1 = -256 (pan left, scroll right)
+ EQUB LO(-256)          \ Direction 2 = -256 (pan up, scroll down)
+ EQUB LO(279)           \ Direction 3 = 279 (pan down, scroll up)
+
+ENDIF
 

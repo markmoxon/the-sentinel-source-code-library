@@ -12,8 +12,18 @@
 
 .UpdateEnemyTimers
 
- LDA updateTimer        \ If updateTimer is non-zero, jump to time3 to skip
- BNE time3              \ updating the enemy timers and run down the update
+IF _C64_VERSION
+
+ LDA timerAdjust        \ Adjust the timer speed ???
+ CLC
+ ADC #205
+ STA timerAdjust
+ BCC time3
+
+ENDIF
+
+ LDA updateTimer        \ If updateTimer is non-zero, jump to time4 to skip
+ BNE time4              \ updating the enemy timers and run down the update
                         \ timer
 
                         \ If we get here then updateTimer is zero, so we
@@ -69,9 +79,11 @@
  LDA #2                 \ Set updateTimer = 2 so it loops back to the start to
  STA updateTimer        \ count through 2, 1, 0 again
 
+.time3
+
  RTS                    \ Return from the subroutine
 
-.time3
+.time4
 
  DEC updateTimer        \ Decrement the update timer
 

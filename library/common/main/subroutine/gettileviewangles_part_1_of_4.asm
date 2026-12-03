@@ -80,7 +80,7 @@ IF _C64_VERSION
 
  BIT L9B10              \ ???
  BPL C2845
- JMP C37F2
+ JMP sub_C37F2
 
 .C2845
 

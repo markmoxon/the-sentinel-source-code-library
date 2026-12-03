@@ -171,7 +171,7 @@ ELIF _C64_VERSION
  ADC yVectorLo
  STA yCoordLo
  LDA yCoordHi
- ADC L0087
+ ADC yVectorHi
  STA yCoordHi
  CMP (R),Y
  BCC rvis9

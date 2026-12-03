@@ -11,6 +11,16 @@
 
 .secretCodeStash
 
+IF _BBC_VERSION
+
  SKIP 0                 \ This variable shares the same memory location as
                         \ screenBufferRow0
+
+
+ELIF _C64_VERSION
+
+ SKIP 0                 \ This variable shares the same memory location as the
+                        \ Entry routine ???
+
+ENDIF
 

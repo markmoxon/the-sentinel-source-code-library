@@ -17,8 +17,17 @@
  LDX keyLogger+2        \ Set X to the key logger entry for "L" and "," (pan
                         \ up, pan down), which are used to move the sights
 
+IF _BBC_VERSION
+
  BMI sadr3              \ If there is no key press in the key logger entry, jump
                         \ to sadr3 to return from the subroutine
+
+ELIF _C64_VERSION
+
+ BMI sisd4              \ If there is no key press in the key logger entry, jump
+                        \ to sisd4 to return from the subroutine
+
+ENDIF
 
                         \ If we get here then "L" or "," is being pressed, which
                         \ will put 2 or 3 into the key logger respectively
@@ -33,13 +42,30 @@
  CLC
  ADC #1
 
+IF _C64_VERSION
+
+ STA ySightsSprite      \ ???
+
+ENDIF
+
  CMP #160               \ If ySights < 160 then skip the following, as the
  BCC siud1              \ sights have not moved off the top edge of the screen
+
+IF _BBC_VERSION
 
  CPY highestPitchAngle  \ If the player's pitch angle is already equal to the
  BEQ sadr3              \ the pitch angle of the highest gaze allowed, then jump
                         \ to sadr3 to return from the subroutine without moving
                         \ the sights, as we can't move them any higher
+
+ELIF _C64_VERSION
+
+ CPY highestPitchAngle  \ If the player's pitch angle is already equal to the
+ BEQ siud4              \ the pitch angle of the highest gaze allowed, then jump
+                        \ to siud4 to return from the subroutine without moving
+                        \ the sights, as we can't move them any higher
+
+ENDIF
 
  SEC                    \ Subtract 64 from A to move the sights down by 64, as
  SBC #64                \ we are about to pan the screen up
@@ -55,6 +81,8 @@
  STA ySights            \ Update the y-coordinate of the sights to the updated
                         \ value in A
 
+IF _BBC_VERSION
+
  AND #%00000111         \ If the y-coordinate is not a multiple of eight then
  BNE SetSightsAddress   \ the sights are still within the same character row, so
                         \ jump to SetSightsAddress with X = 2 to update the
@@ -63,6 +91,12 @@
  JMP siud4              \ Otherwise jump to sisd4 to increment X to 4 before
                         \ falling into SetSightsAddress to set the address
                         \ variables for the sights
+
+ELIF _C64_VERSION
+
+ RTS                    \ Return from the subroutine
+
+ENDIF
 
 .siud2
 
@@ -73,14 +107,31 @@
  SEC
  SBC #1
 
+IF _C64_VERSION
+
+ STA ySightsSprite      \ ???
+
+ENDIF
+
  CMP #32                \ If ySights >= 32 then skip the following, as the
  BCS siud3              \ sights have not moved off the bottom edge of the
                         \ screen
+
+IF _BBC_VERSION
 
  CPY lowestPitchAngle   \ If the player's pitch angle is already equal to the
  BEQ sadr3              \ the pitch angle of the lowest gaze allowed, then jump
                         \ to sadr3 to return from the subroutine without moving
                         \ the sights, as we can't move them any lower
+
+ELIF _C64_VERSION
+
+ CPY lowestPitchAngle   \ If the player's pitch angle is already equal to the
+ BEQ siud4              \ the pitch angle of the lowest gaze allowed, then jump
+                        \ to siud4 to return from the subroutine without moving
+                        \ the sights, as we can't move them any lower
+
+ENDIF
 
  CLC                    \ Add 64 to A to move the sights up by 64, as we are
  ADC #64                \ about to pan the screen up
@@ -95,6 +146,8 @@
 
  STA ySights            \ Update the y-coordinate of the sights to the updated
                         \ value in A
+
+IF _BBC_VERSION
 
  AND #%00000111         \ If the y-coordinate is not one less than a multiple of
  CMP #%00000111         \ eight then the sights are still within the current
@@ -119,3 +172,15 @@
                         \ Fall into SetSightsAddress to set the address
                         \ variables for the sights
 
+ELIF _C64_VERSION
+
+ RTS                    \ Return from the subroutine
+
+.siud4
+
+ LDA ySights            \ ???
+ STA ySightsSprite
+
+ RTS                    \ Return from the subroutine
+
+ENDIF

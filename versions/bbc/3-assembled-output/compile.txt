@@ -3644,8 +3644,9 @@
      1300   10 F3      BPL &12F5
      1302   A9 02      LDA #&02
      1304   8D 50 0C   STA &0C50
-     1307   60         RTS
 .time3
+     1307   60         RTS
+.time4
      1308   CE 50 0C   DEC &0C50
      130B   60         RTS
 .ResetScreenAddress
@@ -8835,6 +8836,7 @@
      36C0   BB
      36C1   DD
      36C2   EE
+.setPixelMask
      36C3   88
      36C4   44
      36C5   22

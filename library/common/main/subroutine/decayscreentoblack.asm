@@ -28,9 +28,19 @@
 
 .deca2
 
+IF _BBC_VERSION
+
  JSR DrawBlackDots      \ Draw 80 randomly positioned dots on the screen in
                         \ colour 1 (black) to fade the screen to black in a
                         \ slowly decaying manner
+
+ELIF _C64_VERSION
+
+ JSR DrawBlackDots      \ Draw 27 randomly positioned dots on the screen in
+                        \ colour 1 (black) to fade the screen to black in a
+                        \ slowly decaying manner
+
+ENDIF
 
  JSR ProcessSound       \ Process any sounds or music that are being made in the
                         \ background

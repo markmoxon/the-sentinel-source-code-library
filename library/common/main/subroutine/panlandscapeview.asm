@@ -78,10 +78,10 @@ ELIF _C64_VERSION
 
  LDX #&7F               \ ???
  LDA #&55
- JSR C3912
+ JSR sub_C3912
  LDX #&7E
  LDA #0
- JSR C3912
+ JSR sub_C3912
 
 ENDIF
 
@@ -194,10 +194,10 @@ ELIF _C64_VERSION
 
  LDX #&4F               \ ???
  LDA #&55
- JSR C38AD
+ JSR sub_C38AD
  LDX #&4E
  LDA #0
- JSR C38AD
+ JSR sub_C38AD
 
 ENDIF
 
