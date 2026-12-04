@@ -95,15 +95,15 @@
 IF _BBC_VERSION
 
  LDA ditherObjectSights \ If bit 7 of ditherObjectSights is clear then we are
- BPL updo2              \ not configured to remove the sights before updating
-                        \ the object on-screen, so jump to updo2 to skip the
+ BPL updo3              \ not configured to remove the sights before updating
+                        \ the object on-screen, so jump to updo3 to skip the
                         \ following
 
 ELIF _C64_VERSION
 
  LDA ditherObjectSights \ If bit 7 of ditherObjectSights is clear then we are
- BPL updo1a             \ not configured to remove the sights before updating
-                        \ the object on-screen, so jump to updo1a to skip the
+ BPL updo2              \ not configured to remove the sights before updating
+                        \ the object on-screen, so jump to updo2 to skip the
                         \ following
 
 ENDIF
@@ -120,7 +120,7 @@ ENDIF
 
 IF _C64_VERSION
 
-.updo1a
+.updo2
 
  LDA #&19               \ ???
  LDY #&18
@@ -131,7 +131,7 @@ IF _C64_VERSION
 
 ENDIF
 
-.updo2
+.updo3
 
  LDX viewingObject      \ Set X to the viewing object
 
@@ -233,8 +233,8 @@ ELIF _C64_VERSION
 ENDIF
 
  BIT drawLandscape      \ If bit 7 of drawLandscape is clear then we need to
- BPL updo3              \ draw both the object and the surrounding landscape, so
-                        \ jump to updo3 to do this
+ BPL updo4              \ draw both the object and the surrounding landscape, so
+                        \ jump to updo4 to do this
 
                         \ If bit 7 of drawLandscape is set then we are showing
                         \ the game over screen, so we just need to draw the
@@ -244,17 +244,17 @@ ENDIF
  LDY currentObject      \ Draw the current object into the screen buffer
  JSR DrawObject
 
- JMP updo4              \ Jump to updo4 to skip the following instruction and
+ JMP updo5              \ Jump to updo5 to skip the following instruction and
                         \ move on to updating the screen
 
-.updo3
+.updo4
 
  JSR DrawLandscapeView  \ Draw the object into the screen buffer, as part of the
                         \ landscape view
 
 IF _BBC_VERSION
 
-.updo4
+.updo5
 
                         \ By this point we have drawn the updated object into
                         \ the screen buffer, so we now need to copy the results
@@ -314,11 +314,11 @@ IF _BBC_VERSION
  ADC U
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC updo5              \ past the end of screen memory, so subtract &20 from
+ BCC updo6              \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.updo5
+.updo6
 
  STA objScreenAddr+1    \ Store the high byte of the result, so we now have:
                         \
@@ -340,14 +340,14 @@ ELIF _C64_VERSION
  LDA objYawWidth
  SEC
  SBC bufferColumns
- BEQ updo4
+ BEQ updo5
  STA objYawWidth
  STA bufferColumns
  LDA #3
  STA L2119
- JMP updo2
+ JMP updo3
 
-.updo4
+.updo5
 
  LDY #0
  JSR SetBufferAddress
@@ -368,12 +368,12 @@ ELIF _C64_VERSION
 ENDIF
 
  BIT ditherObjectSights \ If bit 6 of ditherObjectSights is clear then we do not
- BVC updo7              \ draw the object on-screen with a dithered effect, so
-                        \ jump to updo7 to skip the following and move straight
+ BVC updo8              \ draw the object on-screen with a dithered effect, so
+                        \ jump to updo8 to skip the following and move straight
                         \ on to drawing the whole object to the screen
 
  BIT sentinelHasWon     \ If bit 7 of sentinelHasWon is clear then the Sentinel
- BPL updo6              \ has not won the game, so skip the following to leave
+ BPL updo7              \ has not won the game, so skip the following to leave
                         \ ditherOuterLoop set to 25, which is the correct amount
                         \ of time to spend dithering when updating objects on
                         \ landscape during gameplay
@@ -385,22 +385,22 @@ ENDIF
                         \ for 40 outer loops rather than 25, where each inner
                         \ loop dithers 255 pixels to the screen
 
-.updo6
+.updo7
 
  JSR DitherScreenBuffer \ Dither the contents of the screen buffer onto the
                         \ screen
                         \
                         \ Note that this process does not update the entire
-                        \ object on-screen, so we will need to do that at updo7
+                        \ object on-screen, so we will need to do that at updo8
                         \ below once we have finished dithering
 
  LDA sentinelHasWon     \ If bit 7 of sentinelHasWon is set then the Sentinel
- BMI updo11             \ has won the game and we are therefore drawing the game
+ BMI updo12             \ has won the game and we are therefore drawing the game
                         \ over screen and we don't want to draw the victorious
-                        \ enemy completely, so jump to updo11 to skip the part
+                        \ enemy completely, so jump to updo12 to skip the part
                         \ where the object is fully drawn on-screen
 
-.updo7
+.updo8
 
                         \ By this point we have either finished dithering the
                         \ updated object onto the screen (if dithering was
@@ -446,11 +446,11 @@ ELIF _C64_VERSION
 
 ENDIF
 
- JMP updo10             \ We are now ready to copy the configured number of
+ JMP updo11             \ We are now ready to copy the configured number of
                         \ character columns from the screen buffer to the
-                        \ screen, so jump into the following loop at updo10
+                        \ screen, so jump into the following loop at updo11
 
-.updo8
+.updo9
 
                         \ We have updated an on-screen character column, so now
                         \ we move to the next character column to the right
@@ -466,11 +466,11 @@ IF _BBC_VERSION
  ADC #0
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC updo9              \ past the end of screen memory, so subtract &20 from
+ BCC updo10             \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.updo9
+.updo10
 
  STA objScreenAddr+1    \ Store the high byte of the result, so we now have:
                         \
@@ -490,16 +490,16 @@ ELIF _C64_VERSION
  CLC
  ADC #1
  CMP #&28
- BCC updo9
+ BCC updo10
  SBC #&28
 
-.updo9
+.updo10
 
  STA L0096              \ ???
 
 ENDIF
 
-.updo10
+.updo11
 
                         \ This is where we enter the screen-updating loop
 
@@ -520,10 +520,10 @@ ENDIF
  DEC loopCounter        \ Decrement the loop counter to move on to the next
                         \ character column in the updated object
 
- BNE updo8              \ Loop back to keep drawing character columns from the
+ BNE updo9              \ Loop back to keep drawing character columns from the
                         \ screen buffer until we have drawn them all
 
-.updo11
+.updo12
 
 IF _BBC_VERSION
 
@@ -551,8 +551,8 @@ IF _BBC_VERSION
                         \ contains the number of character columns that we still
                         \ have to draw
 
- BEQ updo12             \ If A = 0 then we have drawn the whole object, so jump
-                        \ to updo12 to finish off
+ BEQ updo13             \ If A = 0 then we have drawn the whole object, so jump
+                        \ to updo13 to finish off
 
                         \ If we get here then A is non-zero so we still have
                         \ more of the object to update on-screen, so we update
@@ -572,19 +572,19 @@ IF _BBC_VERSION
                         \ loops, where each inner loop dithers 255 pixels to the
                         \ screen
 
- JMP updo2              \ Jump back to updo2 to update the second part of the
+ JMP updo3              \ Jump back to updo3 to update the second part of the
                         \ on-screen object
 
 ENDIF
 
-.updo12
+.updo13
 
  LSR doNotDrawSights    \ Clear bit 7 of doNotDrawSights so the DrawSights
                         \ routine is enabled once again
 
  LDA sightsAreVisible   \ If bit 7 of sightsAreVisible is clear then the sights
- BPL updo13             \ are not currently being shown on-screen, so jump to
-                        \ updo13 to skip the following
+ BPL updo14             \ are not currently being shown on-screen, so jump to
+                        \ updo14 to skip the following
 
  SEI                    \ Disable interrupts to ensure that the screen doesn't
                         \ scroll while we are drawing the sights, as that could
@@ -596,7 +596,7 @@ ENDIF
 
  CLI                    \ Re-enable interrupts
 
-.updo13
+.updo14
 
  JMP updo1              \ We have finished updating the object, so jump to updo1
                         \ to reset the various dither-related variables and

@@ -38,6 +38,8 @@
                         \ we can refer to it (and possibly change it) during the
                         \ routine
 
+IF _BBC_VERSION
+
                         \ We start by calculating the screen address of the
                         \ scanner, which is 79 bytes before the start of the
                         \ player's scrolling landscape view (79 bytes represents
@@ -71,12 +73,31 @@
                         \
                         \ with the address wrapped around as required
 
+ELIF _C64_VERSION
+
+ LDA lastScannerState   \ ???
+ BEQ scan1
+ LDA #&0E
+
+.scan1
+
+ STA scannerBlock
+ LDA VIC+&15
+ AND #&F1
+ ORA scannerBlock
+ STA VIC+&15
+
+ENDIF
+
  LDA #8                 \ The inside portion of the scanner consists of eight
  STA scannerBlock       \ character blocks (the box edges on either side are
                         \ outside of these eight blocks), so set scannerBlock
                         \ to 8 so we can use it to count through the character
                         \ blocks as we draw the scanner
+
 .scan2
+
+IF _BBC_VERSION
 
                         \ Each character block contains one pixel row at the top
                         \ for the top scanner box edge, then four pixel rows of
@@ -108,6 +129,21 @@
                         \ subsequent iterations the number is shifted right by
                         \ two places on each loop)
 
+ELIF _C64_VERSION
+
+ LDX scannerBlock       \ ???
+ LDA L16AD-1,X                            ; 1662: BD AC 16    ...
+ STA screenAddr                              ; 1665: 85 22       ."
+ LDA #&70 ; 'p'                         ; 1667: A9 70       .p
+ STA screenAddr+1                              ; 1669: 85 23       .#
+ LDY #9                                 ; 166B: A0 09       ..
+.scan3
+ DEC scan4+1                              ; 166D: CE 71 16    .q.
+.scan4
+ LDA &0200                              ; 1670: AD 00 02    ...
+
+ENDIF
+
  AND #%00000011         \ Extract bits 0 and 1 from the random number, so we
                         \ get two different random bits on each iteration and
                         \ a value of A in the range 0 to 3
@@ -135,13 +171,25 @@
  STA (screenAddr),Y     \ Draw the Y-th pixel row for this character block in
                         \ the scanner
 
+IF _BBC_VERSION
+
  DEY                    \ Decrement the pixel row counter in Y
+
+ELIF _C64_VERSION
+
+ DEY                    \ ???
+ DEY
+ DEY
+
+ENDIF
 
  BPL scan3              \ Loop back to scan3 to draw the next pixel row until we
                         \ have drawn all four pixel rows
 
                         \ We now move along the scanner to draw the next
                         \ character block to the right
+
+IF _BBC_VERSION
 
  LDA screenAddr         \ Set (A screenAddr) = screenAddr(1 0) + 8
  CLC
@@ -166,6 +214,8 @@
                         \ This updates screenAddr(1 0) to point to the next
                         \ character block to the right, so we move along the
                         \ scanner
+
+ENDIF
 
  DEC scannerBlock       \ Decrement scannerBlock to move on to the next block
                         \ in the scanner

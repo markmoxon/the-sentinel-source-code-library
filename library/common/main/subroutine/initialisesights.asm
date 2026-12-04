@@ -11,6 +11,8 @@
 
 .InitialiseSights
 
+IF _BBC_VERSION
+
                         \ We start by calculating the screen address for the
                         \ sights when they are in the middle of the screen,
                         \ which is where we initialise them
@@ -63,13 +65,33 @@
                         \
                         \   sightsScreenAddr(1 0) = viewScreenAddr(1 0) + 4000
 
+ELIF _C64_VERSION
+
+ LDA VIC+&10            \ ???
+ AND #&FE
+ STA VIC+&10
+
+ENDIF
+
  LDA #80                \ Set the on-screen x-coordinate of the sights to 80,
  STA xSights            \ which is in the middle of the 160-pixel wide screen
+
+IF _C64_VERSION
+
+ STA xSightsSprite      \ ???
+
+ENDIF
 
  LDA #95                \ Set the on-screen y-coordinate of the sights to 95,
  STA ySights            \ which is in the middle of the 192-pixel high player's
                         \ view (which is the whole screen apart from the energy
                         \ icon and scanner row at the top)
+
+IF _C64_VERSION
+
+ STA ySightsSprite      \ ???
+
+ENDIF
 
  RTS                    \ Return from the subroutine
 

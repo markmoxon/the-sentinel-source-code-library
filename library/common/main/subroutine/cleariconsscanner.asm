@@ -11,6 +11,8 @@
 
 .ClearIconsScanner
 
+IF _BBC_VERSION
+
  LDA #0                 \ Set xIconCounter = 0 so we start drawing from the left
  STA xIconCounter       \ edge of the screen
 
@@ -28,4 +30,21 @@
                         \ copying it into screen memory, which will clear the
                         \ row on-screen, and return from the subroutine using a
                         \ tail call
+
+ELIF _C64_VERSION
+
+ LDX #159               \ Clear 320 bytes
+
+ LDA #%01010101         \ Colour 1
+
+.enec1
+
+ STA iconBuffer,X       \ ???
+ STA iconBuffer+160,X
+ DEX
+ CPX #&FF
+ BNE enec1
+ RTS
+
+ENDIF
 

@@ -47,6 +47,8 @@
 
  PHA                    \ Store the icon type on the stack so we can preserve it
 
+IF _BBC_VERSION
+
  ASL A                  \ Set X = (A * 8) + 7
  ASL A                  \
  ASL A                  \ Each icon definition in iconData contains eight bytes,
@@ -105,6 +107,16 @@
  DEY                    \ Decrement the destination byte counter
 
  BPL deni1              \ Loop back until we have copied all eight bytes
+
+
+ELIF _C64_VERSION
+
+ LDX xIconCounter       \ ???
+ CLC
+ ADC #&F0
+ STA L7C00,X
+
+ENDIF
 
  INC xIconCounter       \ Increment the icon counter to move along to the right
                         \ by one column, as we just drew an icon

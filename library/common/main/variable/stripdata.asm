@@ -10,11 +10,15 @@
 \
 \ ******************************************************************************
 
+IF _BBC_VERSION
+
  CLEAR &5A00, &5C00     \ Memory from &5A00 to &5BFF has two separate uses
  ORG &5A00              \
                         \ During the landscape generation process, it is used
                         \ for storing tile data that can be discarded once the
-                        \ landscape is generated
+                        \ landscape is generated (this is stored in stripData,
+                        \ tilesAtAltitude, maxAltitude, xTileMaxAltitude and
+                        \ zTileMaxAltitude)
                         \
                         \ During gameplay it is used to store the xPolygonLeft
                         \ and xPolygonRight tables
@@ -30,7 +34,11 @@
                         \ to ensure that we generate an exact match for the game
                         \ binary
 
+ENDIF
+
 .stripData
+
+IF _BBC_VERSION
 
  EQUB &44, &58, &20, &45, &54, &45, &4D, &0D    \ These values are workspace
  EQUB &14, &3C, &05, &20, &0D, &14, &46, &23    \ noise and have no meaning
@@ -40,4 +48,18 @@
  EQUB &43, &43, &20, &6D, &65, &61, &32, &0D
  EQUB &14, &50, &05, &20, &0D, &14, &5A, &1A
  EQUB &20, &20, &20, &20, &20, &20, &54, &59
+
+ELIF _C64_VERSION
+
+ SKIP 0                 \ Memory from &AD00 to &ADFF has two separate uses
+                        \
+                        \ During the landscape generation process, it is used
+                        \ for storing tile data that can be discarded once the
+                        \ landscape is generated (this is stored in stripData
+                        \ and tilesAtAltitude)
+                        \
+                        \ During gameplay it is used to store the xPolygonLeft
+                        \ table
+
+ENDIF
 

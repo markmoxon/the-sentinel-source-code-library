@@ -463,7 +463,7 @@ ENDIF
 .RunGame
 
  LDA #&04               \ Set the high byte of the pointer to screen memory to
- STA &0288              \ &08, so screen memory gets set to &0400
+ STA &0288              \ &04, so screen memory gets set to &0400
 
  JMP S%                 \ Jump to S% in the GMA3 game binary we just loaded, to
                         \ finally start the game

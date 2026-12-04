@@ -26,6 +26,8 @@
 
 .ResetScreenAddress
 
+IF _BBC_VERSION
+
  SEI                    \ Disable interrupts so we can update the 6845 registers
 
  LDA #&C0               \ Set viewScreenAddr(1 0) = &60C0
@@ -60,6 +62,23 @@
                         \   &0FF0 * 8 = &7F80
                         \
                         \ So this sets the start of screen memory to &7F80
+
+ELIF _C64_VERSION
+
+ SEI                    \ Disable interrupts so we can update the screen address
+
+ LDA #LO(screenBufferRow0)  \ ???
+ STA viewScreenAddr
+ LDA #HI(screenBufferRow0)
+ STA viewScreenAddr+1
+
+ LDA #0                 \ ???
+ STA L0094
+ STA L0095
+
+ JSR sub_C9AC6          \ ???
+
+ENDIF
 
  CLI                    \ Re-enable interrupts
 
