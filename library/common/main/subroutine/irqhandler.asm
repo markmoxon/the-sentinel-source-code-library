@@ -45,13 +45,26 @@
 
 .irqh1
 
+IF _BBC_VERSION
+
  JMP (irq1Address)      \ Jump to the original address from IRQ1V to pass
                         \ control to the next interrupt handler
+
+ELIF _C64_VERSION
+
+ LDA &DC0D              \ ???
+ LDA CIA2+&0D
+ PLA
+ RTI
+
+ENDIF
 
 .IRQHandler
 
  SEI                    \ Disable interrupts so the following process isn't
                         \ interrupted by another interrupt
+
+IF _BBC_VERSION
 
  LDA SHEILA+&6D         \ Set A to the 6522 User VIA interrupt flag register IFR
                         \ (SHEILA &6D)
@@ -79,15 +92,76 @@
  TYA
  PHA
 
+ELIF _C64_VERSION
+
+ PHA                    \ ???
+ LDA VIC+&19                              ; 95F9: AD 19 D0    ...
+ BPL irqh1                         ; 95FC: 10 F1       ..
+ LDA #1                                 ; 95FE: A9 01       ..
+ STA VIC+&19                              ; 9600: 8D 19 D0    ...
+ TXA                                    ; 9603: 8A          .
+ PHA                                    ; 9604: 48          H
+ TYA                                    ; 9605: 98          .
+ PHA                                    ; 9606: 48          H
+
+ENDIF
+
  CLD                    \ Clear the D flag to switch arithmetic to normal, in
                         \ case the interrupt was triggered during any BCD
                         \ calculations
+
+IF _C64_VERSION
+
+ LDA L9B10                              ; 9608: AD 10 9B    ...
+ BEQ C963E                              ; 960B: F0 31       .1
+ LDX L9588                              ; 960D: AE 88 95    ...
+ DEX                                    ; 9610: CA          .
+ BPL C9615                              ; 9611: 10 02       ..
+ LDX #4                                 ; 9613: A2 04       ..
+
+.C9615
+
+ STX L9588                              ; 9615: 8E 88 95    ...
+ LDA L9589,X                            ; 9618: BD 89 95    ...
+ STA VIC+&12                              ; 961B: 8D 12 D0    ...
+ LDA VIC+&11                              ; 961E: AD 11 D0    ...
+ AND #&7F                               ; 9621: 29 7F       ).
+ STA VIC+&11                              ; 9623: 8D 11 D0    ...
+ LDA L958E,X                            ; 9626: BD 8E 95    ...
+ STA VIC+&18                              ; 9629: 8D 18 D0    ...
+ CPX L9593                              ; 962C: EC 93 95    ...
+ BEQ C963E                              ; 962F: F0 0D       ..
+ LDA drawLandscape                              ; 9631: AD 4D 0C    .M.
+ BPL C963B                              ; 9634: 10 05       ..
+ LDA #4                                 ; 9636: A9 04       ..
+ JSR DrawBlackDots+2                       ; 9638: 20 61 94     a.
+
+.C963B
+
+ JMP C96B4                              ; 963B: 4C B4 96    L..
+
+.C963E
+
+ LDA L00B3                              ; 963E: A5 B3       ..
+ BMI C963B                              ; 9640: 30 F9       0.
+ LDA #&80                               ; 9642: A9 80       ..
+ STA L00B3                              ; 9644: 85 B3       ..
+
+ENDIF
 
  DEC soundCounter       \ Decrement the sound counter so we can detect when the
  BPL irqh2              \ current sound effect has finished, making sure it
  INC soundCounter       \ doesn't go below zero
 
 .irqh2
+
+IF _C64_VERSION
+
+ LDA #3                                 ; 964E: A9 03       ..
+ JSR SID1                             ; 9650: 20 C5 FF     ..
+ JSR SID2                             ; 9653: 20 C2 FF     ..
+
+ENDIF
 
  LDA gameInProgress     \ If bit 7 of gameInProgress is set then a game is not
  BMI irqh8              \ currently in progress and we are in the title and
@@ -112,6 +186,8 @@
                         \ now do one scrolling step (ScrollPlayerView decrements
                         \ the counter in scrollCounter)
 
+IF _BBC_VERSION
+
  JSR ScrollPlayerView   \ Scroll the screen and copy data from the screen buffer
                         \ into screen memory to implement the player's scrolling
                         \ landscape view
@@ -122,11 +198,25 @@
                         \ we need to redraw it to prevent the energy icons and
                         \ scanner from moving
 
+ELIF _C64_VERSION
+
+ LDA #&80               \ ???
+ STA L0CD8
+
+ENDIF
+
 .irqh3
 
  LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
  BMI irqh4              \ has not yet been activated at the start of the game,
                         \ so jump to irqh4 to skip the following
+
+IF _C64_VERSION
+
+ LDA L0CD8              \ ???
+ BMI irqh4
+
+ENDIF
 
  JSR UpdateEnemyTimers  \ Update the timers that control the enemy tactics
 
@@ -138,6 +228,17 @@
  BMI irqh8              \ currently focusing effort on implementing a key action
                         \ such as a landscape pan, so jump to irqh8 to skip the
                         \ following keyboard scan
+
+IF _C64_VERSION
+
+ LDA L130B              \ ???
+ BEQ C968E
+ DEC L130B
+ BNE irqh8
+
+.C968E
+
+ENDIF
 
  JSR CheckForKeyPresses \ Check for various game key presses and update the key
                         \ logger and relevant variables
@@ -189,11 +290,30 @@
                         \ winning entity fading in and out of the screen as the
                         \ game ends
 
+IF _BBC_VERSION
+
  JSR DrawBlackDots      \ Draw 80 randomly positioned dots on the screen in
                         \ colour 1 (black) to fade the screen to black in a
                         \ slowly decaying manner
 
+ELIF _C64_VERSION
+
+ LDA #4                 \ Draw 4 randomly positioned dots on the screen in
+ JSR DrawBlackDots+2    \ colour 1 (black) to fade the screen to black in a
+                        \ slowly decaying manner ???
+
+ENDIF
+
 .irqh8
+
+IF _C64_VERSION
+
+ LDA #0                 \ ???
+ STA L00B3
+
+.C96B4
+
+ENDIF
 
  PLA                    \ Restore A, X and Y from the stack
  TAY

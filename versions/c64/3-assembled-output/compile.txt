@@ -11630,6 +11630,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3FFF   FF
 Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      80FE   00 81
+.bbcMicroFont
      8100   00
      8101   00
      8102   00
@@ -15369,7 +15370,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
 .C95EB
      95EB   8D 93 95   STA &9593
      95EE   60         RTS
-.loop_C95EF
+.irqh1
      95EF   AD 0D DC   LDA &DC0D
      95F2   AD 0D DD   LDA &DD0D
      95F5   68         PLA
@@ -15417,7 +15418,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9646   CE DF 0C   DEC &0CDF
      9649   10 03      BPL &964E
      964B   EE DF 0C   INC &0CDF
-.C964E
+.irqh2
      964E   A9 03      LDA #&03
      9650   20 C5 FF   JSR &FFC5
      9653   20 C2 FF   JSR &FFC2
@@ -15431,14 +15432,14 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9668   F0 05      BEQ &966F
      966A   A9 80      LDA #&80
      966C   8D D8 0C   STA &0CD8
-.C966F
+.irqh3
      966F   AD E5 0C   LDA &0CE5
      9672   30 0B      BMI &967F
      9674   AD D8 0C   LDA &0CD8
      9677   30 06      BMI &967F
      9679   20 0C 13   JSR &130C
      967C   20 35 16   JSR &1635
-.C967F
+.irqh4
      967F   AD E4 0C   LDA &0CE4
      9682   30 2C      BMI &96B0
      9684   AD 0B 13   LDA &130B
@@ -15448,22 +15449,22 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
 .C968E
      968E   20 9F 11   JSR &119F
      9691   4C B0 96   JMP &96B0
-.C9694
+.irqh5
      9694   A0 0D      LDY #&0D
      9696   20 63 13   JSR &1363
      9699   A2 02      LDX #&02
      969B   A9 80      LDA #&80
-.loop_C969D
+.irqh6
      969D   9D E8 0C   STA &0CE8,X
      96A0   CA         DEX
      96A1   10 FA      BPL &969D
      96A3   4C B0 96   JMP &96B0
-.C96A6
+.irqh7
      96A6   AD 4D 0C   LDA &0C4D
      96A9   10 05      BPL &96B0
      96AB   A9 04      LDA #&04
      96AD   20 61 94   JSR &9461
-.C96B0
+.irqh8
      96B0   A9 00      LDA #&00
      96B2   85 B3      STA &B3
 .C96B4

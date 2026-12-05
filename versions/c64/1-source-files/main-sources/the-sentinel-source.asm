@@ -63,18 +63,7 @@ L7E58 = &7E58
 L7F20 = &7F20
 L7F98 = &7F98
 L7FE8 = &7FE8
-LBD51 = &BD51
-LBD7E = &BD7E
-LBD94 = &BD94
-LBDB2 = &BDB2
-LBDCB = &BDCB
-LBDEA = &BDEA
-LBE44 = &BE44
-LC2BD = &C2BD
 LCC00 = &CC00
-LCD00 = &CD00
-LCE00 = &CE00
-LCF00 = &CF00
 
  COLOUR_RAM = &D800
  CIA2 = &DD00
@@ -1298,74 +1287,564 @@ INCLUDE "library/common/main/variable/secretcodestash.asm"
 
 \ ******************************************************************************
 \
-\       Name: L8100
+\       Name: bbcMicroFont
 \       Type: Variable
-\   Category: ???
-\    Summary: ???
+\   Category: text
+\    Summary: The character definitions from the BBC Micro's operating system
+\             ROM
 \
 \ ******************************************************************************
 
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
- EQUB &18, &18, &18, &18, &18, &00, &18, &00
- EQUB &6C, &6C, &6C, &00, &00, &00, &00, &00
- EQUB &36, &36, &7F, &36, &7F, &36, &36, &00
- EQUB &0C, &3F, &68, &3E, &0B, &7E, &18, &00
- EQUB &60, &66, &0C, &18, &30, &66, &06, &00
- EQUB &38, &6C, &6C, &38, &6D, &66, &3B, &00
- EQUB &0C, &18, &30, &00, &00, &00, &00, &00
- EQUB &0C, &18, &30, &30, &30, &18, &0C, &00
- EQUB &30, &18, &0C, &0C, &0C, &18, &30, &00
- EQUB &00, &18, &7E, &3C, &7E, &18, &00, &00
- EQUB &00, &18, &18, &7E, &18, &18, &00, &00
- EQUB &00, &00, &00, &00, &00, &18, &18, &30
- EQUB &00, &00, &00, &7E, &00, &00, &00, &00
- EQUB &00, &00, &00, &00, &00, &18, &18, &00
- EQUB &00, &06, &0C, &18, &30, &60, &00, &00
- EQUB &3C, &66, &6E, &7E, &76, &66, &3C, &00
- EQUB &18, &38, &18, &18, &18, &18, &7E, &00
- EQUB &3C, &66, &06, &0C, &18, &30, &7E, &00
- EQUB &3C, &66, &06, &1C, &06, &66, &3C, &00
- EQUB &0C, &1C, &3C, &6C, &7E, &0C, &0C, &00
- EQUB &7E, &60, &7C, &06, &06, &66, &3C, &00
- EQUB &1C, &30, &60, &7C, &66, &66, &3C, &00
- EQUB &7E, &06, &0C, &18, &30, &30, &30, &00
- EQUB &3C, &66, &66, &3C, &66, &66, &3C, &00
- EQUB &3C, &66, &66, &3E, &06, &0C, &38, &00
- EQUB &00, &00, &18, &18, &00, &18, &18, &00
- EQUB &00, &00, &18, &18, &00, &18, &18, &30
- EQUB &0C, &18, &30, &60, &30, &18, &0C, &00
- EQUB &00, &00, &7E, &00, &7E, &00, &00, &00
- EQUB &30, &18, &0C, &06, &0C, &18, &30, &00
- EQUB &3C, &66, &0C, &18, &18, &00, &18, &00
- EQUB &3C, &66, &6E, &6A, &6E, &60, &3C, &00
- EQUB &3C, &66, &66, &7E, &66, &66, &66, &00
- EQUB &7C, &66, &66, &7C, &66, &66, &7C, &00
- EQUB &3C, &66, &60, &60, &60, &66, &3C, &00
- EQUB &78, &6C, &66, &66, &66, &6C, &78, &00
- EQUB &7E, &60, &60, &7C, &60, &60, &7E, &00
- EQUB &7E, &60, &60, &7C, &60, &60, &60, &00
- EQUB &3C, &66, &60, &6E, &66, &66, &3C, &00
- EQUB &66, &66, &66, &7E, &66, &66, &66, &00
- EQUB &7E, &18, &18, &18, &18, &18, &7E, &00
- EQUB &3E, &0C, &0C, &0C, &0C, &6C, &38, &00
- EQUB &66, &6C, &78, &70, &78, &6C, &66, &00
- EQUB &60, &60, &60, &60, &60, &60, &7E, &00
- EQUB &63, &77, &7F, &6B, &6B, &63, &63, &00
- EQUB &66, &66, &76, &7E, &6E, &66, &66, &00
- EQUB &3C, &66, &66, &66, &66, &66, &3C, &00
- EQUB &7C, &66, &66, &7C, &60, &60, &60, &00
- EQUB &3C, &66, &66, &66, &6A, &6C, &36, &00
- EQUB &7C, &66, &66, &7C, &6C, &66, &66, &00
- EQUB &3C, &66, &60, &3C, &06, &66, &3C, &00
- EQUB &7E, &18, &18, &18, &18, &18, &18, &00
- EQUB &66, &66, &66, &66, &66, &66, &3C, &00
- EQUB &66, &66, &66, &66, &66, &3C, &18, &00
- EQUB &63, &63, &6B, &6B, &7F, &77, &63, &00
- EQUB &66, &66, &3C, &18, &3C, &66, &66, &00
- EQUB &66, &66, &66, &3C, &18, &18, &18, &00
- EQUB &7E, &06, &0C, &18, &30, &60, &7E, &00
- EQUB &7C, &60, &60, &60, &60, &60, &7C, &00
- EQUB &00, &60, &30, &18, &0C, &06, &00, &00
+.bbcMicroFont
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %01101100
+ EQUB %01101100
+ EQUB %01101100
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00110110
+ EQUB %00110110
+ EQUB %01111111
+ EQUB %00110110
+ EQUB %01111111
+ EQUB %00110110
+ EQUB %00110110
+ EQUB %00000000
+
+ EQUB %00001100
+ EQUB %00111111
+ EQUB %01101000
+ EQUB %00111110
+ EQUB %00001011
+ EQUB %01111110
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %01100000
+ EQUB %01100110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %01100110
+ EQUB %00000110
+ EQUB %00000000
+
+ EQUB %00111000
+ EQUB %01101100
+ EQUB %01101100
+ EQUB %00111000
+ EQUB %01101101
+ EQUB %01100110
+ EQUB %00111011
+ EQUB %00000000
+
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00011000
+ EQUB %00001100
+ EQUB %00000000
+
+ EQUB %00110000
+ EQUB %00011000
+ EQUB %00001100
+ EQUB %00001100
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %01111110
+ EQUB %00111100
+ EQUB %01111110
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %01111110
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00110000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01111110
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %01100000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01101110
+ EQUB %01111110
+ EQUB %01110110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00011000
+ EQUB %00111000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %01111110
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %00000110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %01111110
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %00000110
+ EQUB %00011100
+ EQUB %00000110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00001100
+ EQUB %00011100
+ EQUB %00111100
+ EQUB %01101100
+ EQUB %01111110
+ EQUB %00001100
+ EQUB %00001100
+ EQUB %00000000
+
+ EQUB %01111110
+ EQUB %01100000
+ EQUB %01111100
+ EQUB %00000110
+ EQUB %00000110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00011100
+ EQUB %00110000
+ EQUB %01100000
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %01111110
+ EQUB %00000110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111110
+ EQUB %00000110
+ EQUB %00001100
+ EQUB %00111000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00110000
+
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %01100000
+ EQUB %00110000
+ EQUB %00011000
+ EQUB %00001100
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01111110
+ EQUB %00000000
+ EQUB %01111110
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+
+ EQUB %00110000
+ EQUB %00011000
+ EQUB %00001100
+ EQUB %00000110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01101110
+ EQUB %01101010
+ EQUB %01101110
+ EQUB %01100000
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111100
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %01111000
+ EQUB %01101100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01101100
+ EQUB %01111000
+ EQUB %00000000
+
+ EQUB %01111110
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01111100
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01111110
+ EQUB %00000000
+
+ EQUB %01111110
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01111100
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100000
+ EQUB %01101110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %01111110
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %01111110
+ EQUB %00000000
+
+ EQUB %00111110
+ EQUB %00001100
+ EQUB %00001100
+ EQUB %00001100
+ EQUB %00001100
+ EQUB %01101100
+ EQUB %00111000
+ EQUB %00000000
+
+ EQUB %01100110
+ EQUB %01101100
+ EQUB %01111000
+ EQUB %01110000
+ EQUB %01111000
+ EQUB %01101100
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01111110
+ EQUB %00000000
+
+ EQUB %01100011
+ EQUB %01110111
+ EQUB %01111111
+ EQUB %01101011
+ EQUB %01101011
+ EQUB %01100011
+ EQUB %01100011
+ EQUB %00000000
+
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01110110
+ EQUB %01111110
+ EQUB %01101110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111100
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01101010
+ EQUB %01101100
+ EQUB %00110110
+ EQUB %00000000
+
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111100
+ EQUB %01101100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100000
+ EQUB %00111100
+ EQUB %00000110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %01111110
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %01100011
+ EQUB %01100011
+ EQUB %01101011
+ EQUB %01101011
+ EQUB %01111111
+ EQUB %01110111
+ EQUB %01100011
+ EQUB %00000000
+
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00011000
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %01111110
+ EQUB %00000110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %01100000
+ EQUB %01111110
+ EQUB %00000000
+
+ EQUB %01111100
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01111100
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %01100000
+ EQUB %00110000
+ EQUB %00011000
+ EQUB %00001100
+ EQUB %00000110
+ EQUB %00000000
+ EQUB %00000000
 
 .L82E8
 
@@ -3383,6 +3862,12 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 \   Category: Graphics
 \    Summary: Draw 27 randomly positioned dots on the screen in colour 1 (black) ???
 \
+\ ------------------------------------------------------------------------------
+\
+\ Other entry points:
+\
+\   DrawBlackDots+2     Draw the number of dots given in A
+\
 \ ******************************************************************************
 
 .DrawBlackDots
@@ -3644,146 +4129,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
  STA L9593                              ; 95EB: 8D 93 95    ...
  RTS                                    ; 95EE: 60          `
 
-\ ******************************************************************************
-\
-\       Name: IRQHandler
-\       Type: Subroutine
-\   Category: Main game loop
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.loop_C95EF
-
- LDA &DC0D                              ; 95EF: AD 0D DC    ...
- LDA CIA2+&0D                              ; 95F2: AD 0D DD    ...
- PLA                                    ; 95F5: 68          h
- RTI                                    ; 95F6: 40          @
-
-.IRQHandler
-
- SEI                                    ; 95F7: 78          x
- PHA                                    ; 95F8: 48          H
- LDA VIC+&19                              ; 95F9: AD 19 D0    ...
- BPL loop_C95EF                         ; 95FC: 10 F1       ..
- LDA #1                                 ; 95FE: A9 01       ..
- STA VIC+&19                              ; 9600: 8D 19 D0    ...
- TXA                                    ; 9603: 8A          .
- PHA                                    ; 9604: 48          H
- TYA                                    ; 9605: 98          .
- PHA                                    ; 9606: 48          H
- CLD                                    ; 9607: D8          .
- LDA L9B10                              ; 9608: AD 10 9B    ...
- BEQ C963E                              ; 960B: F0 31       .1
- LDX L9588                              ; 960D: AE 88 95    ...
- DEX                                    ; 9610: CA          .
- BPL C9615                              ; 9611: 10 02       ..
- LDX #4                                 ; 9613: A2 04       ..
-
-.C9615
-
- STX L9588                              ; 9615: 8E 88 95    ...
- LDA L9589,X                            ; 9618: BD 89 95    ...
- STA VIC+&12                              ; 961B: 8D 12 D0    ...
- LDA VIC+&11                              ; 961E: AD 11 D0    ...
- AND #&7F                               ; 9621: 29 7F       ).
- STA VIC+&11                              ; 9623: 8D 11 D0    ...
- LDA L958E,X                            ; 9626: BD 8E 95    ...
- STA VIC+&18                              ; 9629: 8D 18 D0    ...
- CPX L9593                              ; 962C: EC 93 95    ...
- BEQ C963E                              ; 962F: F0 0D       ..
- LDA drawLandscape                              ; 9631: AD 4D 0C    .M.
- BPL C963B                              ; 9634: 10 05       ..
- LDA #4                                 ; 9636: A9 04       ..
- JSR &9461                          ; 9638: 20 61 94     a.
-
-.C963B
-
- JMP C96B4                              ; 963B: 4C B4 96    L..
-
-.C963E
-
- LDA L00B3                              ; 963E: A5 B3       ..
- BMI C963B                              ; 9640: 30 F9       0.
- LDA #&80                               ; 9642: A9 80       ..
- STA L00B3                              ; 9644: 85 B3       ..
- DEC soundCounter                              ; 9646: CE DF 0C    ...
- BPL C964E                              ; 9649: 10 03       ..
- INC soundCounter                              ; 964B: EE DF 0C    ...
-
-.C964E
-
- LDA #3                                 ; 964E: A9 03       ..
- JSR SID1                             ; 9650: 20 C5 FF     ..
- JSR SID2                             ; 9653: 20 C2 FF     ..
- LDA gameInProgress                              ; 9656: AD FC 0C    ...
- BMI C96B0                              ; 9659: 30 55       0U
- LDA sentinelHasWon                              ; 965B: AD 4E 0C    .N.
- BMI C96A6                              ; 965E: 30 46       0F
- LDA gamePaused                              ; 9660: AD 72 0C    .r.
- BMI C9694                              ; 9663: 30 2F       0/
- LDA scrollCounter                              ; 9665: AD C1 0C    ...
- BEQ C966F                              ; 9668: F0 05       ..
- LDA #&80                               ; 966A: A9 80       ..
- STA L0CD8                              ; 966C: 8D D8 0C    ...
-
-.C966F
-
- LDA activateSentinel                              ; 966F: AD E5 0C    ...
- BMI C967F                              ; 9672: 30 0B       0.
- LDA L0CD8                              ; 9674: AD D8 0C    ...
- BMI C967F                              ; 9677: 30 06       0.
- JSR UpdateEnemyTimers                          ; 9679: 20 0C 13     ..
- JSR UpdateScanner                          ; 967C: 20 35 16     5.
-
-.C967F
-
- LDA focusOnKeyAction                              ; 967F: AD E4 0C    ...
- BMI C96B0                              ; 9682: 30 2C       0,
- LDA L130B                              ; 9684: AD 0B 13    ...
- BEQ C968E                              ; 9687: F0 05       ..
- DEC L130B                              ; 9689: CE 0B 13    ...
- BNE C96B0                              ; 968C: D0 22       ."
-
-.C968E
-
- JSR CheckForKeyPresses                          ; 968E: 20 9F 11     ..
- JMP C96B0                              ; 9691: 4C B0 96    L..
-
-.C9694
-
- LDY #&0D                               ; 9694: A0 0D       ..
- JSR ScanForGameKeys                          ; 9696: 20 63 13     c.
- LDX #2                                 ; 9699: A2 02       ..
- LDA #&80                               ; 969B: A9 80       ..
-
-.loop_C969D
-
- STA keyLogger,X                            ; 969D: 9D E8 0C    ...
- DEX                                    ; 96A0: CA          .
- BPL loop_C969D                         ; 96A1: 10 FA       ..
- JMP C96B0                              ; 96A3: 4C B0 96    L..
-
-.C96A6
-
- LDA drawLandscape                              ; 96A6: AD 4D 0C    .M.
- BPL C96B0                              ; 96A9: 10 05       ..
- LDA #4                                 ; 96AB: A9 04       ..
- JSR &9461                          ; 96AD: 20 61 94     a.
-
-.C96B0
-
- LDA #0                                 ; 96B0: A9 00       ..
- STA L00B3                              ; 96B2: 85 B3       ..
-
-.C96B4
-
- PLA                                    ; 96B4: 68          h
- TAY                                    ; 96B5: A8          .
- PLA                                    ; 96B6: 68          h
- TAX                                    ; 96B7: AA          .
- PLA                                    ; 96B8: 68          h
- RTI                                    ; 96B9: 40          @
+INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 \ ******************************************************************************
 \
@@ -3961,13 +4307,13 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  LDA L3A20,X                            ; 977F: BD 20 3A    . :
  ADC L0093                              ; 9782: 65 93       e.
  STA toAddr+1                              ; 9784: 85 65       .e
- JSR &98A2                          ; 9786: 20 A2 98     ..
+ JSR ShowBufferBlock                          ; 9786: 20 A2 98     ..
  LDA L3A40,X                            ; 9789: BD 40 3A    .@:
  BEQ C979E                              ; 978C: F0 10       ..
  CLC                                    ; 978E: 18          .
  ADC toAddr+1                              ; 978F: 65 65       ee
  STA toAddr+1                              ; 9791: 85 65       .e
- JSR &98A2                          ; 9793: 20 A2 98     ..
+ JSR ShowBufferBlock                          ; 9793: 20 A2 98     ..
  LDA toAddr+1                              ; 9796: A5 65       .e
  SEC                                    ; 9798: 38          8
  SBC L3A40,X                            ; 9799: FD 40 3A    .@:
