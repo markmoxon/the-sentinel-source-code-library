@@ -3586,6 +3586,56 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
 .landscapeNumberHi
      0CFE   00
      0CFF   00
+.iconBuffer
+     E000
+.screenBufferRow0
+     E140
+.screenBufferRow1
+     E280
+.screenBufferRow2
+     E3C0
+.screenBufferRow3
+     E500
+.screenBufferRow4
+     E640
+.screenBufferRow5
+     E780
+.screenBufferRow6
+     E8C0
+.screenBufferRow7
+     EA00
+.screenBufferRow8
+     EB40
+.screenBufferRow9
+     EC80
+.screenBufferRow10
+     EDC0
+.screenBufferRow11
+     EF00
+.screenBufferRow12
+     F040
+.screenBufferRow13
+     F180
+.screenBufferRow14
+     F2C0
+.screenBufferRow15
+     F400
+.screenBufferRow16
+     F540
+.screenBufferRow17
+     F680
+.screenBufferRow18
+     F7C0
+.screenBufferRow19
+     F900
+.screenBufferRow20
+     FA40
+.screenBufferRow21
+     FB80
+.screenBufferRow22
+     FCC0
+.screenBufferRow23
+     FE00
      0CFE   00 0D
 .NMIHandler
      0D00   40         RTI

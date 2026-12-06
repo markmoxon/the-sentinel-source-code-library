@@ -68,35 +68,8 @@ LCC00 = &CC00
  COLOUR_RAM = &D800
  CIA2 = &DD00
 
- iconBuffer = &E000
-
  SID2 = &FFC2
  SID1 = &FFC5
-
- screenBufferRow0  = &E140
- screenBufferRow1  = &E280
- screenBufferRow2  = &E3C0
- screenBufferRow3  = &E500
- screenBufferRow4  = &E640
- screenBufferRow5  = &E780
- screenBufferRow6  = &E8C0
- screenBufferRow7  = &EA00
- screenBufferRow8  = &EB40
- screenBufferRow9  = &EC80
- screenBufferRow10 = &EDC0
- screenBufferRow11 = &EF00
- screenBufferRow12 = &F040
- screenBufferRow13 = &F180
- screenBufferRow14 = &F2C0
- screenBufferRow15 = &F400
- screenBufferRow16 = &F540
- screenBufferRow17 = &F680
- screenBufferRow18 = &F7C0
- screenBufferRow19 = &F900
- screenBufferRow20 = &FA40
- screenBufferRow21 = &FB80
- screenBufferRow22 = &FCC0
- screenBufferRow23 = &FE00
 
 \ ******************************************************************************
 \
@@ -223,6 +196,7 @@ INCLUDE "library/common/main/variable/drawviewpitchhi.asm"
 INCLUDE "library/common/main/variable/xpolygonpointhi.asm"
 INCLUDE "library/common/main/variable/drawviewyawlo.asm"
 INCLUDE "library/common/main/workspace/main_variable_workspace.asm"
+INCLUDE "library/c64/main/workspace/screen_buffers.asm"
 
 \ ******************************************************************************
 \

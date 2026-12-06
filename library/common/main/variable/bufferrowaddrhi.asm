@@ -45,11 +45,11 @@
 
 IF _BBC_VERSION
 
- EQUB HI(screenBufferRow23 + 320)   \ This part of the screen buffer is unused
+ EQUB HI(screenBufferRow23 + 320)   \ This table entry is unused
 
 ELIF _C64_VERSION
 
- EQUB HI(&E000)                     \ This part of the screen buffer is unused
+ EQUB HI(iconBuffer)                \ This table entry is unused
 
 ENDIF
 
