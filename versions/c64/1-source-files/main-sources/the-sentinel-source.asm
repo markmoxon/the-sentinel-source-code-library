@@ -54,7 +54,9 @@ L5D00 = &5D00
 L5E00 = &5E00
 L5F00 = &5F00
 L5F80 = &5F80
+
 L6780 = &6780
+
 L7C00 = &7C00
 L7D90 = &7D90
 L7DA0 = &7DA0
@@ -63,10 +65,10 @@ L7E58 = &7E58
 L7F20 = &7F20
 L7F98 = &7F98
 L7FE8 = &7FE8
+
 LCC00 = &CC00
 
  COLOUR_RAM = &D800
- CIA2 = &DD00
 
  SID2 = &FFC2
  SID1 = &FFC5
@@ -138,6 +140,18 @@ LCC00 = &CC00
  VIC = &D000            \ Registers for the VIC-II video controller chip, which
                         \ are memory-mapped to the 46 bytes from &D000 to &D02E
                         \ (see page 454 of the Programmer's Reference Guide)
+
+ SID = &D400            \ Registers for the SID sound synthesis chip, which are
+                        \ memory-mapped to the 29 bytes from &D400 to &D41C (see
+                        \ page 461 of the Programmer's Reference Guide)
+
+ CIA1 = &DC00           \ Registers for the CIA1 I/O interface chip, which
+                        \ are memory-mapped to the 16 bytes from &DC00 to &DC0F
+                        \ (see page 428 of the Programmer's Reference Guide)
+
+ CIA2 = &DD00           \ Registers for the CIA2 I/O interface chip, which
+                        \ are memory-mapped to the 16 bytes from &DD00 to &DD0F
+                        \ (see page 428 of the Programmer's Reference Guide)
 
  KERNALSETMSG = &FF90   \ The Kernal function to control Kernal messages
 
@@ -1820,50 +1834,311 @@ INCLUDE "library/common/main/variable/secretcodestash.asm"
  EQUB %00000000
  EQUB %00000000
 
-.L82E8
+.closeBracket
 
- EQUB &3E, &06, &06, &06, &06, &06, &3E, &00
- EQUB &18, &3C, &66, &42, &00, &00, &00, &00
+ EQUB %00111110         \ ASCII 93 (&5D), replaced by rightArrow
+ EQUB %00000110
+ EQUB %00000110
+ EQUB %00000110
+ EQUB %00000110
+ EQUB %00000110
+ EQUB %00111110
+ EQUB %00000000
 
-.L82F8
+ EQUB %00011000
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01000010
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
 
- EQUB &00, &00, &00, &00, &00, &00, &00, &FF
- EQUB &1C, &36, &30, &7C, &30, &30, &7E, &00
- EQUB &00, &00, &3C, &06, &3E, &66, &3E, &00
- EQUB &60, &60, &7C, &66, &66, &66, &7C, &00
- EQUB &00, &00, &3C, &66, &60, &66, &3C, &00
- EQUB &06, &06, &3E, &66, &66, &66, &3E, &00
- EQUB &00, &00, &3C, &66, &7E, &60, &3C, &00
- EQUB &1C, &30, &30, &7C, &30, &30, &30, &00
- EQUB &00, &00, &3E, &66, &66, &3E, &06, &3C
- EQUB &60, &60, &7C, &66, &66, &66, &66, &00
- EQUB &18, &00, &38, &18, &18, &18, &3C, &00
- EQUB &18, &00, &38, &18, &18, &18, &18, &70
- EQUB &60, &60, &66, &6C, &78, &6C, &66, &00
- EQUB &38, &18, &18, &18, &18, &18, &3C, &00
- EQUB &00, &00, &36, &7F, &6B, &6B, &63, &00
- EQUB &00, &00, &7C, &66, &66, &66, &66, &00
- EQUB &00, &00, &3C, &66, &66, &66, &3C, &00
- EQUB &00, &00, &7C, &66, &66, &7C, &60, &60
- EQUB &00, &00, &3E, &66, &66, &3E, &06, &07
- EQUB &00, &00, &6C, &76, &60, &60, &60, &00
- EQUB &00, &00, &3E, &60, &3C, &06, &7C, &00
- EQUB &30, &30, &7C, &30, &30, &30, &1C, &00
- EQUB &00, &00, &66, &66, &66, &66, &3E, &00
- EQUB &00, &00, &66, &66, &66, &3C, &18, &00
- EQUB &00, &00, &63, &6B, &6B, &7F, &36, &00
- EQUB &00, &00, &66, &3C, &18, &3C, &66, &00
- EQUB &00, &00, &66, &66, &66, &3E, &06, &3C
- EQUB &00, &00, &7E, &0C, &18, &30, &7E, &00
+.underline
 
-.L83D8
+ EQUB %00000000         \ ASCII 95 (&5F), replaced by hyphen
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %11111111
 
- EQUB &0C, &18, &18, &70, &18, &18, &0C, &00
+ EQUB %00011100
+ EQUB %00110110
+ EQUB %00110000
+ EQUB %01111100
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %01111110
+ EQUB %00000000
 
-.L83E0
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00111100
+ EQUB %00000110
+ EQUB %00111110
+ EQUB %01100110
+ EQUB %00111110
+ EQUB %00000000
 
- EQUB &18, &18, &18, &00, &18, &18, &18, &00
- EQUB &30, &18, &18, &0E, &18, &18, &30, &00
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111100
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100000
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00000110
+ EQUB %00000110
+ EQUB %00111110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111110
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01111110
+ EQUB %01100000
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00011100
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %01111100
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00111110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111110
+ EQUB %00000110
+ EQUB %00111100
+
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00111000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00111000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %01110000
+
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100110
+ EQUB %01101100
+ EQUB %01111000
+ EQUB %01101100
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %00111000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00110110
+ EQUB %01111111
+ EQUB %01101011
+ EQUB %01101011
+ EQUB %01100011
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01111100
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01111100
+ EQUB %01100000
+ EQUB %01100000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00111110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111110
+ EQUB %00000110
+ EQUB %00000111
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01101100
+ EQUB %01110110
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %01100000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00111110
+ EQUB %01100000
+ EQUB %00111100
+ EQUB %00000110
+ EQUB %01111100
+ EQUB %00000000
+
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %01111100
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00110000
+ EQUB %00011100
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111110
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01100011
+ EQUB %01101011
+ EQUB %01101011
+ EQUB %01111111
+ EQUB %00110110
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01100110
+ EQUB %00111100
+ EQUB %00011000
+ EQUB %00111100
+ EQUB %01100110
+ EQUB %00000000
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %01100110
+ EQUB %00111110
+ EQUB %00000110
+ EQUB %00111100
+
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01111110
+ EQUB %00001100
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %01111110
+ EQUB %00000000
+
+.openCurlyBracket
+
+ EQUB %00001100         \ ASCII 123 (&7B), replaced by chessBoard
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %01110000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00001100
+ EQUB %00000000
+
+.verticalBar
+
+ EQUB %00011000         \ ASCII 124 (&7C), replaced by chessBoardEnd
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00000000
+
+ EQUB %00110000
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00001110
+ EQUB %00011000
+ EQUB %00011000
+ EQUB %00110000
+ EQUB %00000000
+
  EQUB &FB, &00, &00, &00, &00, &00, &00, &00
  EQUB &30, &18, &0C, &06, &0C, &18, &30, &00
 
@@ -1948,13 +2223,33 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 .ConfigureMachine
 
  SEI                    \ Disable interrupts while we configure the 6510 port
-                        \ registers and set up various vectors
+                        \ registers, VIC-II, SID and CIA chips, and set up
+                        \ various vectors
 
- LDA #%00101111         \ ???
- STA L0
+ LDA #%00101111         \ Set the 6510 processor port data direction register to
+ STA L0                 \ the default, so bits 0 to 3 and bit 5 of L1 are output
+                        \ bits and bit 4 is an input bit
 
- LDA #%00110101         \ ???
- STA L1
+ LDA #%00110101         \ Set bits 0 to 2 of the 6510 port register at location
+ STA L1                 \ L1 to %101 to set the input/output port to the
+                        \ following:
+                        \
+                        \   * LORAM = 1
+                        \   * HIRAM = 0
+                        \   * CHAREN = 1
+                        \
+                        \ This sets the entire 64K memory map to RAM except for
+                        \ the I/O memory map at $D000-$DFFF, which gets mapped
+                        \ to registers in the VIC-II video controller chip, the
+                        \ SID sound chip, the two CIA I/O chips, and so on
+                        \
+                        \ We also set bits 4 and 5 to close the cassette switch
+                        \ and switch off the cassette motor, so this disables
+                        \ the cassette player
+                        \
+                        \ See the memory map at the top of page 264 in the
+                        \ "Commodore 64 Programmer's Reference Guide", published
+                        \ by Commodore
 
  LDA #LO(IgnoreNMIs)    \ Set the NMI interrupt service hardware vector at $FFFA
  STA &FFFA              \ to point to the IgnoreNMIs routine, which acknowledges
@@ -1966,6 +2261,41 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  LDA #HI(IgnoreIRQs)    \ NMI interrupts and ignores them (we set up the game's
  STA &FFFF              \ interrupt handler in HandleIRQ when we have finished
                         \ setting up the machine)
+
+                        \ We now insert six JMP instructions into high memory,
+                        \ overwriting the existing Kernal API vectors as we
+                        \ don't use them
+                        \
+                        \ The results enable us to call the following from the
+                        \ game code:
+                        \
+                        \   * JSR SID1 will call HandleSID1
+                        \
+                        \   * JSR SID2 will call HandleSID2
+                        \
+                        \   * JSR OSWRCH will call HandleOSWRCH
+                        \
+                        \   * JSR OSRDCH will call HandleOSRDCH
+                        \
+                        \   * JSR OSWORD will call HandleOSWORD
+                        \
+                        \   * JSR OSBYTE will call HandleOSBYTE
+                        \
+                        \ The addresses for the four OS calls match those in the
+                        \ BBC Micro's operating sytem, so we can keep the BBC
+                        \ Micro's code unchanged and the OS calls will still
+                        \ work
+                        \
+                        \ For example, OSBYTE is set to &FFF4, so JSR OSBYTE is
+                        \ the same as JSR &FFF4, and the following code injects
+                        \ a JMP HandleOSBYTE instruction at &FFF4, so wherever
+                        \ we have a JSR OSBYTE call in the code, it ends up
+                        \ calling HandleOSBYTE, which can implement the relevant
+                        \ OSBYTE call on the Commodore 64
+                        \
+                        \ The two SID calls don't replace BBC Micro operating
+                        \ system calls, but they use the same JMP instruction
+                        \ approach
 
  LDA #LO(HandleSID2)    \ Set the jump address for calls to JSR SID2 to the
  STA SID2+1             \ HandleSID2 routine
@@ -1999,125 +2329,282 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
  LDA #&4C               \ Set the six addresses to JMP instructions by inserting
  STA SID2               \ opcode &4C before each address, so a JSR OSBYTE call
- STA SID1             \ will execute a JMP HandleOSBYTE instruction, for
+ STA SID1               \ will execute a JMP HandleOSBYTE instruction, for
  STA OSWRCH             \ example
  STA OSRDCH
  STA OSWORD
  STA OSBYTE
 
- LDA #1                                 ; 896D: A9 01       ..
- STA VIC+&1A                              ; 896F: 8D 1A D0    ...
- LDA #&FF                               ; 8972: A9 FF       ..
- STA VIC+&19                              ; 8974: 8D 19 D0    ...
- LDA #&7F                               ; 8977: A9 7F       ..
- STA &DC0D                              ; 8979: 8D 0D DC    ...
- STA CIA2+&0D                              ; 897C: 8D 0D DD    ...
- LDA #&64 ; 'd'                         ; 897F: A9 64       .d
- STA VIC+&19                              ; 8981: 8D 19 D0    ...
- LDA #&1B                               ; 8984: A9 1B       ..
- STA VIC+&11                              ; 8986: 8D 11 D0    ...
- LDA #&D8                               ; 8989: A9 D8       ..
- STA VIC+&16                              ; 898B: 8D 16 D0    ...
- LDA #0                                 ; 898E: A9 00       ..
- STA VIC+&15                              ; 8990: 8D 15 D0    ...
- STA VIC+&1D                              ; 8993: 8D 1D D0    ...
- STA VIC+&17                              ; 8996: 8D 17 D0    ...
- STA VIC+&25                              ; 8999: 8D 25 D0    .%.
- CLI                                    ; 899C: 58          X
- JSR sub_C89C5                          ; 899D: 20 C5 89     ..
- JSR sub_C8A22                          ; 89A0: 20 22 8A     ".
- JSR sub_C8A36                          ; 89A3: 20 36 8A     6.
- JSR sub_C8A03                          ; 89A6: 20 03 8A     ..
- LDA #8                                 ; 89A9: A9 08       ..
- STA &D404                              ; 89AB: 8D 04 D4    ...
- STA &D40B                              ; 89AE: 8D 0B D4    ...
- STA &D412                              ; 89B1: 8D 12 D4    ...
- LDA #&0F                               ; 89B4: A9 0F       ..
- STA &D418                              ; 89B6: 8D 18 D4    ...
- LDA #0                                 ; 89B9: A9 00       ..
- STA &D415                              ; 89BB: 8D 15 D4    ...
- STA &D416                              ; 89BE: 8D 16 D4    ...
- STA &D417                              ; 89C1: 8D 17 D4    ...
- RTS                                    ; 89C4: 60          `
+ LDA #%00000001         \ Set bit 0 of VIC register &1A and clear bits 1-3 to
+ STA VIC+&1A            \ configure the following interrupts:
+                        \
+                        \   * Bit 0 = enable raster interrupt
+                        \
+                        \   * Bit 1 = disable sprite-background collision
+                        \             interrupt
+                        \
+                        \   * Bit 2 = disable sprite-sprite collision interrupt
+                        \
+                        \   * Bit 3 = disable light pen interrupt
+
+ LDA #%11111111         \ Write a set bit to every bit in VIC register &19 to
+ STA VIC+&19            \ acknowledge all interrupts that are pending
+                        \
+                        \ Interrupts are acknowledged by writing a set bit to
+                        \ VIC register &19 in each bit position that corresponds
+                        \ to the interrupt to be cleared (the raster interrupt
+                        \ is in bit 0, for example)
+                        \
+                        \ VIC register &19 contains a set bit for each pending
+                        \ interrupt, as well as bit 7 which is set if there is
+                        \ at least one pending interrupt
+                        \
+                        \ We can therefore acknowledge all interrupts by writing
+                        \ the contents of the register back to itself, with bit
+                        \ 7 explicitly set to clear the bit 7 latch as well
+
+ LDA #%01111111         \ Set CIA1 register &0D to disable all CIA1 interrupts
+ STA CIA1+&0D
+
+ STA CIA2+&0D           \ Set CIA2 register &0D to disable all CIA2 interrupts
+
+ LDA #%01100100         \ Write a set bit to bit 2 of VIC register &19 to
+ STA VIC+&19            \ acknowledge the sprite-sprite collision interrupt
+
+ LDA #%00011011         \ Set VIC register &11 to configure the screen control
+ STA VIC+&11            \ register as follows:
+                        \
+                        \   * Bits 0-2 = vertical raster scroll of 3
+                        \
+                        \   * Bit 3 set = screen height of 25 rows
+                        \
+                        \   * Bit 4 set = enable screen
+                        \
+                        \   * Bit 5 clear = text mode
+                        \
+                        \   * Bit 6 clear = extended background mode off
+                        \
+                        \   * Bit 7 = bit 9 of raster line for interrupt
+
+ LDA #%11011000         \ Set VIC register &11 to configure the screen control
+ STA VIC+&16            \ register as follows:
+                        \
+                        \   * Bits 0-2 = horizontal raster scroll of 0
+                        \
+                        \   * Bit 3 set = screen width of 40 columns
+                        \
+                        \   * Bit 4 set = multicolour bitmap mode
+                        \
+                        \ Bits 6 and 7 don't appear to have any effect, but they
+                        \ are both set by default, so this just keeps them both
+                        \ unchanged
+
+ LDA #%00000000         \ Clear bits 0 to 7 of VIC register &15 to disable all
+ STA VIC+&15            \ eight sprites
+
+ STA VIC+&1D            \ Clear bits 0 to 7 of VIC register &1D to set all eight
+                        \ sprites to be standard width
+
+ STA VIC+&17            \ Clear bits 0 to 7 of VIC register &17 to set all eight
+                        \ sprites to be standard height
+
+ STA VIC+&25            \ Set VIC register &25 to set sprite extra colour 1 to
+                        \ the colour number in bits 0-3 (i.e. colour 0, black),
+                        \ for the sights sprite
+
+ CLI                    \ Enable interrupts again
+
+ JSR UpdateFont         \ Replace four character definitions in the BBC Micro
+                        \ font with new definitions
+
+ JSR sub_C8A22          \ ???
+
+ JSR sub_C8A36          \ ???
+
+ JSR sub_C8A03          \ ???
+
+ LDA #%00001000         \ Set SID register &04 (the voice control register for
+ STA SID+&04            \ voice 1) to control the voice as follows:
+                        \
+                        \   * Bit 0: 0 = voice off, release cycle
+                        \
+                        \   * Bit 1 clear = synchronization disabled
+                        \
+                        \   * Bit 2 clear = ring modulation disabled
+                        \
+                        \   * Bit 3 set = disable voice, reset noise generator
+                        \
+                        \   * Bit 4 clear = triangle waveform disabled
+                        \
+                        \   * Bit 5 clear = saw waveform disabled
+                        \
+                        \   * Bit 6 clear = square waveform disabled
+                        \
+                        \   * Bit 7 clear = noise waveform disabled
+                        \
+                        \ So this disables voice 1
+
+ STA SID+&0B            \ Set SID register &0B (the voice control register for
+                        \ voice 2) to disable voice 2
+
+ STA SID+&12            \ Set SID register &12 (the voice control register for
+                        \ voice 3) to disable voice 3
+
+ LDA #%00001111         \ Set SID register &18 to control the sound as follows:
+ STA SID+&18            \
+                        \   * Bits 0-3: set the volume to 15 (maximum)
+                        \
+                        \   * Bit 4 clear: disable the low-pass filter
+                        \
+                        \   * Bit 5 clear: disable the bandpass filter
+                        \
+                        \   * Bit 6 clear: disable the high-pass filter
+                        \
+                        \   * Bit 7 clear: enable voice 3
+
+ LDA #0                 \ Zero SID registers &15 and &16 to set the filter
+ STA SID+&15            \ cut-off frequency to zero
+ STA SID+&16
+
+ STA SID+&17            \ Zero SID register &17 to set the filter control as
+                        \ follows:
+                        \
+                        \   * Bit 0 set: voice 1 not filtered
+                        \
+                        \   * Bit 1 set: voice 2 not filtered
+                        \
+                        \   * Bit 2 set: voice 3 not filtered
+                        \
+                        \   * Bit 3 set: external voice not filtered
+                        \
+                        \   * Bits 4-7: zero filter resonance
+
+ RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
-\       Name: sub_C89C5
+\       Name: UpdateFont
 \       Type: Subroutine
 \   Category: Setup
-\    Summary: ???
+\    Summary: Replace four character definitions in the BBC Micro font with new
+\             definitions
 \
 \ ******************************************************************************
 
-.sub_C89C5
+.UpdateFont
 
- LDX #7                                 ; 89C5: A2 07       ..
+ LDX #7                 \ Each character definition in the font consists of
+                        \ eight bytes, one for each pixel row, so set a byte
+                        \ counter in X
 
-.loop_C89C7
+.upfn1
 
- LDA L89E3,X                            ; 89C7: BD E3 89    ...
- STA L82E8,X                            ; 89CA: 9D E8 82    ...
- LDA L89EB,X                            ; 89CD: BD EB 89    ...
- STA L82F8,X                            ; 89D0: 9D F8 82    ...
- LDA L89F3,X                            ; 89D3: BD F3 89    ...
- STA L83D8,X                            ; 89D6: 9D D8 83    ...
- LDA L89FB,X                            ; 89D9: BD FB 89    ...
- STA L83E0,X                            ; 89DC: 9D E0 83    ...
- DEX                                    ; 89DF: CA          .
- BPL loop_C89C7                         ; 89E0: 10 E5       ..
- RTS                                    ; 89E2: 60          `
+ LDA rightArrow,X       \ Set the X-th byte of the close square bracket
+ STA closeBracket,X     \ character definition to the X-th byte of the right
+                        \ arrow character definition
+
+ LDA hyphen,X           \ Set the X-th byte of the underline character
+ STA underline,X        \ definition to the X-th byte of the hyphen character
+                        \ definition
+
+ LDA chessBoard,X       \ Set the X-th byte of the open curly bracket character
+ STA openCurlyBracket,X \ definition to the X-th byte of the chess board
+                        \ character definition ???
+
+ LDA chessBoardEnd,X    \ Set the X-th byte of the vertical bar character
+ STA verticalBar,X      \ definition to the X-th byte of the chess board end
+                        \ character definition ???
+
+ DEX                    \ Decrement the byte counter
+
+ BPL upfn1              \ Loop back until we have set all eight rows of each
+                        \ character definition
+
+ RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
-\       Name: L89E3
+\       Name: rightArrow
 \       Type: Variable
-\   Category: Setup
-\    Summary: ???
+\   Category: Text
+\    Summary: A replacement character definition for the close square bracket
+\             character in the BBC Micro font at ASCII 93 (&5D)
 \
 \ ******************************************************************************
 
-.L89E3
+.rightArrow
 
- EQUB &00, &08, &04, &3E, &04, &08, &00, &00
+ EQUB %00000000
+ EQUB %00001000
+ EQUB %00000100
+ EQUB %00111110
+ EQUB %00000100
+ EQUB %00001000
+ EQUB %00000000
+ EQUB %00000000
 
 \ ******************************************************************************
 \
-\       Name: L89EB
+\       Name: hyphen
 \       Type: Variable
-\   Category: Setup
-\    Summary: ???
+\   Category: Text
+\    Summary: A replacement character definition for the underline character in
+\             the BBC Micro font at ASCII 95 (&5F)
 \
 \ ******************************************************************************
 
-.L89EB
+.hyphen
 
- EQUB &00, &00, &00, &7C, &00, &00, &00, &00
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %01111100
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
 
 \ ******************************************************************************
 \
-\       Name: L89F3
+\       Name: chessBoard
 \       Type: Variable
-\   Category: Setup
-\    Summary: ???
+\   Category: Text
+\    Summary: A replacement character definition for the open curly bracket
+\             character in the BBC Micro font at ASCII 123 (&7B)
 \
 \ ******************************************************************************
 
-.L89F3
+.chessBoard
 
- EQUB &F0, &F0, &0F, &0F, &0F, &F0, &F0, &00
+ EQUB %11110000
+ EQUB %11110000
+ EQUB %00001111
+ EQUB %00001111
+ EQUB %00001111
+ EQUB %11110000
+ EQUB %11110000
+ EQUB %00000000
 
 \ ******************************************************************************
 \
-\       Name: L89FB
+\       Name: chessBoardEnd
 \       Type: Variable
-\   Category: Setup
-\    Summary: ???
+\   Category: Text
+\    Summary: A replacement character definition for the vertical bar character
+\             in the BBC Micro font at ASCII 124 (&7C)
 \
 \ ******************************************************************************
 
-.L89FB
+.chessBoardEnd
 
- EQUB &F0, &F0, &00, &00, &00, &F0, &F0, &00
+ EQUB %11110000
+ EQUB %11110000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %00000000
+ EQUB %11110000
+ EQUB %11110000
+ EQUB %00000000
 
 \ ******************************************************************************
 \
@@ -2130,20 +2617,20 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
 .sub_C8A03
 
- LDA #0                                 ; 8A03: A9 00       ..
- STA VIC+&20                              ; 8A05: 8D 20 D0    . .
- SEI                                    ; 8A08: 78          x
- LDA CIA2+&02                              ; 8A09: AD 02 DD    ...
- ORA #3                                 ; 8A0C: 09 03       ..
- STA CIA2+&02                              ; 8A0E: 8D 02 DD    ...
- LDA CIA2                              ; 8A11: AD 00 DD    ...
- AND #&FC                               ; 8A14: 29 FC       ).
- ORA #2                                 ; 8A16: 09 02       ..
- STA CIA2                              ; 8A18: 8D 00 DD    ...
- LDA #&78 ; 'x'                         ; 8A1B: A9 78       .x
- STA VIC+&18                              ; 8A1D: 8D 18 D0    ...
- CLI                                    ; 8A20: 58          X
- RTS                                    ; 8A21: 60          `
+ LDA #0
+ STA VIC+&20
+ SEI
+ LDA CIA2+&02
+ ORA #3
+ STA CIA2+&02
+ LDA CIA2
+ AND #&FC
+ ORA #2
+ STA CIA2
+ LDA #&78
+ STA VIC+&18
+ CLI
+ RTS
 
 \ ******************************************************************************
 \
@@ -2156,8 +2643,9 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
 .sub_C8A22
 
- LDX #0                                 ; 8A22: A2 00       ..
- LDA #&0D                               ; 8A24: A9 0D       ..
+ LDX #0
+
+ LDA #&0D
 
 .loop_C8A26
 
@@ -2165,9 +2653,12 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA COLOUR_RAM+256,X
  STA COLOUR_RAM+512,X
  STA COLOUR_RAM+768,X
- DEX                                    ; 8A32: CA          .
- BNE loop_C8A26                         ; 8A33: D0 F1       ..
- RTS                                    ; 8A35: 60          `
+
+ DEX                    \ Decrement the byte counter
+
+ BNE loop_C8A26
+
+ RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
@@ -2180,28 +2671,28 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
 .sub_C8A36
 
- LDA #6                                 ; 8A36: A9 06       ..
- STA VIC+&21                              ; 8A38: 8D 21 D0    .!.
- LDA #0                                 ; 8A3B: A9 00       ..
- STA VIC+&22                              ; 8A3D: 8D 22 D0    .".
- LDA #1                                 ; 8A40: A9 01       ..
- STA VIC+&23                              ; 8A42: 8D 23 D0    .#.
- LDX #0                                 ; 8A45: A2 00       ..
+ LDA #6
+ STA VIC+&21
+ LDA #0
+ STA VIC+&22
+ LDA #1
+ STA VIC+&23
+ LDX #0
 
 .loop_C8A47
 
- TXA                                    ; 8A47: 8A          .
- STA L5C00,X                            ; 8A48: 9D 00 5C    ..\
- STA L5D00,X                            ; 8A4B: 9D 00 5D    ..]
- STA L5E00,X                            ; 8A4E: 9D 00 5E    ..^
- STA L5F00,X                            ; 8A51: 9D 00 5F    .._
- STA L5800,X                            ; 8A54: 9D 00 58    ..X
- STA L5900,X                            ; 8A57: 9D 00 59    ..Y
- STA L5A00,X                            ; 8A5A: 9D 00 5A    ..Z
- STA L5B00,X                            ; 8A5D: 9D 00 5B    ..[
- DEX                                    ; 8A60: CA          .
- BNE loop_C8A47                         ; 8A61: D0 E4       ..
- RTS                                    ; 8A63: 60          `
+ TXA
+ STA L5C00,X
+ STA L5D00,X
+ STA L5E00,X
+ STA L5F00,X
+ STA L5800,X
+ STA L5900,X
+ STA L5A00,X
+ STA L5B00,X
+ DEX
+ BNE loop_C8A47
+ RTS
 
  EQUB &60               \ This byte appears to be unused
 
@@ -2936,22 +3427,22 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
  SEI                                    ; 8CF9: 78          x
  LDA #&FF                               ; 8CFA: A9 FF       ..
- STA &DC02                              ; 8CFC: 8D 02 DC    ...
+ STA CIA1+&02                              ; 8CFC: 8D 02 DC    ...
  LDA #0                                 ; 8CFF: A9 00       ..
- STA &DC03                              ; 8D01: 8D 03 DC    ...
+ STA CIA1+&03                              ; 8D01: 8D 03 DC    ...
  TXA                                    ; 8D04: 8A          .
  AND #7                                 ; 8D05: 29 07       ).
  TAY                                    ; 8D07: A8          .
  LDA L8D24,Y                            ; 8D08: B9 24 8D    .$.
  EOR #&FF                               ; 8D0B: 49 FF       I.
- STA &DC00                              ; 8D0D: 8D 00 DC    ...
+ STA CIA1+&00                              ; 8D0D: 8D 00 DC    ...
  TXA                                    ; 8D10: 8A          .
  LSR A                                  ; 8D11: 4A          J
  LSR A                                  ; 8D12: 4A          J
  LSR A                                  ; 8D13: 4A          J
  TAY                                    ; 8D14: A8          .
  LDX #0                                 ; 8D15: A2 00       ..
- LDA &DC01                              ; 8D17: AD 01 DC    ...
+ LDA CIA1+&01                              ; 8D17: AD 01 DC    ...
  EOR #&FF                               ; 8D1A: 49 FF       I.
  AND L8D24,Y                            ; 8D1C: 39 24 8D    9$.
  BEQ C8D22                              ; 8D1F: F0 01       ..
@@ -3125,20 +3616,20 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  LDY #1                                 ; 8DCC: A0 01       ..
  LDA (L00F6),Y                     ; 8DCE: B1 F6       ..
  AND #&FE                               ; 8DD0: 29 FE       ).
- STA &D404,X                            ; 8DD2: 9D 04 D4    ...
+ STA SID+&04,X                            ; 8DD2: 9D 04 D4    ...
  LDY #2                                 ; 8DD5: A0 02       ..
  LDA (L00F6),Y                     ; 8DD7: B1 F6       ..
- STA &D405,X                            ; 8DD9: 9D 05 D4    ...
+ STA SID+&05,X                            ; 8DD9: 9D 05 D4    ...
  LDY #3                                 ; 8DDC: A0 03       ..
  LDA (L00F6),Y                     ; 8DDE: B1 F6       ..
- STA &D406,X                            ; 8DE0: 9D 06 D4    ...
+ STA SID+&06,X                            ; 8DE0: 9D 06 D4    ...
  LDA #0                                 ; 8DE3: A9 00       ..
- STA &D402,X                            ; 8DE5: 9D 02 D4    ...
+ STA SID+&02,X                            ; 8DE5: 9D 02 D4    ...
  LDY #5                                 ; 8DE8: A0 05       ..
  LDA (L00F6),Y                     ; 8DEA: B1 F6       ..
  STA L8E82                              ; 8DEC: 8D 82 8E    ...
  AND #&0F                               ; 8DEF: 29 0F       ).
- STA &D403,X                            ; 8DF1: 9D 03 D4    ...
+ STA SID+&03,X                            ; 8DF1: 9D 03 D4    ...
  LDY #4                                 ; 8DF4: A0 04       ..
  LDA (L00F6),Y                     ; 8DF6: B1 F6       ..
  TAY                                    ; 8DF8: A8          .
@@ -3166,12 +3657,12 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
 .C8E1A
 
- STA &D401,X                            ; 8E1A: 9D 01 D4    ...
+ STA SID+&01,X                            ; 8E1A: 9D 01 D4    ...
  LDA L8E80                              ; 8E1D: AD 80 8E    ...
- STA &D400,X                            ; 8E20: 9D 00 D4    ...
+ STA SID+&00,X                            ; 8E20: 9D 00 D4    ...
  LDY #1                                 ; 8E23: A0 01       ..
  LDA (L00F6),Y                     ; 8E25: B1 F6       ..
- STA &D404,X                            ; 8E27: 9D 04 D4    ...
+ STA SID+&04,X                            ; 8E27: 9D 04 D4    ...
  LDX L8E83                              ; 8E2A: AE 83 8E    ...
  LDY #1                                 ; 8E2D: A0 01       ..
  LDA (L00F6),Y                     ; 8E2F: B1 F6       ..
@@ -3489,7 +3980,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  BNE C8F08                              ; 8EDD: D0 29       .)
  LDY L8EBB,X                            ; 8EDF: BC BB 8E    ...
  LDA L8EA2,X                            ; 8EE2: BD A2 8E    ...
- STA &D404,Y                            ; 8EE5: 99 04 D4    ...
+ STA SID+&04,Y                            ; 8EE5: 99 04 D4    ...
  LDA L8E8E,X                            ; 8EE8: BD 8E 8E    ...
  STA L8E92,X                            ; 8EEB: 9D 92 8E    ...
 
@@ -3503,8 +3994,8 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA L8E96,X                            ; 8EFA: 9D 96 8E    ...
  LDY L8EBB,X                            ; 8EFD: BC BB 8E    ...
  LDA #0                                 ; 8F00: A9 00       ..
- STA &D406,Y                            ; 8F02: 99 06 D4    ...
- STA &D404,Y                            ; 8F05: 99 04 D4    ...
+ STA SID+&06,Y                            ; 8F02: 99 06 D4    ...
+ STA SID+&04,Y                            ; 8F05: 99 04 D4    ...
 
 .C8F08
 
@@ -3577,9 +4068,9 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  PHA                                    ; 8F5F: 48          H
  LDA L9133,Y                            ; 8F60: B9 33 91    .3.
  LDY L8EBB,X                            ; 8F63: BC BB 8E    ...
- STA &D401,Y                            ; 8F66: 99 01 D4    ...
+ STA SID+&01,Y                            ; 8F66: 99 01 D4    ...
  PLA                                    ; 8F69: 68          h
- STA &D400,Y                            ; 8F6A: 99 00 D4    ...
+ STA SID+&00,Y                            ; 8F6A: 99 00 D4    ...
 
 .C8F6D
 
@@ -3626,8 +4117,8 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA L8E96,X                            ; 8F86: 9D 96 8E    ...
  STA L8E86,X                            ; 8F89: 9D 86 8E    ...
  LDA #0                                 ; 8F8C: A9 00       ..
- STA &D406,Y                            ; 8F8E: 99 06 D4    ...
- STA &D404,Y                            ; 8F91: 99 04 D4    ...
+ STA SID+&06,Y                            ; 8F8E: 99 06 D4    ...
+ STA SID+&04,Y                            ; 8F91: 99 04 D4    ...
  RTS                                    ; 8F94: 60          `
 
 \ ******************************************************************************
@@ -3673,7 +4164,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  SEI                                    ; 8F9E: 78          x
  PHA                                    ; 8F9F: 48          H
  CLD                                    ; 8FA0: D8          .
- LDA &DC0D                              ; 8FA1: AD 0D DC    ...
+ LDA CIA1+&0D                              ; 8FA1: AD 0D DC    ...
  LDA &DD0D                              ; 8FA4: AD 0D DD    ...
  LDA VIC+&19                              ; 8FA7: AD 19 D0    ...
  BPL C8FB1                              ; 8FAA: 10 05       ..

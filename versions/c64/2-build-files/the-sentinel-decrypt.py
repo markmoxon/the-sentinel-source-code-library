@@ -18,7 +18,6 @@
 # ******************************************************************************
 
 from __future__ import print_function
-import sys
 
 print()
 print("The Sentinel Commodore 64 decryption")

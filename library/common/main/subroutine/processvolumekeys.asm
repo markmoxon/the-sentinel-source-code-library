@@ -126,7 +126,7 @@ ELIF _C64_VERSION
  LSR A                  \ ???
  LSR A
  LSR A
- STA &D418
+ STA SID+&18
 
 ENDIF
 

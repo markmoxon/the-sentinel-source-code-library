@@ -52,7 +52,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA &DC0D              \ ???
+ LDA CIA1+&0D           \ ???
  LDA CIA2+&0D
  PLA
  RTI

@@ -12169,7 +12169,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      82E5   06
      82E6   00
      82E7   00
-.L82E8
+.closeBracket
      82E8   3E
      82E9   06
      82EA   06
@@ -12186,7 +12186,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      82F5   00
      82F6   00
      82F7   00
-.L82F8
+.underline
      82F8   00
      82F9   00
      82FA   00
@@ -12411,7 +12411,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      83D5   30
      83D6   7E
      83D7   00
-.L83D8
+.openCurlyBracket
      83D8   0C
      83D9   18
      83DA   18
@@ -12420,7 +12420,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      83DD   18
      83DE   0C
      83DF   00
-.L83E0
+.verticalBar
      83E0   18
      83E1   18
      83E2   18
@@ -13268,9 +13268,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89BE   8D 16 D4   STA &D416
      89C1   8D 17 D4   STA &D417
      89C4   60         RTS
-.sub_C89C5
+.UpdateFont
      89C5   A2 07      LDX #&07
-.loop_C89C7
+.upfn1
      89C7   BD E3 89   LDA &89E3,X
      89CA   9D E8 82   STA &82E8,X
      89CD   BD EB 89   LDA &89EB,X
@@ -13282,7 +13282,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89DF   CA         DEX
      89E0   10 E5      BPL &89C7
      89E2   60         RTS
-.L89E3
+.rightArrow
      89E3   00
      89E4   08
      89E5   04
@@ -13291,7 +13291,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89E8   08
      89E9   00
      89EA   00
-.L89EB
+.hyphen
      89EB   00
      89EC   00
      89ED   00
@@ -13300,7 +13300,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89F0   00
      89F1   00
      89F2   00
-.L89F3
+.chessBoard
      89F3   F0
      89F4   F0
      89F5   0F
@@ -13309,7 +13309,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89F8   F0
      89F9   F0
      89FA   00
-.L89FB
+.chessBoardEnd
      89FB   F0
      89FC   F0
      89FD   00
