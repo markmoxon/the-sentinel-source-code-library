@@ -46,7 +46,7 @@
 IF _C64_VERSION
 
  LDA #&80               \ ???
- JSR sub_C9A6B
+ JSR SetScreenMode
 
 ENDIF
 

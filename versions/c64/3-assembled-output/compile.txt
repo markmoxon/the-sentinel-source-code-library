@@ -1147,6 +1147,80 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0090
 .currentObject
      0091
+.L0092
+     0092
+.L0093
+     0093
+.L0094
+     0094
+.L0095
+     0095
+.L0096
+     0096
+.L0097
+     0097
+.L0098
+     0098
+.L0099
+     0099
+.L009A
+     009A
+.xSightsSprite
+     009B
+.ySightsSprite
+     009C
+.L009D
+     009D
+.L009E
+     009E
+.L009F
+     009F
+.L00A1
+     00A1
+.randomGenerator2
+     00A2
+.shiftGenerator2
+     00A5
+.L00A8
+     00A8
+.L00A9
+     00A9
+.L00AA
+     00AA
+.L00AB
+     00AB
+.L00AC
+     00AC
+.L00AD
+     00AD
+.L00AE
+     00AE
+.L00AF
+     00AF
+.L00B0
+     00B0
+.L00B1
+     00B1
+.L00B2
+     00B2
+.soundIRQ
+     00B3
+.L00F0
+     00F0
+.L00F1
+     00F1
+.L00F2
+     00F2
+.L00F3
+     00F3
+.L00F4
+     00F4
+.L00F5
+     00F5
+.L00F6
+     00F6
+.L00F7
+     00F7
 .objectFlags
      0100
 .objectPitchAngle
@@ -3533,6 +3607,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0CD6   00
 .doNotDrawSights
      0CD7   00
+.L0CD8
      0CD8   00
      0CD9   00
      0CDA   00
@@ -13318,7 +13393,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A00   F0
      8A01   F0
      8A02   00
-.sub_C8A03
+.SetScreenAddresses
      8A03   A9 00      LDA #&00
      8A05   8D 20 D0   STA &D020
      8A08   78         SEI
@@ -13333,10 +13408,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A1D   8D 18 D0   STA &D018
      8A20   58         CLI
      8A21   60         RTS
-.sub_C8A22
+.ResetColourRAM
      8A22   A2 00      LDX #&00
      8A24   A9 0D      LDA #&0D
-.loop_C8A26
+.cram1
      8A26   9D 00 D8   STA &D800,X
      8A29   9D 00 D9   STA &D900,X
      8A2C   9D 00 DA   STA &DA00,X
@@ -13344,7 +13419,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A32   CA         DEX
      8A33   D0 F1      BNE &8A26
      8A35   60         RTS
-.sub_C8A36
+.SetScreenMemory
      8A36   A9 06      LDA #&06
      8A38   8D 21 D0   STA &D021
      8A3B   A9 00      LDA #&00
@@ -13352,7 +13427,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A40   A9 01      LDA #&01
      8A42   8D 23 D0   STA &D023
      8A45   A2 00      LDX #&00
-.loop_C8A47
+.schr1
      8A47   8A         TXA
      8A48   9D 00 5C   STA &5C00,X
      8A4B   9D 00 5D   STA &5D00,X
@@ -15349,15 +15424,15 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9583   EE 05 0C   INC &0C05
      9586   68         PLA
      9587   60         RTS
-.L9588
+.screenStrip
      9588   00
-.L9589
+.screenStripLine
      9589   35
      958A   D5
      958B   AD
      958C   85
      958D   5D
-.L958E
+.screenStripAddr
      958E   F8
      958F   F6
      9590   F4
@@ -15443,7 +15518,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9610   CA         DEX
      9611   10 02      BPL &9615
      9613   A2 04      LDX #&04
-.C9615
+.irqh2
      9615   8E 88 95   STX &9588
      9618   BD 89 95   LDA &9589,X
      961B   8D 12 D0   STA &D012
@@ -15458,9 +15533,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9634   10 05      BPL &963B
      9636   A9 04      LDA #&04
      9638   20 61 94   JSR &9461
-.C963B
+.irqh3
      963B   4C B4 96   JMP &96B4
-.C963E
+.irqh4
      963E   A5 B3      LDA &B3
      9640   30 F9      BMI &963B
      9642   A9 80      LDA #&80
@@ -15468,7 +15543,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9646   CE DF 0C   DEC &0CDF
      9649   10 03      BPL &964E
      964B   EE DF 0C   INC &0CDF
-.irqh2
+.irqh5
      964E   A9 03      LDA #&03
      9650   20 C5 FF   JSR &FFC5
      9653   20 C2 FF   JSR &FFC2
@@ -15482,42 +15557,42 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9668   F0 05      BEQ &966F
      966A   A9 80      LDA #&80
      966C   8D D8 0C   STA &0CD8
-.irqh3
+.irqh6
      966F   AD E5 0C   LDA &0CE5
      9672   30 0B      BMI &967F
      9674   AD D8 0C   LDA &0CD8
      9677   30 06      BMI &967F
      9679   20 0C 13   JSR &130C
      967C   20 35 16   JSR &1635
-.irqh4
+.irqh7
      967F   AD E4 0C   LDA &0CE4
      9682   30 2C      BMI &96B0
      9684   AD 0B 13   LDA &130B
      9687   F0 05      BEQ &968E
      9689   CE 0B 13   DEC &130B
      968C   D0 22      BNE &96B0
-.C968E
+.irqh8
      968E   20 9F 11   JSR &119F
      9691   4C B0 96   JMP &96B0
-.irqh5
+.irqh9
      9694   A0 0D      LDY #&0D
      9696   20 63 13   JSR &1363
      9699   A2 02      LDX #&02
      969B   A9 80      LDA #&80
-.irqh6
+.irqh10
      969D   9D E8 0C   STA &0CE8,X
      96A0   CA         DEX
      96A1   10 FA      BPL &969D
      96A3   4C B0 96   JMP &96B0
-.irqh7
+.irqh11
      96A6   AD 4D 0C   LDA &0C4D
      96A9   10 05      BPL &96B0
      96AB   A9 04      LDA #&04
      96AD   20 61 94   JSR &9461
-.irqh8
+.irqh12
      96B0   A9 00      LDA #&00
      96B2   85 B3      STA &B3
-.C96B4
+.irqh13
      96B4   68         PLA
      96B5   A8         TAY
      96B6   68         PLA
@@ -16099,7 +16174,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9A68   00
      9A69   FE
      9A6A   01
-.sub_C9A6B
+.SetScreenMode
      9A6B   8D 10 9B   STA &9B10
      9A6E   AA         TAX
      9A6F   30 2A      BMI &9A9B
@@ -16121,7 +16196,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9A95   A9 64      LDA #&64
      9A97   8D 12 D0   STA &D012
      9A9A   60         RTS
-.C9A9B
+.mode1
      9A9B   78         SEI
      9A9C   AD 02 DD   LDA &DD02
      9A9F   09 03      ORA #&03
@@ -16174,9 +16249,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9AF8   A9 00      LDA #&00
      9AFA   8D E8 7F   STA &7FE8
      9AFD   60         RTS
-.sub_C9AFE
+.SetColourRAM
      9AFE   A2 00      LDX #&00
-.loop_C9B00
+.sram1
      9B00   9D 00 D8   STA &D800,X
      9B03   9D 00 D9   STA &D900,X
      9B06   9D 00 DA   STA &DA00,X
@@ -16184,7 +16259,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9B0C   CA         DEX
      9B0D   D0 F1      BNE &9B00
      9B0F   60         RTS
-.L9B10
+.screenMode
      9B10   00
      9B11   00
      9B12   FF

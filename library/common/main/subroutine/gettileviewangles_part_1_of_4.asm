@@ -78,7 +78,7 @@
 
 IF _C64_VERSION
 
- BIT L9B10              \ ???
+ BIT screenMode              \ ???
  BPL C2845
  JMP sub_C37F2
 

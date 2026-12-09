@@ -1433,5 +1433,157 @@ IF _C64_VERSION
 
  SKIP 1                 \ The number of the object we are currently processing
 
+.L0092
+
+ SKIP 1                 \ ???
+
+.L0093
+
+ SKIP 1                 \ ???
+
+.L0094
+
+ SKIP 1                 \ ???
+
+.L0095
+
+ SKIP 1                 \ ???
+
+.L0096
+
+ SKIP 1                 \ ???
+
+.L0097
+
+ SKIP 1                 \ ???
+
+.L0098
+
+ SKIP 1                 \ ???
+
+.L0099
+
+ SKIP 1                 \ ???
+
+.L009A
+
+ SKIP 1                 \ ???
+
+.xSightsSprite
+
+ SKIP 1                 \ ???
+
+.ySightsSprite
+
+ SKIP 1                 \ ???
+
+.L009D
+
+ SKIP 1                 \ ???
+
+.L009E
+
+ SKIP 1                 \ ???
+
+.L009F
+
+ SKIP 2                 \ ???
+
+.L00A1
+
+ SKIP 1                 \ ???
+
+.randomGenerator2
+
+ SKIP 3                 \ ???
+
+.shiftGenerator2
+
+ SKIP 3                 \ ???
+
+.L00A8
+
+ SKIP 1                 \ ???
+
+.L00A9
+
+ SKIP 1                 \ ???
+
+.L00AA
+
+ SKIP 1                 \ ???
+
+.L00AB
+
+ SKIP 1                 \ ???
+
+.L00AC
+
+ SKIP 1                 \ ???
+
+.L00AD
+
+ SKIP 1                 \ ???
+
+.L00AE
+
+ SKIP 1                 \ ???
+
+.L00AF
+
+ SKIP 1                 \ ???
+
+.L00B0
+
+ SKIP 1                 \ ???
+
+.L00B1
+
+ SKIP 1                 \ ???
+
+.L00B2
+
+ SKIP 1                 \ ???
+
+.soundIRQ
+
+ SKIP 1                 \ A toggle to determine whether the current raster
+                        \ interrupt should update the sound effects in the SID
+                        \ ship
+
+ ORG &00F0
+
+.L00F0
+
+ SKIP 1                 \ ???
+
+.L00F1
+
+ SKIP 1                 \ ???
+
+.L00F2
+
+ SKIP 1                 \ ???
+
+.L00F3
+
+ SKIP 1                 \ ???
+
+.L00F4
+
+ SKIP 1                 \ ???
+
+.L00F5
+
+ SKIP 1                 \ ???
+
+.L00F6
+
+ SKIP 1                 \ ???
+
+.L00F7
+
+ SKIP 1                 \ ???
+
 ENDIF
 

@@ -857,7 +857,19 @@
                         \
                         \   * Bit 7 set = do not draw the sights
 
+IF _BBC_VERSION
+
  EQUB 0, 0, 0, 0        \ These bytes appear to be unused
+
+ELIF _C64_VERSION
+
+.L0CD8
+
+ EQUB 0                 \ ???
+
+ EQUB 0, 0, 0           \ These bytes appear to be unused
+
+ENDIF
 
 .previousFocus
 

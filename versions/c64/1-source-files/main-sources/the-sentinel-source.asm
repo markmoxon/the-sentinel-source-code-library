@@ -1,61 +1,14 @@
-L0092 = &0092
-L0093 = &0093
-L0094 = &0094
-L0095 = &0095
-L0096 = &0096
-L0097 = &0097
-L0098 = &0098
-L0099 = &0099
-L009A = &009A
-xSightsSprite = &009B
-ySightsSprite = &009C
-L009D = &009D
-L009E = &009E
-L009F = &009F
-L00A1 = &00A1
-shiftGenerator2 = &00A5
-randomGenerator2 = &00A2
-L00A8 = &00A8
-L00A9 = &00A9
-L00AA = &00AA
-L00AB = &00AB
-L00AC = &00AC
-L00AD = &00AD
-L00AE = &00AE
-L00AF = &00AF
-L00B0 = &00B0
-L00B1 = &00B1
-L00B2 = &00B2
-L00B3 = &00B3
-L00F0 = &00F0
-L00F1 = &00F1
-L00F2 = &00F2
-L00F3 = &00F3
-L00F4 = &00F4
-L00F5 = &00F5
-L00F6 = &00F6
-L00F7 = &00F7
-
-L0CD8 = &0CD8
-
 L4780 = &4780
+L4F80 = &4F80
+L5780 = &5780
+L5F80 = &5F80
+L6780 = &6780
+
 L4A50 = &4A50
 L4A5C = &4A5C
 L4F51 = &4F51
-L4F80 = &4F80
 L5049 = &5049
-L5780 = &5780
-L5800 = &5800
-L5900 = &5900
-L5A00 = &5A00
-L5B00 = &5B00
-L5C00 = &5C00
-L5D00 = &5D00
-L5E00 = &5E00
-L5F00 = &5F00
-L5F80 = &5F80
 
-L6780 = &6780
 
 L7C00 = &7C00
 L7D90 = &7D90
@@ -68,10 +21,11 @@ L7FE8 = &7FE8
 
 LCC00 = &CC00
 
+ SCREEN_RAM = &5800
  COLOUR_RAM = &D800
 
- SID2 = &FFC2
- SID1 = &FFC5
+ IRQHandlerSID2 = &FFC2
+ IRQHandlerSID1 = &FFC5
 
 \ ******************************************************************************
 \
@@ -2269,9 +2223,9 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
                         \ The results enable us to call the following from the
                         \ game code:
                         \
-                        \   * JSR SID1 will call HandleSID1
+                        \   * JSR IRQHandlerSID1 will call HandleSID1
                         \
-                        \   * JSR SID2 will call HandleSID2
+                        \   * JSR IRQHandlerSID2 will call HandleSID2
                         \
                         \   * JSR OSWRCH will call HandleOSWRCH
                         \
@@ -2297,15 +2251,15 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
                         \ system calls, but they use the same JMP instruction
                         \ approach
 
- LDA #LO(HandleSID2)    \ Set the jump address for calls to JSR SID2 to the
- STA SID2+1             \ HandleSID2 routine
+ LDA #LO(HandleSID2)    \ Set the jump address for calls to JSR IRQHandlerSID2
+ STA IRQHandlerSID2+1   \ to the HandleSID2 routine
  LDA #HI(HandleSID2)
- STA SID2+2
+ STA IRQHandlerSID2+2
 
- LDA #LO(HandleSID1)    \ Set the jump address for calls to JSR SID1 to the
- STA SID1+1             \ HandleSID1 routine
+ LDA #LO(HandleSID1)    \ Set the jump address for calls to JSR IRQHandlerSID1
+ STA IRQHandlerSID1+1   \ to the HandleSID1 routine
  LDA #HI(HandleSID1)
- STA SID1+2
+ STA IRQHandlerSID1+2
 
  LDA #LO(HandleOSWRCH)  \ Set the jump address for calls to JSR OSWRCH to the
  STA OSWRCH+1           \ HandleOSWRCH routine
@@ -2328,8 +2282,8 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  STA OSBYTE+2
 
  LDA #&4C               \ Set the six addresses to JMP instructions by inserting
- STA SID2               \ opcode &4C before each address, so a JSR OSBYTE call
- STA SID1               \ will execute a JMP HandleOSBYTE instruction, for
+ STA IRQHandlerSID2     \ opcode &4C before each address, so a JSR OSBYTE call
+ STA IRQHandlerSID1     \ will execute a JMP HandleOSBYTE instruction, for
  STA OSWRCH             \ example
  STA OSRDCH
  STA OSWORD
@@ -2393,7 +2347,7 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
                         \
                         \   * Bit 3 set = screen width of 40 columns
                         \
-                        \   * Bit 4 set = multicolour bitmap mode
+                        \   * Bit 4 set = multicolour text mode
                         \
                         \ Bits 6 and 7 don't appear to have any effect, but they
                         \ are both set by default, so this just keeps them both
@@ -2417,11 +2371,29 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
  JSR UpdateFont         \ Replace four character definitions in the BBC Micro
                         \ font with new definitions
 
- JSR sub_C8A22          \ ???
+ JSR ResetColourRAM     \ Set the 1000 bytes of colour RAM at &D800 to 13, so
+                        \ that logical colour 3 in multicolour text mode is set
+                        \ to colour 13 (light green)
 
- JSR sub_C8A36          \ ???
+ JSR SetScreenMemory    \ Set up screen memory so that each of the eight pages
+                        \ gets filled with character numbers like this:
+                        \
+                        \   0, 1, 2, 3, 4, ... 252, 253, 254, 255
 
- JSR sub_C8A03          \ ???
+ JSR SetScreenAddresses \ Set the addresses of character and screen memory for
+                        \ the game's multicolour text mode as follows:
+                        \
+                        \   * Screen memory is from &5C00 to &5FFF
+                        \
+                        \   * Character memory is from &6000 to 627FF
+                        \
+                        \ Screen memory consists of one byte per character block
+                        \ with that byte giving the number of the character
+                        \ definition to display on-screen
+                        \
+                        \ Character memory consists of one byte character
+                        \ definition for the characters that are displayed
+                        \ on-screen
 
  LDA #%00001000         \ Set SID register &04 (the voice control register for
  STA SID+&04            \ voice 1) to control the voice as follows:
@@ -2608,91 +2580,131 @@ INCLUDE "library/common/main/subroutine/playmusic.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C8A03
+\       Name: SetScreenAddresses
 \       Type: Subroutine
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: Set the addresses of character and screen memory for the game's
+\             multicolour text mode
 \
 \ ******************************************************************************
 
-.sub_C8A03
+.SetScreenAddresses
 
- LDA #0
- STA VIC+&20
- SEI
- LDA CIA2+&02
- ORA #3
- STA CIA2+&02
- LDA CIA2
- AND #&FC
- ORA #2
- STA CIA2
- LDA #&78
- STA VIC+&18
- CLI
- RTS
+ LDA #0                 \ Set VIC register &20 to set the border colour to the
+ STA VIC+&20            \ colour number in bits 0-3 (i.e. colour 0, black)
 
-\ ******************************************************************************
-\
-\       Name: sub_C8A22
-\       Type: Subroutine
-\   Category: Setup
-\    Summary: ???
-\
-\ ******************************************************************************
+ SEI                    \ Disable interrupts while we configure the VIC-II and
+                        \ CIA chips
 
-.sub_C8A22
+ LDA CIA2+&02           \ Set bits 0-1 of CIA2 port A to the output direction
+ ORA #%00000011         \ so we can write to the VIC-II bank selector, which is
+ STA CIA2+&02           \ mapped here (0 means input, 1 means output)
 
- LDX #0
+ LDA CIA2+&00           \ Set bits 0-1 of CIA2 port A to configure the VIC-II to
+ AND #%11111100         \ use bank 1 (&4000 to &7FFF)
+ ORA #%00000010         \
+ STA CIA2+&00           \ The bank number is inverted, so setting bits 0-1 to
+                        \ %10 actually sets bank %01
 
- LDA #&0D
+ LDA #%01111000         \ Set VIC register &18 to set the following:
+ STA VIC+&18            \
+                        \   * Bits 1-3 = %100, so set the address of character
+                        \     memory to offset &2000 to &27FF within the VIC-II
+                        \     bank at &4000 (so the screen's character memory is
+                        \     at &6000 to &67FF)
+                        \
+                        \   * Bits 4-7 = %0111, so set the address of screen
+                        \     memory to offset &1C00 to &1FFF within the VIC-II
+                        \     bank at &4000 (so screen memory is at &5C00 to
+                        \     &5FFF)
 
-.loop_C8A26
-
- STA COLOUR_RAM,X
- STA COLOUR_RAM+256,X
- STA COLOUR_RAM+512,X
- STA COLOUR_RAM+768,X
-
- DEX                    \ Decrement the byte counter
-
- BNE loop_C8A26
+ CLI                    \ Enable interrupts again
 
  RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
-\       Name: sub_C8A36
+\       Name: ResetColourRAM
 \       Type: Subroutine
-\   Category: Setup
-\    Summary: ???
+\   Category: Graphics
+\    Summary: Set the 1000 bytes of colour RAM at &D800 to 13, so that logical
+\             colour 3 in multicolour text mode is colour 13 (light green)
 \
 \ ******************************************************************************
 
-.sub_C8A36
+.ResetColourRAM
 
- LDA #6
- STA VIC+&21
- LDA #0
- STA VIC+&22
- LDA #1
- STA VIC+&23
- LDX #0
+ LDX #0                 \ We reset the 1000 bytes of colour RAM by writing to
+                        \ all 1024 bytes between &D800 and &DBFF, so set a byte
+                        \ counter in X to count 256 bytes
 
-.loop_C8A47
+ LDA #13                \ Set A = 13 so we set colour RAM to the colour number
+                        \ in bits 0-3 (i.e. colour 13, light green)
 
- TXA
- STA L5C00,X
- STA L5D00,X
- STA L5E00,X
- STA L5F00,X
- STA L5800,X
- STA L5900,X
- STA L5A00,X
- STA L5B00,X
- DEX
- BNE loop_C8A47
- RTS
+.cram1
+
+ STA COLOUR_RAM,X       \ Set the X-th byte of the first page of colour RAM
+
+ STA COLOUR_RAM+&100,X  \ Set the X-th byte of the second page of colour RAM
+
+ STA COLOUR_RAM+&200,X  \ Set the X-th byte of the third page of of colour RAM
+
+ STA COLOUR_RAM+&300,X  \ Set the X-th byte of the fourth page of of colour RAM
+
+ DEX                    \ Decrement the byte counter
+
+ BNE cram1              \ Loop back until we have reset all 4 * 256 bytes
+
+ RTS                    \ Return from the subroutine
+
+\ ******************************************************************************
+\
+\       Name: SetScreenMemory
+\       Type: Subroutine
+\   Category: Graphics
+\    Summary: Set up screen memory so that each page gets filled with character
+\             numbers 0, 1, 2, 3, 4, ... 252, 253, 254, 255
+\
+\ ******************************************************************************
+
+.SetScreenMemory
+
+ LDA #6                 \ Set VIC register &21 to set the background colour to
+ STA VIC+&21            \ the colour number in bits 0-3 (i.e. colour 6, blue)
+
+ LDA #0                 \ Set VIC register &22 to set extra background colour #1
+ STA VIC+&22            \ to the colour number in bits 0-3 (i.e. colour 0,
+                        \ black)
+
+ LDA #1                 \ Set VIC register &23 to set extra background colour #2
+ STA VIC+&23            \ to the colour number in bits 0-3 (i.e. colour 1,
+                        \ white)
+
+                        \ We now set the character numbers in screen memory to
+                        \ the offset within the page, so each page gets filled
+                        \ with 0, 1, 2, 3, 4, ... 252, 253, 254, 255
+
+ LDX #0                 \ Set X to use as the offset into each page
+
+.schr1
+
+ TXA                    \ Set A to the offset in X
+
+ STA SCREEN_RAM+&400,X  \ Set the number of the character at offset X within
+ STA SCREEN_RAM+&500,X  \ each page of screen memory to the offset within that
+ STA SCREEN_RAM+&600,X  \ page
+ STA SCREEN_RAM+&700,X
+ STA SCREEN_RAM,X
+ STA SCREEN_RAM+&100,X
+ STA SCREEN_RAM+&200,X
+ STA SCREEN_RAM+&300,X
+
+ DEX                    \ Decrement the offset
+
+ BNE schr1              \ Loop back until we have filled all eight pages with
+                        \ ascending character numbers
+
+ RTS                    \ Return from the subroutine
 
  EQUB &60               \ This byte appears to be unused
 
@@ -4452,42 +4464,114 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 
 \ ******************************************************************************
 \
-\       Name: L9588
+\       Name: screenStrip
 \       Type: Variable
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: The number of the screen strip we are currently drawing
 \
 \ ******************************************************************************
 
-.L9588
+.screenStrip
 
  EQUB 0
 
 \ ******************************************************************************
 \
-\       Name: L9589
+\       Name: screenStripLine
 \       Type: Variable
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: The raster line of the start of the next screen strip
 \
 \ ******************************************************************************
 
-.L9589
+.screenStripLine
 
- EQUB &35, &D5, &AD, &85, &5D
+ EQUB 53                \ Screen strip 1 starts at raster line 53
+
+ EQUB 213               \ Screen strip 2 starts at raster line 213
+
+ EQUB 173               \ Screen strip 3 starts at raster line 173
+
+ EQUB 133               \ Screen strip 4 starts at raster line 133
+
+ EQUB 93                \ Screen strip 0 starts at raster line 93
 
 \ ******************************************************************************
 \
-\       Name: L958E
+\       Name: screenStripAddr
 \       Type: Variable
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: VIC-II values for setting the addresses of character memory and
+\             screen memory for each screen strip
 \
 \ ******************************************************************************
 
-.L958E
+.screenStripAddr
 
- EQUB &F8, &F6, &F4, &F2, &F0
+ EQUB %11111000         \ When drawing screen strip 0, set VIC register &18 as
+                        \ follows:
+                        \
+                        \   * Bits 1-3 = %100, so set the address of character
+                        \     memory to offset &2000 to &27FF within the VIC-II
+                        \     bank at &4000 (so the screen's character memory is
+                        \     at &6000 to &67FF)
+                        \
+                        \   * Bits 4-7 = %1111, so set the address of screen
+                        \     memory to offset &3C00 to &3FFF within the VIC-II
+                        \     bank at &4000 (so screen memory is at &7C00 to
+                        \     &7FFF)
+
+ EQUB %11110110         \ When drawing screen strip 1, set VIC register &18 as
+                        \ follows:
+                        \
+                        \   * Bits 1-3 = %011, so set the address of character
+                        \     memory to offset &1800 to &1FFF within the VIC-II
+                        \     bank at &4000 (so the screen's character memory is
+                        \     at &5800 to &5FFF)
+                        \
+                        \   * Bits 4-7 = %1111, so set the address of screen
+                        \     memory to offset &3C00 to &3FFF within the VIC-II
+                        \     bank at &4000 (so screen memory is at &7C00 to
+                        \     &7FFF)
+
+ EQUB %11110100         \ When drawing screen strip 2, set VIC register &18 as
+                        \ follows:
+                        \
+                        \   * Bits 1-3 = %010, so set the address of character
+                        \     memory to offset &1000 to &17FF within the VIC-II
+                        \     bank at &4000 (so the screen's character memory is
+                        \     at &5000 to &57FF)
+                        \
+                        \   * Bits 4-7 = %1111, so set the address of screen
+                        \     memory to offset &3C00 to &3FFF within the VIC-II
+                        \     bank at &4000 (so screen memory is at &7C00 to
+                        \     &7FFF)
+
+ EQUB %11110010         \ When drawing screen strip 3, set VIC register &18 as
+                        \ follows:
+                        \
+                        \   * Bits 1-3 = %001, so set the address of character
+                        \     memory to offset &0800 to &0FFF within the VIC-II
+                        \     bank at &4000 (so the screen's character memory is
+                        \     at &4800 to &4FFF)
+                        \
+                        \   * Bits 4-7 = %1111, so set the address of screen
+                        \     memory to offset &3C00 to &3FFF within the VIC-II
+                        \     bank at &4000 (so screen memory is at &7C00 to
+                        \     &7FFF)
+
+ EQUB %11110000         \ When drawing screen strip 4, set VIC register &18 as
+                        \ follows:
+                        \
+                        \   * Bits 1-3 = %000, so set the address of character
+                        \     memory to offset &0000 to &07FF within the VIC-II
+                        \     bank at &4000 (so the screen's character memory is
+                        \     at &4000 to &47FF)
+                        \
+                        \   * Bits 4-7 = %1111, so set the address of screen
+                        \     memory to offset &3C00 to &3FFF within the VIC-II
+                        \     bank at &4000 (so screen memory is at &7C00 to
+                        \     &7FFF)
 
 \ ******************************************************************************
 \
@@ -4564,7 +4648,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 
 .C95BA
 
- STA L9589,X                            ; 95BA: 9D 89 95    ...
+ STA screenStripLine,X                            ; 95BA: 9D 89 95    ...
  CMP #&5B ; '['                         ; 95BD: C9 5B       .[
  BCS C95C4                              ; 95BF: B0 03       ..
  STX L9594                              ; 95C1: 8E 94 95    ...
@@ -4574,13 +4658,13 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
  DEX                                    ; 95C4: CA          .
  BNE C95A5                              ; 95C5: D0 DE       ..
  LDX L9594                              ; 95C7: AE 94 95    ...
- STX L9588                              ; 95CA: 8E 88 95    ...
- LDA L9589,X                            ; 95CD: BD 89 95    ...
+ STX screenStrip                           ; 95CA: 8E 88 95    ...
+ LDA screenStripLine,X                            ; 95CD: BD 89 95    ...
  STA VIC+&12                              ; 95D0: 8D 12 D0    ...
  LDA VIC+&11                              ; 95D3: AD 11 D0    ...
  AND #&7F                               ; 95D6: 29 7F       ).
  STA VIC+&11                              ; 95D8: 8D 11 D0    ...
- LDA L958E,X                            ; 95DB: BD 8E 95    ...
+ LDA screenStripAddr,X                            ; 95DB: BD 8E 95    ...
  STA VIC+&18                              ; 95DE: 8D 18 D0    ...
  TXA                                    ; 95E1: 8A          .
  CLC                                    ; 95E2: 18          .
@@ -5158,57 +5242,139 @@ INCLUDE "library/common/main/variable/sightsmoveaddrhi.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C9A6B
+\       Name: SetScreenMode
 \       Type: Subroutine
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
+\
+\ ------------------------------------------------------------------------------
+\
+\ Arguments:
+\
+\   A                   The screen mode to switch to:
+\
+\                         * Bit 7 clear = multicolour bitmap mode with the
+\                                         bitmap at &E000 to &FFFF and colour
+\                                         data at &CC00 to &CFFF
+\
+\                         * Bit 7 set = multicolour text mode with character
+\                                       memory at &4000 to &47FF and screen
+\                                       memory at &7C00 to &7FFF
 \
 \ ******************************************************************************
 
-.sub_C9A6B
+.SetScreenMode
 
- STA L9B10                              ; 9A6B: 8D 10 9B    ...
- TAX                                    ; 9A6E: AA          .
- BMI C9A9B                              ; 9A6F: 30 2A       0*
- SEI                                    ; 9A71: 78          x
- LDA CIA2+&02                              ; 9A72: AD 02 DD    ...
- ORA #3                                 ; 9A75: 09 03       ..
- STA CIA2+&02                              ; 9A77: 8D 02 DD    ...
- LDA CIA2                              ; 9A7A: AD 00 DD    ...
- AND #&FC                               ; 9A7D: 29 FC       ).
- STA CIA2                              ; 9A7F: 8D 00 DD    ...
- LDA #&3B ; ';'                         ; 9A82: A9 3B       .;
- STA VIC+&11                              ; 9A84: 8D 11 D0    ...
- LDA #&38 ; '8'                         ; 9A87: A9 38       .8
- STA VIC+&18                              ; 9A89: 8D 18 D0    ...
- CLI                                    ; 9A8C: 58          X
- LDA COLOUR_RAM                              ; 9A8D: AD 00 D8    ...
- AND #7                                 ; 9A90: 29 07       ).
- JSR &9AFE                          ; 9A92: 20 FE 9A     ..
- LDA #&64 ; 'd'                         ; 9A95: A9 64       .d
- STA VIC+&12                              ; 9A97: 8D 12 D0    ...
- RTS                                    ; 9A9A: 60          `
+ STA screenMode         \ Store the new screen mode in screenMode
 
-.C9A9B
+ TAX                    \ If bit 7 of the screen mode is set then jump to mode1
+ BMI mode1              \ to switch to multicolour text mode
 
- SEI                                    ; 9A9B: 78          x
- LDA CIA2+&02                              ; 9A9C: AD 02 DD    ...
- ORA #3                                 ; 9A9F: 09 03       ..
- STA CIA2+&02                              ; 9AA1: 8D 02 DD    ...
- LDA CIA2                              ; 9AA4: AD 00 DD    ...
- AND #&FC                               ; 9AA7: 29 FC       ).
- ORA #2                                 ; 9AA9: 09 02       ..
- STA CIA2                              ; 9AAB: 8D 00 DD    ...
- LDA #&1B                               ; 9AAE: A9 1B       ..
- STA VIC+&11                              ; 9AB0: 8D 11 D0    ...
- LDA #&F0                               ; 9AB3: A9 F0       ..
- STA VIC+&18                              ; 9AB5: 8D 18 D0    ...
- CLI                                    ; 9AB8: 58          X
- LDA COLOUR_RAM                              ; 9AB9: AD 00 D8    ...
- ORA #8                                 ; 9ABC: 09 08       ..
- JSR &9AFE                          ; 9ABE: 20 FE 9A     ..
- LDA #5                                 ; 9AC1: A9 05       ..
- STA VIC+&26                              ; 9AC3: 8D 26 D0    .&.
+                        \ If we get here then we switch to multicolour bitmap
+                        \ mode
+
+ SEI                    \ Disable interrupts while we configure the VIC-II and
+                        \ CIA chips
+
+ LDA CIA2+&02           \ Set bits 0-1 of CIA2 port A to the output direction
+ ORA #%00000011         \ so we can write to the VIC-II bank selector, which is
+ STA CIA2+&02           \ mapped here (0 means input, 1 means output)
+
+ LDA CIA2+&00           \ Set bits 0-1 of CIA2 port A to configure the VIC-II to
+ AND #%11111100         \ use bank 1 (&C000 to &FFFF)
+ STA CIA2+&00
+
+ LDA #%00111011         \ Set VIC register &11 to configure the screen control
+ STA VIC+&11            \ register as follows:
+                        \
+                        \   * Bits 0-2 = vertical raster scroll of 3
+                        \
+                        \   * Bit 3 set = screen height of 25 rows
+                        \
+                        \   * Bit 4 set = enable screen
+                        \
+                        \   * Bit 5 set = bitmap mode
+                        \
+                        \   * Bit 6 clear = extended background mode off
+                        \
+                        \   * Bit 7 = bit 9 of raster line for interrupt
+
+ LDA #%00111000         \ Set VIC register &18 to set the following:
+ STA VIC+&18            \
+                        \   * Bits 1-3 = %100, so set the address of the screen
+                        \     bitmap to offset &2000 to &3FFF within the VIC-II
+                        \     bank at &C000 (so the bitmap is at &E000 to &FFFF)
+                        \
+                        \   * Bits 4-7 = %0011, so set the address of screen
+                        \     memory to offset &0C00 to &0FFF within the VIC-II
+                        \     bank at &C000 (so the screen's colour data is at
+                        \     &CC00 to &CFFF)
+
+ CLI                    \ Enable interrupts again
+
+ LDA COLOUR_RAM         \ ???
+ AND #7
+ JSR SetColourRAM
+
+ LDA #100               \ Set VIC register &12 to 100, so along with bit 7 of
+ STA VIC+&12            \ VIC register &11, this sets the raster interrupt to be
+                        \ generated when the raster reaches line 100
+
+ RTS                    \ Return from the subroutine
+
+.mode1
+
+                        \ If we get here then we switch to multicolour text mode
+
+ SEI                    \ Disable interrupts while we configure the VIC-II and
+                        \ CIA chips
+
+ LDA CIA2+&02           \ Set bits 0-1 of CIA2 port A to the output direction
+ ORA #%00000011         \ so we can write to the VIC-II bank selector, which is
+ STA CIA2+&02           \ mapped here (0 means input, 1 means output)
+
+ LDA CIA2+&00           \ Set bits 0-1 of CIA2 port A to configure the VIC-II to
+ AND #%11111100         \ use bank 1 (&4000 to &7FFF)
+ ORA #%00000010         \
+ STA CIA2+&00           \ The bank number is inverted, so setting bits 0-1 to
+                        \ %10 actually sets bank %01
+
+ LDA #%00011011         \ Set VIC register &11 to configure the screen control
+ STA VIC+&11            \ register as follows:
+                        \
+                        \   * Bits 0-2 = vertical raster scroll of 3
+                        \
+                        \   * Bit 3 set = screen height of 25 rows
+                        \
+                        \   * Bit 4 set = enable screen
+                        \
+                        \   * Bit 5 clear = text mode
+                        \
+                        \   * Bit 6 clear = extended background mode off
+                        \
+                        \   * Bit 7 = bit 9 of raster line for interrupt
+
+ LDA #%11110000         \ Set VIC register &18 to set the following:
+ STA VIC+&18            \
+                        \   * Bits 1-3 = %000, so set the address of character
+                        \     memory to offset &0000 to &07FF within the VIC-II
+                        \     bank at &4000 (so the screen's character memory is
+                        \     at &4000 to &47FF)
+                        \
+                        \   * Bits 4-7 = %1111, so set the address of screen
+                        \     memory to offset &3C00 to &3FFF within the VIC-II
+                        \     bank at &4000 (so screen memory is at &7C00 to
+                        \     &7FFF)
+
+ CLI                    \ Enable interrupts again
+
+ LDA COLOUR_RAM         \ ???
+ ORA #8
+ JSR SetColourRAM
+ LDA #5
+ STA VIC+&26
+
+                        \ Fall into sub_C9AC6 to ???
 
 \ ******************************************************************************
 \
@@ -5263,39 +5429,59 @@ INCLUDE "library/common/main/variable/sightsmoveaddrhi.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C9AFE
+\       Name: SetColourRAM
 \       Type: Subroutine
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: Set the 1000 bytes of colour RAM at &D800 to the colour in A, to
+\             define logical colour 3 in multicolour text mode 
 \
 \ ******************************************************************************
 
-.sub_C9AFE
+.SetColourRAM
 
- LDX #0                                 ; 9AFE: A2 00       ..
+ LDX #0                 \ We reset the 1000 bytes of colour RAM by writing to
+                        \ all 1024 bytes between &D800 and &DBFF, so set a byte
+                        \ counter in X to count 256 bytes
 
-.loop_C9B00
+.sram1
 
- STA COLOUR_RAM,X
- STA COLOUR_RAM+256,X
- STA COLOUR_RAM+512,X
- STA COLOUR_RAM+768,X
- DEX                                    ; 9B0C: CA          .
- BNE loop_C9B00                         ; 9B0D: D0 F1       ..
- RTS                                    ; 9B0F: 60          `
+ STA COLOUR_RAM,X       \ Set the X-th byte of the first page of colour RAM
+
+ STA COLOUR_RAM+&100,X  \ Set the X-th byte of the second page of colour RAM
+
+ STA COLOUR_RAM+&200,X  \ Set the X-th byte of the third page of of colour RAM
+
+ STA COLOUR_RAM+&300,X  \ Set the X-th byte of the fourth page of of colour RAM
+
+ DEX                    \ Decrement the byte counter
+
+ BNE sram1              \ Loop back until we have set all 4 * 256 bytes
+
+ RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
-\       Name: L9B10
+\       Name: screenMode
 \       Type: Variable
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: The current screen mode (multicolour text or multicolour bitmap)
 \
 \ ******************************************************************************
 
-.L9B10
+.screenMode
 
- EQUB 0
+ EQUB 0                 \ The current screen mode
+                        \
+                        \  * Bit 7 clear = multicolour bitmap mode with the
+                        \                  bitmap at &E000 to &FFFF and colour
+                        \                  data at &CC00 to &CFFF
+                        \
+                        \  * Bit 7 set = multicolour text mode with character
+                        \                memory at &4000 to &47FF and screen
+                        \                memory at &7C00 to &7FFF
+
+
+
 
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These bytes appear to be
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused

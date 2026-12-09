@@ -52,10 +52,16 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA CIA1+&0D           \ ???
- LDA CIA2+&0D
- PLA
- RTI
+ LDA CIA1+&0D           \ Read from register &0D of CIA1 to acknowledge any
+                        \ interrupts and clear them
+
+ LDA CIA2+&0D           \ Read from register &0D of CIA2 to acknowledge any
+                        \ interrupts and clear them
+
+ PLA                    \ Retrieve the value of A we stored on the stack at the
+                        \ start of the interrupt routine, so it is preserved
+
+ RTI                    \ Return from the interrupt handler
 
 ENDIF
 
@@ -94,15 +100,22 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- PHA                    \ ???
- LDA VIC+&19                              ; 95F9: AD 19 D0    ...
- BPL irqh1                         ; 95FC: 10 F1       ..
- LDA #1                                 ; 95FE: A9 01       ..
- STA VIC+&19                              ; 9600: 8D 19 D0    ...
- TXA                                    ; 9603: 8A          .
- PHA                                    ; 9604: 48          H
- TYA                                    ; 9605: 98          .
- PHA                                    ; 9606: 48          H
+ PHA                    \ Store A on the stack so we can preserve it across
+                        \ calls to the interrupt handler
+
+ LDA VIC+&19            \ If bit 7 of VIC register &19 is clear then this is not
+ BPL irqh1              \ the raster line interrupt, so jump to irqh1 to return
+                        \ from the interrupt handler
+
+ LDA #%00000001         \ This is the raster line interrupt, so write a set bit
+ STA VIC+&19            \ to bit 0 of VIC register &19 to acknowledge the raster
+                        \ interrupt
+
+ TXA                    \ Store X on the stack so we can preserve it across
+ PHA                    \ calls to the interrupt handler
+
+ TYA                    \ Store Y on the stack so we can preserve it across
+ PHA                    \ calls to the interrupt handler
 
 ENDIF
 
@@ -112,73 +125,95 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA L9B10                              ; 9608: AD 10 9B    ...
- BEQ C963E                              ; 960B: F0 31       .1
- LDX L9588                              ; 960D: AE 88 95    ...
- DEX                                    ; 9610: CA          .
- BPL C9615                              ; 9611: 10 02       ..
- LDX #4                                 ; 9613: A2 04       ..
+ LDA screenMode         \ If screenMode = 0 then the screen is in multicolour
+ BEQ irqh4              \ bitmap mode, so jump to irqh4
 
-.C9615
+                        \ If we get here then then the screen is in multicolour
+                        \ text mode
 
- STX L9588                              ; 9615: 8E 88 95    ...
- LDA L9589,X                            ; 9618: BD 89 95    ...
- STA VIC+&12                              ; 961B: 8D 12 D0    ...
- LDA VIC+&11                              ; 961E: AD 11 D0    ...
- AND #&7F                               ; 9621: 29 7F       ).
- STA VIC+&11                              ; 9623: 8D 11 D0    ...
- LDA L958E,X                            ; 9626: BD 8E 95    ...
- STA VIC+&18                              ; 9629: 8D 18 D0    ...
- CPX L9593                              ; 962C: EC 93 95    ...
- BEQ C963E                              ; 962F: F0 0D       ..
- LDA drawLandscape                              ; 9631: AD 4D 0C    .M.
- BPL C963B                              ; 9634: 10 05       ..
- LDA #4                                 ; 9636: A9 04       ..
- JSR DrawBlackDots+2                       ; 9638: 20 61 94     a.
+ LDX screenStrip        \ Set X to the number of the last screen strip that we
+                        \ draw in the last interrupt
 
-.C963B
+ DEX                    \ Decrement X to give us the number of the screen strip
+                        \ we need to draw in this interrupt
 
- JMP C96B4                              ; 963B: 4C B4 96    L..
+ BPL irqh2              \ If we just decremented X below zero then set X = 4, so
+ LDX #4                 \ X iterates through 4, 3, 2, 1, 0 and repeats
 
-.C963E
+.irqh2
 
- LDA L00B3                              ; 963E: A5 B3       ..
- BMI C963B                              ; 9640: 30 F9       0.
- LDA #&80                               ; 9642: A9 80       ..
- STA L00B3                              ; 9644: 85 B3       ..
+ STX screenStrip        \ Update screenStrip with the number of the screen strip
+                        \ we are about to draw
+
+ LDA screenStripLine,X  \ Set VIC register &12 to the X-th entry from the table
+ STA VIC+&12            \ at screenStripLine, which contains the raster line for
+                        \ the next strip line
+
+ LDA VIC+&11            \ Clear bit 7 of VIC register &11 to set the raster
+ AND #%01111111         \ interrupt to be generated at the scan line we just set
+ STA VIC+&11            \ in VIC register &12, so that it is generated at the
+                        \ start of the next screen strip
+
+ LDA screenStripAddr,X  \ ???
+ STA VIC+&18
+ CPX L9593
+ BEQ irqh4
+ LDA drawLandscape
+ BPL irqh3
+ LDA #4
+ JSR DrawBlackDots+2
+
+.irqh3
+
+ JMP irqh13             \ Jump to irqh13 to return from the interrupt handler
+
+.irqh4
+
+                        \ If we get here then then the screen is in multicolour
+                        \ bitmap mode
+
+ LDA soundIRQ           \ If bit 7 of soundIRQ is set then jump to irqh13 via
+ BMI irqh3              \ irqh3 to return from the interrupt handler
+
+                        \ Bit 7 of soundIRQ is clear so we process the sound for
+                        \ this interrupt
+
+ LDA #%10000000         \ Set bit 7 of soundIRQ so we do not process the sound
+ STA soundIRQ           \ in the next interrupt (so this ensures we only process
+                        \ the sound on every other interrupt)
 
 ENDIF
 
  DEC soundCounter       \ Decrement the sound counter so we can detect when the
- BPL irqh2              \ current sound effect has finished, making sure it
+ BPL irqh5              \ current sound effect has finished, making sure it
  INC soundCounter       \ doesn't go below zero
 
-.irqh2
+.irqh5
 
 IF _C64_VERSION
 
- LDA #3                                 ; 964E: A9 03       ..
- JSR SID1                             ; 9650: 20 C5 FF     ..
- JSR SID2                             ; 9653: 20 C2 FF     ..
+ LDA #3                 \ ???
+ JSR IRQHandlerSID1
+ JSR IRQHandlerSID2
 
 ENDIF
 
  LDA gameInProgress     \ If bit 7 of gameInProgress is set then a game is not
- BMI irqh8              \ currently in progress and we are in the title and
-                        \ preview screens, so jump to irqh8 to skip the
+ BMI irqh12             \ currently in progress and we are in the title and
+                        \ preview screens, so jump to irqh12 to skip the
                         \ following and return from the interrupt handler
                         \ without updating the game state
 
  LDA sentinelHasWon     \ If bit 7 of sentinelHasWon is set then the Sentinel
- BMI irqh7              \ has won the game, so jump to irqh7 to draw black dots
+ BMI irqh11             \ has won the game, so jump to irqh11 to draw black dots
                         \ on the game over screen (when it is showing)
 
  LDA gamePaused         \ If bit 7 of gamePaused is set then the game is paused,
- BMI irqh5              \ so jump to irqh5 to scan for the unpause and volume
+ BMI irqh9              \ so jump to irqh9 to scan for the unpause and volume
                         \ keys and return from the interrupt handler
 
  LDA scrollCounter      \ If scrollCounter = 0 then we do not need to scroll the
- BEQ irqh3              \ player's landscape view, so jump to irqh3 to skip the
+ BEQ irqh6              \ player's landscape view, so jump to irqh6 to skip the
                         \ scrolling process
 
                         \ If we get here then we still have scrollCounter steps
@@ -205,16 +240,16 @@ ELIF _C64_VERSION
 
 ENDIF
 
-.irqh3
+.irqh6
 
  LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
- BMI irqh4              \ has not yet been activated at the start of the game,
-                        \ so jump to irqh4 to skip the following
+ BMI irqh7              \ has not yet been activated at the start of the game,
+                        \ so jump to irqh7 to skip the following
 
 IF _C64_VERSION
 
  LDA L0CD8              \ ???
- BMI irqh4
+ BMI irqh7
 
 ENDIF
 
@@ -222,30 +257,30 @@ ENDIF
 
  JSR UpdateScanner      \ Update the scanner, if required
 
-.irqh4
+.irqh7
 
  LDA focusOnKeyAction   \ If bit 7 of focusOnKeyAction is set then the game is
- BMI irqh8              \ currently focusing effort on implementing a key action
-                        \ such as a landscape pan, so jump to irqh8 to skip the
+ BMI irqh12             \ currently focusing effort on implementing a key action
+                        \ such as a landscape pan, so jump to irqh12 to skip the
                         \ following keyboard scan
 
 IF _C64_VERSION
 
  LDA L130B              \ ???
- BEQ C968E
+ BEQ irqh8
  DEC L130B
- BNE irqh8
+ BNE irqh12
 
-.C968E
+.irqh8
 
 ENDIF
 
  JSR CheckForKeyPresses \ Check for various game key presses and update the key
                         \ logger and relevant variables
 
- JMP irqh8              \ Jump to irqh8 to return from the interrupt handler
+ JMP irqh12             \ Jump to irqh12 to return from the interrupt handler
 
-.irqh5
+.irqh9
 
                         \ If we get here then the game is paused, so we scan for
                         \ key presses and discard them all except for the
@@ -264,24 +299,24 @@ ENDIF
  LDA #%10000000         \ Set A = %10000000 to reset the three entries, as the
                         \ set bit 7 indicates an empty entry in the logger
 
-.irqh6
+.irqh10
 
  STA keyLogger,X        \ Reset the X-th entry in the key logger
 
  DEX                    \ Decrement the loop counter
 
- BPL irqh6              \ Loop back until we have reset all four entries
+ BPL irqh10             \ Loop back until we have reset all four entries
 
- JMP irqh8              \ Jump to irqh8 to return from the interrupt handler
+ JMP irqh12             \ Jump to irqh12 to return from the interrupt handler
 
-.irqh7
+.irqh11
 
                         \ If we get here then the Sentinel has won the game, so
                         \ we draw black dots on the game over screen (when it is
                         \ showing)
 
  LDA drawLandscape      \ If bit 7 of drawLandscape is clear, skip the following
- BPL irqh8              \ to return from the interrupt handler
+ BPL irqh12             \ to return from the interrupt handler
 
                         \ If bit 7 of drawLandscape is set then we are showing
                         \ the game over screen, which combines dithering of an
@@ -304,14 +339,14 @@ ELIF _C64_VERSION
 
 ENDIF
 
-.irqh8
+.irqh12
 
 IF _C64_VERSION
 
  LDA #0                 \ ???
- STA L00B3
+ STA soundIRQ
 
-.C96B4
+.irqh13
 
 ENDIF
 
