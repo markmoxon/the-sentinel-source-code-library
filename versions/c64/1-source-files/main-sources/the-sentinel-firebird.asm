@@ -44,6 +44,13 @@
 
  LOAD% = &02A7          \ The address where the code will be loaded
 
+ VIC = &D000            \ Registers for the VIC-II video controller chip, which
+                        \ are memory-mapped to the 46 bytes from &D000 to &D02E
+                        \ (see page 454 of the Programmer's Reference Guide)
+
+ COLOUR_RAM = &D800     \ The address of colour RAM for the standard text mode
+                        \ for when the computer starts up
+
  KERNALSETLFS = &FFBA   \ The Kernal function to set the logical, first, and
                         \ second addresses for file access
 
@@ -181,17 +188,26 @@
                         \
                         \ So this sets the filename to "GM*"
 
- LDX #0                 \ ???
+ LDX #0                 \ We now clear the screen by setting the colour of text
+                        \ to the background colour, which we do by setting each
+                        \ byte in colour RAM
 
 .rgma1
 
- LDA &D021              \ ???
- STA &D800,X
- STA &D900,X
- STA &DA00,X
- STA &DB00,X
- INX
- BNE rgma1
+ LDA VIC+&21            \ Set A to the contents of VIC register &21, which
+                        \ contains the current background colour
+
+ STA COLOUR_RAM,X       \ Set the X-th byte of the first page of colour RAM
+
+ STA COLOUR_RAM+&100,X  \ Set the X-th byte of the second page of colour RAM
+
+ STA COLOUR_RAM+&200,X  \ Set the X-th byte of the third page of of colour RAM
+
+ STA COLOUR_RAM+&300,X  \ Set the X-th byte of the fourth page of of colour RAM
+
+ INX                    \ Increment the byte counter in X
+
+ BNE rgma1              \ Loop back until we have 
 
  LDA #0                 \ Call the Kernal's LOAD function to load the GMA* file
  JSR KERNALLOAD         \ as follows:

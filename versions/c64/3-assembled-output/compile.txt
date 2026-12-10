@@ -14241,7 +14241,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8FAA   10 05      BPL &8FB1
      8FAC   A9 FF      LDA #&FF
      8FAE   8D 19 D0   STA &D019
-.C8FB1
+.igno1
      8FB1   68         PLA
      8FB2   40         RTI
 .L8FB3

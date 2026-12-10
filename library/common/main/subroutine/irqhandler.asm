@@ -103,13 +103,13 @@ ELIF _C64_VERSION
  PHA                    \ Store A on the stack so we can preserve it across
                         \ calls to the interrupt handler
 
- LDA VIC+&19            \ If bit 7 of VIC register &19 is clear then this is not
- BPL irqh1              \ the raster line interrupt, so jump to irqh1 to return
-                        \ from the interrupt handler
+ LDA VIC+&19            \ If bit 7 of VIC register &19 is clear then there are
+ BPL irqh1              \ no VIC interrupts to acknowledge, so jump to irqh1 to
+                        \ return from the interrupt handler
 
- LDA #%00000001         \ This is the raster line interrupt, so write a set bit
- STA VIC+&19            \ to bit 0 of VIC register &19 to acknowledge the raster
-                        \ interrupt
+ LDA #%00000001         \ This must be the raster line interrupt, so write a set
+ STA VIC+&19            \ bit to bit 0 of VIC register &19 to acknowledge the
+                        \ raster interrupt
 
  TXA                    \ Store X on the stack so we can preserve it across
  PHA                    \ calls to the interrupt handler
@@ -156,10 +156,13 @@ IF _C64_VERSION
 
  LDA screenStripAddr,X  \ ???
  STA VIC+&18
+
  CPX L9593
  BEQ irqh4
+
  LDA drawLandscape
  BPL irqh3
+
  LDA #4
  JSR DrawBlackDots+2
 
@@ -268,6 +271,7 @@ IF _C64_VERSION
 
  LDA L130B              \ ???
  BEQ irqh8
+
  DEC L130B
  BNE irqh12
 
