@@ -16215,16 +16215,16 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9ABE   20 FE 9A   JSR &9AFE
      9AC1   A9 05      LDA #&05
      9AC3   8D 26 D0   STA &D026
-.sub_C9AC6
+.SetCharacters7C00
      9AC6   A9 04      LDA #&04
      9AC8   85 74      STA &74
      9ACA   A9 00      LDA #&00
      9ACC   85 70      STA &70
      9ACE   A9 7C      LDA #&7C
      9AD0   85 71      STA &71
-.loop_C9AD2
+.setc1
      9AD2   A0 00      LDY #&00
-.loop_C9AD4
+.setc2
      9AD4   98         TYA
      9AD5   91 70      STA (&70),Y
      9AD7   C8         INY
@@ -16240,7 +16240,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9AE9   C6 74      DEC &74
      9AEB   D0 E5      BNE &9AD2
      9AED   A2 28      LDX #&28
-.loop_C9AEF
+.setc3
      9AEF   8A         TXA
      9AF0   9D 98 7F   STA &7F98,X
      9AF3   E8         INX

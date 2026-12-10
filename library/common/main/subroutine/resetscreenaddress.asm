@@ -76,7 +76,7 @@ ELIF _C64_VERSION
  STA L0094
  STA L0095
 
- JSR sub_C9AC6          \ ???
+ JSR SetCharacters7C00  \ ???
 
 ENDIF
 
