@@ -206,8 +206,9 @@
  BNE entr3              \ Loop back until we have generated 256 seeds
 
                         \ We now generate another 256 seed numbers to fill the
-                        \ entire page at &0200, which overwrites the operating
-                        \ system's workspace with random noise
+                        \ entire page at &0200, which overwrites the memory used
+                        \ by the loader with random noise so there are no clues
+                        \ left for the crackers
 
 .entr4
 

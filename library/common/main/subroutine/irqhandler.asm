@@ -129,13 +129,16 @@ IF _C64_VERSION
  BEQ irqh4              \ bitmap mode, so jump to irqh4
 
                         \ If we get here then then the screen is in multicolour
-                        \ text mode
+                        \ text mode, so this is the game screen
 
- LDX screenStrip        \ Set X to the number of the last screen strip that we
-                        \ draw in the last interrupt
+ LDX screenStrip        \ Set X to the number of the screen strip that we drew
+                        \ in the last interrupt
 
  DEX                    \ Decrement X to give us the number of the screen strip
-                        \ we need to draw in this interrupt
+                        \ we need to draw in this interrupt (as we work through
+                        \ the strips in reverse numerical order, from strip 4 at
+                        \ the top of the screen to strip 0 at the bottom of the
+                        \ screen)
 
  BPL irqh2              \ If we just decremented X below zero then set X = 4, so
  LDX #4                 \ X iterates through 4, 3, 2, 1, 0 and repeats
@@ -147,24 +150,60 @@ IF _C64_VERSION
 
  LDA screenStripLine,X  \ Set VIC register &12 to the X-th entry from the table
  STA VIC+&12            \ at screenStripLine, which contains the raster line for
-                        \ the next strip line
+                        \ the next strip line (i.e. the next strip line down the
+                        \ screen, which has a strip lower number as we are
+                        \ working through them in reverse numerical order)
 
  LDA VIC+&11            \ Clear bit 7 of VIC register &11 to set the raster
  AND #%01111111         \ interrupt to be generated at the scan line we just set
  STA VIC+&11            \ in VIC register &12, so that it is generated at the
                         \ start of the next screen strip
 
- LDA screenStripAddr,X  \ ???
- STA VIC+&18
+ LDA screenStripAddr,X  \ Set VIC register &18 to the X-th entry from the table
+ STA VIC+&18            \ at screenStripAddr, which sets the addresses of
+                        \ character memory for the strip we are about to draw,
+                        \ as follows:
+                        \
+                        \   * When drawing strip 4 at the top of the screen,
+                        \     character memory is at offset &0000 to &07FF,
+                        \     which is &4000 to &47FF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 3 at the top of the screen,
+                        \     character memory is at offset &0800 to &0FFF,
+                        \     which is &4800 to &4FFF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 2 at the top of the screen,
+                        \     character memory is at offset &1000 to &17FF,
+                        \     which is &5000 to &57FF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 1 at the top of the screen,
+                        \     character memory is at offset &1800 to &1FFF,
+                        \     which is &5800 to &5FFF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 0 at the top of the screen,
+                        \     character memory is at offset &2000 to &27FF,
+                        \     which is &6000 to &67FF within VIC-II bank 1
+                        \
+                        \ Screen memory remains at offset &3C00 to &3FFF
+                        \ throughout the drawing process (i.e. &7C00 to &7FFF
+                        \ within VIC-II bank 1
 
- CPX L9593
+ CPX L9593              \ ???
  BEQ irqh4
 
- LDA drawLandscape
- BPL irqh3
+ LDA drawLandscape      \ If bit 7 of drawLandscape is clear, skip the following
+ BPL irqh3              \ to return from the interrupt handler
 
- LDA #4
- JSR DrawBlackDots+2
+                        \ If bit 7 of drawLandscape is set then we are showing
+                        \ the game over screen, which combines dithering of an
+                        \ object to the screen while at the same time fading the
+                        \ screen to black, to create the hypnotic effect of the
+                        \ winning entity fading in and out of the screen as the
+                        \ game ends
+
+ LDA #4                 \ Draw 4 randomly positioned dots on the screen in
+ JSR DrawBlackDots+2    \ colour 1 (black) to fade the screen to black in a
+                        \ slowly decaying manner
 
 .irqh3
 
@@ -172,8 +211,9 @@ IF _C64_VERSION
 
 .irqh4
 
-                        \ If we get here then then the screen is in multicolour
-                        \ bitmap mode
+                        \ If we get here then then the screen is either in
+                        \ multicolour bitmap mode or it's in multicolour text
+                        \ mode and the strip number in X = L9593 above ???
 
  LDA soundIRQ           \ If bit 7 of soundIRQ is set then jump to irqh13 via
  BMI irqh3              \ irqh3 to return from the interrupt handler
@@ -339,7 +379,7 @@ ELIF _C64_VERSION
 
  LDA #4                 \ Draw 4 randomly positioned dots on the screen in
  JSR DrawBlackDots+2    \ colour 1 (black) to fade the screen to black in a
-                        \ slowly decaying manner ???
+                        \ slowly decaying manner
 
 ENDIF
 

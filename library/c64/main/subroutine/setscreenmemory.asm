@@ -21,9 +21,11 @@
  STA VIC+&23            \ to the colour number in bits 0-3 (i.e. colour 1,
                         \ white)
 
-                        \ We now set the character numbers in screen memory to
-                        \ the offset within the page, so each page gets filled
+                        \ We now fill memory from &5800 to &5FFF with ascending
+                        \ numbers within each page, so each page gets filled
                         \ with 0, 1, 2, 3, 4, ... 252, 253, 254, 255
+                        \
+                        \ I don't know why ???
 
  LDX #0                 \ Set X to use as the offset into each page
 
@@ -31,14 +33,14 @@
 
  TXA                    \ Set A to the offset in X
 
- STA SCREEN_RAM+&400,X  \ Set the number of the character at offset X within
- STA SCREEN_RAM+&500,X  \ each page of screen memory to the offset within that
- STA SCREEN_RAM+&600,X  \ page
- STA SCREEN_RAM+&700,X
- STA SCREEN_RAM,X
- STA SCREEN_RAM+&100,X
- STA SCREEN_RAM+&200,X
- STA SCREEN_RAM+&300,X
+ STA &5C00,X            \ Set the number of the character at offset X within
+ STA &5D00,X            \ each page of screen memory to the offset within that
+ STA &5E00,X            \ page
+ STA &5F00,X
+ STA &5800,X
+ STA &5900,X
+ STA &5A00,X
+ STA &5B00,X
 
  DEX                    \ Decrement the offset
 

@@ -1,15 +1,8 @@
- SCREEN_RAM = &5800
-
 L4780 = &4780
 L4F80 = &4F80
 L5780 = &5780
 L5F80 = &5F80
 L6780 = &6780
-
-L4A50 = &4A50
-L4A5C = &4A5C
-L4F51 = &4F51
-L5049 = &5049
 
 L7C00 = &7C00
 L7D90 = &7D90
@@ -2965,21 +2958,22 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 \       Name: screenStripLine
 \       Type: Variable
 \   Category: Graphics
-\    Summary: The raster line of the start of the next screen strip
+\    Summary: The raster line of the start of the next screen strip, as we work
+\             through the strips in reverse numerical order (4, 3, 2, 1, 0)
 \
 \ ******************************************************************************
 
 .screenStripLine
 
- EQUB 53                \ Screen strip 1 starts at raster line 53
+ EQUB 53                \ Screen strip 4 starts at raster line 53
 
- EQUB 213               \ Screen strip 2 starts at raster line 213
+ EQUB 213               \ Screen strip 0 starts at raster line 213
 
- EQUB 173               \ Screen strip 3 starts at raster line 173
+ EQUB 173               \ Screen strip 1 starts at raster line 173
 
- EQUB 133               \ Screen strip 4 starts at raster line 133
+ EQUB 133               \ Screen strip 2 starts at raster line 133
 
- EQUB 93                \ Screen strip 0 starts at raster line 93
+ EQUB 93                \ Screen strip 3 starts at raster line 93
 
 \ ******************************************************************************
 \
@@ -3580,8 +3574,6 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 \ ******************************************************************************
 
 .sub_C98CC
-
-\ Is this ever called?
 
  LDA #0                                 ; 98CC: A9 00       ..
  STA L0096                              ; 98CE: 85 96       ..
