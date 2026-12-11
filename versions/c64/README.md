@@ -32,7 +32,7 @@ This repository is automatically generated from [The Sentinel source code librar
 
 The Sentinel was written by Geoff Crammond and is copyright &copy; Firebird 1986.
 
-The code on this site has been reconstructed from a disassembly of the version released on the [Play It Again Sam 6 compilation](https://bbcmicro.co.uk/game.php?id=2457).
+The code on this site has been reconstructed from a disassembly of the of the Firebird GMA86 version.
 
 The commentary is copyright &copy; Mark Moxon. Any misunderstandings or mistakes in the documentation are entirely my fault.
 
