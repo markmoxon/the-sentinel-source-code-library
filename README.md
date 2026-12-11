@@ -18,10 +18,12 @@ See [my profile](https://github.com/markmoxon) for more repositories to explore.
 <hr>
 </details>
 
+*The Commodore 64 section of this repository is a work in progress; see the [The Sentinel source code on the Commodore 64](https://github.com/markmoxon/the-sentinel-source-code-commodore-64) for details.*
+
 This repository contains a source code library that is used as a single source of truth when building the following repositories:
 
-* [BBC Micro The Sentinel source code](https://github.com/markmoxon/the-sentinel-source-code-bbc-micro)
-* [Commodore 64 The Sentinel source code](https://github.com/markmoxon/the-sentinel-source-code-commodore-64)
+* [The Sentinel source code on the BBC Micro](https://github.com/markmoxon/the-sentinel-source-code-bbc-micro)
+* [The Sentinel source code on the Commodore 64](https://github.com/markmoxon/the-sentinel-source-code-commodore-64)
 
 It is also used when building the [thesentinel.bbcelite.com website](https://thesentinel.bbcelite.com).
 
