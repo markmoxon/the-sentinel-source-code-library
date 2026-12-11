@@ -37,11 +37,11 @@ The build process is as follows:
 
 * A simple `make` will build the default variants for both versions of The Sentinel. This is equivalent to `make all`.
 
-* To build a single version, add the version name to the `make` command, so `make master` will only build the BBC Master version, for example.
+* To build a single version, add the version name to the `make` command, so `make c64` will only build the Commodore 64 version, for example.
 
-* To build a specific variant, add `variant-<version>=xxx` to the `make` command, so `make master variant-master=compact` will build the Compact variant of the BBC Master version, while `make variant-master=compact variant-6502sp=executive` will build both versions of The Sentinel, with the Master and 6502 Second Processor versions building the Compact and Executive variants respectively.
+<!--* To build a specific variant, add `variant-<version>=xxx` to the `make` command, so `make master variant-master=compact` will build the Compact variant of the BBC Master version, while `make variant-master=compact variant-6502sp=executive` will build both versions of The Sentinel, with the Master and 6502 Second Processor versions building the Compact and Executive variants respectively.-->
 
-* To build a specific version and automatically run it in the b2 emulator, add `b2-<version>` to the `make` command, so `make master b2-master` will build and load the BBC Master version into b2, for example.
+* To build a specific version and automatically run it in the b2 emulator, add `b2-<version>` to the `make` command, so `make bbc b2-bbc` will build and load the BBC Micro version into b2, for example.
 
 ## Acknowledgements
 
