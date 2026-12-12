@@ -206,21 +206,22 @@
  BNE entr3              \ Loop back until we have generated 256 seeds
 
                         \ We now generate another 256 seed numbers to fill the
-                        \ entire page at &0200, which overwrites the memory used
-                        \ by the loader with random noise so there are no clues
-                        \ left for the crackers
+                        \ entire page at randomStatic, which we use to produce
+                        \ random static in the scanner in the UpdateScannerNow
+                        \ routine
 
 .entr4
 
  JSR GetNextSeedNumber  \ Set A to the next number from the landscape's sequence
                         \ of seed numbers
 
- STA &0200,X            \ Store the seed number in the X-th byte fo &0200
+ STA randomStatic,X     \ Store the seed number in the X-th byte of the page at
+                        \ randomStatic
 
  DEX                    \ Decrement the counter in X
 
- BNE entr4              \ Loop back until we have randomised the whole page from
-                        \ &0200 to &02FF
+ BNE entr4              \ Loop back until we have randomised the whole page at
+                        \ randomStatic
 
  JMP MainTitleLoop      \ Jump to MainTitleLoop to start the main title loop,
                         \ where we display the title screen, fetch the landscape

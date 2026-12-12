@@ -80,7 +80,7 @@ INCLUDE "library/common/main/workspace/stack_variables.asm"
  ORG CODE%              \ Set the assembly address to &0400
 
 INCLUDE "library/common/main/variable/tiledata.asm"
-INCLUDE "library/common/main/workspace/mos_sound_and_printer_buffers.asm"
+INCLUDE "library/bbc/main/workspace/mos_sound_and_printer_buffers.asm"
 INCLUDE "library/common/main/variable/xobject.asm"
 INCLUDE "library/common/main/variable/yobjecthi.asm"
 INCLUDE "library/common/main/variable/zobject.asm"

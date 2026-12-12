@@ -104,6 +104,7 @@
 
 INCLUDE "library/common/main/workspace/zero_page.asm"
 INCLUDE "library/common/main/workspace/stack_variables.asm"
+INCLUDE "library/c64/main/workspace/scanner_static.asm"
 
 \ ******************************************************************************
 \
@@ -117,7 +118,40 @@ INCLUDE "library/common/main/workspace/stack_variables.asm"
  ORG CODE%              \ Set the assembly address to &0400
 
 INCLUDE "library/common/main/variable/tiledata.asm"
-INCLUDE "library/common/main/workspace/mos_sound_and_printer_buffers.asm"
+
+ EQUB &FF, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
+ EQUB &C0, &C0, &C0, &C0, &04, &04, &04, &04    \ noise and have no meaning
+ EQUB &00, &00, &00, &64, &00, &00, &00, &FF
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &05, &00, &00, &00, &FF
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &FF, &00, &00, &00, &00, &F0, &00, &0E
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &64, &06, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &90
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+
 INCLUDE "library/common/main/variable/xobject.asm"
 INCLUDE "library/common/main/variable/yobjecthi.asm"
 INCLUDE "library/common/main/variable/zobject.asm"
@@ -543,165 +577,165 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
 
 .sub_C3700
 
- LDX viewingObject                              ; 3700: A6 6E       .n
- LDA xObject,X                            ; 3702: BD 00 09    ...
- STA xTileViewer                              ; 3705: 85 03       ..
- LDA zObject,X                            ; 3707: BD 80 09    ...
- STA zTileViewer                              ; 370A: 85 1D       ..
- LDA #&1F                               ; 370C: A9 1F       ..
- STA zTile                              ; 370E: 85 26       .&
+ LDX viewingObject
+ LDA xObject,X
+ STA xTileViewer
+ LDA zObject,X
+ STA zTileViewer
+ LDA #&1F
+ STA zTile
 
 .C3710
 
- LDA #&1F                               ; 3710: A9 1F       ..
- STA xTile                              ; 3712: 85 24       .$
- JSR ProcessSound                          ; 3714: 20 2C 35     ,5
+ LDA #&1F
+ STA xTile
+ JSR ProcessSound
 
 .C3717
 
- LDA #&80                               ; 3717: A9 80       ..
- STA xDeltaLo                              ; 3719: 85 80       ..
- STA zDeltaLo                              ; 371B: 85 82       ..
- CLC                                    ; 371D: 18          .
- LDA xTile                              ; 371E: A5 24       .$
- SBC xTileViewer                              ; 3720: E5 03       ..
- STA xVectorHi                              ; 3722: 85 86       ..
- BPL C3731                              ; 3724: 10 0B       ..
- LDA #0                                 ; 3726: A9 00       ..
- SEC                                    ; 3728: 38          8
- SBC xDeltaLo                              ; 3729: E5 80       ..
- STA xDeltaLo                              ; 372B: 85 80       ..
- LDA #0                                 ; 372D: A9 00       ..
- SBC xVectorHi                              ; 372F: E5 86       ..
+ LDA #&80
+ STA xDeltaLo
+ STA zDeltaLo
+ CLC
+ LDA xTile
+ SBC xTileViewer
+ STA xVectorHi
+ BPL C3731
+ LDA #0
+ SEC
+ SBC xDeltaLo
+ STA xDeltaLo
+ LDA #0
+ SBC xVectorHi
 
 .C3731
 
- STA xDeltaAbsoluteHi                              ; 3731: 85 83       ..
- CLC                                    ; 3733: 18          .
- LDA zTile                              ; 3734: A5 26       .&
- SBC zTileViewer                              ; 3736: E5 1D       ..
- STA zDeltaHi                              ; 3738: 85 88       ..
- BPL C3747                              ; 373A: 10 0B       ..
- LDA #0                                 ; 373C: A9 00       ..
- SEC                                    ; 373E: 38          8
- SBC zDeltaLo                              ; 373F: E5 82       ..
- STA zDeltaLo                              ; 3741: 85 82       ..
- LDA #0                                 ; 3743: A9 00       ..
- SBC zDeltaHi                              ; 3745: E5 88       ..
+ STA xDeltaAbsoluteHi
+ CLC
+ LDA zTile
+ SBC zTileViewer
+ STA zDeltaHi
+ BPL C3747
+ LDA #0
+ SEC
+ SBC zDeltaLo
+ STA zDeltaLo
+ LDA #0
+ SBC zDeltaHi
 
 .C3747
 
- STA zDeltaAbsoluteHi                              ; 3747: 85 85       ..
- JSR GetHypotenuseAngle                          ; 3749: 20 87 92     ..
- LDA xTile                              ; 374C: A5 24       .$
- ASL A                                  ; 374E: 0A          .
- ASL A                                  ; 374F: 0A          .
- ASL A                                  ; 3750: 0A          .
- AND #&E0                               ; 3751: 29 E0       ).
- ORA zTile                              ; 3753: 05 26       .&
- STA drawingTableIndex                              ; 3755: 85 21       .!
- TAY                                    ; 3757: A8          .
- LDA xTile                              ; 3758: A5 24       .$
- AND #3                                 ; 375A: 29 03       ).
- CLC                                    ; 375C: 18          .
- ADC #4                                 ; 375D: 69 04       i.
- STA tileDataPage+1                              ; 375F: 85 5F       ._
- ADC #&B8                               ; 3761: 69 B8       i.
- STA L00A9                              ; 3763: 85 A9       ..
- ADC #4                                 ; 3765: 69 04       i.
- STA L00AB                              ; 3767: 85 AB       ..
- ADC #4                                 ; 3769: 69 04       i.
- STA L00AD                              ; 376B: 85 AD       ..
- ADC #4                                 ; 376D: 69 04       i.
- STA L00AF                              ; 376F: 85 AF       ..
- LDA angleLo                              ; 3771: A5 8A       ..
- STA (L00A8),Y                          ; 3773: 91 A8       ..
- LDA angleHi                              ; 3775: A5 8B       ..
- STA (L00AA),Y                          ; 3777: 91 AA       ..
- JSR GetHypotenuse                          ; 3779: 20 7F 93     ..
- LDA (tileDataPage),Y                          ; 377C: B1 5E       .^
- CMP #&C0                               ; 377E: C9 C0       ..
- BCC C3792                              ; 3780: 90 10       ..
+ STA zDeltaAbsoluteHi
+ JSR GetHypotenuseAngle
+ LDA xTile
+ ASL A
+ ASL A
+ ASL A
+ AND #&E0
+ ORA zTile
+ STA drawingTableIndex
+ TAY
+ LDA xTile
+ AND #3
+ CLC
+ ADC #4
+ STA tileDataPage+1
+ ADC #&B8
+ STA L00A9
+ ADC #4
+ STA L00AB
+ ADC #4
+ STA L00AD
+ ADC #4
+ STA L00AF
+ LDA angleLo
+ STA (L00A8),Y
+ LDA angleHi
+ STA (L00AA),Y
+ JSR GetHypotenuse
+ LDA (tileDataPage),Y
+ CMP #&C0
+ BCC C3792
 
 .loop_C3782
 
- AND #&3F ; '?'                         ; 3782: 29 3F       )?
- TAY                                    ; 3784: A8          .
- LDA objectFlags,Y                            ; 3785: B9 00 01    ...
- CMP #&40 ; '@'                         ; 3788: C9 40       .@
- BCS loop_C3782                         ; 378A: B0 F6       ..
- LDA yObjectHi,Y                            ; 378C: B9 40 09    .@.
- JMP C3796                              ; 378F: 4C 96 37    L.7
+ AND #&3F
+ TAY
+ LDA objectFlags,Y
+ CMP #&40
+ BCS loop_C3782
+ LDA yObjectHi,Y
+ JMP C3796
 
 .C3792
 
- LSR A                                  ; 3792: 4A          J
- LSR A                                  ; 3793: 4A          J
- LSR A                                  ; 3794: 4A          J
- LSR A                                  ; 3795: 4A          J
+ LSR A
+ LSR A
+ LSR A
+ LSR A
 
 .C3796
 
- STA U                              ; 3796: 85 75       .u
- LDX viewingObject                              ; 3798: A6 6E       .n
- LDA #0                                 ; 379A: A9 00       ..
- SEC                                    ; 379C: 38          8
- SBC yObjectLo,X                            ; 379D: FD 00 0A    ...
- STA xDeltaLo                              ; 37A0: 85 80       ..
- LDA U                              ; 37A2: A5 75       .u
- SBC yObjectHi,X                            ; 37A4: FD 40 09    .@.
- STA xVectorHi                              ; 37A7: 85 86       ..
- BPL C37B6                              ; 37A9: 10 0B       ..
- LDA #0                                 ; 37AB: A9 00       ..
- SEC                                    ; 37AD: 38          8
- SBC xDeltaLo                              ; 37AE: E5 80       ..
- STA xDeltaLo                              ; 37B0: 85 80       ..
- LDA #0                                 ; 37B2: A9 00       ..
- SBC xVectorHi                              ; 37B4: E5 86       ..
+ STA U
+ LDX viewingObject
+ LDA #0
+ SEC
+ SBC yObjectLo,X
+ STA xDeltaLo
+ LDA U
+ SBC yObjectHi,X
+ STA xVectorHi
+ BPL C37B6
+ LDA #0
+ SEC
+ SBC xDeltaLo
+ STA xDeltaLo
+ LDA #0
+ SBC xVectorHi
 
 .C37B6
 
- STA xDeltaAbsoluteHi                              ; 37B6: 85 83       ..
- LDA hypotenuseLo                              ; 37B8: A5 7C       .|
- STA zDeltaLo                              ; 37BA: 85 82       ..
- LDA hypotenuseHi                              ; 37BC: A5 7D       .}
- STA zDeltaAbsoluteHi                              ; 37BE: 85 85       ..
- LDA #0                                 ; 37C0: A9 00       ..
- STA zDeltaHi                              ; 37C2: 85 88       ..
- JSR GetHypotenuseAngle                          ; 37C4: 20 87 92     ..
- LDY drawingTableIndex                              ; 37C7: A4 21       .!
- LDA angleHi                              ; 37C9: A5 8B       ..
- PHP                                    ; 37CB: 08          .
- LSR A                                  ; 37CC: 4A          J
- ROR angleLo                              ; 37CD: 66 8A       f.
- LSR A                                  ; 37CF: 4A          J
- ROR angleLo                              ; 37D0: 66 8A       f.
- LSR A                                  ; 37D2: 4A          J
- ROR angleLo                              ; 37D3: 66 8A       f.
- LSR A                                  ; 37D5: 4A          J
- ROR angleLo                              ; 37D6: 66 8A       f.
- PLP                                    ; 37D8: 28          (
- BPL C37DD                              ; 37D9: 10 02       ..
- ORA #&F0                               ; 37DB: 09 F0       ..
+ STA xDeltaAbsoluteHi
+ LDA hypotenuseLo
+ STA zDeltaLo
+ LDA hypotenuseHi
+ STA zDeltaAbsoluteHi
+ LDA #0
+ STA zDeltaHi
+ JSR GetHypotenuseAngle
+ LDY drawingTableIndex
+ LDA angleHi
+ PHP
+ LSR A
+ ROR angleLo
+ LSR A
+ ROR angleLo
+ LSR A
+ ROR angleLo
+ LSR A
+ ROR angleLo
+ PLP
+ BPL C37DD
+ ORA #&F0
 
 .C37DD
 
- STA (L00AE),Y                          ; 37DD: 91 AE       ..
- LDA angleLo                              ; 37DF: A5 8A       ..
- STA (L00AC),Y                          ; 37E1: 91 AC       ..
- DEC xTile                              ; 37E3: C6 24       .$
- BMI C37EA                              ; 37E5: 30 03       0.
- JMP C3717                              ; 37E7: 4C 17 37    L.7
+ STA (L00AE),Y
+ LDA angleLo
+ STA (L00AC),Y
+ DEC xTile
+ BMI C37EA
+ JMP C3717
 
 .C37EA
 
- DEC zTile                              ; 37EA: C6 26       .&
- BMI return_35                          ; 37EC: 30 03       0.
- JMP C3710                              ; 37EE: 4C 10 37    L.7
+ DEC zTile
+ BMI return_35
+ JMP C3710
 
 .return_35
 
- RTS                                    ; 37F1: 60          `
+ RTS
 
 \ ******************************************************************************
 \
@@ -714,125 +748,125 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
 
 .sub_C37F2
 
- STY xTile                              ; 37F2: 84 24       .$
- STY playerTileObscured                              ; 37F4: 84 0F       ..
- TYA                                    ; 37F6: 98          .
- ORA drawingTableOffset                              ; 37F7: 05 05       ..
- STA drawingTableIndex                              ; 37F9: 85 21       .!
- BIT viewingArcRightYaw                              ; 37FB: 24 1C       $.
- BMI C3813                              ; 37FD: 30 14       0.
- BVS C3808                              ; 37FF: 70 07       p.
- LDA xTile                              ; 3801: A5 24       .$
- LDY zTile                              ; 3803: A4 26       .&
- JMP C382A                              ; 3805: 4C 2A 38    L*8
+ STY xTile
+ STY playerTileObscured
+ TYA
+ ORA drawingTableOffset
+ STA drawingTableIndex
+ BIT viewingArcRightYaw
+ BMI C3813
+ BVS C3808
+ LDA xTile
+ LDY zTile
+ JMP C382A
 
 .C3808
 
- LDA #&1F                               ; 3808: A9 1F       ..
- SEC                                    ; 380A: 38          8
- SBC xTile                              ; 380B: E5 24       .$
- TAY                                    ; 380D: A8          .
- LDA zTile                              ; 380E: A5 26       .&
- JMP C382A                              ; 3810: 4C 2A 38    L*8
+ LDA #&1F
+ SEC
+ SBC xTile
+ TAY
+ LDA zTile
+ JMP C382A
 
 .C3813
 
- BVS C3823                              ; 3813: 70 0E       p.
- LDA #&1F                               ; 3815: A9 1F       ..
- SEC                                    ; 3817: 38          8
- SBC zTile                              ; 3818: E5 26       .&
- TAY                                    ; 381A: A8          .
- LDA #&1F                               ; 381B: A9 1F       ..
- SEC                                    ; 381D: 38          8
- SBC xTile                              ; 381E: E5 24       .$
- JMP C382A                              ; 3820: 4C 2A 38    L*8
+ BVS C3823
+ LDA #&1F
+ SEC
+ SBC zTile
+ TAY
+ LDA #&1F
+ SEC
+ SBC xTile
+ JMP C382A
 
 .C3823
 
- LDA #&1F                               ; 3823: A9 1F       ..
- SEC                                    ; 3825: 38          8
- SBC zTile                              ; 3826: E5 26       .&
- LDY xTile                              ; 3828: A4 24       .$
+ LDA #&1F
+ SEC
+ SBC zTile
+ LDY xTile
 
 .C382A
 
- STY T                              ; 382A: 84 74       .t
- TAX                                    ; 382C: AA          .
- ASL A                                  ; 382D: 0A          .
- ASL A                                  ; 382E: 0A          .
- ASL A                                  ; 382F: 0A          .
- AND #&E0                               ; 3830: 29 E0       ).
- ORA T                              ; 3832: 05 74       .t
- TAY                                    ; 3834: A8          .
- TXA                                    ; 3835: 8A          .
- AND #3                                 ; 3836: 29 03       ).
- STA T                              ; 3838: 85 74       .t
- CLC                                    ; 383A: 18          .
- ADC #4                                 ; 383B: 69 04       i.
- STA tileDataPage+1                              ; 383D: 85 5F       ._
- ADC #&B8                               ; 383F: 69 B8       i.
- STA L00A9                              ; 3841: 85 A9       ..
- ADC #4                                 ; 3843: 69 04       i.
- STA L00AB                              ; 3845: 85 AB       ..
- ADC #4                                 ; 3847: 69 04       i.
- STA L00AD                              ; 3849: 85 AD       ..
- ADC #4                                 ; 384B: 69 04       i.
- STA L00AF                              ; 384D: 85 AF       ..
- LDX drawingTableIndex                              ; 384F: A6 21       .!
- LDA (L00A8),Y                          ; 3851: B1 A8       ..
- SEC                                    ; 3853: 38          8
- SBC yawAdjustmentLo                              ; 3854: E5 1F       ..
- STA drawViewYawLo,X                            ; 3856: 9D A0 0B    ...
- LDA (L00AA),Y                          ; 3859: B1 AA       ..
- SBC L00B2                              ; 385B: E5 B2       ..
- STA drawViewYawHi,X                            ; 385D: 9D 00 A8    ...
- LDA (L00AC),Y                          ; 3860: B1 AC       ..
- SEC                                    ; 3862: 38          8
- SBC L00B0                              ; 3863: E5 B0       ..
- STA drawViewPitchLo,X                            ; 3865: 9D 80 0A    ...
- LDA (L00AE),Y                          ; 3868: B1 AE       ..
- SBC L00B1                              ; 386A: E5 B1       ..
- STA drawViewPitchHi,X                            ; 386C: 9D E0 0A    ...
- LDA (tileDataPage),Y                          ; 386F: B1 5E       .^
- STA oddVisibility,X                            ; 3871: 9D 80 01    ...
- CMP #&C0                               ; 3874: C9 C0       ..
- BCS C388A                              ; 3876: B0 12       ..
- TYA                                    ; 3878: 98          .
- LSR A                                  ; 3879: 4A          J
- TAY                                    ; 387A: A8          .
- ROL T                              ; 387B: 26 74       &t
- LDA tileVisibility,Y                            ; 387D: B9 80 3E    ..>
- LDY T                              ; 3880: A4 74       .t
- AND visibileBitMask,Y                            ; 3882: 39 DA 24    9.$
- BNE C388A                              ; 3885: D0 03       ..
- STA oddVisibility,X                            ; 3887: 9D 80 01    ...
+ STY T
+ TAX
+ ASL A
+ ASL A
+ ASL A
+ AND #&E0
+ ORA T
+ TAY
+ TXA
+ AND #3
+ STA T
+ CLC
+ ADC #4
+ STA tileDataPage+1
+ ADC #&B8
+ STA L00A9
+ ADC #4
+ STA L00AB
+ ADC #4
+ STA L00AD
+ ADC #4
+ STA L00AF
+ LDX drawingTableIndex
+ LDA (L00A8),Y
+ SEC
+ SBC yawAdjustmentLo
+ STA drawViewYawLo,X
+ LDA (L00AA),Y
+ SBC L00B2
+ STA drawViewYawHi,X
+ LDA (L00AC),Y
+ SEC
+ SBC L00B0
+ STA drawViewPitchLo,X
+ LDA (L00AE),Y
+ SBC L00B1
+ STA drawViewPitchHi,X
+ LDA (tileDataPage),Y
+ STA oddVisibility,X
+ CMP #&C0
+ BCS C388A
+ TYA
+ LSR A
+ TAY
+ ROL T
+ LDA tileVisibility,Y
+ LDY T
+ AND visibileBitMask,Y
+ BNE C388A
+ STA oddVisibility,X
 
 .C388A
 
- LDA #0                                 ; 388A: A9 00       ..
- LDY drawViewYawHi,X                            ; 388C: BC 00 A8    ...
- CPY bufferMinYawHi                              ; 388F: C4 07       ..
- BCC C38A6                              ; 3891: 90 13       ..
- BNE C389F                              ; 3893: D0 0A       ..
- LDY drawViewYawLo,X                            ; 3895: BC A0 0B    ...
- CPY bufferMinYawLo                              ; 3898: C4 28       .(
- BCC C38A6                              ; 389A: 90 0A       ..
- LDY drawViewYawHi,X                            ; 389C: BC 00 A8    ...
+ LDA #0
+ LDY drawViewYawHi,X
+ CPY bufferMinYawHi
+ BCC C38A6
+ BNE C389F
+ LDY drawViewYawLo,X
+ CPY bufferMinYawLo
+ BCC C38A6
+ LDY drawViewYawHi,X
 
 .C389F
 
- ROR A                                  ; 389F: 6A          j
- CPY bufferMaxYawHi                              ; 38A0: C4 12       ..
- BCC C38A6                              ; 38A2: 90 02       ..
- ADC #0                                 ; 38A4: 69 00       i.
+ ROR A
+ CPY bufferMaxYawHi
+ BCC C38A6
+ ADC #0
 
 .C38A6
 
- LDY playerTileObscured                              ; 38A6: A4 0F       ..
- STA tileIsOnScreen                              ; 38A8: 85 7F       ..
- TAX                                    ; 38AA: AA          .
- CLC                                    ; 38AB: 18          .
- RTS                                    ; 38AC: 60          `
+ LDY playerTileObscured
+ STA tileIsOnScreen
+ TAX
+ CLC
+ RTS
 
 \ ******************************************************************************
 \
@@ -1142,7 +1176,7 @@ INCLUDE "library/common/main/subroutine/ditherscreenbuffer.asm"
 
 .L87B0
 
- EQUB 1                                 ; 87B0: 01          .
+ EQUB 1
 
 INCLUDE "library/common/main/subroutine/showgameoverscreen.asm"
 INCLUDE "library/common/main/subroutine/decayscreentoblack.asm"
@@ -1236,7 +1270,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8A65
 
- EQUB &00, &55, &AA, &FF                ; 8A65: 00 55 AA... .U.
+ EQUB &00, &55, &AA, &FF
 
 \ ******************************************************************************
 \
@@ -1249,7 +1283,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8A69
 
- EQUB 0                                 ; 8A69: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -1262,7 +1296,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8A6A
 
- EQUB 0                                 ; 8A6A: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -1275,333 +1309,333 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWRCH
 
- STA L8CEB                              ; 8A6B: 8D EB 8C    ...
- STX L8CEC                              ; 8A6E: 8E EC 8C    ...
- STY L8CED                              ; 8A71: 8C ED 8C    ...
- LDA L8A69                              ; 8A74: AD 69 8A    .i.
- BNE C8A7F                              ; 8A77: D0 06       ..
- LDA L8CEB                              ; 8A79: AD EB 8C    ...
- JMP C8B13                              ; 8A7C: 4C 13 8B    L..
+ STA L8CEB
+ STX L8CEC
+ STY L8CED
+ LDA L8A69
+ BNE C8A7F
+ LDA L8CEB
+ JMP C8B13
 
 .C8A7F
 
- INC L8A6A                              ; 8A7F: EE 6A 8A    .j.
- CMP #&19                               ; 8A82: C9 19       ..
- BNE C8A99                              ; 8A84: D0 13       ..
- LDA L8A6A                              ; 8A86: AD 6A 8A    .j.
- CMP #5                                 ; 8A89: C9 05       ..
- BNE C8A96                              ; 8A8B: D0 09       ..
- LDA L8CEB                              ; 8A8D: AD EB 8C    ...
- STA L8CB5                              ; 8A90: 8D B5 8C    ...
- JMP C8B0B                              ; 8A93: 4C 0B 8B    L..
+ INC L8A6A
+ CMP #&19
+ BNE C8A99
+ LDA L8A6A
+ CMP #5
+ BNE C8A96
+ LDA L8CEB
+ STA L8CB5
+ JMP C8B0B
 
 .C8A96
 
- JMP C8C85                              ; 8A96: 4C 85 8C    L..
+ JMP C8C85
 
 .C8A99
 
- CMP #&1F                               ; 8A99: C9 1F       ..
- BNE C8AB7                              ; 8A9B: D0 1A       ..
- LDA L8A6A                              ; 8A9D: AD 6A 8A    .j.
- CMP #2                                 ; 8AA0: C9 02       ..
- BEQ C8AAE                              ; 8AA2: F0 0A       ..
- LDA L8CEB                              ; 8AA4: AD EB 8C    ...
- ASL A                                  ; 8AA7: 0A          .
- STA L8CE5                              ; 8AA8: 8D E5 8C    ...
- JMP C8B10                              ; 8AAB: 4C 10 8B    L..
+ CMP #&1F
+ BNE C8AB7
+ LDA L8A6A
+ CMP #2
+ BEQ C8AAE
+ LDA L8CEB
+ ASL A
+ STA L8CE5
+ JMP C8B10
 
 .C8AAE
 
- LDA L8CEB                              ; 8AAE: AD EB 8C    ...
- STA L8CE6                              ; 8AB1: 8D E6 8C    ...
- JMP C8B0B                              ; 8AB4: 4C 0B 8B    L..
+ LDA L8CEB
+ STA L8CE6
+ JMP C8B0B
 
 .C8AB7
 
- CMP #&12                               ; 8AB7: C9 12       ..
- BNE C8AF1                              ; 8AB9: D0 36       .6
- LDA L8A6A                              ; 8ABB: AD 6A 8A    .j.
- CMP #1                                 ; 8ABE: C9 01       ..
- BEQ C8B10                              ; 8AC0: F0 4E       .N
- LDX L8CEB                              ; 8AC2: AE EB 8C    ...
- BPL C8ADE                              ; 8AC5: 10 17       ..
- TXA                                    ; 8AC7: 8A          .
- AND #&7F                               ; 8AC8: 29 7F       ).
- TAX                                    ; 8ACA: AA          .
- LDA L8A65,X                            ; 8ACB: BD 65 8A    .e.
- STA L8CB4                              ; 8ACE: 8D B4 8C    ...
- LDX L8CAF                              ; 8AD1: AE AF 8C    ...
- CPX #5                                 ; 8AD4: E0 05       ..
- BNE C8AEE                              ; 8AD6: D0 16       ..
- STA L8CE4                              ; 8AD8: 8D E4 8C    ...
- JMP C8B0B                              ; 8ADB: 4C 0B 8B    L..
+ CMP #&12
+ BNE C8AF1
+ LDA L8A6A
+ CMP #1
+ BEQ C8B10
+ LDX L8CEB
+ BPL C8ADE
+ TXA
+ AND #&7F
+ TAX
+ LDA L8A65,X
+ STA L8CB4
+ LDX L8CAF
+ CPX #5
+ BNE C8AEE
+ STA L8CE4
+ JMP C8B0B
 
 .C8ADE
 
- LDA L8A65,X                            ; 8ADE: BD 65 8A    .e.
- STA L8CB3                              ; 8AE1: 8D B3 8C    ...
- LDX L8CAF                              ; 8AE4: AE AF 8C    ...
- CPX #5                                 ; 8AE7: E0 05       ..
- BNE C8AEE                              ; 8AE9: D0 03       ..
- STA L8CE3                              ; 8AEB: 8D E3 8C    ...
+ LDA L8A65,X
+ STA L8CB3
+ LDX L8CAF
+ CPX #5
+ BNE C8AEE
+ STA L8CE3
 
 .C8AEE
 
- JMP C8B0B                              ; 8AEE: 4C 0B 8B    L..
+ JMP C8B0B
 
 .C8AF1
 
- CMP #&11                               ; 8AF1: C9 11       ..
- BNE C8B0B                              ; 8AF3: D0 16       ..
- LDA L8CEB                              ; 8AF5: AD EB 8C    ...
- AND #&7F                               ; 8AF8: 29 7F       ).
- TAX                                    ; 8AFA: AA          .
- LDA L8A65,X                            ; 8AFB: BD 65 8A    .e.
- STA L8CB2                              ; 8AFE: 8D B2 8C    ...
- LDX L8CAF                              ; 8B01: AE AF 8C    ...
- CPX #4                                 ; 8B04: E0 04       ..
- BNE C8B0B                              ; 8B06: D0 03       ..
- STA L8CE4                              ; 8B08: 8D E4 8C    ...
+ CMP #&11
+ BNE C8B0B
+ LDA L8CEB
+ AND #&7F
+ TAX
+ LDA L8A65,X
+ STA L8CB2
+ LDX L8CAF
+ CPX #4
+ BNE C8B0B
+ STA L8CE4
 
 .C8B0B
 
- LDA #0                                 ; 8B0B: A9 00       ..
- STA L8A69                              ; 8B0D: 8D 69 8A    .i.
+ LDA #0
+ STA L8A69
 
 .C8B10
 
- JMP C8C85                              ; 8B10: 4C 85 8C    L..
+ JMP C8C85
 
 .C8B13
 
- CMP #&1F                               ; 8B13: C9 1F       ..
- BEQ C8B23                              ; 8B15: F0 0C       ..
- CMP #&12                               ; 8B17: C9 12       ..
- BEQ C8B23                              ; 8B19: F0 08       ..
- CMP #&19                               ; 8B1B: C9 19       ..
- BEQ C8B23                              ; 8B1D: F0 04       ..
- CMP #&11                               ; 8B1F: C9 11       ..
- BNE C8B2E                              ; 8B21: D0 0B       ..
+ CMP #&1F
+ BEQ C8B23
+ CMP #&12
+ BEQ C8B23
+ CMP #&19
+ BEQ C8B23
+ CMP #&11
+ BNE C8B2E
 
 .C8B23
 
- STA L8A69                              ; 8B23: 8D 69 8A    .i.
- LDA #0                                 ; 8B26: A9 00       ..
- STA L8A6A                              ; 8B28: 8D 6A 8A    .j.
- JMP C8C85                              ; 8B2B: 4C 85 8C    L..
+ STA L8A69
+ LDA #0
+ STA L8A6A
+ JMP C8C85
 
 .C8B2E
 
- CMP #9                                 ; 8B2E: C9 09       ..
- BNE C8B44                              ; 8B30: D0 12       ..
- LDA L8CE5                              ; 8B32: AD E5 8C    ...
- CLC                                    ; 8B35: 18          .
- ADC #2                                 ; 8B36: 69 02       i.
- CMP #&28 ; '('                         ; 8B38: C9 28       .(
- BCC C8B3E                              ; 8B3A: 90 02       ..
- LDA #0                                 ; 8B3C: A9 00       ..
+ CMP #9
+ BNE C8B44
+ LDA L8CE5
+ CLC
+ ADC #2
+ CMP #&28
+ BCC C8B3E
+ LDA #0
 
 .C8B3E
 
- STA L8CE5                              ; 8B3E: 8D E5 8C    ...
- JMP C8C85                              ; 8B41: 4C 85 8C    L..
+ STA L8CE5
+ JMP C8C85
 
 .C8B44
 
- CMP #8                                 ; 8B44: C9 08       ..
- BNE C8B62                              ; 8B46: D0 1A       ..
- DEC L8CE5                              ; 8B48: CE E5 8C    ...
- DEC L8CE5                              ; 8B4B: CE E5 8C    ...
- BPL C8B5F                              ; 8B4E: 10 0F       ..
- DEC L8CE6                              ; 8B50: CE E6 8C    ...
- BPL C8B5A                              ; 8B53: 10 05       ..
- LDA #&18                               ; 8B55: A9 18       ..
- STA L8CE6                              ; 8B57: 8D E6 8C    ...
+ CMP #8
+ BNE C8B62
+ DEC L8CE5
+ DEC L8CE5
+ BPL C8B5F
+ DEC L8CE6
+ BPL C8B5A
+ LDA #&18
+ STA L8CE6
 
 .C8B5A
 
- LDA #&26 ; '&'                         ; 8B5A: A9 26       .&
- STA L8CE5                              ; 8B5C: 8D E5 8C    ...
+ LDA #&26
+ STA L8CE5
 
 .C8B5F
 
- JMP C8C85                              ; 8B5F: 4C 85 8C    L..
+ JMP C8C85
 
 .C8B62
 
- CMP #&0A                               ; 8B62: C9 0A       ..
- BNE C8B6C                              ; 8B64: D0 06       ..
- JSR sub_C8C8F                          ; 8B66: 20 8F 8C     ..
- JMP C8C85                              ; 8B69: 4C 85 8C    L..
+ CMP #&0A
+ BNE C8B6C
+ JSR sub_C8C8F
+ JMP C8C85
 
 .C8B6C
 
- CMP #&0D                               ; 8B6C: C9 0D       ..
- BNE C8B78                              ; 8B6E: D0 08       ..
- LDA #0                                 ; 8B70: A9 00       ..
- STA L8CE5                              ; 8B72: 8D E5 8C    ...
- JMP C8C85                              ; 8B75: 4C 85 8C    L..
+ CMP #&0D
+ BNE C8B78
+ LDA #0
+ STA L8CE5
+ JMP C8C85
 
 .C8B78
 
- CMP #&20 ; ' '                         ; 8B78: C9 20       .
- BCS C8BB2                              ; 8B7A: B0 36       .6
- CMP #4                                 ; 8B7C: C9 04       ..
- BNE C8B97                              ; 8B7E: D0 17       ..
- STA L8CAF                              ; 8B80: 8D AF 8C    ...
- LDA #0                                 ; 8B83: A9 00       ..
- STA L8CB0                              ; 8B85: 8D B0 8C    ...
- LDA L8CB2                              ; 8B88: AD B2 8C    ...
- STA L8CE4                              ; 8B8B: 8D E4 8C    ...
- LDA L8CB1                              ; 8B8E: AD B1 8C    ...
- STA L8CE3                              ; 8B91: 8D E3 8C    ...
- JMP C8C85                              ; 8B94: 4C 85 8C    L..
+ CMP #&20
+ BCS C8BB2
+ CMP #4
+ BNE C8B97
+ STA L8CAF
+ LDA #0
+ STA L8CB0
+ LDA L8CB2
+ STA L8CE4
+ LDA L8CB1
+ STA L8CE3
+ JMP C8C85
 
 .C8B97
 
- CMP #5                                 ; 8B97: C9 05       ..
- BNE C8BAF                              ; 8B99: D0 14       ..
- STA L8CAF                              ; 8B9B: 8D AF 8C    ...
- LDA #&FF                               ; 8B9E: A9 FF       ..
- STA L8CB0                              ; 8BA0: 8D B0 8C    ...
- LDA L8CB4                              ; 8BA3: AD B4 8C    ...
- STA L8CE4                              ; 8BA6: 8D E4 8C    ...
- LDA L8CB3                              ; 8BA9: AD B3 8C    ...
- STA L8CE3                              ; 8BAC: 8D E3 8C    ...
+ CMP #5
+ BNE C8BAF
+ STA L8CAF
+ LDA #&FF
+ STA L8CB0
+ LDA L8CB4
+ STA L8CE4
+ LDA L8CB3
+ STA L8CE3
 
 .C8BAF
 
- JMP C8C85                              ; 8BAF: 4C 85 8C    L..
+ JMP C8C85
 
 .C8BB2
 
- CMP #&7F                               ; 8BB2: C9 7F       ..
- BNE C8BD5                              ; 8BB4: D0 1F       ..
- LDA #8                                 ; 8BB6: A9 08       ..
- JSR HandleOSWRCH                          ; 8BB8: 20 6B 8A     k.
- LDA L8CB0                              ; 8BBB: AD B0 8C    ...
- PHA                                    ; 8BBE: 48          H
- LDA #0                                 ; 8BBF: A9 00       ..
- STA L8CB0                              ; 8BC1: 8D B0 8C    ...
- LDA #&20 ; ' '                         ; 8BC4: A9 20       .
- JSR HandleOSWRCH                          ; 8BC6: 20 6B 8A     k.
- PLA                                    ; 8BC9: 68          h
- STA L8CB0                              ; 8BCA: 8D B0 8C    ...
- LDA #8                                 ; 8BCD: A9 08       ..
- JSR HandleOSWRCH                          ; 8BCF: 20 6B 8A     k.
- JMP C8C85                              ; 8BD2: 4C 85 8C    L..
+ CMP #&7F
+ BNE C8BD5
+ LDA #8
+ JSR HandleOSWRCH
+ LDA L8CB0
+ PHA
+ LDA #0
+ STA L8CB0
+ LDA #&20
+ JSR HandleOSWRCH
+ PLA
+ STA L8CB0
+ LDA #8
+ JSR HandleOSWRCH
+ JMP C8C85
 
 .C8BD5
 
- CMP #&80                               ; 8BD5: C9 80       ..
- BCC C8BDC                              ; 8BD7: 90 03       ..
- JMP C8C85                              ; 8BD9: 4C 85 8C    L..
+ CMP #&80
+ BCC C8BDC
+ JMP C8C85
 
 .C8BDC
 
- STA L00F0                              ; 8BDC: 85 F0       ..
- LDA #0                                 ; 8BDE: A9 00       ..
- ASL L00F0                              ; 8BE0: 06 F0       ..
- ROL A                                  ; 8BE2: 2A          *
- ASL L00F0                              ; 8BE3: 06 F0       ..
- ROL A                                  ; 8BE5: 2A          *
- ASL L00F0                              ; 8BE6: 06 F0       ..
- ROL A                                  ; 8BE8: 2A          *
- CLC                                    ; 8BE9: 18          .
- ADC #&80                               ; 8BEA: 69 80       i.
- STA &00F1                              ; 8BEC: 85 F1       ..
- LDA L8CE6                              ; 8BEE: AD E6 8C    ...
- ASL A                                  ; 8BF1: 0A          .
- ASL A                                  ; 8BF2: 0A          .
- CLC                                    ; 8BF3: 18          .
- ADC L8CE6                              ; 8BF4: 6D E6 8C    m..
- STA L8CE7                              ; 8BF7: 8D E7 8C    ...
- LDA #0                                 ; 8BFA: A9 00       ..
- ASL L8CE7                              ; 8BFC: 0E E7 8C    ...
- ROL A                                  ; 8BFF: 2A          *
- ASL L8CE7                              ; 8C00: 0E E7 8C    ...
- ROL A                                  ; 8C03: 2A          *
- ASL L8CE7                              ; 8C04: 0E E7 8C    ...
- ROL A                                  ; 8C07: 2A          *
- STA L8CE8                              ; 8C08: 8D E8 8C    ...
- LDA L8CE7                              ; 8C0B: AD E7 8C    ...
- CLC                                    ; 8C0E: 18          .
- ADC L8CE5                              ; 8C0F: 6D E5 8C    m..
- STA L8CE1                              ; 8C12: 8D E1 8C    ...
- STA L00F2                        ; 8C15: 85 F2       ..
- LDA L8CE8                              ; 8C17: AD E8 8C    ...
- ADC #0                                 ; 8C1A: 69 00       i.
- STA L8CE2                              ; 8C1C: 8D E2 8C    ...
- ADC #&CC                               ; 8C1F: 69 CC       i.
- STA L00F3                              ; 8C21: 85 F3       ..
- LDA L8CE2                              ; 8C23: AD E2 8C    ...
- ASL L8CE1                              ; 8C26: 0E E1 8C    ...
- ROL A                                  ; 8C29: 2A          *
- ASL L8CE1                              ; 8C2A: 0E E1 8C    ...
- ROL A                                  ; 8C2D: 2A          *
- ASL L8CE1                              ; 8C2E: 0E E1 8C    ...
- ROL A                                  ; 8C31: 2A          *
- CLC                                    ; 8C32: 18          .
- ADC #&E0                               ; 8C33: 69 E0       i.
- STA L00F5                              ; 8C35: 85 F5       ..
- LDA L8CE1                              ; 8C37: AD E1 8C    ...
- STA L00F4                        ; 8C3A: 85 F4       ..
- LDY #7                                 ; 8C3C: A0 07       ..
- BIT L8CB5                              ; 8C3E: 2C B5 8C    ,..
- BPL C8C46                              ; 8C41: 10 03       ..
- INC L00F4                        ; 8C43: E6 F4       ..
- DEY                                    ; 8C45: 88          .              ; Y=&06
+ STA L00F0
+ LDA #0
+ ASL L00F0
+ ROL A
+ ASL L00F0
+ ROL A
+ ASL L00F0
+ ROL A
+ CLC
+ ADC #&80
+ STA &00F1
+ LDA L8CE6
+ ASL A
+ ASL A
+ CLC
+ ADC L8CE6
+ STA L8CE7
+ LDA #0
+ ASL L8CE7
+ ROL A
+ ASL L8CE7
+ ROL A
+ ASL L8CE7
+ ROL A
+ STA L8CE8
+ LDA L8CE7
+ CLC
+ ADC L8CE5
+ STA L8CE1
+ STA L00F2
+ LDA L8CE8
+ ADC #0
+ STA L8CE2
+ ADC #&CC
+ STA L00F3
+ LDA L8CE2
+ ASL L8CE1
+ ROL A
+ ASL L8CE1
+ ROL A
+ ASL L8CE1
+ ROL A
+ CLC
+ ADC #&E0
+ STA L00F5
+ LDA L8CE1
+ STA L00F4
+ LDY #7
+ BIT L8CB5
+ BPL C8C46
+ INC L00F4
+ DEY
 
 .C8C46
 
- LDA (L00F0),Y                          ; 8C46: B1 F0       ..
- LSR A                                  ; 8C48: 4A          J
- LSR A                                  ; 8C49: 4A          J
- LSR A                                  ; 8C4A: 4A          J
- LSR A                                  ; 8C4B: 4A          J
- TAX                                    ; 8C4C: AA          .
- JSR sub_C8CB6                          ; 8C4D: 20 B6 8C     ..
- DEY                                    ; 8C50: 88          .
- BPL C8C46                              ; 8C51: 10 F3       ..
- LDA L00F4                        ; 8C53: A5 F4       ..
- CLC                                    ; 8C55: 18          .
- ADC #8                                 ; 8C56: 69 08       i.
- STA L00F4                        ; 8C58: 85 F4       ..
- LDA L00F5                              ; 8C5A: A5 F5       ..
- ADC #0                                 ; 8C5C: 69 00       i.
- STA L00F5                              ; 8C5E: 85 F5       ..
- LDY #7                                 ; 8C60: A0 07       ..
- BIT L8CB5                              ; 8C62: 2C B5 8C    ,..
- BPL C8C68                              ; 8C65: 10 01       ..
- DEY                                    ; 8C67: 88          .              ; Y=&06
+ LDA (L00F0),Y
+ LSR A
+ LSR A
+ LSR A
+ LSR A
+ TAX
+ JSR sub_C8CB6
+ DEY
+ BPL C8C46
+ LDA L00F4
+ CLC
+ ADC #8
+ STA L00F4
+ LDA L00F5
+ ADC #0
+ STA L00F5
+ LDY #7
+ BIT L8CB5
+ BPL C8C68
+ DEY
 
 .C8C68
 
- LDA (L00F0),Y                          ; 8C68: B1 F0       ..
- AND #&0F                               ; 8C6A: 29 0F       ).
- TAX                                    ; 8C6C: AA          .
- JSR sub_C8CB6                          ; 8C6D: 20 B6 8C     ..
- DEY                                    ; 8C70: 88          .
- BPL C8C68                              ; 8C71: 10 F5       ..
- LDA L8CE5                              ; 8C73: AD E5 8C    ...
- CLC                                    ; 8C76: 18          .
- ADC #2                                 ; 8C77: 69 02       i.
- CMP #&28 ; '('                         ; 8C79: C9 28       .(
- BCC C8C82                              ; 8C7B: 90 05       ..
- JSR sub_C8C8F                          ; 8C7D: 20 8F 8C     ..
- LDA #0                                 ; 8C80: A9 00       ..
+ LDA (L00F0),Y
+ AND #&0F
+ TAX
+ JSR sub_C8CB6
+ DEY
+ BPL C8C68
+ LDA L8CE5
+ CLC
+ ADC #2
+ CMP #&28
+ BCC C8C82
+ JSR sub_C8C8F
+ LDA #0
 
 .C8C82
 
- STA L8CE5                              ; 8C82: 8D E5 8C    ...
+ STA L8CE5
 
 .C8C85
 
- LDA L8CEB                              ; 8C85: AD EB 8C    ...
- LDX L8CEC                              ; 8C88: AE EC 8C    ...
- LDY L8CED                              ; 8C8B: AC ED 8C    ...
- RTS                                    ; 8C8E: 60          `
+ LDA L8CEB
+ LDX L8CEC
+ LDY L8CED
+ RTS
 
 \ ******************************************************************************
 \
@@ -1614,17 +1648,17 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .sub_C8C8F
 
- LDA L8CE6                              ; 8C8F: AD E6 8C    ...
- CLC                                    ; 8C92: 18          .
- ADC #1                                 ; 8C93: 69 01       i.
- CMP #&19                               ; 8C95: C9 19       ..
- BCC C8C9B                              ; 8C97: 90 02       ..
- LDA #0                                 ; 8C99: A9 00       ..
+ LDA L8CE6
+ CLC
+ ADC #1
+ CMP #&19
+ BCC C8C9B
+ LDA #0
 
 .C8C9B
 
- STA L8CE6                              ; 8C9B: 8D E6 8C    ...
- RTS                                    ; 8C9E: 60          `
+ STA L8CE6
+ RTS
 
 \ ******************************************************************************
 \
@@ -1742,22 +1776,22 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .sub_C8CB6
 
- LDA L8C9F,X                            ; 8CB6: BD 9F 8C    ...
- STA L8CEE                              ; 8CB9: 8D EE 8C    ...
- EOR #&FF                               ; 8CBC: 49 FF       I.
- STA L8CE8                              ; 8CBE: 8D E8 8C    ...
- AND (L00F4),Y                    ; 8CC1: 31 F4       1.
- AND L8CB0                              ; 8CC3: 2D B0 8C    -..
- STA L8CE7                              ; 8CC6: 8D E7 8C    ...
- LDA L8CE8                              ; 8CC9: AD E8 8C    ...
- AND L8CE4                              ; 8CCC: 2D E4 8C    -..
- ORA L8CE7                              ; 8CCF: 0D E7 8C    ...
- STA L8CE7                              ; 8CD2: 8D E7 8C    ...
- LDA L8CEE                              ; 8CD5: AD EE 8C    ...
- AND L8CE3                              ; 8CD8: 2D E3 8C    -..
- ORA L8CE7                              ; 8CDB: 0D E7 8C    ...
- STA (L00F4),Y                    ; 8CDE: 91 F4       ..
- RTS                                    ; 8CE0: 60          `
+ LDA L8C9F,X
+ STA L8CEE
+ EOR #&FF
+ STA L8CE8
+ AND (L00F4),Y
+ AND L8CB0
+ STA L8CE7
+ LDA L8CE8
+ AND L8CE4
+ ORA L8CE7
+ STA L8CE7
+ LDA L8CEE
+ AND L8CE3
+ ORA L8CE7
+ STA (L00F4),Y
+ RTS
 
 \ ******************************************************************************
 \
@@ -1915,7 +1949,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8CEE
 
- EQUB 0                                 ; 8CEE: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -1928,7 +1962,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8CEF
 
- EQUB 0                                 ; 8CEF: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -1941,7 +1975,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8CF0
 
- EQUB 0, 0, 2, 5, 7, 6, 4, 3, 1         ; 8CF0: 00 00 02... ...
+ EQUB 0, 0, 2, 5, 7, 6, 4, 3, 1
 
 \ ******************************************************************************
 \
@@ -1954,33 +1988,33 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .sub_C8CF9
 
- SEI                                    ; 8CF9: 78          x
- LDA #&FF                               ; 8CFA: A9 FF       ..
- STA CIA1+&02                              ; 8CFC: 8D 02 DC    ...
- LDA #0                                 ; 8CFF: A9 00       ..
- STA CIA1+&03                              ; 8D01: 8D 03 DC    ...
- TXA                                    ; 8D04: 8A          .
- AND #7                                 ; 8D05: 29 07       ).
- TAY                                    ; 8D07: A8          .
- LDA L8D24,Y                            ; 8D08: B9 24 8D    .$.
- EOR #&FF                               ; 8D0B: 49 FF       I.
- STA CIA1+&00                              ; 8D0D: 8D 00 DC    ...
- TXA                                    ; 8D10: 8A          .
- LSR A                                  ; 8D11: 4A          J
- LSR A                                  ; 8D12: 4A          J
- LSR A                                  ; 8D13: 4A          J
- TAY                                    ; 8D14: A8          .
- LDX #0                                 ; 8D15: A2 00       ..
- LDA CIA1+&01                              ; 8D17: AD 01 DC    ...
- EOR #&FF                               ; 8D1A: 49 FF       I.
- AND L8D24,Y                            ; 8D1C: 39 24 8D    9$.
- BEQ C8D22                              ; 8D1F: F0 01       ..
- DEX                                    ; 8D21: CA          .              ; X=&FF
+ SEI
+ LDA #&FF
+ STA CIA1+&02
+ LDA #0
+ STA CIA1+&03
+ TXA
+ AND #7
+ TAY
+ LDA L8D24,Y
+ EOR #&FF
+ STA CIA1+&00
+ TXA
+ LSR A
+ LSR A
+ LSR A
+ TAY
+ LDX #0
+ LDA CIA1+&01
+ EOR #&FF
+ AND L8D24,Y
+ BEQ C8D22
+ DEX
 
 .C8D22
 
- CLI                                    ; 8D22: 58          X
- RTS                                    ; 8D23: 60          `
+ CLI
+ RTS
 
 \ ******************************************************************************
 \
@@ -2006,60 +2040,60 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSRDCH
 
- STX L8CEC                              ; 8D2C: 8E EC 8C    ...
- STY L8CED                              ; 8D2F: 8C ED 8C    ...
+ STX L8CEC
+ STY L8CED
 
 .loop_C8D32
 
- LDX L8CF0                              ; 8D32: AE F0 8C    ...
- JSR sub_C8CF9                              ; 8D35: 20 F9 8C     ..
- BMI loop_C8D32                         ; 8D38: 30 F8       0.
+ LDX L8CF0
+ JSR sub_C8CF9
+ BMI loop_C8D32
 
 .C8D3A
 
- LDA #0                                 ; 8D3A: A9 00       ..
- STA L8CEF                              ; 8D3C: 8D EF 8C    ...
- LDX #&39 ; '9'                         ; 8D3F: A2 39       .9
- JSR sub_C8CF9                              ; 8D41: 20 F9 8C     ..
- BMI C8D52                              ; 8D44: 30 0C       0.
- LDX #&26 ; '&'                         ; 8D46: A2 26       .&
- JSR sub_C8CF9                              ; 8D48: 20 F9 8C     ..
- BMI C8D52                              ; 8D4B: 30 05       0.
- LDA #&40 ; '@'                         ; 8D4D: A9 40       .@
- STA L8CEF                              ; 8D4F: 8D EF 8C    ...
+ LDA #0
+ STA L8CEF
+ LDX #&39
+ JSR sub_C8CF9
+ BMI C8D52
+ LDX #&26
+ JSR sub_C8CF9
+ BMI C8D52
+ LDA #&40
+ STA L8CEF
 
 .C8D52
 
- LDX #&3F ; '?'                         ; 8D52: A2 3F       .?
+ LDX #&3F
 
 .loop_C8D54
 
- STX L8CE7                              ; 8D54: 8E E7 8C    ...
- CPX #&39 ; '9'                         ; 8D57: E0 39       .9
- BEQ C8D64                              ; 8D59: F0 09       ..
- CPX #&26 ; '&'                         ; 8D5B: E0 26       .&
- BEQ C8D64                              ; 8D5D: F0 05       ..
- JSR sub_C8CF9                              ; 8D5F: 20 F9 8C     ..
- BMI C8D6C                              ; 8D62: 30 08       0.
+ STX L8CE7
+ CPX #&39
+ BEQ C8D64
+ CPX #&26
+ BEQ C8D64
+ JSR sub_C8CF9
+ BMI C8D6C
 
 .C8D64
 
- LDX L8CE7                              ; 8D64: AE E7 8C    ...
- DEX                                    ; 8D67: CA          .
- BPL loop_C8D54                         ; 8D68: 10 EA       ..
- BMI C8D3A                              ; 8D6A: 30 CE       0.             ; ALWAYS branch
+ LDX L8CE7
+ DEX
+ BPL loop_C8D54
+ BMI C8D3A
 
 .C8D6C
 
- LDA L8CE7                              ; 8D6C: AD E7 8C    ...
- STA L8CF0                              ; 8D6F: 8D F0 8C    ...
- ORA L8CEF                              ; 8D72: 0D EF 8C    ...
- TAX                                    ; 8D75: AA          .
- LDA L8FB3,X                            ; 8D76: BD B3 8F    ...
- LDX L8CEC                              ; 8D79: AE EC 8C    ...
- LDY L8CED                              ; 8D7C: AC ED 8C    ...
- CLC                                    ; 8D7F: 18          .
- RTS                                    ; 8D80: 60          `
+ LDA L8CE7
+ STA L8CF0
+ ORA L8CEF
+ TAX
+ LDA L8FB3,X
+ LDX L8CEC
+ LDY L8CED
+ CLC
+ RTS
 
 \ ******************************************************************************
 \
@@ -2072,11 +2106,11 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD
 
- CMP #&0A                               ; 8D81: C9 0A       ..
- BEQ HandleOSWORD10                              ; 8D83: F0 05       ..
- CMP #7                                 ; 8D85: C9 07       ..
- BEQ HandleOSWORD7                              ; 8D87: F0 2B       .+
- RTS                                    ; 8D89: 60          `
+ CMP #&0A
+ BEQ HandleOSWORD10
+ CMP #7
+ BEQ HandleOSWORD7
+ RTS
 
 \ ******************************************************************************
 \
@@ -2089,36 +2123,36 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD10
 
- STY L00F3                              ; 8D8A: 84 F3       ..
- STX L00F2                        ; 8D8C: 86 F2       ..
- LDY #0                                 ; 8D8E: A0 00       ..
- LDA (L00F2),Y                    ; 8D90: B1 F2       ..
- STA L00F0                              ; 8D92: 85 F0       ..
- LDA #0                                 ; 8D94: A9 00       ..
- ASL L00F0                              ; 8D96: 06 F0       ..
- ROL A                                  ; 8D98: 2A          *
- ASL L00F0                              ; 8D99: 06 F0       ..
- ROL A                                  ; 8D9B: 2A          *
- ASL L00F0                              ; 8D9C: 06 F0       ..
- ROL A                                  ; 8D9E: 2A          *
- CLC                                    ; 8D9F: 18          .
- ADC #&80                               ; 8DA0: 69 80       i.
- STA L00F1                              ; 8DA2: 85 F1       ..
- INC L00F2                        ; 8DA4: E6 F2       ..
- BNE C8DAA                              ; 8DA6: D0 02       ..
- INC L00F3                              ; 8DA8: E6 F3       ..
+ STY L00F3
+ STX L00F2
+ LDY #0
+ LDA (L00F2),Y
+ STA L00F0
+ LDA #0
+ ASL L00F0
+ ROL A
+ ASL L00F0
+ ROL A
+ ASL L00F0
+ ROL A
+ CLC
+ ADC #&80
+ STA L00F1
+ INC L00F2
+ BNE C8DAA
+ INC L00F3
 
 .C8DAA
 
- LDY #7                                 ; 8DAA: A0 07       ..
+ LDY #7
 
 .loop_C8DAC
 
- LDA (L00F0),Y                          ; 8DAC: B1 F0       ..
- STA (L00F2),Y                    ; 8DAE: 91 F2       ..
- DEY                                    ; 8DB0: 88          .
- BPL loop_C8DAC                         ; 8DB1: 10 F9       ..
- RTS                                    ; 8DB3: 60          `
+ LDA (L00F0),Y
+ STA (L00F2),Y
+ DEY
+ BPL loop_C8DAC
+ RTS
 
 \ ******************************************************************************
 \
@@ -2131,111 +2165,111 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD7
 
- STX L00F6                         ; 8DB4: 86 F6       ..
- STY L00F7                              ; 8DB6: 84 F7       ..
- LDY #0                                 ; 8DB8: A0 00       ..
- LDA (L00F6),Y                     ; 8DBA: B1 F6       ..
- TAX                                    ; 8DBC: AA          .
- STA L8E83                              ; 8DBD: 8D 83 8E    ...
- LDA #&80                               ; 8DC0: A9 80       ..
- STA L8E96,X                            ; 8DC2: 9D 96 8E    ...
- STA L8E86,X                            ; 8DC5: 9D 86 8E    ...
- LDA L8EBB,X                            ; 8DC8: BD BB 8E    ...
- TAX                                    ; 8DCB: AA          .
- LDY #1                                 ; 8DCC: A0 01       ..
- LDA (L00F6),Y                     ; 8DCE: B1 F6       ..
- AND #&FE                               ; 8DD0: 29 FE       ).
- STA SID+&04,X                            ; 8DD2: 9D 04 D4    ...
- LDY #2                                 ; 8DD5: A0 02       ..
- LDA (L00F6),Y                     ; 8DD7: B1 F6       ..
- STA SID+&05,X                            ; 8DD9: 9D 05 D4    ...
- LDY #3                                 ; 8DDC: A0 03       ..
- LDA (L00F6),Y                     ; 8DDE: B1 F6       ..
- STA SID+&06,X                            ; 8DE0: 9D 06 D4    ...
- LDA #0                                 ; 8DE3: A9 00       ..
- STA SID+&02,X                            ; 8DE5: 9D 02 D4    ...
- LDY #5                                 ; 8DE8: A0 05       ..
- LDA (L00F6),Y                     ; 8DEA: B1 F6       ..
- STA L8E82                              ; 8DEC: 8D 82 8E    ...
- AND #&0F                               ; 8DEF: 29 0F       ).
- STA SID+&03,X                            ; 8DF1: 9D 03 D4    ...
- LDY #4                                 ; 8DF4: A0 04       ..
- LDA (L00F6),Y                     ; 8DF6: B1 F6       ..
- TAY                                    ; 8DF8: A8          .
- LDA L9033,Y                            ; 8DF9: B9 33 90    .3.
- STA L8E80                              ; 8DFC: 8D 80 8E    ...
- LDA L9133,Y                            ; 8DFF: B9 33 91    .3.
- BIT L8E82                              ; 8E02: 2C 82 8E    ,..
- BPL C8E1A                              ; 8E05: 10 13       ..
- PHA                                    ; 8E07: 48          H
- LDA L8E82                              ; 8E08: AD 82 8E    ...
- LSR A                                  ; 8E0B: 4A          J
- LSR A                                  ; 8E0C: 4A          J
- LSR A                                  ; 8E0D: 4A          J
- LSR A                                  ; 8E0E: 4A          J
- AND #7                                 ; 8E0F: 29 07       ).
- TAY                                    ; 8E11: A8          .
- PLA                                    ; 8E12: 68          h
+ STX L00F6
+ STY L00F7
+ LDY #0
+ LDA (L00F6),Y
+ TAX
+ STA L8E83
+ LDA #&80
+ STA L8E96,X
+ STA L8E86,X
+ LDA L8EBB,X
+ TAX
+ LDY #1
+ LDA (L00F6),Y
+ AND #&FE
+ STA SID+&04,X
+ LDY #2
+ LDA (L00F6),Y
+ STA SID+&05,X
+ LDY #3
+ LDA (L00F6),Y
+ STA SID+&06,X
+ LDA #0
+ STA SID+&02,X
+ LDY #5
+ LDA (L00F6),Y
+ STA L8E82
+ AND #&0F
+ STA SID+&03,X
+ LDY #4
+ LDA (L00F6),Y
+ TAY
+ LDA L9033,Y
+ STA L8E80
+ LDA L9133,Y
+ BIT L8E82
+ BPL C8E1A
+ PHA
+ LDA L8E82
+ LSR A
+ LSR A
+ LSR A
+ LSR A
+ AND #7
+ TAY
+ PLA
 
 .loop_C8E13
 
- LSR A                                  ; 8E13: 4A          J
- ROR L8E80                              ; 8E14: 6E 80 8E    n..
- DEY                                    ; 8E17: 88          .
- BPL loop_C8E13                         ; 8E18: 10 F9       ..
+ LSR A
+ ROR L8E80
+ DEY
+ BPL loop_C8E13
 
 .C8E1A
 
- STA SID+&01,X                            ; 8E1A: 9D 01 D4    ...
- LDA L8E80                              ; 8E1D: AD 80 8E    ...
- STA SID+&00,X                            ; 8E20: 9D 00 D4    ...
- LDY #1                                 ; 8E23: A0 01       ..
- LDA (L00F6),Y                     ; 8E25: B1 F6       ..
- STA SID+&04,X                            ; 8E27: 9D 04 D4    ...
- LDX L8E83                              ; 8E2A: AE 83 8E    ...
- LDY #1                                 ; 8E2D: A0 01       ..
- LDA (L00F6),Y                     ; 8E2F: B1 F6       ..
- AND #&FE                               ; 8E31: 29 FE       ).
- STA L8EA2,X                            ; 8E33: 9D A2 8E    ...
- LDY #4                                 ; 8E36: A0 04       ..
- LDA (L00F6),Y                     ; 8E38: B1 F6       ..
- STA L8E8A,X                            ; 8E3A: 9D 8A 8E    ...
- LDY #3                                 ; 8E3D: A0 03       ..
- LDA (L00F6),Y                     ; 8E3F: B1 F6       ..
- AND #&0F                               ; 8E41: 29 0F       ).
- TAY                                    ; 8E43: A8          .
- LDA L8EC1,Y                            ; 8E44: B9 C1 8E    ...
- STA L8E8E,X                            ; 8E47: 9D 8E 8E    ...
- LDY #7                                 ; 8E4A: A0 07       ..
- LDA (L00F6),Y                     ; 8E4C: B1 F6       ..
- TAY                                    ; 8E4E: A8          .
- BMI C8E78                              ; 8E4F: 30 27       0'
- LDA #0                                 ; 8E51: A9 00       ..
- STA L8E9A,X                            ; 8E53: 9D 9A 8E    ...
- STA L8E9E,X                            ; 8E56: 9D 9E 8E    ...
- LDA #7                                 ; 8E59: A9 07       ..
- STA L8E84                              ; 8E5B: 8D 84 8E    ...
- LDA L8EBE,X                            ; 8E5E: BD BE 8E    ...
- TAX                                    ; 8E61: AA          .
+ STA SID+&01,X
+ LDA L8E80
+ STA SID+&00,X
+ LDY #1
+ LDA (L00F6),Y
+ STA SID+&04,X
+ LDX L8E83
+ LDY #1
+ LDA (L00F6),Y
+ AND #&FE
+ STA L8EA2,X
+ LDY #4
+ LDA (L00F6),Y
+ STA L8E8A,X
+ LDY #3
+ LDA (L00F6),Y
+ AND #&0F
+ TAY
+ LDA L8EC1,Y
+ STA L8E8E,X
+ LDY #7
+ LDA (L00F6),Y
+ TAY
+ BMI C8E78
+ LDA #0
+ STA L8E9A,X
+ STA L8E9E,X
+ LDA #7
+ STA L8E84
+ LDA L8EBE,X
+ TAX
 
 .loop_C8E62
 
- LDA LAC40,Y                            ; 8E62: B9 40 AC    .@.
- STA L8EA6,X                            ; 8E65: 9D A6 8E    ...
- INX                                    ; 8E68: E8          .
- INY                                    ; 8E69: C8          .
- DEC L8E84                              ; 8E6A: CE 84 8E    ...
- BNE loop_C8E62                         ; 8E6D: D0 F3       ..
- LDX L8E83                              ; 8E6F: AE 83 8E    ...
- LDA L8EBE,X                            ; 8E72: BD BE 8E    ...
- STA L8E96,X                            ; 8E75: 9D 96 8E    ...
+ LDA LAC40,Y
+ STA L8EA6,X
+ INX
+ INY
+ DEC L8E84
+ BNE loop_C8E62
+ LDX L8E83
+ LDA L8EBE,X
+ STA L8E96,X
 
 .C8E78
 
- LDY #6                                 ; 8E78: A0 06       ..
- LDA (L00F6),Y                     ; 8E7A: B1 F6       ..
- STA L8E86,X                            ; 8E7C: 9D 86 8E    ...
- RTS                                    ; 8E7F: 60          `
+ LDY #6
+ LDA (L00F6),Y
+ STA L8E86,X
+ RTS
 
 \ ******************************************************************************
 \
@@ -2248,7 +2282,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8E80
 
- EQUB 0, 0                              ; 8E80: 00 00       ..
+ EQUB 0, 0
 
 \ ******************************************************************************
 \
@@ -2261,7 +2295,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8E82
 
- EQUB 0                                 ; 8E82: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -2274,7 +2308,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8E83
 
- EQUB 0                                 ; 8E83: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -2287,7 +2321,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8E84
 
- EQUB 0                                 ; 8E84: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -2498,39 +2532,39 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleSID2
 
- LDX #2                                 ; 8ED1: A2 02       ..
+ LDX #2
 
 .C8ED3
 
- LDA L8E86,X                            ; 8ED3: BD 86 8E    ...
- BEQ C8EEE                              ; 8ED6: F0 16       ..
- BMI C8F08                              ; 8ED8: 30 2E       0.
- DEC L8E86,X                            ; 8EDA: DE 86 8E    ...
- BNE C8F08                              ; 8EDD: D0 29       .)
- LDY L8EBB,X                            ; 8EDF: BC BB 8E    ...
- LDA L8EA2,X                            ; 8EE2: BD A2 8E    ...
- STA SID+&04,Y                            ; 8EE5: 99 04 D4    ...
- LDA L8E8E,X                            ; 8EE8: BD 8E 8E    ...
- STA L8E92,X                            ; 8EEB: 9D 92 8E    ...
+ LDA L8E86,X
+ BEQ C8EEE
+ BMI C8F08
+ DEC L8E86,X
+ BNE C8F08
+ LDY L8EBB,X
+ LDA L8EA2,X
+ STA SID+&04,Y
+ LDA L8E8E,X
+ STA L8E92,X
 
 .C8EEE
 
- LDA L8E92,X                            ; 8EEE: BD 92 8E    ...
- BEQ C8F08                              ; 8EF1: F0 15       ..
- DEC L8E92,X                            ; 8EF3: DE 92 8E    ...
- BNE C8F08                              ; 8EF6: D0 10       ..
- LDA #&80                               ; 8EF8: A9 80       ..
- STA L8E96,X                            ; 8EFA: 9D 96 8E    ...
- LDY L8EBB,X                            ; 8EFD: BC BB 8E    ...
- LDA #0                                 ; 8F00: A9 00       ..
- STA SID+&06,Y                            ; 8F02: 99 06 D4    ...
- STA SID+&04,Y                            ; 8F05: 99 04 D4    ...
+ LDA L8E92,X
+ BEQ C8F08
+ DEC L8E92,X
+ BNE C8F08
+ LDA #&80
+ STA L8E96,X
+ LDY L8EBB,X
+ LDA #0
+ STA SID+&06,Y
+ STA SID+&04,Y
 
 .C8F08
 
- DEX                                    ; 8F08: CA          .
- BPL C8ED3                              ; 8F09: 10 C8       ..
- RTS                                    ; 8F0B: 60          `
+ DEX
+ BPL C8ED3
+ RTS
 
 \ ******************************************************************************
 \
@@ -2543,75 +2577,75 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleSID1
 
- LDX #2                                 ; 8F0C: A2 02       ..
- STA L8E85                              ; 8F0E: 8D 85 8E    ...
+ LDX #2
+ STA L8E85
 
 .C8F11
 
- LDY L8E96,X                            ; 8F11: BC 96 8E    ...
- BMI C8F6D                              ; 8F14: 30 57       0W
- LDA L8EA6,Y                            ; 8F16: B9 A6 8E    ...
- AND L8E85                              ; 8F19: 2D 85 8E    -..
- BEQ C8F6D                              ; 8F1C: F0 4F       .O
- DEC L8E9A,X                            ; 8F1E: DE 9A 8E    ...
- BMI C8F37                              ; 8F21: 30 14       0.
- BNE C8F49                              ; 8F23: D0 24       .$
+ LDY L8E96,X
+ BMI C8F6D
+ LDA L8EA6,Y
+ AND L8E85
+ BEQ C8F6D
+ DEC L8E9A,X
+ BMI C8F37
+ BNE C8F49
 
 .C8F25
 
- LDA L8E9E,X                            ; 8F25: BD 9E 8E    ...
- CLC                                    ; 8F28: 18          .
- ADC #1                                 ; 8F29: 69 01       i.
- CMP #3                                 ; 8F2B: C9 03       ..
- BCC C8F39                              ; 8F2D: 90 0A       ..
- LDY L8E96,X                            ; 8F2F: BC 96 8E    ...
- LDA L8EA6,Y                            ; 8F32: B9 A6 8E    ...
- BMI C8F71                              ; 8F35: 30 3A       0:
+ LDA L8E9E,X
+ CLC
+ ADC #1
+ CMP #3
+ BCC C8F39
+ LDY L8E96,X
+ LDA L8EA6,Y
+ BMI C8F71
 
 .C8F37
 
- LDA #0                                 ; 8F37: A9 00       ..
+ LDA #0
 
 .C8F39
 
- STA L8E9E,X                            ; 8F39: 9D 9E 8E    ...
- CLC                                    ; 8F3C: 18          .
- ADC L8E96,X                            ; 8F3D: 7D 96 8E    }..
- TAY                                    ; 8F40: A8          .
- LDA L8EAA,Y                            ; 8F41: B9 AA 8E    ...
- STA L8E9A,X                            ; 8F44: 9D 9A 8E    ...
- BEQ C8F25                              ; 8F47: F0 DC       ..
+ STA L8E9E,X
+ CLC
+ ADC L8E96,X
+ TAY
+ LDA L8EAA,Y
+ STA L8E9A,X
+ BEQ C8F25
 
 .C8F49
 
- LDA L8E9E,X                            ; 8F49: BD 9E 8E    ...
- CLC                                    ; 8F4C: 18          .
- ADC L8E96,X                            ; 8F4D: 7D 96 8E    }..
- TAY                                    ; 8F50: A8          .
- LDA L8EA7,Y                            ; 8F51: B9 A7 8E    ...
- CLC                                    ; 8F54: 18          .
- ADC L8E8A,X                            ; 8F55: 7D 8A 8E    }..
- STA L8E8A,X                            ; 8F58: 9D 8A 8E    ...
- TAY                                    ; 8F5B: A8          .
- LDA L9033,Y                            ; 8F5C: B9 33 90    .3.
- PHA                                    ; 8F5F: 48          H
- LDA L9133,Y                            ; 8F60: B9 33 91    .3.
- LDY L8EBB,X                            ; 8F63: BC BB 8E    ...
- STA SID+&01,Y                            ; 8F66: 99 01 D4    ...
- PLA                                    ; 8F69: 68          h
- STA SID+&00,Y                            ; 8F6A: 99 00 D4    ...
+ LDA L8E9E,X
+ CLC
+ ADC L8E96,X
+ TAY
+ LDA L8EA7,Y
+ CLC
+ ADC L8E8A,X
+ STA L8E8A,X
+ TAY
+ LDA L9033,Y
+ PHA
+ LDA L9133,Y
+ LDY L8EBB,X
+ STA SID+&01,Y
+ PLA
+ STA SID+&00,Y
 
 .C8F6D
 
- DEX                                    ; 8F6D: CA          .
- BPL C8F11                              ; 8F6E: 10 A1       ..
- RTS                                    ; 8F70: 60          `
+ DEX
+ BPL C8F11
+ RTS
 
 .C8F71
 
- LDA #&80                               ; 8F71: A9 80       ..
- STA L8E96,X                            ; 8F73: 9D 96 8E    ...
- BNE C8F6D                              ; 8F76: D0 F5       ..             ; ALWAYS branch
+ LDA #&80
+ STA L8E96,X
+ BNE C8F6D
 
 \ ******************************************************************************
 \
@@ -2624,11 +2658,11 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSBYTE
 
- CMP #&81                               ; 8F78: C9 81       ..
- BEQ HandleOSBYTE129                              ; 8F7A: F0 19       ..
- CMP #&15                               ; 8F7C: C9 15       ..
- BEQ HandleOSBYTE21                              ; 8F7E: F0 01       ..
- RTS                                    ; 8F80: 60          `
+ CMP #&81
+ BEQ HandleOSBYTE129
+ CMP #&15
+ BEQ HandleOSBYTE21
+ RTS
 
 \ ******************************************************************************
 \
@@ -2641,14 +2675,14 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSBYTE21
 
- LDY L8EBB,X                            ; 8F81: BC BB 8E    ...
- LDA #&80                               ; 8F84: A9 80       ..
- STA L8E96,X                            ; 8F86: 9D 96 8E    ...
- STA L8E86,X                            ; 8F89: 9D 86 8E    ...
- LDA #0                                 ; 8F8C: A9 00       ..
- STA SID+&06,Y                            ; 8F8E: 99 06 D4    ...
- STA SID+&04,Y                            ; 8F91: 99 04 D4    ...
- RTS                                    ; 8F94: 60          `
+ LDY L8EBB,X
+ LDA #&80
+ STA L8E96,X
+ STA L8E86,X
+ LDA #0
+ STA SID+&06,Y
+ STA SID+&04,Y
+ RTS
 
 \ ******************************************************************************
 \
@@ -2832,75 +2866,75 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 
 .C9464
 
- JSR GetRandomNumber                ; 9464: 20 AE 93     ..
- AND #&0F                               ; 9467: 29 0F       ).
- CLC                                    ; 9469: 18          .
- ADC L94CF                              ; 946A: 6D CF 94    m..
- CMP #&18                               ; 946D: C9 18       ..
- BCC C9473                              ; 946F: 90 02       ..
- SBC #&18                               ; 9471: E9 18       ..
+ JSR GetRandomNumber
+ AND #&0F
+ CLC
+ ADC L94CF
+ CMP #&18
+ BCC C9473
+ SBC #&18
 
 .C9473
 
- STA L94CF                              ; 9473: 8D CF 94    ...
- CLC                                    ; 9476: 18          .
- ADC L0095                              ; 9477: 65 95       e.
- CMP #&19                               ; 9479: C9 19       ..
- BCC C947F                              ; 947B: 90 02       ..
- SBC #&19                               ; 947D: E9 19       ..
+ STA L94CF
+ CLC
+ ADC L0095
+ CMP #&19
+ BCC C947F
+ SBC #&19
 
 .C947F
 
- TAX                                    ; 947F: AA          .
- LDA randomGenerator+1                              ; 9480: AD F0 93    ...
- AND #&3F ; '?'                         ; 9483: 29 3F       )?
- CLC                                    ; 9485: 18          .
- ADC L94D0                              ; 9486: 6D D0 94    m..
- BCS C948F                              ; 9489: B0 04       ..
- CMP #&50 ; 'P'                         ; 948B: C9 50       .P
- BCC C9491                              ; 948D: 90 02       ..
+ TAX
+ LDA randomGenerator+1
+ AND #&3F
+ CLC
+ ADC L94D0
+ BCS C948F
+ CMP #&50
+ BCC C9491
 
 .C948F
 
- SBC #&50 ; 'P'                         ; 948F: E9 50       .P
+ SBC #&50
 
 .C9491
 
- STA L94D0                              ; 9491: 8D D0 94    ...
- CLC                                    ; 9494: 18          .
- ADC L3A00,X                            ; 9495: 7D 00 3A    }.:
- STA screenAddr                              ; 9498: 85 22       ."
- STA L00A1                              ; 949A: 85 A1       ..
- LDA L3A20,X                            ; 949C: BD 20 3A    . :
- ADC #0                                 ; 949F: 69 00       i.
- STA screenAddr+1                              ; 94A1: 85 23       .#
- CLC                                    ; 94A3: 18          .
- ADC L3A40,X                            ; 94A4: 7D 40 3A    }@:
- STA randomGenerator2                              ; 94A7: 85 A2       ..
- LDA randomGenerator+2                              ; 94A9: AD F1 93    ...
- ASL A                                  ; 94AC: 0A          .
- ROL A                                  ; 94AD: 2A          *
- ROL A                                  ; 94AE: 2A          *
- AND #3                                 ; 94AF: 29 03       ).
- TAX                                    ; 94B1: AA          .
- LDY #&F0                               ; 94B2: A0 F0       ..
+ STA L94D0
+ CLC
+ ADC L3A00,X
+ STA screenAddr
+ STA L00A1
+ LDA L3A20,X
+ ADC #0
+ STA screenAddr+1
+ CLC
+ ADC L3A40,X
+ STA randomGenerator2
+ LDA randomGenerator+2
+ ASL A
+ ROL A
+ ROL A
+ AND #3
+ TAX
+ LDY #&F0
 
 .loop_C94B4
 
- LDA (screenAddr),Y                          ; 94B4: B1 22       ."
- AND clearPixelMask,X                            ; 94B6: 3D 00 95    =..
- ORA pixelByteColour1,X                            ; 94B9: 1D 5B 94    .[.
- STA (screenAddr),Y                          ; 94BC: 91 22       ."
- STA (L00A1),Y                          ; 94BE: 91 A1       ..
- TYA                                    ; 94C0: 98          .
- SEC                                    ; 94C1: 38          8
- SBC #&50 ; 'P'                         ; 94C2: E9 50       .P
- TAY                                    ; 94C4: A8          .
- CPY #&B0                               ; 94C5: C0 B0       ..
- BNE loop_C94B4                         ; 94C7: D0 EB       ..
- DEC dotCounter                              ; 94C9: CE 59 94    .Y.
- BNE C9464                              ; 94CC: D0 96       ..
- RTS                                    ; 94CE: 60          `
+ LDA (screenAddr),Y
+ AND clearPixelMask,X
+ ORA pixelByteColour1,X
+ STA (screenAddr),Y
+ STA (L00A1),Y
+ TYA
+ SEC
+ SBC #&50
+ TAY
+ CPY #&B0
+ BNE loop_C94B4
+ DEC dotCounter
+ BNE C9464
+ RTS
 
 \ ******************************************************************************
 \
@@ -3089,73 +3123,73 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 
 .sub_C9596
 
- LDX #0                                 ; 9596: A2 00       ..
- LDA L0095                              ; 9598: A5 95       ..
- ASL A                                  ; 959A: 0A          .
- ASL A                                  ; 959B: 0A          .
- ASL A                                  ; 959C: 0A          .
- EOR #&FF                               ; 959D: 49 FF       I.
- SEC                                    ; 959F: 38          8
- ADC #&FD                               ; 95A0: 69 FD       i.
- JMP C95AE                              ; 95A2: 4C AE 95    L..
+ LDX #0
+ LDA L0095
+ ASL A
+ ASL A
+ ASL A
+ EOR #&FF
+ SEC
+ ADC #&FD
+ JMP C95AE
 
 .C95A5
 
- BPL C95A9                              ; 95A5: 10 02       ..
- LDX #4                                 ; 95A7: A2 04       ..
+ BPL C95A9
+ LDX #4
 
 .C95A9
 
- CLC                                    ; 95A9: 18          .
- ADC #&28 ; '('                         ; 95AA: 69 28       i(
- BCS C95B2                              ; 95AC: B0 04       ..
+ CLC
+ ADC #&28
+ BCS C95B2
 
 .C95AE
 
- CMP #&FB                               ; 95AE: C9 FB       ..
- BCC C95B4                              ; 95B0: 90 02       ..
+ CMP #&FB
+ BCC C95B4
 
 .C95B2
 
- SBC #&C8                               ; 95B2: E9 C8       ..
+ SBC #&C8
 
 .C95B4
 
- CMP #&33 ; '3'                         ; 95B4: C9 33       .3
- BCS C95BA                              ; 95B6: B0 02       ..
- ADC #&C8                               ; 95B8: 69 C8       i.
+ CMP #&33
+ BCS C95BA
+ ADC #&C8
 
 .C95BA
 
- STA screenStripLine,X                            ; 95BA: 9D 89 95    ...
- CMP #&5B ; '['                         ; 95BD: C9 5B       .[
- BCS C95C4                              ; 95BF: B0 03       ..
- STX L9594                              ; 95C1: 8E 94 95    ...
+ STA screenStripLine,X
+ CMP #&5B
+ BCS C95C4
+ STX L9594
 
 .C95C4
 
- DEX                                    ; 95C4: CA          .
- BNE C95A5                              ; 95C5: D0 DE       ..
- LDX L9594                              ; 95C7: AE 94 95    ...
- STX screenStrip                           ; 95CA: 8E 88 95    ...
- LDA screenStripLine,X                            ; 95CD: BD 89 95    ...
- STA VIC+&12                              ; 95D0: 8D 12 D0    ...
- LDA VIC+&11                              ; 95D3: AD 11 D0    ...
- AND #&7F                               ; 95D6: 29 7F       ).
- STA VIC+&11                              ; 95D8: 8D 11 D0    ...
- LDA screenStrip0ddr,X                            ; 95DB: BD 8E 95    ...
- STA VIC+&18                              ; 95DE: 8D 18 D0    ...
- TXA                                    ; 95E1: 8A          .
- CLC                                    ; 95E2: 18          .
- ADC #2                                 ; 95E3: 69 02       i.
- CMP #5                                 ; 95E5: C9 05       ..
- BCC C95EB                              ; 95E7: 90 02       ..
- SBC #5                                 ; 95E9: E9 05       ..
+ DEX
+ BNE C95A5
+ LDX L9594
+ STX screenStrip
+ LDA screenStripLine,X
+ STA VIC+&12
+ LDA VIC+&11
+ AND #&7F
+ STA VIC+&11
+ LDA screenStrip0ddr,X
+ STA VIC+&18
+ TXA
+ CLC
+ ADC #2
+ CMP #5
+ BCC C95EB
+ SBC #5
 
 .C95EB
 
- STA L9593                              ; 95EB: 8D 93 95    ...
- RTS                                    ; 95EE: 60          `
+ STA L9593
+ RTS
 
 INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
@@ -3196,96 +3230,96 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .sub_C96C0
 
- LDY lastPanKeyPressed                              ; 96C0: A4 08       ..
- CPY #2                                 ; 96C2: C0 02       ..
- BCS C970C                              ; 96C4: B0 46       .F
- LDA L0094                              ; 96C6: A5 94       ..
- CLC                                    ; 96C8: 18          .
- ADC updateOffsetHi,Y                            ; 96C9: 79 2B 99    y+.
- BPL C96D2                              ; 96CC: 10 04       ..
- LDA #&27 ; '''                         ; 96CE: A9 27       .'
- BNE C96D8                              ; 96D0: D0 06       ..             ; ALWAYS branch
+ LDY lastPanKeyPressed
+ CPY #2
+ BCS C970C
+ LDA L0094
+ CLC
+ ADC updateOffsetHi,Y
+ BPL C96D2
+ LDA #&27
+ BNE C96D8
 
 .C96D2
 
- CMP #&28 ; '('                         ; 96D2: C9 28       .(
- BCC C96D8                              ; 96D4: 90 02       ..
- LDA #0                                 ; 96D6: A9 00       ..
+ CMP #&28
+ BCC C96D8
+ LDA #0
 
 .C96D8
 
- STA L0094                              ; 96D8: 85 94       ..
- CLC                                    ; 96DA: 18          .
- ADC updateOffsetLo,Y                            ; 96DB: 79 27 99    y'.
- CMP #&28 ; '('                         ; 96DE: C9 28       .(
- BCC C96E4                              ; 96E0: 90 02       ..
- SBC #&28 ; '('                         ; 96E2: E9 28       .(
+ STA L0094
+ CLC
+ ADC updateOffsetLo,Y
+ CMP #&28
+ BCC C96E4
+ SBC #&28
 
 .C96E4
 
- STA L0096                              ; 96E4: 85 96       ..
- LDA L0095                              ; 96E6: A5 95       ..
- STA L0097                              ; 96E8: 85 97       ..
- BIT sightsAreVisible                              ; 96EA: 2C 5F 0C    ,_.
- BPL C9709                              ; 96ED: 10 1A       ..
- SEI                                    ; 96EF: 78          x
- LDA VIC+&00                              ; 96F0: AD 00 D0    ...
- CLC                                    ; 96F3: 18          .
- ADC L96BA,Y                            ; 96F4: 79 BA 96    y..
- STA VIC+&00                              ; 96F7: 8D 00 D0    ...
- LDA VIC+&10                              ; 96FA: AD 10 D0    ...
- ADC L96BE,Y                            ; 96FD: 79 BE 96    y..
- STA VIC+&10                              ; 9700: 8D 10 D0    ...
- CLI                                    ; 9703: 58          X
- LDA xSights                              ; 9704: AD C6 0C    ...
- STA xSightsSprite                              ; 9707: 85 9B       ..
+ STA L0096
+ LDA L0095
+ STA L0097
+ BIT sightsAreVisible
+ BPL C9709
+ SEI
+ LDA VIC+&00
+ CLC
+ ADC L96BA,Y
+ STA VIC+&00
+ LDA VIC+&10
+ ADC L96BE,Y
+ STA VIC+&10
+ CLI
+ LDA xSights
+ STA xSightsSprite
 
 .C9709
 
- JMP C9744                              ; 9709: 4C 44 97    LD.
+ JMP C9744
 
 .C970C
 
- LDA L0095                              ; 970C: A5 95       ..
- CLC                                    ; 970E: 18          .
- ADC updateOffsetHi,Y                            ; 970F: 79 2B 99    y+.
- BPL C9718                              ; 9712: 10 04       ..
- LDA #&18                               ; 9714: A9 18       ..
- BNE C971E                              ; 9716: D0 06       ..             ; ALWAYS branch
+ LDA L0095
+ CLC
+ ADC updateOffsetHi,Y
+ BPL C9718
+ LDA #&18
+ BNE C971E
 
 .C9718
 
- CMP #&19                               ; 9718: C9 19       ..
- BCC C971E                              ; 971A: 90 02       ..
- LDA #0                                 ; 971C: A9 00       ..
+ CMP #&19
+ BCC C971E
+ LDA #0
 
 .C971E
 
- STA L0095                              ; 971E: 85 95       ..
- CLC                                    ; 9720: 18          .
- ADC updateOffsetLo,Y                            ; 9721: 79 27 99    y'.
- CMP #&19                               ; 9724: C9 19       ..
- BCC C972A                              ; 9726: 90 02       ..
- SBC #&19                               ; 9728: E9 19       ..
+ STA L0095
+ CLC
+ ADC updateOffsetLo,Y
+ CMP #&19
+ BCC C972A
+ SBC #&19
 
 .C972A
 
- STA L0097                              ; 972A: 85 97       ..
- LDA L0094                              ; 972C: A5 94       ..
- STA L0096                              ; 972E: 85 96       ..
- BIT sightsAreVisible                              ; 9730: 2C 5F 0C    ,_.
- BPL C9744                              ; 9733: 10 0F       ..
- LDA VIC+&01                              ; 9735: AD 01 D0    ...
- CLC                                    ; 9738: 18          .
- ADC L96BA,Y                            ; 9739: 79 BA 96    y..
- STA VIC+&01                              ; 973C: 8D 01 D0    ...
- LDA ySights                              ; 973F: AD C7 0C    ...
- STA ySightsSprite                              ; 9742: 85 9C       ..
+ STA L0097
+ LDA L0094
+ STA L0096
+ BIT sightsAreVisible
+ BPL C9744
+ LDA VIC+&01
+ CLC
+ ADC L96BA,Y
+ STA VIC+&01
+ LDA ySights
+ STA ySightsSprite
 
 .C9744
 
- DEC scrollCounter                              ; 9744: CE C1 0C    ...
- RTS                                    ; 9747: 60          `
+ DEC scrollCounter
+ RTS
 
 \ ******************************************************************************
 \
@@ -3298,7 +3332,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .sub_C9748
 
- LDY lastPanKeyPressed                              ; 9748: A4 08       ..
+ LDY lastPanKeyPressed
 
 INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
@@ -3314,58 +3348,58 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferColumn
 
- LDA L0096                              ; 9765: A5 96       .. \???
- ASL A                                  ; 9767: 0A          .
- ASL A                                  ; 9768: 0A          .
- ASL A                                  ; 9769: 0A          .
- STA L0092                              ; 976A: 85 92       ..
- LDA #0                                 ; 976C: A9 00       ..
- ROL A                                  ; 976E: 2A          *
- STA L0093                              ; 976F: 85 93       ..
- LDX L0097                              ; 9771: A6 97       ..
- LDA #&18                               ; 9773: A9 18       ..
- STA L0098                              ; 9775: 85 98       ..
+ LDA L0096
+ ASL A
+ ASL A
+ ASL A
+ STA L0092
+ LDA #0
+ ROL A
+ STA L0093
+ LDX L0097
+ LDA #&18
+ STA L0098
 
 .C9777
 
- LDA L3A00,X                            ; 9777: BD 00 3A    ..:
- CLC                                    ; 977A: 18          .
- ADC L0092                              ; 977B: 65 92       e.
- STA toAddr                              ; 977D: 85 64       .d
- LDA L3A20,X                            ; 977F: BD 20 3A    . :
- ADC L0093                              ; 9782: 65 93       e.
- STA toAddr+1                              ; 9784: 85 65       .e
- JSR ShowBufferBlock                          ; 9786: 20 A2 98     ..
- LDA L3A40,X                            ; 9789: BD 40 3A    .@:
- BEQ C979E                              ; 978C: F0 10       ..
- CLC                                    ; 978E: 18          .
- ADC toAddr+1                              ; 978F: 65 65       ee
- STA toAddr+1                              ; 9791: 85 65       .e
- JSR ShowBufferBlock                          ; 9793: 20 A2 98     ..
- LDA toAddr+1                              ; 9796: A5 65       .e
- SEC                                    ; 9798: 38          8
- SBC L3A40,X                            ; 9799: FD 40 3A    .@:
- STA toAddr+1                              ; 979C: 85 65       .e
+ LDA L3A00,X
+ CLC
+ ADC L0092
+ STA toAddr
+ LDA L3A20,X
+ ADC L0093
+ STA toAddr+1
+ JSR ShowBufferBlock
+ LDA L3A40,X
+ BEQ C979E
+ CLC
+ ADC toAddr+1
+ STA toAddr+1
+ JSR ShowBufferBlock
+ LDA toAddr+1
+ SEC
+ SBC L3A40,X
+ STA toAddr+1
 
 .C979E
 
- LDA fromAddr                              ; 979E: A5 62       .b
- CLC                                    ; 97A0: 18          .
- ADC #&40 ; '@'                         ; 97A1: 69 40       i@
- STA fromAddr                              ; 97A3: 85 62       .b
- LDA fromAddr+1                              ; 97A5: A5 63       .c
- ADC #1                                 ; 97A7: 69 01       i.
- STA fromAddr+1                              ; 97A9: 85 63       .c
- INX                                    ; 97AB: E8          .
- CPX #&19                               ; 97AC: E0 19       ..
- BCC C97B2                              ; 97AE: 90 02       ..
- LDX #0                                 ; 97B0: A2 00       ..
+ LDA fromAddr
+ CLC
+ ADC #&40
+ STA fromAddr
+ LDA fromAddr+1
+ ADC #1
+ STA fromAddr+1
+ INX
+ CPX #&19
+ BCC C97B2
+ LDX #0
 
 .C97B2
 
- DEC L0098                              ; 97B2: C6 98       ..
- BNE C9777                              ; 97B4: D0 C1       ..
- RTS                                    ; 97B6: 60          `
+ DEC L0098
+ BNE C9777
+ RTS
 
 \ ******************************************************************************
 \
@@ -3379,76 +3413,76 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferRow
 
- LDA L0096                              ; 97B7: A5 96       ..
- ASL A                                  ; 97B9: 0A          .
- ASL A                                  ; 97BA: 0A          .
- ASL A                                  ; 97BB: 0A          .
- STA L0092                              ; 97BC: 85 92       ..
- LDA #0                                 ; 97BE: A9 00       ..
- ROL A                                  ; 97C0: 2A          *
- STA L0093                              ; 97C1: 85 93       ..
- LDX L0097                              ; 97C3: A6 97       ..
- LDY #0                                 ; 97C5: A0 00       ..
- LDA L3A00,X                            ; 97C7: BD 00 3A    ..:
- CLC                                    ; 97CA: 18          .
- ADC L0092                              ; 97CB: 65 92       e.
- STA toAddr                              ; 97CD: 85 64       .d
- LDA L3A20,X                            ; 97CF: BD 20 3A    . :
- ADC L0093                              ; 97D2: 65 93       e.
- STA toAddr+1                              ; 97D4: 85 65       .e
- LDA L3A40,X                            ; 97D6: BD 40 3A    .@:
- BNE C97F9                              ; 97D9: D0 1E       ..
- LDA #&28 ; '('                         ; 97DB: A9 28       .(
- SEC                                    ; 97DD: 38          8
- SBC L0096                              ; 97DE: E5 96       ..
- TAX                                    ; 97E0: AA          .
- JSR sub_C9870                              ; 97E1: 20 70 98     p.
- LDX L0096                              ; 97E4: A6 96       ..
- BEQ return_40                          ; 97E6: F0 10       ..
- LDA toAddr                              ; 97E8: A5 64       .d
- SEC                                    ; 97EA: 38          8
- SBC #&40 ; '@'                         ; 97EB: E9 40       .@
- STA toAddr                              ; 97ED: 85 64       .d
- LDA toAddr+1                              ; 97EF: A5 65       .e
- SBC #1                                 ; 97F1: E9 01       ..
- STA toAddr+1                              ; 97F3: 85 65       .e
- JSR sub_C9870                              ; 97F5: 20 70 98     p.
+ LDA L0096
+ ASL A
+ ASL A
+ ASL A
+ STA L0092
+ LDA #0
+ ROL A
+ STA L0093
+ LDX L0097
+ LDY #0
+ LDA L3A00,X
+ CLC
+ ADC L0092
+ STA toAddr
+ LDA L3A20,X
+ ADC L0093
+ STA toAddr+1
+ LDA L3A40,X
+ BNE C97F9
+ LDA #&28
+ SEC
+ SBC L0096
+ TAX
+ JSR sub_C9870
+ LDX L0096
+ BEQ return_40
+ LDA toAddr
+ SEC
+ SBC #&40
+ STA toAddr
+ LDA toAddr+1
+ SBC #1
+ STA toAddr+1
+ JSR sub_C9870
 
 .return_40
 
- RTS                                    ; 97F8: 60          `
+ RTS
 
 .C97F9
 
- STA L982B                              ; 97F9: 8D 2B 98    .+.
- CLC                                    ; 97FC: 18          .
- ADC toAddr+1                              ; 97FD: 65 65       ee
- STA L009A                              ; 97FF: 85 9A       ..
- LDA toAddr                              ; 9801: A5 64       .d
- STA L0099                              ; 9803: 85 99       ..
- LDA #&28 ; '('                         ; 9805: A9 28       .(
- SEC                                    ; 9807: 38          8
- SBC L0096                              ; 9808: E5 96       ..
- TAX                                    ; 980A: AA          .
- JSR sub_C982C                              ; 980B: 20 2C 98     ,.
- LDX L0096                              ; 980E: A6 96       ..
- BEQ return_41                          ; 9810: F0 18       ..
- LDA toAddr                              ; 9812: A5 64       .d
- SEC                                    ; 9814: 38          8
- SBC #&40 ; '@'                         ; 9815: E9 40       .@
- STA toAddr                              ; 9817: 85 64       .d
- STA L0099                              ; 9819: 85 99       ..
- LDA toAddr+1                              ; 981B: A5 65       .e
- SBC #1                                 ; 981D: E9 01       ..
- STA toAddr+1                              ; 981F: 85 65       .e
- CLC                                    ; 9821: 18          .
- ADC L982B                              ; 9822: 6D 2B 98    m+.
- STA L009A                              ; 9825: 85 9A       ..
- JSR sub_C982C                              ; 9827: 20 2C 98     ,.
+ STA L982B
+ CLC
+ ADC toAddr+1
+ STA L009A
+ LDA toAddr
+ STA L0099
+ LDA #&28
+ SEC
+ SBC L0096
+ TAX
+ JSR sub_C982C
+ LDX L0096
+ BEQ return_41
+ LDA toAddr
+ SEC
+ SBC #&40
+ STA toAddr
+ STA L0099
+ LDA toAddr+1
+ SBC #1
+ STA toAddr+1
+ CLC
+ ADC L982B
+ STA L009A
+ JSR sub_C982C
 
 .return_41
 
- RTS                                    ; 982A: 60          `
+ RTS
 
 \ ******************************************************************************
 \
@@ -3461,7 +3495,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .L982B
 
- EQUB 0                                 ; 982B: 00          .
+ EQUB 0
 
 \ ******************************************************************************
 \
@@ -3474,48 +3508,48 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .sub_C982C
 
- LDA (fromAddr),Y                          ; 982C: B1 62       .b
- STA (toAddr),Y                          ; 982E: 91 64       .d
- STA (L0099),Y                          ; 9830: 91 99       ..
- INY                                    ; 9832: C8          .
- LDA (fromAddr),Y                          ; 9833: B1 62       .b
- STA (toAddr),Y                          ; 9835: 91 64       .d
- STA (L0099),Y                          ; 9837: 91 99       ..
- INY                                    ; 9839: C8          .
- LDA (fromAddr),Y                          ; 983A: B1 62       .b
- STA (toAddr),Y                          ; 983C: 91 64       .d
- STA (L0099),Y                          ; 983E: 91 99       ..
- INY                                    ; 9840: C8          .
- LDA (fromAddr),Y                          ; 9841: B1 62       .b
- STA (toAddr),Y                          ; 9843: 91 64       .d
- STA (L0099),Y                          ; 9845: 91 99       ..
- INY                                    ; 9847: C8          .
- LDA (fromAddr),Y                          ; 9848: B1 62       .b
- STA (toAddr),Y                          ; 984A: 91 64       .d
- STA (L0099),Y                          ; 984C: 91 99       ..
- INY                                    ; 984E: C8          .
- LDA (fromAddr),Y                          ; 984F: B1 62       .b
- STA (toAddr),Y                          ; 9851: 91 64       .d
- STA (L0099),Y                          ; 9853: 91 99       ..
- INY                                    ; 9855: C8          .
- LDA (fromAddr),Y                          ; 9856: B1 62       .b
- STA (toAddr),Y                          ; 9858: 91 64       .d
- STA (L0099),Y                          ; 985A: 91 99       ..
- INY                                    ; 985C: C8          .
- LDA (fromAddr),Y                          ; 985D: B1 62       .b
- STA (toAddr),Y                          ; 985F: 91 64       .d
- STA (L0099),Y                          ; 9861: 91 99       ..
- INY                                    ; 9863: C8          .
- BNE C986C                              ; 9864: D0 06       ..
- INC fromAddr+1                              ; 9866: E6 63       .c
- INC toAddr+1                              ; 9868: E6 65       .e
- INC L009A                              ; 986A: E6 9A       ..
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ STA (L0099),Y
+ INY
+ BNE C986C
+ INC fromAddr+1
+ INC toAddr+1
+ INC L009A
 
 .C986C
 
- DEX                                    ; 986C: CA          .
- BNE sub_C982C                              ; 986D: D0 BD       ..
- RTS                                    ; 986F: 60          `
+ DEX
+ BNE sub_C982C
+ RTS
 
 \ ******************************************************************************
 \
@@ -3528,39 +3562,39 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .sub_C9870
 
- LDA (fromAddr),Y                          ; 9870: B1 62       .b
- STA (toAddr),Y                          ; 9872: 91 64       .d
- INY                                    ; 9874: C8          .
- LDA (fromAddr),Y                          ; 9875: B1 62       .b
- STA (toAddr),Y                          ; 9877: 91 64       .d
- INY                                    ; 9879: C8          .
- LDA (fromAddr),Y                          ; 987A: B1 62       .b
- STA (toAddr),Y                          ; 987C: 91 64       .d
- INY                                    ; 987E: C8          .
- LDA (fromAddr),Y                          ; 987F: B1 62       .b
- STA (toAddr),Y                          ; 9881: 91 64       .d
- INY                                    ; 9883: C8          .
- LDA (fromAddr),Y                          ; 9884: B1 62       .b
- STA (toAddr),Y                          ; 9886: 91 64       .d
- INY                                    ; 9888: C8          .
- LDA (fromAddr),Y                          ; 9889: B1 62       .b
- STA (toAddr),Y                          ; 988B: 91 64       .d
- INY                                    ; 988D: C8          .
- LDA (fromAddr),Y                          ; 988E: B1 62       .b
- STA (toAddr),Y                          ; 9890: 91 64       .d
- INY                                    ; 9892: C8          .
- LDA (fromAddr),Y                          ; 9893: B1 62       .b
- STA (toAddr),Y                          ; 9895: 91 64       .d
- INY                                    ; 9897: C8          .
- BNE C989E                              ; 9898: D0 04       ..
- INC fromAddr+1                              ; 989A: E6 63       .c
- INC toAddr+1                              ; 989C: E6 65       .e
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+ INY
+ BNE C989E
+ INC fromAddr+1
+ INC toAddr+1
 
 .C989E
 
- DEX                                    ; 989E: CA          .
- BNE sub_C9870                              ; 989F: D0 CF       ..
- RTS                                    ; 98A1: 60          `
+ DEX
+ BNE sub_C9870
+ RTS
 
 INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 
@@ -3575,51 +3609,51 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 
 .sub_C98CC
 
- LDA #0                                 ; 98CC: A9 00       ..
- STA L0096                              ; 98CE: 85 96       ..
- STA L0097                              ; 98D0: 85 97       ..
- STA L0094                              ; 98D2: 85 94       ..
- STA L0095                              ; 98D4: 85 95       ..
- JSR sub_C9596                          ; 98D6: 20 96 95     ..
- LDA #6                                 ; 98D9: A9 06       ..
- STA VIC+&27                              ; 98DB: 8D 27 D0    .'.
- STA VIC+&25                              ; 98DE: 8D 25 D0    .%.
- JSR InitialiseSights                          ; 98E1: 20 4C 13     L.
- JSR DrawSights                              ; 98E4: 20 F6 99     ..
+ LDA #0
+ STA L0096
+ STA L0097
+ STA L0094
+ STA L0095
+ JSR sub_C9596
+ LDA #6
+ STA VIC+&27
+ STA VIC+&25
+ JSR InitialiseSights
+ JSR DrawSights
 
 .loop_C98E7
 
- LDA #&19                               ; 98E7: A9 19       ..
- CLC                                    ; 98E9: 18          .
- ADC L0097                              ; 98EA: 65 97       e.
- TAX                                    ; 98EC: AA          .
- LDA screenRowAddrLo,X                            ; 98ED: BD 83 3D    ..=
- STA fromAddr                              ; 98F0: 85 62       .b
- LDA screenRowAddrHi,X                            ; 98F2: BD B5 3D    ..=
- STA fromAddr+1                              ; 98F5: 85 63       .c
- JSR ShowBufferRow                              ; 98F7: 20 B7 97     ..
- INC L0097                              ; 98FA: E6 97       ..
- LDX L0097                              ; 98FC: A6 97       ..
- CPX #&19                               ; 98FE: E0 19       ..
- BNE loop_C98E7                         ; 9900: D0 E5       ..
- LDX #&4F ; 'O'                         ; 9902: A2 4F       .O
+ LDA #&19
+ CLC
+ ADC L0097
+ TAX
+ LDA screenRowAddrLo,X
+ STA fromAddr
+ LDA screenRowAddrHi,X
+ STA fromAddr+1
+ JSR ShowBufferRow
+ INC L0097
+ LDX L0097
+ CPX #&19
+ BNE loop_C98E7
+ LDX #&4F
 
 .loop_C9904
 
- LDA iconData,X                            ; 9904: BD B0 AB    ...
+ LDA iconData,X
  STA characterStrip4+240*8,X      \ Character 240 definition in strip 4 character set
  STA characterStrip3+240*8,X      \ Character 240 definition in strip 3 character set
  STA characterStrip2+240*8,X      \ Character 240 definition in strip 2 character set
  STA characterStrip1+240*8,X      \ Character 240 definition in strip 1 character set
  STA characterStrip0+240*8,X      \ Character 240 definition in strip 0 character set
- DEX                                    ; 9916: CA          .
- BPL loop_C9904                         ; 9917: 10 EB       ..
- JSR RemoveSights                          ; 9919: 20 56 9A     V.
- LDA #1                                 ; 991C: A9 01       ..
- STA VIC+&27                              ; 991E: 8D 27 D0    .'.
- LDA #0                                 ; 9921: A9 00       ..
- STA VIC+&25                              ; 9923: 8D 25 D0    .%.
- RTS                                    ; 9926: 60          `
+ DEX
+ BPL loop_C9904
+ JSR RemoveSights
+ LDA #1
+ STA VIC+&27
+ LDA #0
+ STA VIC+&25
+ RTS
 
 INCLUDE "library/common/main/variable/updateoffsetlo.asm"
 INCLUDE "library/common/main/variable/updateoffsethi.asm"
@@ -3650,34 +3684,34 @@ INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
 
 .DrawSights
 
- LDA doNotDrawSights                              ; 99F6: AD D7 0C    ...
- BMI return_43                          ; 99F9: 30 34       04
- LDA #&F9                               ; 99FB: A9 F9       ..
- SEC                                    ; 99FD: 38          8
- SBC ySightsSprite                              ; 99FE: E5 9C       ..
- STA VIC+&01                              ; 9A00: 8D 01 D0    ...
- LDA #0                                 ; 9A03: A9 00       ..
- STA L9A30                              ; 9A05: 8D 30 9A    .0.
- LDA xSightsSprite                              ; 9A08: A5 9B       ..
- ASL A                                  ; 9A0A: 0A          .
- ROL L9A30                              ; 9A0B: 2E 30 9A    .0.
- CLC                                    ; 9A0E: 18          .
- ADC #&0E                               ; 9A0F: 69 0E       i.
- STA VIC+&00                              ; 9A11: 8D 00 D0    ...
- LDA L9A30                              ; 9A14: AD 30 9A    .0.
- ADC #0                                 ; 9A17: 69 00       i.
- STA L9A30                              ; 9A19: 8D 30 9A    .0.
- LDA VIC+&10                              ; 9A1C: AD 10 D0    ...
- AND #&FE                               ; 9A1F: 29 FE       ).
- ORA L9A30                              ; 9A21: 0D 30 9A    .0.
- STA VIC+&10                              ; 9A24: 8D 10 D0    ...
- LDA VIC+&15                              ; 9A27: AD 15 D0    ...
- ORA #1                                 ; 9A2A: 09 01       ..
- STA VIC+&15                              ; 9A2C: 8D 15 D0    ...
+ LDA doNotDrawSights
+ BMI return_43
+ LDA #&F9
+ SEC
+ SBC ySightsSprite
+ STA VIC+&01
+ LDA #0
+ STA L9A30
+ LDA xSightsSprite
+ ASL A
+ ROL L9A30
+ CLC
+ ADC #&0E
+ STA VIC+&00
+ LDA L9A30
+ ADC #0
+ STA L9A30
+ LDA VIC+&10
+ AND #&FE
+ ORA L9A30
+ STA VIC+&10
+ LDA VIC+&15
+ ORA #1
+ STA VIC+&15
 
 .return_43
 
- RTS                                    ; 9A2F: 60          `
+ RTS
 
 \ ******************************************************************************
 \
@@ -3709,10 +3743,10 @@ INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
 
 .RemoveSights
 
- LDA VIC+&15                              ; 9A56: AD 15 D0    ...
- AND #&FE                               ; 9A59: 29 FE       ).
- STA VIC+&15                              ; 9A5B: 8D 15 D0    ...
- RTS                                    ; 9A5E: 60          `
+ LDA VIC+&15
+ AND #&FE
+ STA VIC+&15
+ RTS
 
 INCLUDE "library/common/main/variable/sightsmoveaddrlo.asm"
 INCLUDE "library/common/main/variable/sightsmoveaddrhi.asm"

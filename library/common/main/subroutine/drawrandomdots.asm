@@ -82,16 +82,18 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- BMI C9427                              ; 9422: 30 03       0.
- SEC                                    ; 9424: 38          8
- SBC #&20 ; ' '                         ; 9425: E9 20       .
+ BMI C9427              \ ???
+ SEC
+ SBC #&20
+
 .C9427
- CMP #&FF                               ; 9427: C9 FF       ..
- BNE dots2                              ; 9429: D0 08       ..
- LDA screenAddr                              ; 942B: A5 22       ."
- CMP #&40 ; '@'                         ; 942D: C9 40       .@
- BCS dots4                              ; 942F: B0 22       ."
- LDA #&FF                               ; 9431: A9 FF       ..
+
+ CMP #&FF
+ BNE dots2
+ LDA screenAddr
+ CMP #&40
+ BCS dots4
+ LDA #&FF
 
 ENDIF
 

@@ -126,41 +126,39 @@ ELIF _C64_VERSION
 .dith4
 
  LDA L87B0              \ ???
- STA shiftGenerator2                              ; 86C4: 85 A5       ..
+ STA shiftGenerator2
 
-\ A bit like of GetRandomNumber ???
+ LDA randomGenerator2+1 \ A bit like of GetRandomNumber
+ STA shiftGenerator2+1
+ LDA randomGenerator2+2
+ STA shiftGenerator2+2
 
- LDA randomGenerator2+1                              ; 86C6: A5 A3       ..
- STA shiftGenerator2+1                              ; 86C8: 85 A6       ..
- LDA randomGenerator2+2                              ; 86CA: A5 A4       ..
- STA shiftGenerator2+2                              ; 86CC: 85 A7       ..
-
- ASL shiftGenerator2     \ Shift shiftGenerator(2 1 0) left by two places
+ ASL shiftGenerator2    \ Shift shiftGenerator(2 1 0) left by two places
  ROL shiftGenerator2+1
  ROL shiftGenerator2+2
  ASL shiftGenerator2
  ROL shiftGenerator2+1
  ROL shiftGenerator2+2
 
- LDA L87B0                              ; 86DA: AD B0 87    ...
- CLC                                    ; 86DD: 18          .
- ADC shiftGenerator2                              ; 86DE: 65 A5       e.
- STA L87B0                              ; 86E0: 8D B0 87    ...
- LDA randomGenerator2+1                              ; 86E3: A5 A3       ..
- ADC shiftGenerator2+1                              ; 86E5: 65 A6       e.
- STA randomGenerator2+1                              ; 86E7: 85 A3       ..
- LDA randomGenerator2+2                              ; 86E9: A5 A4       ..
- ADC shiftGenerator2+2                              ; 86EB: 65 A7       e.
- STA randomGenerator2+2                              ; 86ED: 85 A4       ..
+ LDA L87B0
+ CLC
+ ADC shiftGenerator2
+ STA L87B0
+ LDA randomGenerator2+1
+ ADC shiftGenerator2+1
+ STA randomGenerator2+1
+ LDA randomGenerator2+2
+ ADC shiftGenerator2+2
+ STA randomGenerator2+2
 
 \ End GetRandomNumber
 
- TAX                                    ; 86EF: AA          .
- LDY randomGenerator2+1                              ; 86F0: A4 A3       ..
- STY ditherRandom                              ; 86F2: 8C D0 0C    ...
+ TAX
+ LDY randomGenerator2+1
+ STY ditherRandom
 
- CLC                                    ; 86F5: 18          .
- ADC L009D                              ; 86F6: 65 9D       e.
+ CLC
+ ADC L009D
 
 ENDIF
 
@@ -193,12 +191,12 @@ IF _BBC_VERSION
 ELIF _C64_VERSION
 
  STA L009D              \ ???
- TXA                                    ; 8705: 8A          .
- LSR ditherRandom                              ; 8706: 4E D0 0C    N..
- ROL A                                  ; 8709: 2A          *
- ROL A                                  ; 870A: 2A          *
- AND #3                                 ; 870B: 29 03       ).
- STA L009F                              ; 870D: 85 9F       ..
+ TXA
+ LSR ditherRandom
+ ROL A
+ ROL A
+ AND #3
+ STA L009F
 
 ENDIF
 
@@ -364,91 +362,91 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LSR A                                  ; 8716: 4A          J
- CLC                                    ; 8717: 18          .
- ADC ditherStore                              ; 8718: 65 13       e.
- LSR A                                  ; 871A: 4A          J
- STA L009E                              ; 871B: 85 9E       ..
- TAX                                    ; 871D: AA          .
- LDA L009D                              ; 871E: A5 9D       ..
- ASL A                                  ; 8720: 0A          .
- ASL A                                  ; 8721: 0A          .
- ASL A                                  ; 8722: 0A          .
- ORA L009F                              ; 8723: 05 9F       ..
- PHP                                    ; 8725: 08          .
- CLC                                    ; 8726: 18          .
- ADC bufferRowAddrLo,X                            ; 8727: 7D 9C 3D    }.=
- STA fromAddr                              ; 872A: 85 62       .b
- LDA #0                                 ; 872C: A9 00       ..
- ROL A                                  ; 872E: 2A          *
- PLP                                    ; 872F: 28          (
- ADC bufferRowAddrHi,X                            ; 8730: 7D CE 3D    }.=
- STA fromAddr+1                              ; 8733: 85 63       .c
- LDA L009D                              ; 8735: A5 9D       ..
- CLC                                    ; 8737: 18          .
- ADC L0096                              ; 8738: 65 96       e.
- CMP #&28 ; '('                         ; 873A: C9 28       .(
- BCC dith6                              ; 873C: 90 02       ..
- SBC #&28 ; '('                         ; 873E: E9 28       .(
+ LSR A                  \ ???
+ CLC
+ ADC ditherStore
+ LSR A
+ STA L009E
+ TAX
+ LDA L009D
+ ASL A
+ ASL A
+ ASL A
+ ORA L009F
+ PHP
+ CLC
+ ADC bufferRowAddrLo,X
+ STA fromAddr
+ LDA #0
+ ROL A
+ PLP
+ ADC bufferRowAddrHi,X
+ STA fromAddr+1
+ LDA L009D
+ CLC
+ ADC L0096
+ CMP #&28
+ BCC dith6
+ SBC #&28
 
 .dith6
 
- ASL A                                  ; 8740: 0A          .
- ASL A                                  ; 8741: 0A          .
- ASL A                                  ; 8742: 0A          .
- ORA L009F                              ; 8743: 05 9F       ..
- STA L0092                              ; 8745: 85 92       ..
- LDA #0                                 ; 8747: A9 00       ..
- ROL A                                  ; 8749: 2A          *
- STA L0093                              ; 874A: 85 93       ..
- LDA L009E                              ; 874C: A5 9E       ..
- CLC                                    ; 874E: 18          .
- ADC L0097                              ; 874F: 65 97       e.
- CMP #&19                               ; 8751: C9 19       ..
- BCC dith7                              ; 8753: 90 02       ..
- SBC #&19                               ; 8755: E9 19       ..
+ ASL A
+ ASL A
+ ASL A
+ ORA L009F
+ STA L0092
+ LDA #0
+ ROL A
+ STA L0093
+ LDA L009E
+ CLC
+ ADC L0097
+ CMP #&19
+ BCC dith7
+ SBC #&19
 
 .dith7
 
- TAX                                    ; 8757: AA          .
- LDA L3A00,X                            ; 8758: BD 00 3A    ..:
- CLC                                    ; 875B: 18          .
- ADC L0092                              ; 875C: 65 92       e.
- STA toAddr                              ; 875E: 85 64       .d
- STA L0099                              ; 8760: 85 99       ..
- LDA L3A20,X                            ; 8762: BD 20 3A    . :
- ADC L0093                              ; 8765: 65 93       e.
- STA toAddr+1                              ; 8767: 85 65       .e
- CLC                                    ; 8769: 18          .
- ADC L3A40,X                            ; 876A: 7D 40 3A    }@:
- STA L009A                              ; 876D: 85 9A       ..
- LDA ditherRandom                              ; 876F: AD D0 0C    ...
- LSR A                                  ; 8772: 4A          J
- LSR A                                  ; 8773: 4A          J
- LSR A                                  ; 8774: 4A          J
- LSR A                                  ; 8775: 4A          J
- LSR A                                  ; 8776: 4A          J
- TAX                                    ; 8777: AA          .
- LDY #4                                 ; 8778: A0 04       ..
+ TAX
+ LDA L3A00,X
+ CLC
+ ADC L0092
+ STA toAddr
+ STA L0099
+ LDA L3A20,X
+ ADC L0093
+ STA toAddr+1
+ CLC
+ ADC L3A40,X
+ STA L009A
+ LDA ditherRandom
+ LSR A
+ LSR A
+ LSR A
+ LSR A
+ LSR A
+ TAX
+ LDY #4
 
 .dith8
 
- LDA (fromAddr),Y                          ; 877A: B1 62       .b
- AND pixelBitMask,X                            ; 877C: 3D 8E 22    =."
- STA ditherStore                              ; 877F: 85 13       ..
- LDA (toAddr),Y                          ; 8781: B1 64       .d
- AND clearPixelMask,X                            ; 8783: 3D 00 95    =..
- ORA ditherStore                              ; 8786: 05 13       ..
- STA (toAddr),Y                          ; 8788: 91 64       .d
- STA (L0099),Y                          ; 878A: 91 99       ..
- TXA                                    ; 878C: 8A          .
- EOR #3                                 ; 878D: 49 03       I.
- TAX                                    ; 878F: AA          .
- TYA                                    ; 8790: 98          .
- SEC                                    ; 8791: 38          8
- SBC #4                                 ; 8792: E9 04       ..
- TAY                                    ; 8794: A8          .
- BEQ dith8                         ; 8795: F0 E3       ..
+ LDA (fromAddr),Y
+ AND pixelBitMask,X
+ STA ditherStore
+ LDA (toAddr),Y
+ AND clearPixelMask,X
+ ORA ditherStore
+ STA (toAddr),Y
+ STA (L0099),Y
+ TXA
+ EOR #3
+ TAX
+ TYA
+ SEC
+ SBC #4
+ TAY
+ BEQ dith8
 
 ENDIF
 

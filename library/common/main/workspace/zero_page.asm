@@ -29,7 +29,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- SKIP 2                 ; These two bytes control the 6510 processor port
+ SKIP 2                 \ These two bytes control the 6510 processor port
 
 ENDIF
 

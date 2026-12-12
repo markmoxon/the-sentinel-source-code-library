@@ -132,15 +132,19 @@ IF _BBC_VERSION
 ELIF _C64_VERSION
 
  LDX scannerBlock       \ ???
- LDA L16AD-1,X                            ; 1662: BD AC 16    ...
- STA screenAddr                              ; 1665: 85 22       ."
- LDA #&70 ; 'p'                         ; 1667: A9 70       .p
- STA screenAddr+1                              ; 1669: 85 23       .#
- LDY #9                                 ; 166B: A0 09       ..
+ LDA L16AD-1,X
+ STA screenAddr
+ LDA #&70
+ STA screenAddr+1
+ LDY #9
+
 .scan3
- DEC scan4+1                              ; 166D: CE 71 16    .q.
+
+ DEC scan4+1
+
 .scan4
- LDA &0200                              ; 1670: AD 00 02    ...
+
+ LDA randomStatic
 
 ENDIF
 

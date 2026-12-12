@@ -1231,6 +1231,8 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0180
 .evenVisibility
      01A0
+.randomStatic
+     0200
 .tileData
      0400   00
      0401   00
