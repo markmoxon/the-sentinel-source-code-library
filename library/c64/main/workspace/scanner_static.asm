@@ -8,9 +8,10 @@
 \
 \ ******************************************************************************
 
- ORG &0200
+ ORG &0200              \ Set the assembly address to &0200
 
 .randomStatic
 
- SKIP 256
+ SKIP 256               \ This gets filled with random numbers in the Entry
+                        \ routine
 

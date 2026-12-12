@@ -1163,8 +1163,6 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0098
 .L0099
      0099
-.L009A
-     009A
 .xSightsSprite
      009B
 .ySightsSprite
@@ -1178,25 +1176,17 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
 .L00A1
      00A1
 .randomGenerator2
-     00A2
+     00A3
 .shiftGenerator2
      00A5
-.L00A8
+.cornerAngle1LoAddr
      00A8
-.L00A9
-     00A9
-.L00AA
+.cornerAngle1HiAddr
      00AA
-.L00AB
-     00AB
-.L00AC
+.cornerAngle2LoAddr
      00AC
-.L00AD
-     00AD
-.L00AE
+.cornerAngle2HiAddr
      00AE
-.L00AF
-     00AF
 .L00B0
      00B0
 .L00B1
@@ -1207,20 +1197,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      00B3
 .L00F0
      00F0
-.L00F1
-     00F1
 .L00F2
      00F2
-.L00F3
-     00F3
 .L00F4
      00F4
-.L00F5
-     00F5
 .L00F6
      00F6
-.L00F7
-     00F7
 .objectFlags
      0100
 .objectPitchAngle
@@ -3685,6 +3667,14 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      7F20
 .L7FE8
      7FE8
+.cornerAngle1Lo
+     BC00
+.cornerAngle1Hi
+     C000
+.cornerAngle2Lo
+     C400
+.cornerAngle2Hi
+     C800
 .iconBuffer
      E000
 .screenBufferRow0
@@ -10097,7 +10087,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      38AA   AA         TAX
      38AB   18         CLC
      38AC   60         RTS
-.sub_C38AD
+.FillRowBuffers
      38AD   9D 40 E1   STA &E140,X
      38B0   9D 90 E1   STA &E190,X
      38B3   9D E0 E1   STA &E1E0,X
@@ -10134,7 +10124,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      390E   CA         DEX
      390F   10 9C      BPL &38AD
      3911   60         RTS
-.sub_C3912
+.FillColumnBuffers
      3912   9D 40 E1   STA &E140,X
      3915   9D 80 E2   STA &E280,X
      3918   9D C0 E3   STA &E3C0,X
@@ -15704,7 +15694,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
 .C9744
      9744   CE C1 0C   DEC &0CC1
      9747   60         RTS
-.sub_C9748
      9748   A4 08      LDY &08
 .ShowScreenBuffer
      974A   AD 95 20   LDA &2095

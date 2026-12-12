@@ -128,9 +128,9 @@ ELIF _C64_VERSION
  LDA L87B0              \ ???
  STA shiftGenerator2
 
- LDA randomGenerator2+1 \ A bit like of GetRandomNumber
+ LDA randomGenerator2   \ A bit like of GetRandomNumber
  STA shiftGenerator2+1
- LDA randomGenerator2+2
+ LDA randomGenerator2+1
  STA shiftGenerator2+2
 
  ASL shiftGenerator2    \ Shift shiftGenerator(2 1 0) left by two places
@@ -144,17 +144,17 @@ ELIF _C64_VERSION
  CLC
  ADC shiftGenerator2
  STA L87B0
- LDA randomGenerator2+1
+ LDA randomGenerator2
  ADC shiftGenerator2+1
- STA randomGenerator2+1
- LDA randomGenerator2+2
+ STA randomGenerator2
+ LDA randomGenerator2+1
  ADC shiftGenerator2+2
- STA randomGenerator2+2
+ STA randomGenerator2+1
 
 \ End GetRandomNumber
 
  TAX
- LDY randomGenerator2+1
+ LDY randomGenerator2
  STY ditherRandom
 
  CLC
@@ -419,7 +419,7 @@ ELIF _C64_VERSION
  STA toAddr+1
  CLC
  ADC L3A40,X
- STA L009A
+ STA L0099+1
  LDA ditherRandom
  LSR A
  LSR A

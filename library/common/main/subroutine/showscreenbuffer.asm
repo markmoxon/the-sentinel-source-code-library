@@ -24,7 +24,22 @@
 \   toAddr(1 0)         The address of the area in screen memory that we need to
 \                       update with the contents of the screen buffer
 \
+IF _C64_VERSION
+\ ------------------------------------------------------------------------------
+\
+\ Other entry points:
+\
+\   ShowScreenBuffer-2  Use the value of lastPanKeyPressed for the argument in Y
+\
+ENDIF
 \ ******************************************************************************
+
+IF _C64_VERSION
+
+ LDY lastPanKeyPressed  \ Set Y to the direction of the last pan key that was
+                        \ pressed (which may not still be held down)
+
+ENDIF
 
 .ShowScreenBuffer
 

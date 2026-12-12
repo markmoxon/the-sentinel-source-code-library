@@ -179,6 +179,7 @@ INCLUDE "library/c64/main/workspace/game_screen_memory.asm"
 
  SKIP 1
 
+INCLUDE "library/c64/main/workspace/tile_corner_angles.asm"
 INCLUDE "library/c64/main/workspace/screen_buffers.asm"
 
 \ ******************************************************************************
@@ -638,20 +639,20 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
  LDA xTile
  AND #3
  CLC
- ADC #4
+ ADC #HI(tileData)
  STA tileDataPage+1
- ADC #&B8
- STA L00A9
- ADC #4
- STA L00AB
- ADC #4
- STA L00AD
- ADC #4
- STA L00AF
+ ADC #HI(cornerAngle1Lo-tileData)
+ STA cornerAngle1LoAddr+1
+ ADC #HI(cornerAngle1Hi-cornerAngle1Lo)
+ STA cornerAngle1HiAddr+1
+ ADC #HI(cornerAngle2Lo-cornerAngle1Hi)
+ STA cornerAngle2LoAddr+1
+ ADC #HI(cornerAngle2Hi-cornerAngle2Lo)
+ STA cornerAngle2HiAddr+1
  LDA angleLo
- STA (L00A8),Y
+ STA (cornerAngle1LoAddr),Y
  LDA angleHi
- STA (L00AA),Y
+ STA (cornerAngle1HiAddr),Y
  JSR GetHypotenuse
  LDA (tileDataPage),Y
  CMP #&C0
@@ -720,9 +721,9 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
 
 .C37DD
 
- STA (L00AE),Y
+ STA (cornerAngle2HiAddr),Y
  LDA angleLo
- STA (L00AC),Y
+ STA (cornerAngle2LoAddr),Y
  DEC xTile
  BMI C37EA
  JMP C3717
@@ -802,29 +803,29 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
  AND #3
  STA T
  CLC
- ADC #4
+ ADC #HI(tileData)
  STA tileDataPage+1
- ADC #&B8
- STA L00A9
- ADC #4
- STA L00AB
- ADC #4
- STA L00AD
- ADC #4
- STA L00AF
+ ADC #HI(cornerAngle1Lo-tileData)
+ STA cornerAngle1LoAddr+1
+ ADC #HI(cornerAngle1Hi-cornerAngle1Lo)
+ STA cornerAngle1HiAddr+1
+ ADC #HI(cornerAngle2Lo-cornerAngle1Hi)
+ STA cornerAngle2LoAddr+1
+ ADC #HI(cornerAngle2Hi-cornerAngle2Lo)
+ STA cornerAngle2HiAddr+1
  LDX drawingTableIndex
- LDA (L00A8),Y
+ LDA (cornerAngle1LoAddr),Y
  SEC
  SBC yawAdjustmentLo
  STA drawViewYawLo,X
- LDA (L00AA),Y
+ LDA (cornerAngle1HiAddr),Y
  SBC L00B2
  STA drawViewYawHi,X
- LDA (L00AC),Y
+ LDA (cornerAngle2LoAddr),Y
  SEC
  SBC L00B0
  STA drawViewPitchLo,X
- LDA (L00AE),Y
+ LDA (cornerAngle2HiAddr),Y
  SBC L00B1
  STA drawViewPitchHi,X
  LDA (tileDataPage),Y
@@ -868,106 +869,8 @@ INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
  CLC
  RTS
 
-\ ******************************************************************************
-\
-\       Name: sub_C38AD
-\       Type: Subroutine
-\   Category: ???
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.sub_C38AD
-
- STA screenBufferRow0,X
- STA screenBufferRow0+80,X
- STA screenBufferRow0+160,X
- STA screenBufferRow0+240,X
-
- STA screenBufferRow1,X
- STA screenBufferRow1+80,X
- STA screenBufferRow1+160,X
- STA screenBufferRow1+240,X
-
- STA screenBufferRow2,X
- STA screenBufferRow2+80,X
- STA screenBufferRow2+160,X
- STA screenBufferRow2+240,X
-
- STA screenBufferRow3,X
- STA screenBufferRow3+80,X
- STA screenBufferRow3+160,X
- STA screenBufferRow3+240,X
-
- STA screenBufferRow4,X
- STA screenBufferRow4+80,X
- STA screenBufferRow4+160,X
- STA screenBufferRow4+240,X
-
- STA screenBufferRow5,X
- STA screenBufferRow5+80,X
- STA screenBufferRow5+160,X
- STA screenBufferRow5+240,X
-
- STA screenBufferRow6,X
- STA screenBufferRow6+80,X
- STA screenBufferRow6+160,X
- STA screenBufferRow6+240,X
-
- STA screenBufferRow7,X
- STA screenBufferRow7+80,X
- STA screenBufferRow7+160,X
- STA screenBufferRow7+240,X
-
- DEX
- DEX
-
- BPL sub_C38AD
-
- RTS
-
-\ ******************************************************************************
-\
-\       Name: sub_C3912
-\       Type: Subroutine
-\   Category: ???
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.sub_C3912
-
- STA screenBufferRow0,X
- STA screenBufferRow1,X
- STA screenBufferRow2,X
- STA screenBufferRow3,X
- STA screenBufferRow4,X
- STA screenBufferRow5,X
- STA screenBufferRow6,X
- STA screenBufferRow7,X
- STA screenBufferRow8,X
- STA screenBufferRow9,X
- STA screenBufferRow10,X
- STA screenBufferRow11,X
- STA screenBufferRow12,X
- STA screenBufferRow13,X
- STA screenBufferRow14,X
- STA screenBufferRow15,X
- STA screenBufferRow16,X
- STA screenBufferRow17,X
- STA screenBufferRow18,X
- STA screenBufferRow19,X
- STA screenBufferRow20,X
- STA screenBufferRow21,X
- STA screenBufferRow22,X
- STA screenBufferRow23,X
-
- DEX
- DEX
-
- BPL sub_C3912
-
- RTS
+INCLUDE "library/c64/main/subroutine/fillrowbuffers.asm"
+INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These bytes appear to be
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused
@@ -1568,7 +1471,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  ADC #0
  STA L8CE2
  ADC #&CC
- STA L00F3
+ STA L00F2+1
  LDA L8CE2
  ASL L8CE1
  ROL A
@@ -1578,7 +1481,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  ROL A
  CLC
  ADC #&E0
- STA L00F5
+ STA L00F4+1
  LDA L8CE1
  STA L00F4
  LDY #7
@@ -1602,9 +1505,9 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  CLC
  ADC #8
  STA L00F4
- LDA L00F5
+ LDA L00F4+1
  ADC #0
- STA L00F5
+ STA L00F4+1
  LDY #7
  BIT L8CB5
  BPL C8C68
@@ -2123,7 +2026,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD10
 
- STY L00F3
+ STY L00F2+1
  STX L00F2
  LDY #0
  LDA (L00F2),Y
@@ -2137,10 +2040,10 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  ROL A
  CLC
  ADC #&80
- STA L00F1
+ STA L00F0+1
  INC L00F2
  BNE C8DAA
- INC L00F3
+ INC L00F2+1
 
 .C8DAA
 
@@ -2166,7 +2069,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 .HandleOSWORD7
 
  STX L00F6
- STY L00F7
+ STY L00F6+1
  LDY #0
  LDA (L00F6),Y
  TAX
@@ -2910,7 +2813,7 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
  STA screenAddr+1
  CLC
  ADC L3A40,X
- STA randomGenerator2
+ STA L00A1+1
  LDA randomGenerator+2
  ASL A
  ROL A
@@ -3321,19 +3224,6 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
  DEC scrollCounter
  RTS
 
-\ ******************************************************************************
-\
-\       Name: sub_C9748
-\       Type: Subroutine
-\   Category: ???
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.sub_C9748
-
- LDY lastPanKeyPressed
-
 INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 \ ******************************************************************************
@@ -3457,7 +3347,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA L982B
  CLC
  ADC toAddr+1
- STA L009A
+ STA L0099+1
  LDA toAddr
  STA L0099
  LDA #&28
@@ -3477,7 +3367,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA toAddr+1
  CLC
  ADC L982B
- STA L009A
+ STA L0099+1
  JSR sub_C982C
 
 .return_41
@@ -3543,7 +3433,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  BNE C986C
  INC fromAddr+1
  INC toAddr+1
- INC L009A
+ INC L0099+1
 
 .C986C
 
@@ -4522,7 +4412,7 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 .CB232
 
  STY LB005
- JSR sub_C9748
+ JSR ShowScreenBuffer-2
  JSR sub_C9596
  LDY LB005
  LDX #0

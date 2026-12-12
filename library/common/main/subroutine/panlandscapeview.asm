@@ -68,20 +68,35 @@ IF _BBC_VERSION
  JSR FillScreen         \ Call FillScreen to fill the screen buffer with the
                         \ background specified in screenBackground
                         \
-                        \ screenBackground variable is zeroed in DrawTitleView
-                        \ before the gameplay starts, so all calls to the
-                        \ FillScreen routine during gameplay fill the buffer
-                        \ with alternating colour 0/1 (blue/black) pixel rows,
+                        \ screenBackground is zeroed in DrawTitleView before the
+                        \ gameplay starts, so all calls to the FillScreen
+                        \ routine during gameplay fill the buffer with
+                        \ alternating colour 0/1 (blue/black) pixel rows,
                         \ for the sky
 
 ELIF _C64_VERSION
 
- LDX #&7F               \ ???
- LDA #&55
- JSR sub_C3912
- LDX #&7E
- LDA #0
- JSR sub_C3912
+ LDX #127               \ Set X = 127 so the call to FillColumnBuffers fills
+                        \ bytes with odd offsets in the range 1 to 127
+
+ LDA #%01010101         \ Set A to a pixel byte containing four pixels in colour
+                        \ 1 (black), so the call to FillRowBuffers fills
+                        \ every other pixel row with black
+
+ JSR FillColumnBuffers  \ Call FillColumnBuffers to fill the first 128 bytes of
+                        \ screen buffers 0 to 23 with alternating black lines
+                        \ for the sky
+
+ LDX #126               \ Set X = 126 so the call to FillColumnBuffers fills
+                        \ bytes with even offsets in the range 0 to 126
+
+ LDA #%00000000         \ Set A to a pixel byte containing four pixels in colour
+                        \ 0 (blue), so the call to FillRowBuffers fills
+                        \ every other pixel row with blue
+
+ JSR FillColumnBuffers  \ Call FillColumnBuffers to fill the first 128 bytes of
+                        \ screen buffers 0 to 23 with alternating blue lines
+                        \ for the sky
 
 ENDIF
 
@@ -184,20 +199,33 @@ IF _BBC_VERSION
  JSR FillScreen         \ Call FillScreen to fill the screen buffer with the
                         \ background specified in screenBackground
                         \
-                        \ screenBackground variable is zeroed in DrawTitleView
-                        \ before the gameplay starts, so all calls to the
-                        \ FillScreen routine during gameplay fill the buffer
-                        \ with alternating colour 0/1 (blue/black) pixel rows,
+                        \ screenBackground is zeroed in DrawTitleView before the
+                        \ gameplay starts, so all calls to the FillScreen
+                        \ routine during gameplay fill the buffer with
+                        \ alternating colour 0/1 (blue/black) pixel rows,
                         \ for the sky
 
 ELIF _C64_VERSION
 
- LDX #&4F               \ ???
- LDA #&55
- JSR sub_C38AD
- LDX #&4E
- LDA #0
- JSR sub_C38AD
+ LDX #79                \ Set X = 79 so the call to FillRowBuffers fills bytes
+                        \ with odd offsets in the range 1 to 319
+
+ LDA #%01010101         \ Set A to a pixel byte containing four pixels in colour
+                        \ 1 (black), so the call to FillRowBuffers fills
+                        \ every other pixel row with black
+
+ JSR FillRowBuffers     \ Call FillRowBuffers to fill screen buffers 0 to 7 with
+                        \ alternating black lines for the sky
+
+ LDX #78                \ Set X = 78 so the call to FillRowBuffers fills bytes
+                        \ with even offsets in the range 0 to 318
+
+ LDA #%00000000         \ Set A to a pixel byte containing four pixels in colour
+                        \ 0 (blue), so the call to FillRowBuffers fills
+                        \ every other pixel row with blue
+
+ JSR FillRowBuffers     \ Call FillRowBuffers to fill screen buffers 0 to 7 with
+                        \ alternating blue lines for the sky
 
 ENDIF
 

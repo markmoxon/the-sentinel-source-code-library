@@ -1463,11 +1463,7 @@ IF _C64_VERSION
 
 .L0099
 
- SKIP 1                 \ ???
-
-.L009A
-
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
 .xSightsSprite
 
@@ -1491,47 +1487,31 @@ IF _C64_VERSION
 
 .L00A1
 
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
 .randomGenerator2
 
- SKIP 3                 \ ???
+ SKIP 2                 \ ???
 
 .shiftGenerator2
 
  SKIP 3                 \ ???
 
-.L00A8
+.cornerAngle1LoAddr
 
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
-.L00A9
+.cornerAngle1HiAddr
 
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
-.L00AA
+.cornerAngle2LoAddr
 
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
-.L00AB
+.cornerAngle2HiAddr
 
- SKIP 1                 \ ???
-
-.L00AC
-
- SKIP 1                 \ ???
-
-.L00AD
-
- SKIP 1                 \ ???
-
-.L00AE
-
- SKIP 1                 \ ???
-
-.L00AF
-
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
 .L00B0
 
@@ -1555,35 +1535,19 @@ IF _C64_VERSION
 
 .L00F0
 
- SKIP 1                 \ ???
-
-.L00F1
-
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
 .L00F2
 
- SKIP 1                 \ ???
-
-.L00F3
-
- SKIP 1                 \ ???
+ SKIP 2                 \ ??? OSWORD 10 block address
 
 .L00F4
 
- SKIP 1                 \ ???
-
-.L00F5
-
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
 .L00F6
 
- SKIP 1                 \ ???
-
-.L00F7
-
- SKIP 1                 \ ???
+ SKIP 2                 \ ??? OSWORD 7 block address
 
 ENDIF
 
