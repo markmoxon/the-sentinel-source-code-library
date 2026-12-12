@@ -3661,6 +3661,28 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
 .landscapeNumberHi
      0CFE   00
      0CFF   00
+.characterStrip4
+     4000
+.characterStrip3
+     4800
+.characterStrip2
+     5000
+.characterStrip1
+     5800
+.characterStrip0
+     6000
+.screenStrip4
+     7C00
+.screenStrip3
+     7CC8
+.screenStrip2
+     7D90
+.screenStrip1
+     7E58
+.screenStrip0
+     7F20
+.L7FE8
+     7FE8
 .iconBuffer
      E000
 .screenBufferRow0
@@ -15432,7 +15454,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      958B   AD
      958C   85
      958D   5D
-.screenStripAddr
+.screenStrip0ddr
      958E   F8
      958F   F6
      9590   F4

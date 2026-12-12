@@ -114,7 +114,7 @@ ELIF _C64_VERSION
  LDX xIconCounter       \ ???
  CLC
  ADC #&F0
- STA L7C00,X
+ STA screenStrip4,X
 
 ENDIF
 

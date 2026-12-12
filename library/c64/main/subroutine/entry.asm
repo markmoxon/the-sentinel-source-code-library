@@ -48,7 +48,7 @@
                         \ memory is from &7C00 to &7FFF
                         \
                         \ The sprite pointers always live in the last eight
-                        \ bytes of screen RAM, so that's from &7CF8 to &7CFF
+                        \ bytes of screen RAM, so that's from &7FF8 to &7FFF
                         \ for sprites 0 to 7
                         \
                         \ Sprite pointers are defined as the offset from the

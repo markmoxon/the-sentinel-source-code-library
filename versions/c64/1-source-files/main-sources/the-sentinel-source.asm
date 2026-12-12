@@ -1,19 +1,3 @@
-L4780 = &4780
-L4F80 = &4F80
-L5780 = &5780
-L5F80 = &5F80
-L6780 = &6780
-
-L7C00 = &7C00
-L7D90 = &7D90
-L7DA0 = &7DA0
-L7DB0 = &7DB0
-L7E58 = &7E58
-L7F20 = &7F20
-L7FE8 = &7FE8
-
-LCC00 = &CC00
-
 \ ******************************************************************************
 \
 \ THE SENTINEL SOURCE
@@ -145,6 +129,22 @@ INCLUDE "library/common/main/variable/drawviewpitchhi.asm"
 INCLUDE "library/common/main/variable/xpolygonpointhi.asm"
 INCLUDE "library/common/main/variable/drawviewyawlo.asm"
 INCLUDE "library/common/main/workspace/main_variable_workspace.asm"
+INCLUDE "library/c64/main/workspace/game_character_memory.asm"
+INCLUDE "library/c64/main/workspace/game_screen_memory.asm"
+
+\ ******************************************************************************
+\
+\       Name: L7FE8
+\       Type: Variable
+\   Category: ???
+\    Summary: ???
+\
+\ ******************************************************************************
+
+.L7FE8
+
+ SKIP 1
+
 INCLUDE "library/c64/main/workspace/screen_buffers.asm"
 
 \ ******************************************************************************
@@ -2977,7 +2977,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 
 \ ******************************************************************************
 \
-\       Name: screenStripAddr
+\       Name: screenStrip0ddr
 \       Type: Variable
 \   Category: Graphics
 \    Summary: VIC-II values for setting the addresses of character memory and
@@ -2985,7 +2985,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 \
 \ ******************************************************************************
 
-.screenStripAddr
+.screenStrip0ddr
 
  EQUB %11111000         \ When drawing screen strip 0, set VIC register &18 as
                         \ follows:
@@ -2993,7 +2993,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
                         \   * Bits 1-3 = %100, so set the address of character
                         \     memory to offset &2000 to &27FF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &6000 to &67FF)
+                        \     at &6000 to &67FF, i.e. characterStrip0)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -3006,7 +3006,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
                         \   * Bits 1-3 = %011, so set the address of character
                         \     memory to offset &1800 to &1FFF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &5800 to &5FFF)
+                        \     at &5800 to &5FFF, i.e. characterStrip1)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -3019,7 +3019,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
                         \   * Bits 1-3 = %010, so set the address of character
                         \     memory to offset &1000 to &17FF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &5000 to &57FF)
+                        \     at &5000 to &57FF, i.e. characterStrip2)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -3032,7 +3032,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
                         \   * Bits 1-3 = %001, so set the address of character
                         \     memory to offset &0800 to &0FFF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &4800 to &4FFF)
+                        \     at &4800 to &4FFF, i.e. characterStrip4)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -3045,7 +3045,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
                         \   * Bits 1-3 = %000, so set the address of character
                         \     memory to offset &0000 to &07FF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &4000 to &47FF)
+                        \     at &4000 to &47FF, i.e. characterStrip5)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -3143,7 +3143,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
  LDA VIC+&11                              ; 95D3: AD 11 D0    ...
  AND #&7F                               ; 95D6: 29 7F       ).
  STA VIC+&11                              ; 95D8: 8D 11 D0    ...
- LDA screenStripAddr,X                            ; 95DB: BD 8E 95    ...
+ LDA screenStrip0ddr,X                            ; 95DB: BD 8E 95    ...
  STA VIC+&18                              ; 95DE: 8D 18 D0    ...
  TXA                                    ; 95E1: 8A          .
  CLC                                    ; 95E2: 18          .
@@ -3607,11 +3607,11 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 .loop_C9904
 
  LDA iconData,X                            ; 9904: BD B0 AB    ...
- STA L4780,X                            ; 9907: 9D 80 47    ..G
- STA L4F80,X                            ; 990A: 9D 80 4F    ..O
- STA L5780,X                            ; 990D: 9D 80 57    ..W
- STA L5F80,X                            ; 9910: 9D 80 5F    .._
- STA L6780,X                            ; 9913: 9D 80 67    ..g
+ STA characterStrip4+240*8,X      \ Character 240 definition in strip 4 character set
+ STA characterStrip3+240*8,X      \ Character 240 definition in strip 3 character set
+ STA characterStrip2+240*8,X      \ Character 240 definition in strip 2 character set
+ STA characterStrip1+240*8,X      \ Character 240 definition in strip 1 character set
+ STA characterStrip0+240*8,X      \ Character 240 definition in strip 0 character set
  DEX                                    ; 9916: CA          .
  BPL loop_C9904                         ; 9917: 10 EB       ..
  JSR RemoveSights                          ; 9919: 20 56 9A     V.
@@ -4218,649 +4218,649 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 .sub_CB006
 
- LDA L0094                              ; B006: A5 94       ..
- ASL A                                  ; B008: 0A          .
- ASL A                                  ; B009: 0A          .
- ADC L0094                              ; B00A: 65 94       e.
- EOR #&FF                               ; B00C: 49 FF       I.
- SEC                                    ; B00E: 38          8
- ADC #&C8                               ; B00F: 69 C8       i.
- TAX                                    ; B011: AA          .
- STX LB004                              ; B012: 8E 04 B0    ...
- CPX #&C8                               ; B015: E0 C8       ..
- BCS CB03F                              ; B017: B0 26       .&
- LDA #&D9                               ; B019: A9 D9       ..
- STA CB072+2,X                            ; B01B: 9D 72 B0    .r.
- STA CB15D+2,X                            ; B01E: 9D 5F B1    ._.
- STA CB258+2,X                            ; B021: 9D 58 B2    .X.
- STA CB345+2,X                            ; B024: 9D 45 B3    .E.
- STA CB432+2,X                            ; B027: 9D 32 B4    .2.
- CPX #&C3                               ; B02A: E0 C3       ..
- BCS CB03F                              ; B02C: B0 11       ..
- LDA #0                                 ; B02E: A9 00       ..
- STA CB076+1,X                            ; B030: 9D 77 B0    .w.
- STA CB163+1,X                            ; B033: 9D 64 B1    .d.
- STA CB25C+1,X                            ; B036: 9D 5D B2    .].
- STA CB349+1,X                            ; B039: 9D 4A B3    .J.
- STA CB436+1,X                            ; B03C: 9D 37 B4    .7.
+ LDA L0094
+ ASL A
+ ASL A
+ ADC L0094
+ EOR #&FF
+ SEC
+ ADC #&C8
+ TAX
+ STX LB004
+ CPX #&C8
+ BCS CB03F
+ LDA #&D9
+ STA CB072+2,X
+ STA CB15D+2,X
+ STA CB258+2,X
+ STA CB345+2,X
+ STA CB432+2,X
+ CPX #&C3
+ BCS CB03F
+ LDA #0
+ STA CB076+1,X
+ STA CB163+1,X
+ STA CB25C+1,X
+ STA CB349+1,X
+ STA CB436+1,X
 
 .CB03F
 
- LDY lastPanKeyPressed                              ; B03F: A4 08       ..
- LDA LB000,Y                            ; B041: B9 00 B0    ...
- STA CB05B+1                              ; B044: 8D 5C B0    .\.
- STA CB148+1                              ; B047: 8D 49 B1    .I.
- STA CB241+1                              ; B04A: 8D 42 B2    .B.
- STA CB32E+1                              ; B04D: 8D 2F B3    ./.
- STA CB41B+1                              ; B050: 8D 1C B4    ...
- LDX #&28 ; '('                         ; B053: A2 28       .(
- LDY L7FE8                              ; B055: AC E8 7F    ...
- NOP                                    ; B058: EA          .
- NOP                                    ; B059: EA          .
- CLC                                    ; B05A: 18          .
+ LDY lastPanKeyPressed
+ LDA LB000,Y
+ STA CB05B+1
+ STA CB148+1
+ STA CB241+1
+ STA CB32E+1
+ STA CB41B+1
+ LDX #&28
+ LDY L7FE8
+ NOP
+ NOP
+ CLC
 
 .CB05B
 
- BCC CB073                              ; B05B: 90 16       ..
+ BCC CB073
 
- LDA L7C00+&01,X                            ; B05D: BD 01 7C    ..|
- JMP CB073                              ; B060: 4C 73 B0    Ls.
-
- LDA L7C00+&27,X
+ LDA screenStrip4+&01,X
  JMP CB073
 
- LDA L7C00+&28,X
+ LDA screenStrip4+&27,X
+ JMP CB073
+
+ LDA screenStrip4+&28,X
  JMP CB073
 
  TYA
 
 .CB072
 
- LDY L7C00,X
+ LDY screenStrip4,X
 
 .CB073
 
- STA L7C00,X                            ; B073: 9D 00 7C    ..|
+ STA screenStrip4,X
 
 .CB076
 
- ADC #1                                 ; B076: 69 01       i.
- STA L7C00+&01,X                            ; B078: 9D 01 7C    ..|
- ADC #1                                 ; B07B: 69 01       i.
- STA L7C00+&02,X                            ; B07D: 9D 02 7C    ..|
- ADC #1                                 ; B080: 69 01       i.
- STA L7C00+&03,X                            ; B082: 9D 03 7C    ..|
- ADC #1                                 ; B085: 69 01       i.
- STA L7C00+&04,X                            ; B087: 9D 04 7C    ..|
- ADC #1                                 ; B08A: 69 01       i.
- STA L7C00+&05,X                            ; B08C: 9D 05 7C    ..|
- ADC #1                                 ; B08F: 69 01       i.
- STA L7C00+&06,X                            ; B091: 9D 06 7C    ..|
- ADC #1                                 ; B094: 69 01       i.
- STA L7C00+&07,X                            ; B096: 9D 07 7C    ..|
- ADC #1                                 ; B099: 69 01       i.
- STA L7C00+&08,X                            ; B09B: 9D 08 7C    ..|
- ADC #1                                 ; B09E: 69 01       i.
- STA L7C00+&09,X                            ; B0A0: 9D 09 7C    ..|
- ADC #1                                 ; B0A3: 69 01       i.
- STA L7C00+&0A,X                            ; B0A5: 9D 0A 7C    ..|
- ADC #1                                 ; B0A8: 69 01       i.
- STA L7C00+&0B,X                            ; B0AA: 9D 0B 7C    ..|
- ADC #1                                 ; B0AD: 69 01       i.
- STA L7C00+&0C,X                            ; B0AF: 9D 0C 7C    ..|
- ADC #1                                 ; B0B2: 69 01       i.
- STA L7C00+&0D,X                            ; B0B4: 9D 0D 7C    ..|
- ADC #1                                 ; B0B7: 69 01       i.
- STA L7C00+&0E,X                            ; B0B9: 9D 0E 7C    ..|
- ADC #1                                 ; B0BC: 69 01       i.
- STA L7C00+&0F,X                            ; B0BE: 9D 0F 7C    ..|
- ADC #1                                 ; B0C1: 69 01       i.
- STA L7C00+&10,X                            ; B0C3: 9D 10 7C    ..|
- ADC #1                                 ; B0C6: 69 01       i.
- STA L7C00+&11,X                            ; B0C8: 9D 11 7C    ..|
- ADC #1                                 ; B0CB: 69 01       i.
- STA L7C00+&12,X                            ; B0CD: 9D 12 7C    ..|
- ADC #1                                 ; B0D0: 69 01       i.
- STA L7C00+&13,X                            ; B0D2: 9D 13 7C    ..|
- ADC #1                                 ; B0D5: 69 01       i.
- STA L7C00+&14,X                            ; B0D7: 9D 14 7C    ..|
- ADC #1                                 ; B0DA: 69 01       i.
- STA L7C00+&15,X                            ; B0DC: 9D 15 7C    ..|
- ADC #1                                 ; B0DF: 69 01       i.
- STA L7C00+&16,X                            ; B0E1: 9D 16 7C    ..|
- ADC #1                                 ; B0E4: 69 01       i.
- STA L7C00+&17,X                            ; B0E6: 9D 17 7C    ..|
- ADC #1                                 ; B0E9: 69 01       i.
- STA L7C00+&18,X                            ; B0EB: 9D 18 7C    ..|
- ADC #1                                 ; B0EE: 69 01       i.
- STA L7C00+&19,X                            ; B0F0: 9D 19 7C    ..|
- ADC #1                                 ; B0F3: 69 01       i.
- STA L7C00+&1A,X                            ; B0F5: 9D 1A 7C    ..|
- ADC #1                                 ; B0F8: 69 01       i.
- STA L7C00+&1B,X                            ; B0FA: 9D 1B 7C    ..|
- ADC #1                                 ; B0FD: 69 01       i.
- STA L7C00+&1C,X                            ; B0FF: 9D 1C 7C    ..|
- ADC #1                                 ; B102: 69 01       i.
- STA L7C00+&1D,X                            ; B104: 9D 1D 7C    ..|
- ADC #1                                 ; B107: 69 01       i.
- STA L7C00+&1E,X                            ; B109: 9D 1E 7C    ..|
- ADC #1                                 ; B10C: 69 01       i.
- STA L7C00+&1F,X                            ; B10E: 9D 1F 7C    ..|
- ADC #1                                 ; B111: 69 01       i.
- STA L7C00+&20,X                            ; B113: 9D 20 7C    . |
- ADC #1                                 ; B116: 69 01       i.
- STA L7C00+&21,X                            ; B118: 9D 21 7C    .!|
- ADC #1                                 ; B11B: 69 01       i.
- STA L7C00+&22,X                            ; B11D: 9D 22 7C    ."|
- ADC #1                                 ; B120: 69 01       i.
- STA L7C00+&23,X                            ; B122: 9D 23 7C    .#|
- ADC #1                                 ; B125: 69 01       i.
- STA L7C00+&24,X                            ; B127: 9D 24 7C    .$|
- ADC #1                                 ; B12A: 69 01       i.
- STA L7C00+&25,X                            ; B12C: 9D 25 7C    .%|
- ADC #1                                 ; B12F: 69 01       i.
- STA L7C00+&26,X                            ; B131: 9D 26 7C    .&|
- ADC #1                                 ; B134: 69 01       i.
- STA L7C00+&27,X                            ; B136: 9D 27 7C    .'|
- TXA                                    ; B139: 8A          .
- CLC                                    ; B13A: 18          .
- ADC #&28 ; '('                         ; B13B: 69 28       i(
- TAX                                    ; B13D: AA          .
- CPX #&C8                               ; B13E: E0 C8       ..
- BCS CB145                              ; B140: B0 03       ..
- JMP CB05B                              ; B142: 4C 5B B0    L[.
+ ADC #1
+ STA screenStrip4+&01,X
+ ADC #1
+ STA screenStrip4+&02,X
+ ADC #1
+ STA screenStrip4+&03,X
+ ADC #1
+ STA screenStrip4+&04,X
+ ADC #1
+ STA screenStrip4+&05,X
+ ADC #1
+ STA screenStrip4+&06,X
+ ADC #1
+ STA screenStrip4+&07,X
+ ADC #1
+ STA screenStrip4+&08,X
+ ADC #1
+ STA screenStrip4+&09,X
+ ADC #1
+ STA screenStrip4+&0A,X
+ ADC #1
+ STA screenStrip4+&0B,X
+ ADC #1
+ STA screenStrip4+&0C,X
+ ADC #1
+ STA screenStrip4+&0D,X
+ ADC #1
+ STA screenStrip4+&0E,X
+ ADC #1
+ STA screenStrip4+&0F,X
+ ADC #1
+ STA screenStrip4+&10,X
+ ADC #1
+ STA screenStrip4+&11,X
+ ADC #1
+ STA screenStrip4+&12,X
+ ADC #1
+ STA screenStrip4+&13,X
+ ADC #1
+ STA screenStrip4+&14,X
+ ADC #1
+ STA screenStrip4+&15,X
+ ADC #1
+ STA screenStrip4+&16,X
+ ADC #1
+ STA screenStrip4+&17,X
+ ADC #1
+ STA screenStrip4+&18,X
+ ADC #1
+ STA screenStrip4+&19,X
+ ADC #1
+ STA screenStrip4+&1A,X
+ ADC #1
+ STA screenStrip4+&1B,X
+ ADC #1
+ STA screenStrip4+&1C,X
+ ADC #1
+ STA screenStrip4+&1D,X
+ ADC #1
+ STA screenStrip4+&1E,X
+ ADC #1
+ STA screenStrip4+&1F,X
+ ADC #1
+ STA screenStrip4+&20,X
+ ADC #1
+ STA screenStrip4+&21,X
+ ADC #1
+ STA screenStrip4+&22,X
+ ADC #1
+ STA screenStrip4+&23,X
+ ADC #1
+ STA screenStrip4+&24,X
+ ADC #1
+ STA screenStrip4+&25,X
+ ADC #1
+ STA screenStrip4+&26,X
+ ADC #1
+ STA screenStrip4+&27,X
+ TXA
+ CLC
+ ADC #&28
+ TAX
+ CPX #&C8
+ BCS CB145
+ JMP CB05B
 
 .CB145
 
- LDX #0                                 ; B145: A2 00       ..
- CLC                                    ; B147: 18          .
+ LDX #0
+ CLC
 
 .CB148
 
- BCC CB160                              ; B148: 90 16       ..
- LDA L7C00+&C9,X                            ; B14A: BD C9 7C    ..|
- JMP CB160                              ; B14D: 4C 60 B1    L`.
+ BCC CB160
+ LDA screenStrip3+&01,X
+ JMP CB160
 
- LDA L7C00+&EF,X                            ; B150: BD EF 7C    ..|
- JMP CB160                              ; B153: 4C 60 B1    L`.
+ LDA screenStrip3+&27,X
+ JMP CB160
 
- LDA L7C00+&F0,X                            ; B156: BD F0 7C    ..|
- JMP CB160                              ; B159: 4C 60 B1    L`.
+ LDA screenStrip3+&28,X
+ JMP CB160
 
- TYA                                    ; B15C: 98          .
+ TYA
 
 .CB15D
 
- LDY L7C00+&C8,X                            ; B15D: BC C8 7C    ..|
+ LDY screenStrip3+&00,X
 
 .CB160
 
- STA L7C00+&C8,X                            ; B160: 9D C8 7C    ..|
+ STA screenStrip3+&00,X
 
 .CB163
 
- ADC #1                                 ; B163: 69 01       i.
- STA L7C00+&C9,X                            ; B165: 9D C9 7C    ..|
- ADC #1                                 ; B168: 69 01       i.
- STA L7C00+&CA,X                            ; B16A: 9D CA 7C    ..|
- ADC #1                                 ; B16D: 69 01       i.
- STA L7C00+&CB,X                            ; B16F: 9D CB 7C    ..|
- ADC #1                                 ; B172: 69 01       i.
- STA L7C00+&CC,X                            ; B174: 9D CC 7C    ..|
- ADC #1                                 ; B177: 69 01       i.
- STA L7C00+&CD,X                            ; B179: 9D CD 7C    ..|
- ADC #1                                 ; B17C: 69 01       i.
- STA L7C00+&CE,X                            ; B17E: 9D CE 7C    ..|
- ADC #1                                 ; B181: 69 01       i.
- STA L7C00+&CF,X                            ; B183: 9D CF 7C    ..|
- ADC #1                                 ; B186: 69 01       i.
- STA L7C00+&D0,X                            ; B188: 9D D0 7C    ..|
- ADC #1                                 ; B18B: 69 01       i.
- STA L7C00+&D1,X                            ; B18D: 9D D1 7C    ..|
- ADC #1                                 ; B190: 69 01       i.
- STA L7C00+&D2,X                            ; B192: 9D D2 7C    ..|
- ADC #1                                 ; B195: 69 01       i.
- STA L7C00+&D3,X                            ; B197: 9D D3 7C    ..|
- ADC #1                                 ; B19A: 69 01       i.
- STA L7C00+&D4,X                            ; B19C: 9D D4 7C    ..|
- ADC #1                                 ; B19F: 69 01       i.
- STA L7C00+&D5,X                            ; B1A1: 9D D5 7C    ..|
- ADC #1                                 ; B1A4: 69 01       i.
- STA L7C00+&D6,X                            ; B1A6: 9D D6 7C    ..|
- ADC #1                                 ; B1A9: 69 01       i.
- STA L7C00+&D7,X                            ; B1AB: 9D D7 7C    ..|
- ADC #1                                 ; B1AE: 69 01       i.
- STA L7C00+&D8,X                            ; B1B0: 9D D8 7C    ..|
- ADC #1                                 ; B1B3: 69 01       i.
- STA L7C00+&D9,X                            ; B1B5: 9D D9 7C    ..|
- ADC #1                                 ; B1B8: 69 01       i.
- STA L7C00+&DA,X                            ; B1BA: 9D DA 7C    ..|
- ADC #1                                 ; B1BD: 69 01       i.
- STA L7C00+&DB,X                            ; B1BF: 9D DB 7C    ..|
- ADC #1                                 ; B1C2: 69 01       i.
- STA L7C00+&DC,X                            ; B1C4: 9D DC 7C    ..|
- ADC #1                                 ; B1C7: 69 01       i.
- STA L7C00+&DD,X                            ; B1C9: 9D DD 7C    ..|
- ADC #1                                 ; B1CC: 69 01       i.
- STA L7C00+&DE,X                            ; B1CE: 9D DE 7C    ..|
- ADC #1                                 ; B1D1: 69 01       i.
- STA L7C00+&DF,X                            ; B1D3: 9D DF 7C    ..|
- ADC #1                                 ; B1D6: 69 01       i.
- STA L7C00+&E0,X                            ; B1D8: 9D E0 7C    ..|
- ADC #1                                 ; B1DB: 69 01       i.
- STA L7C00+&E1,X                            ; B1DD: 9D E1 7C    ..|
- ADC #1                                 ; B1E0: 69 01       i.
- STA L7C00+&E2,X                            ; B1E2: 9D E2 7C    ..|
- ADC #1                                 ; B1E5: 69 01       i.
- STA L7C00+&E3,X                            ; B1E7: 9D E3 7C    ..|
- ADC #1                                 ; B1EA: 69 01       i.
- STA L7C00+&E4,X                            ; B1EC: 9D E4 7C    ..|
- ADC #1                                 ; B1EF: 69 01       i.
- STA L7C00+&E5,X                            ; B1F1: 9D E5 7C    ..|
- ADC #1                                 ; B1F4: 69 01       i.
- STA L7C00+&E6,X                            ; B1F6: 9D E6 7C    ..|
- ADC #1                                 ; B1F9: 69 01       i.
- STA L7C00+&E7,X                            ; B1FB: 9D E7 7C    ..|
- ADC #1                                 ; B1FE: 69 01       i.
- STA L7C00+&E8,X                            ; B200: 9D E8 7C    ..|
- ADC #1                                 ; B203: 69 01       i.
- STA L7C00+&E9,X                            ; B205: 9D E9 7C    ..|
- ADC #1                                 ; B208: 69 01       i.
- STA L7C00+&EA,X                            ; B20A: 9D EA 7C    ..|
- ADC #1                                 ; B20D: 69 01       i.
- STA L7C00+&EB,X                            ; B20F: 9D EB 7C    ..|
- ADC #1                                 ; B212: 69 01       i.
- STA L7C00+&EC,X                            ; B214: 9D EC 7C    ..|
- ADC #1                                 ; B217: 69 01       i.
- STA L7C00+&ED,X                            ; B219: 9D ED 7C    ..|
- ADC #1                                 ; B21C: 69 01       i.
- STA L7C00+&EE,X                            ; B21E: 9D EE 7C    ..|
- ADC #1                                 ; B221: 69 01       i.
- STA L7C00+&EF,X                            ; B223: 9D EF 7C    ..|
- TXA                                    ; B226: 8A          .
- CLC                                    ; B227: 18          .
- ADC #&28 ; '('                         ; B228: 69 28       i(
- TAX                                    ; B22A: AA          .
- CPX #&C8                               ; B22B: E0 C8       ..
- BCS CB232                              ; B22D: B0 03       ..
- JMP CB148                              ; B22F: 4C 48 B1    LH.
+ ADC #1
+ STA screenStrip3+&01,X
+ ADC #1
+ STA screenStrip3+&02,X
+ ADC #1
+ STA screenStrip3+&03,X
+ ADC #1
+ STA screenStrip3+&04,X
+ ADC #1
+ STA screenStrip3+&05,X
+ ADC #1
+ STA screenStrip3+&06,X
+ ADC #1
+ STA screenStrip3+&07,X
+ ADC #1
+ STA screenStrip3+&08,X
+ ADC #1
+ STA screenStrip3+&09,X
+ ADC #1
+ STA screenStrip3+&0A,X
+ ADC #1
+ STA screenStrip3+&0B,X
+ ADC #1
+ STA screenStrip3+&0C,X
+ ADC #1
+ STA screenStrip3+&0D,X
+ ADC #1
+ STA screenStrip3+&0E,X
+ ADC #1
+ STA screenStrip3+&0F,X
+ ADC #1
+ STA screenStrip3+&10,X
+ ADC #1
+ STA screenStrip3+&11,X
+ ADC #1
+ STA screenStrip3+&12,X
+ ADC #1
+ STA screenStrip3+&13,X
+ ADC #1
+ STA screenStrip3+&14,X
+ ADC #1
+ STA screenStrip3+&15,X
+ ADC #1
+ STA screenStrip3+&16,X
+ ADC #1
+ STA screenStrip3+&17,X
+ ADC #1
+ STA screenStrip3+&18,X
+ ADC #1
+ STA screenStrip3+&19,X
+ ADC #1
+ STA screenStrip3+&1A,X
+ ADC #1
+ STA screenStrip3+&1B,X
+ ADC #1
+ STA screenStrip3+&1C,X
+ ADC #1
+ STA screenStrip3+&1D,X
+ ADC #1
+ STA screenStrip3+&1E,X
+ ADC #1
+ STA screenStrip3+&1F,X
+ ADC #1
+ STA screenStrip3+&20,X
+ ADC #1
+ STA screenStrip3+&21,X
+ ADC #1
+ STA screenStrip3+&22,X
+ ADC #1
+ STA screenStrip3+&23,X
+ ADC #1
+ STA screenStrip3+&24,X
+ ADC #1
+ STA screenStrip3+&25,X
+ ADC #1
+ STA screenStrip3+&26,X
+ ADC #1
+ STA screenStrip3+&27,X
+ TXA
+ CLC
+ ADC #&28
+ TAX
+ CPX #&C8
+ BCS CB232
+ JMP CB148
 
 .CB232
 
- STY LB005                              ; B232: 8C 05 B0    ...
- JSR sub_C9748                          ; B235: 20 48 97     H.
- JSR sub_C9596                          ; B238: 20 96 95     ..
- LDY LB005                              ; B23B: AC 05 B0    ...
- LDX #0                                 ; B23E: A2 00       ..
- CLC                                    ; B240: 18          .
+ STY LB005
+ JSR sub_C9748
+ JSR sub_C9596
+ LDY LB005
+ LDX #0
+ CLC
 
 .CB241
 
- BCC CB259                              ; B241: 90 16       ..
- LDA L7D90+&01,X                            ; B243: BD 91 7D    ..}
- JMP CB259                              ; B246: 4C 59 B2    LY.
+ BCC CB259
+ LDA screenStrip2+&01,X
+ JMP CB259
 
- LDA L7D90+&27,X                            ; B249: BD B7 7D    ..}
- JMP CB259                              ; B24C: 4C 59 B2    LY.
+ LDA screenStrip2+&27,X
+ JMP CB259
 
- LDA L7D90+&28,X                            ; B249: BD B7 7D    ..}
- JMP CB259                              ; B24C: 4C 59 B2    LY.
+ LDA screenStrip2+&28,X
+ JMP CB259
 
  TYA
 
 .CB258
 
- LDY L7D90,X
+ LDY screenStrip2,X
 
 .CB259
 
- STA L7D90,X                            ; B259: 9D 90 7D    ..}
+ STA screenStrip2,X
 
 .CB25C
 
- ADC #1                                 ; B25C: 69 01       i.
- STA L7D90+&01,X                            ; B25E: 9D 91 7D    ..}
- ADC #1                                 ; B261: 69 01       i.
- STA L7D90+&02,X                            ; B263: 9D 92 7D    ..}
- ADC #1                                 ; B266: 69 01       i.
- STA L7D90+&03,X                            ; B268: 9D 93 7D    ..}
- ADC #1                                 ; B26B: 69 01       i.
- STA L7D90+&04,X                            ; B26D: 9D 94 7D    ..}
- ADC #1                                 ; B270: 69 01       i.
- STA L7D90+&05,X                            ; B272: 9D 95 7D    ..}
- ADC #1                                 ; B275: 69 01       i.
- STA L7D90+&06,X                            ; B277: 9D 96 7D    ..}
- ADC #1                                 ; B27A: 69 01       i.
- STA L7D90+&07,X                            ; B27C: 9D 97 7D    ..}
- ADC #1                                 ; B27F: 69 01       i.
- STA L7D90+&08,X                            ; B281: 9D 98 7D    ..}
- ADC #1                                 ; B284: 69 01       i.
- STA L7D90+&09,X                            ; B286: 9D 99 7D    ..}
- ADC #1                                 ; B289: 69 01       i.
- STA L7D90+&0A,X                            ; B28B: 9D 9A 7D    ..}
- ADC #1                                 ; B28E: 69 01       i.
- STA L7D90+&0B,X                            ; B290: 9D 9B 7D    ..}
- ADC #1                                 ; B293: 69 01       i.
- STA L7D90+&0C,X                            ; B295: 9D 9C 7D    ..}
- ADC #1                                 ; B298: 69 01       i.
- STA L7D90+&0D,X                            ; B29A: 9D 9D 7D    ..}
- ADC #1                                 ; B29D: 69 01       i.
- STA L7D90+&0E,X                            ; B29F: 9D 9E 7D    ..}
- ADC #1                                 ; B2A2: 69 01       i.
- STA L7D90+&0F,X                            ; B2A4: 9D 9F 7D    ..}
- ADC #1                                 ; B2A7: 69 01       i.
- STA L7D90+&10,X                            ; B2A9: 9D A0 7D    ..}
- ADC #1                                 ; B2AC: 69 01       i.
- STA L7D90+&11,X                            ; B2AE: 9D A1 7D    ..}
- ADC #1                                 ; B2B1: 69 01       i.
- STA L7D90+&12,X                            ; B2B3: 9D A2 7D    ..}
- ADC #1                                 ; B2B6: 69 01       i.
- STA L7D90+&13,X                            ; B2B8: 9D A3 7D    ..}
- ADC #1                                 ; B2BB: 69 01       i.
- STA L7D90+&14,X                            ; B2BD: 9D A4 7D    ..}
- ADC #1                                 ; B2C0: 69 01       i.
- STA L7D90+&15,X                            ; B2C2: 9D A5 7D    ..}
- ADC #1                                 ; B2C5: 69 01       i.
- STA L7D90+&16,X                            ; B2C7: 9D A6 7D    ..}
- ADC #1                                 ; B2CA: 69 01       i.
- STA L7D90+&17,X                            ; B2CC: 9D A7 7D    ..}
- ADC #1                                 ; B2CF: 69 01       i.
- STA L7D90+&18,X                            ; B2D1: 9D A8 7D    ..}
- ADC #1                                 ; B2D4: 69 01       i.
- STA L7D90+&19,X                            ; B2D6: 9D A9 7D    ..}
- ADC #1                                 ; B2D9: 69 01       i.
- STA L7D90+&1A,X                            ; B2DB: 9D AA 7D    ..}
- ADC #1                                 ; B2DE: 69 01       i.
- STA L7D90+&1B,X                            ; B2E0: 9D AB 7D    ..}
- ADC #1                                 ; B2E3: 69 01       i.
- STA L7D90+&1C,X                            ; B2E5: 9D AC 7D    ..}
- ADC #1                                 ; B2E8: 69 01       i.
- STA L7D90+&1D,X                            ; B2EA: 9D AD 7D    ..}
- ADC #1                                 ; B2ED: 69 01       i.
- STA L7D90+&1E,X                            ; B2EF: 9D AE 7D    ..}
- ADC #1                                 ; B2F2: 69 01       i.
- STA L7D90+&1F,X                            ; B2F4: 9D AF 7D    ..}
- ADC #1                                 ; B2F7: 69 01       i.
- STA L7D90+&20,X                            ; B2F9: 9D B0 7D    ..}
- ADC #1                                 ; B2FC: 69 01       i.
- STA L7D90+&21,X                            ; B2FE: 9D B1 7D    ..}
- ADC #1                                 ; B301: 69 01       i.
- STA L7D90+&22,X                            ; B303: 9D B2 7D    ..}
- ADC #1                                 ; B306: 69 01       i.
- STA L7D90+&23,X                            ; B308: 9D B3 7D    ..}
- ADC #1                                 ; B30B: 69 01       i.
- STA L7D90+&24,X                            ; B30D: 9D B4 7D    ..}
- ADC #1                                 ; B310: 69 01       i.
- STA L7D90+&25,X                            ; B312: 9D B5 7D    ..}
- ADC #1                                 ; B315: 69 01       i.
- STA L7D90+&26,X                            ; B317: 9D B6 7D    ..}
- ADC #1                                 ; B31A: 69 01       i.
- STA L7D90+&27,X                            ; B31C: 9D B7 7D    ..}
- TXA                                    ; B31F: 8A          .
- CLC                                    ; B320: 18          .
- ADC #&28 ; '('                         ; B321: 69 28       i(
- TAX                                    ; B323: AA          .
- CPX #&C8                               ; B324: E0 C8       ..
- BCS CB32B                              ; B326: B0 03       ..
- JMP CB241                              ; B328: 4C 41 B2    LA.
+ ADC #1
+ STA screenStrip2+&01,X
+ ADC #1
+ STA screenStrip2+&02,X
+ ADC #1
+ STA screenStrip2+&03,X
+ ADC #1
+ STA screenStrip2+&04,X
+ ADC #1
+ STA screenStrip2+&05,X
+ ADC #1
+ STA screenStrip2+&06,X
+ ADC #1
+ STA screenStrip2+&07,X
+ ADC #1
+ STA screenStrip2+&08,X
+ ADC #1
+ STA screenStrip2+&09,X
+ ADC #1
+ STA screenStrip2+&0A,X
+ ADC #1
+ STA screenStrip2+&0B,X
+ ADC #1
+ STA screenStrip2+&0C,X
+ ADC #1
+ STA screenStrip2+&0D,X
+ ADC #1
+ STA screenStrip2+&0E,X
+ ADC #1
+ STA screenStrip2+&0F,X
+ ADC #1
+ STA screenStrip2+&10,X
+ ADC #1
+ STA screenStrip2+&11,X
+ ADC #1
+ STA screenStrip2+&12,X
+ ADC #1
+ STA screenStrip2+&13,X
+ ADC #1
+ STA screenStrip2+&14,X
+ ADC #1
+ STA screenStrip2+&15,X
+ ADC #1
+ STA screenStrip2+&16,X
+ ADC #1
+ STA screenStrip2+&17,X
+ ADC #1
+ STA screenStrip2+&18,X
+ ADC #1
+ STA screenStrip2+&19,X
+ ADC #1
+ STA screenStrip2+&1A,X
+ ADC #1
+ STA screenStrip2+&1B,X
+ ADC #1
+ STA screenStrip2+&1C,X
+ ADC #1
+ STA screenStrip2+&1D,X
+ ADC #1
+ STA screenStrip2+&1E,X
+ ADC #1
+ STA screenStrip2+&1F,X
+ ADC #1
+ STA screenStrip2+&20,X
+ ADC #1
+ STA screenStrip2+&21,X
+ ADC #1
+ STA screenStrip2+&22,X
+ ADC #1
+ STA screenStrip2+&23,X
+ ADC #1
+ STA screenStrip2+&24,X
+ ADC #1
+ STA screenStrip2+&25,X
+ ADC #1
+ STA screenStrip2+&26,X
+ ADC #1
+ STA screenStrip2+&27,X
+ TXA
+ CLC
+ ADC #&28
+ TAX
+ CPX #&C8
+ BCS CB32B
+ JMP CB241
 
 .CB32B
 
- LDX #0                                 ; B32B: A2 00       ..
- CLC                                    ; B32D: 18          .
+ LDX #0
+ CLC
 
 .CB32E
 
- BCC CB346                              ; B32E: 90 16       ..
- LDA L7E58+&01,X                            ; B330: BD 59 7E    .Y~
- JMP CB346                              ; B333: 4C 46 B3    LF.
+ BCC CB346
+ LDA screenStrip1+&01,X
+ JMP CB346
 
- LDA L7E58+&27,X                            ; B249: BD B7 7D    ..}
- JMP CB346                              ; B24C: 4C 59 B2    LY.
+ LDA screenStrip1+&27,X
+ JMP CB346
 
- LDA L7E58+&28,X                            ; B249: BD B7 7D    ..}
- JMP CB346                              ; B24C: 4C 59 B2    LY.
+ LDA screenStrip1+&28,X
+ JMP CB346
 
  TYA
 
 .CB345
 
- LDY L7E58,X
+ LDY screenStrip1,X
 
 .CB346
 
- STA L7E58,X                            ; B346: 9D 58 7E    .X~
+ STA screenStrip1,X
 
 .CB349
 
- ADC #1                                 ; B25C: 69 01       i.
- STA L7E58+&01,X                            ; B25E: 9D 91 7D    ..}
- ADC #1                                 ; B261: 69 01       i.
- STA L7E58+&02,X                            ; B263: 9D 92 7D    ..}
- ADC #1                                 ; B266: 69 01       i.
- STA L7E58+&03,X                            ; B268: 9D 93 7D    ..}
- ADC #1                                 ; B26B: 69 01       i.
- STA L7E58+&04,X                            ; B26D: 9D 94 7D    ..}
- ADC #1                                 ; B270: 69 01       i.
- STA L7E58+&05,X                            ; B272: 9D 95 7D    ..}
- ADC #1                                 ; B275: 69 01       i.
- STA L7E58+&06,X                            ; B277: 9D 96 7D    ..}
- ADC #1                                 ; B27A: 69 01       i.
- STA L7E58+&07,X                            ; B27C: 9D 97 7D    ..}
- ADC #1                                 ; B27F: 69 01       i.
- STA L7E58+&08,X                            ; B281: 9D 98 7D    ..}
- ADC #1                                 ; B284: 69 01       i.
- STA L7E58+&09,X                            ; B286: 9D 99 7D    ..}
- ADC #1                                 ; B289: 69 01       i.
- STA L7E58+&0A,X                            ; B28B: 9D 9A 7D    ..}
- ADC #1                                 ; B28E: 69 01       i.
- STA L7E58+&0B,X                            ; B290: 9D 9B 7D    ..}
- ADC #1                                 ; B293: 69 01       i.
- STA L7E58+&0C,X                            ; B295: 9D 9C 7D    ..}
- ADC #1                                 ; B298: 69 01       i.
- STA L7E58+&0D,X                            ; B29A: 9D 9D 7D    ..}
- ADC #1                                 ; B29D: 69 01       i.
- STA L7E58+&0E,X                            ; B29F: 9D 9E 7D    ..}
- ADC #1                                 ; B2A2: 69 01       i.
- STA L7E58+&0F,X                            ; B2A4: 9D 9F 7D    ..}
- ADC #1                                 ; B2A7: 69 01       i.
- STA L7E58+&10,X                            ; B2A9: 9D A0 7D    ..}
- ADC #1                                 ; B2AC: 69 01       i.
- STA L7E58+&11,X                            ; B2AE: 9D A1 7D    ..}
- ADC #1                                 ; B2B1: 69 01       i.
- STA L7E58+&12,X                            ; B2B3: 9D A2 7D    ..}
- ADC #1                                 ; B2B6: 69 01       i.
- STA L7E58+&13,X                            ; B2B8: 9D A3 7D    ..}
- ADC #1                                 ; B2BB: 69 01       i.
- STA L7E58+&14,X                            ; B2BD: 9D A4 7D    ..}
- ADC #1                                 ; B2C0: 69 01       i.
- STA L7E58+&15,X                            ; B2C2: 9D A5 7D    ..}
- ADC #1                                 ; B2C5: 69 01       i.
- STA L7E58+&16,X                            ; B2C7: 9D A6 7D    ..}
- ADC #1                                 ; B2CA: 69 01       i.
- STA L7E58+&17,X                            ; B2CC: 9D A7 7D    ..}
- ADC #1                                 ; B2CF: 69 01       i.
- STA L7E58+&18,X                            ; B2D1: 9D A8 7D    ..}
- ADC #1                                 ; B2D4: 69 01       i.
- STA L7E58+&19,X                            ; B2D6: 9D A9 7D    ..}
- ADC #1                                 ; B2D9: 69 01       i.
- STA L7E58+&1A,X                            ; B2DB: 9D AA 7D    ..}
- ADC #1                                 ; B2DE: 69 01       i.
- STA L7E58+&1B,X                            ; B2E0: 9D AB 7D    ..}
- ADC #1                                 ; B2E3: 69 01       i.
- STA L7E58+&1C,X                            ; B2E5: 9D AC 7D    ..}
- ADC #1                                 ; B2E8: 69 01       i.
- STA L7E58+&1D,X                            ; B2EA: 9D AD 7D    ..}
- ADC #1                                 ; B2ED: 69 01       i.
- STA L7E58+&1E,X                            ; B2EF: 9D AE 7D    ..}
- ADC #1                                 ; B2F2: 69 01       i.
- STA L7E58+&1F,X                            ; B2F4: 9D AF 7D    ..}
- ADC #1                                 ; B2F7: 69 01       i.
- STA L7E58+&20,X                            ; B2F9: 9D B0 7D    ..}
- ADC #1                                 ; B2FC: 69 01       i.
- STA L7E58+&21,X                            ; B2FE: 9D B1 7D    ..}
- ADC #1                                 ; B301: 69 01       i.
- STA L7E58+&22,X                            ; B303: 9D B2 7D    ..}
- ADC #1                                 ; B306: 69 01       i.
- STA L7E58+&23,X                            ; B308: 9D B3 7D    ..}
- ADC #1                                 ; B30B: 69 01       i.
- STA L7E58+&24,X                            ; B30D: 9D B4 7D    ..}
- ADC #1                                 ; B310: 69 01       i.
- STA L7E58+&25,X                            ; B312: 9D B5 7D    ..}
- ADC #1                                 ; B315: 69 01       i.
- STA L7E58+&26,X                            ; B317: 9D B6 7D    ..}
- ADC #1                                 ; B31A: 69 01       i.
- STA L7E58+&27,X                            ; B31C: 9D B7 7D    ..}
- TXA                                    ; B40C: 8A          .
- CLC                                    ; B40D: 18          .
- ADC #&28 ; '('                         ; B40E: 69 28       i(
- TAX                                    ; B410: AA          .
- CPX #&C8                               ; B411: E0 C8       ..
- BCS CB418                              ; B413: B0 03       ..
- JMP CB32E                              ; B415: 4C 2E B3    L..
+ ADC #1
+ STA screenStrip1+&01,X
+ ADC #1
+ STA screenStrip1+&02,X
+ ADC #1
+ STA screenStrip1+&03,X
+ ADC #1
+ STA screenStrip1+&04,X
+ ADC #1
+ STA screenStrip1+&05,X
+ ADC #1
+ STA screenStrip1+&06,X
+ ADC #1
+ STA screenStrip1+&07,X
+ ADC #1
+ STA screenStrip1+&08,X
+ ADC #1
+ STA screenStrip1+&09,X
+ ADC #1
+ STA screenStrip1+&0A,X
+ ADC #1
+ STA screenStrip1+&0B,X
+ ADC #1
+ STA screenStrip1+&0C,X
+ ADC #1
+ STA screenStrip1+&0D,X
+ ADC #1
+ STA screenStrip1+&0E,X
+ ADC #1
+ STA screenStrip1+&0F,X
+ ADC #1
+ STA screenStrip1+&10,X
+ ADC #1
+ STA screenStrip1+&11,X
+ ADC #1
+ STA screenStrip1+&12,X
+ ADC #1
+ STA screenStrip1+&13,X
+ ADC #1
+ STA screenStrip1+&14,X
+ ADC #1
+ STA screenStrip1+&15,X
+ ADC #1
+ STA screenStrip1+&16,X
+ ADC #1
+ STA screenStrip1+&17,X
+ ADC #1
+ STA screenStrip1+&18,X
+ ADC #1
+ STA screenStrip1+&19,X
+ ADC #1
+ STA screenStrip1+&1A,X
+ ADC #1
+ STA screenStrip1+&1B,X
+ ADC #1
+ STA screenStrip1+&1C,X
+ ADC #1
+ STA screenStrip1+&1D,X
+ ADC #1
+ STA screenStrip1+&1E,X
+ ADC #1
+ STA screenStrip1+&1F,X
+ ADC #1
+ STA screenStrip1+&20,X
+ ADC #1
+ STA screenStrip1+&21,X
+ ADC #1
+ STA screenStrip1+&22,X
+ ADC #1
+ STA screenStrip1+&23,X
+ ADC #1
+ STA screenStrip1+&24,X
+ ADC #1
+ STA screenStrip1+&25,X
+ ADC #1
+ STA screenStrip1+&26,X
+ ADC #1
+ STA screenStrip1+&27,X
+ TXA
+ CLC
+ ADC #&28
+ TAX
+ CPX #&C8
+ BCS CB418
+ JMP CB32E
 
 .CB418
 
- LDX #0                                 ; B418: A2 00       ..
- CLC                                    ; B41A: 18          .
+ LDX #0
+ CLC
 
 .CB41B
 
- BCC CB433                              ; B41B: 90 16       ..
- LDA L7F20+&01,X                            ; B41D: BD 21 7F    .!.
- JMP CB433                              ; B420: 4C 33 B4    L3.
+ BCC CB433
+ LDA screenStrip0+&01,X
+ JMP CB433
 
- LDA L7F20+&27,X                            ; B249: BD B7 7D    ..}
- JMP CB433                              ; B24C: 4C 59 B2    LY.
+ LDA screenStrip0+&27,X
+ JMP CB433
 
- LDA L7F20+&28,X                            ; B249: BD B7 7D    ..}
- JMP CB433                              ; B24C: 4C 59 B2    LY.
+ LDA screenStrip0+&28,X
+ JMP CB433
 
  TYA
 
 .CB432
 
- LDY L7F20,X
+ LDY screenStrip0,X
 
 .CB433
 
- STA L7F20,X                            ; B433: 9D 20 7F    . .
+ STA screenStrip0,X
 
 .CB436
 
- ADC #1                                 ; B25C: 69 01       i.
- STA L7F20+&01,X                            ; B25E: 9D 91 7D    ..}
- ADC #1                                 ; B261: 69 01       i.
- STA L7F20+&02,X                            ; B263: 9D 92 7D    ..}
- ADC #1                                 ; B266: 69 01       i.
- STA L7F20+&03,X                            ; B268: 9D 93 7D    ..}
- ADC #1                                 ; B26B: 69 01       i.
- STA L7F20+&04,X                            ; B26D: 9D 94 7D    ..}
- ADC #1                                 ; B270: 69 01       i.
- STA L7F20+&05,X                            ; B272: 9D 95 7D    ..}
- ADC #1                                 ; B275: 69 01       i.
- STA L7F20+&06,X                            ; B277: 9D 96 7D    ..}
- ADC #1                                 ; B27A: 69 01       i.
- STA L7F20+&07,X                            ; B27C: 9D 97 7D    ..}
- ADC #1                                 ; B27F: 69 01       i.
- STA L7F20+&08,X                            ; B281: 9D 98 7D    ..}
- ADC #1                                 ; B284: 69 01       i.
- STA L7F20+&09,X                            ; B286: 9D 99 7D    ..}
- ADC #1                                 ; B289: 69 01       i.
- STA L7F20+&0A,X                            ; B28B: 9D 9A 7D    ..}
- ADC #1                                 ; B28E: 69 01       i.
- STA L7F20+&0B,X                            ; B290: 9D 9B 7D    ..}
- ADC #1                                 ; B293: 69 01       i.
- STA L7F20+&0C,X                            ; B295: 9D 9C 7D    ..}
- ADC #1                                 ; B298: 69 01       i.
- STA L7F20+&0D,X                            ; B29A: 9D 9D 7D    ..}
- ADC #1                                 ; B29D: 69 01       i.
- STA L7F20+&0E,X                            ; B29F: 9D 9E 7D    ..}
- ADC #1                                 ; B2A2: 69 01       i.
- STA L7F20+&0F,X                            ; B2A4: 9D 9F 7D    ..}
- ADC #1                                 ; B2A7: 69 01       i.
- STA L7F20+&10,X                            ; B2A9: 9D A0 7D    ..}
- ADC #1                                 ; B2AC: 69 01       i.
- STA L7F20+&11,X                            ; B2AE: 9D A1 7D    ..}
- ADC #1                                 ; B2B1: 69 01       i.
- STA L7F20+&12,X                            ; B2B3: 9D A2 7D    ..}
- ADC #1                                 ; B2B6: 69 01       i.
- STA L7F20+&13,X                            ; B2B8: 9D A3 7D    ..}
- ADC #1                                 ; B2BB: 69 01       i.
- STA L7F20+&14,X                            ; B2BD: 9D A4 7D    ..}
- ADC #1                                 ; B2C0: 69 01       i.
- STA L7F20+&15,X                            ; B2C2: 9D A5 7D    ..}
- ADC #1                                 ; B2C5: 69 01       i.
- STA L7F20+&16,X                            ; B2C7: 9D A6 7D    ..}
- ADC #1                                 ; B2CA: 69 01       i.
- STA L7F20+&17,X                            ; B2CC: 9D A7 7D    ..}
- ADC #1                                 ; B2CF: 69 01       i.
- STA L7F20+&18,X                            ; B2D1: 9D A8 7D    ..}
- ADC #1                                 ; B2D4: 69 01       i.
- STA L7F20+&19,X                            ; B2D6: 9D A9 7D    ..}
- ADC #1                                 ; B2D9: 69 01       i.
- STA L7F20+&1A,X                            ; B2DB: 9D AA 7D    ..}
- ADC #1                                 ; B2DE: 69 01       i.
- STA L7F20+&1B,X                            ; B2E0: 9D AB 7D    ..}
- ADC #1                                 ; B2E3: 69 01       i.
- STA L7F20+&1C,X                            ; B2E5: 9D AC 7D    ..}
- ADC #1                                 ; B2E8: 69 01       i.
- STA L7F20+&1D,X                            ; B2EA: 9D AD 7D    ..}
- ADC #1                                 ; B2ED: 69 01       i.
- STA L7F20+&1E,X                            ; B2EF: 9D AE 7D    ..}
- ADC #1                                 ; B2F2: 69 01       i.
- STA L7F20+&1F,X                            ; B2F4: 9D AF 7D    ..}
- ADC #1                                 ; B2F7: 69 01       i.
- STA L7F20+&20,X                            ; B2F9: 9D B0 7D    ..}
- ADC #1                                 ; B2FC: 69 01       i.
- STA L7F20+&21,X                            ; B2FE: 9D B1 7D    ..}
- ADC #1                                 ; B301: 69 01       i.
- STA L7F20+&22,X                            ; B303: 9D B2 7D    ..}
- ADC #1                                 ; B306: 69 01       i.
- STA L7F20+&23,X                            ; B308: 9D B3 7D    ..}
- ADC #1                                 ; B30B: 69 01       i.
- STA L7F20+&24,X                            ; B30D: 9D B4 7D    ..}
- ADC #1                                 ; B310: 69 01       i.
- STA L7F20+&25,X                            ; B312: 9D B5 7D    ..}
- ADC #1                                 ; B315: 69 01       i.
- STA L7F20+&26,X                            ; B317: 9D B6 7D    ..}
- ADC #1                                 ; B31A: 69 01       i.
- STA L7F20+&27,X                            ; B31C: 9D B7 7D    ..}
- TXA                                    ; B4F9: 8A          .
- CLC                                    ; B4FA: 18          .
- ADC #&28 ; '('                         ; B4FB: 69 28       i(
- TAX                                    ; B4FD: AA          .
- CPX #&C8                               ; B4FE: E0 C8       ..
- BCS CB505                              ; B500: B0 03       ..
- JMP CB41B                              ; B502: 4C 1B B4    L..
+ ADC #1
+ STA screenStrip0+&01,X
+ ADC #1
+ STA screenStrip0+&02,X
+ ADC #1
+ STA screenStrip0+&03,X
+ ADC #1
+ STA screenStrip0+&04,X
+ ADC #1
+ STA screenStrip0+&05,X
+ ADC #1
+ STA screenStrip0+&06,X
+ ADC #1
+ STA screenStrip0+&07,X
+ ADC #1
+ STA screenStrip0+&08,X
+ ADC #1
+ STA screenStrip0+&09,X
+ ADC #1
+ STA screenStrip0+&0A,X
+ ADC #1
+ STA screenStrip0+&0B,X
+ ADC #1
+ STA screenStrip0+&0C,X
+ ADC #1
+ STA screenStrip0+&0D,X
+ ADC #1
+ STA screenStrip0+&0E,X
+ ADC #1
+ STA screenStrip0+&0F,X
+ ADC #1
+ STA screenStrip0+&10,X
+ ADC #1
+ STA screenStrip0+&11,X
+ ADC #1
+ STA screenStrip0+&12,X
+ ADC #1
+ STA screenStrip0+&13,X
+ ADC #1
+ STA screenStrip0+&14,X
+ ADC #1
+ STA screenStrip0+&15,X
+ ADC #1
+ STA screenStrip0+&16,X
+ ADC #1
+ STA screenStrip0+&17,X
+ ADC #1
+ STA screenStrip0+&18,X
+ ADC #1
+ STA screenStrip0+&19,X
+ ADC #1
+ STA screenStrip0+&1A,X
+ ADC #1
+ STA screenStrip0+&1B,X
+ ADC #1
+ STA screenStrip0+&1C,X
+ ADC #1
+ STA screenStrip0+&1D,X
+ ADC #1
+ STA screenStrip0+&1E,X
+ ADC #1
+ STA screenStrip0+&1F,X
+ ADC #1
+ STA screenStrip0+&20,X
+ ADC #1
+ STA screenStrip0+&21,X
+ ADC #1
+ STA screenStrip0+&22,X
+ ADC #1
+ STA screenStrip0+&23,X
+ ADC #1
+ STA screenStrip0+&24,X
+ ADC #1
+ STA screenStrip0+&25,X
+ ADC #1
+ STA screenStrip0+&26,X
+ ADC #1
+ STA screenStrip0+&27,X
+ TXA
+ CLC
+ ADC #&28
+ TAX
+ CPX #&C8
+ BCS CB505
+ JMP CB41B
 
 .CB505
 
- LDA #1                                 ; B505: A9 01       ..
- LDX LB004                              ; B507: AE 04 B0    ...
- CPX #&C8                               ; B50A: E0 C8       ..
- BCS CB530                              ; B50C: B0 22       ."
- STA CB072+2,X                            ; B50E: 9D 72 B0    .r.
- STA CB15D+2,X                            ; B511: 9D 5F B1    ._.
- STA CB258+2,X                            ; B514: 9D 58 B2    .X.
- STA CB345+2,X                            ; B517: 9D 45 B3    .E.
- STA CB432+2,X                            ; B51A: 9D 32 B4    .2.
- CPX #&C3                               ; B51D: E0 C3       ..
- BCS CB530                              ; B51F: B0 0F       ..
- STA CB076+1,X                            ; B521: 9D 77 B0    .w.
- STA CB163+1,X                            ; B524: 9D 64 B1    .d.
- STA CB25C+1,X                            ; B527: 9D 5D B2    .].
- STA CB349+1,X                            ; B52A: 9D 4A B3    .J.
- STA CB436+1,X                            ; B52D: 9D 37 B4    .7.
+ LDA #1
+ LDX LB004
+ CPX #&C8
+ BCS CB530
+ STA CB072+2,X
+ STA CB15D+2,X
+ STA CB258+2,X
+ STA CB345+2,X
+ STA CB432+2,X
+ CPX #&C3
+ BCS CB530
+ STA CB076+1,X
+ STA CB163+1,X
+ STA CB25C+1,X
+ STA CB349+1,X
+ STA CB436+1,X
 
 .CB530
 
- LDX L0095                              ; B530: A6 95       ..
- LDA L3A60,X                            ; B532: BD 60 3A    .`:
- CLC                                    ; B535: 18          .
- ADC L0094                              ; B536: 65 94       e.
- STA L7FE8                              ; B538: 8D E8 7F    ...
- RTS                                    ; B53B: 60          `
+ LDX L0095
+ LDA L3A60,X
+ CLC
+ ADC L0094
+ STA L7FE8
+ RTS
 
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused

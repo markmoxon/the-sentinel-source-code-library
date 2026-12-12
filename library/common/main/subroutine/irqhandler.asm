@@ -159,8 +159,8 @@ IF _C64_VERSION
  STA VIC+&11            \ in VIC register &12, so that it is generated at the
                         \ start of the next screen strip
 
- LDA screenStripAddr,X  \ Set VIC register &18 to the X-th entry from the table
- STA VIC+&18            \ at screenStripAddr, which sets the addresses of
+ LDA screenStrip0ddr,X  \ Set VIC register &18 to the X-th entry from the table
+ STA VIC+&18            \ at screenStrip0ddr, which sets the addresses of
                         \ character memory for the strip we are about to draw,
                         \ as follows:
                         \

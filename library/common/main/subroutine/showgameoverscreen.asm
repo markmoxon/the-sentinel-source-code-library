@@ -49,7 +49,7 @@ ELIF _C64_VERSION
 
 .loop_C87BE
 
- STA L7C00,X
+ STA screenStrip4,X
  DEX
  BPL loop_C87BE
 
