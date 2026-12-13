@@ -2614,7 +2614,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 
 \ ******************************************************************************
 \
-\       Name: screenStrip0ddr
+\       Name: screenStripAddr
 \       Type: Variable
 \   Category: Graphics
 \    Summary: VIC-II values for setting the addresses of character memory and
@@ -2622,7 +2622,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 \
 \ ******************************************************************************
 
-.screenStrip0ddr
+.screenStripAddr
 
  EQUB %11111000         \ When drawing screen strip 0, set VIC register &18 as
                         \ follows:
@@ -2780,7 +2780,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
  LDA VIC+&11
  AND #&7F
  STA VIC+&11
- LDA screenStrip0ddr,X
+ LDA screenStripAddr,X
  STA VIC+&18
  TXA
  CLC

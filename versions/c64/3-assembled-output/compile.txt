@@ -15444,7 +15444,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      958B   AD
      958C   85
      958D   5D
-.screenStrip0ddr
+.screenStripAddr
      958E   F8
      958F   F6
      9590   F4
