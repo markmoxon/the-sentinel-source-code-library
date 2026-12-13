@@ -1497,33 +1497,30 @@ IF _C64_VERSION
 
  SKIP 3                 \ ???
 
-.cornerAngle1LoAddr
+.angle1LoAddr
 
  SKIP 2                 \ ???
 
-.cornerAngle1HiAddr
+.angle1HiAddr
 
  SKIP 2                 \ ???
 
-.cornerAngle2LoAddr
+.angle2LoAddr
 
  SKIP 2                 \ ???
 
-.cornerAngle2HiAddr
+.angle2HiAddr
 
  SKIP 2                 \ ???
 
-.L00B0
+.pitchAdjustment
 
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
-.L00B1
+.gameLeftYawHi
 
- SKIP 1                 \ ???
-
-.L00B2
-
- SKIP 1                 \ ???
+ SKIP 1                 \ The high byte of the yaw angle of the left edge of
+                        \ the screen during gameplay
 
 .soundIRQ
 

@@ -78,9 +78,14 @@
 
 IF _C64_VERSION
 
- BIT screenMode              \ ???
+ BIT screenMode         \ ???
  BPL C2845
- JMP sub_C37F2
+
+ JMP SetTileViewAngles  \ Calculate the tile's visibility using the cache of
+                        \ pitch and yaw angles, which was populated by the
+                        \ CacheTileAngles routine, and return the same set of
+                        \ data as GetTileViewAngles, returning from the
+                        \ subroutine using a tail call
 
 .C2845
 
@@ -111,18 +116,17 @@ ENDIF
  LDA #128               \ Set the low byte of xDelta(Hi Lo) to 128
  STA xDeltaLo
 
- CLC                    \ Set the high byte of xDelta(Hi Lo) to the
- LDA xTile              \ following:
- SBC xTileViewer        \
- SEC                    \   xTile - xTileViewer - 1 - xTitleOffset
- SBC xTitleOffset       \
- STA xDeltaHi           \ Note that xTitleOffset is zero during gameplay, and is
-                        \ only non-zero when we are drawing large 3D text on the
+ CLC                    \ Set the high byte of xDelta(Hi Lo) to the following:
+ LDA xTile              \
+ SBC xTileViewer        \   xTile - xTileViewer - 1 - xTitleOffset
+ SEC                    \
+ SBC xTitleOffset       \ Note that xTitleOffset is zero during gameplay, and is
+ STA xDeltaHi           \ only non-zero when we are drawing large 3D text on the
                         \ title screen, so let's ignore it for now to keep
                         \ things simple
                         \
-                        \ Setting the low byte to 128 effectively adds 0.5 to
-                        \ the result, so we get this:
+                        \ Setting the low byte of xDelta to 128 effectively adds
+                        \ 0.5 to the result, so we get this:
                         \
                         \   xDelta(Hi Lo) = xTile - xTileViewer - 0.5
                         \
@@ -158,13 +162,12 @@ ENDIF
  LDA #128               \ Set the low byte of zDelta(Hi Lo) to 128
  STA zDeltaLo
 
- CLC                    \ Set the high byte of zDelta(Hi Lo) to the
- LDA zTile              \ following:
- SBC zTileViewer        \
- STA zDeltaHi           \   zTile - zTileViewer - 1
-                        \
-                        \ Setting the low byte to 128 effectively adds 0.5 to
-                        \ the result, so we get this:
+ CLC                    \ Set the high byte of zDelta(Hi Lo) to the following:
+ LDA zTile              \
+ SBC zTileViewer        \   zTile - zTileViewer - 1
+ STA zDeltaHi           \
+                        \ Setting the low byte of zDelta to 128 effectively adds
+                        \ 0.5 to the result, so we get this:
                         \
                         \   zDelta(Hi Lo) = zTile - zTileViewer - 0.5
                         \

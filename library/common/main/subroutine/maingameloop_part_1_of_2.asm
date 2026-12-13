@@ -140,7 +140,9 @@ ENDIF
 
 IF _C64_VERSION
 
- JSR sub_C3700          \ ???
+ JSR CacheTileAngles    \ Cache the pitch and yaw angles for all tile corners,
+                        \ to speed up the calculations in the GetTileViewAngles
+                        \ routine
 
 ENDIF
 

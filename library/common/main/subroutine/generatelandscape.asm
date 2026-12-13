@@ -220,7 +220,7 @@
                         \ in the tile row at z-coordinate zTile, working from
                         \ right to left
 
- DEC zTile              \ Decrement outer loop counter
+ DEC zTile              \ Decrement the tile z-coordinate in the outer loop
 
  BPL land4              \ Loop back until we have processed all the tile rows in
                         \ the landscape, working from the back of the landscape

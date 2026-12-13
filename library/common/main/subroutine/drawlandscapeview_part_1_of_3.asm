@@ -37,7 +37,7 @@
 
 IF _C64_VERSION
 
- LDA #&20               \ ???
+ LDA #32                \ ???
  STA T
  LDA objectPitchAngle,X
  PHP
@@ -55,13 +55,13 @@ IF _C64_VERSION
 
 .C2640
 
- STA L00B1
+ STA pitchAdjustment+1
  LDA T
- STA L00B0
+ STA pitchAdjustment
  LDA objectYawAngle,X
  SEC
- SBC #&0A
- STA L00B2
+ SBC #10
+ STA gameLeftYawHi
 
 ENDIF
 

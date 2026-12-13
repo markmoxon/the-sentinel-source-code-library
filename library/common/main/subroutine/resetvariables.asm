@@ -16,7 +16,11 @@
 
                         \ We now zero the following variable blocks:
                         \
+IF _BBC_VERSION
                         \   * &0000 to &008F (Zero page workspace)
+ELIF _C64_VERSION
+                        \   * &0002 to &00BF (Zero page workspace)
+ENDIF
                         \
                         \   * &0100 to &01BF (Stack variables workspace)
                         \

@@ -4,25 +4,26 @@
 \       Type: Workspace
 \    Address: &BC00 to &CBFF
 \   Category: Workspaces
-\    Summary: ???
+\    Summary: Cache tables for storing tile corner angles to save having to
+\             calculate them on the fly (see CacheTileAngles and SetTileAngles)
 \
 \ ******************************************************************************
 
  ORG &BC00              \ Set the assembly address to &BC00
 
-.cornerAngle1Lo
+.angle1Lo
 
- SKIP 1024              \ Stores an angleLo value
+ SKIP 1024              \ Cache for the low byte of angle1(Hi Lo)
 
-.cornerAngle1Hi
+.angle1Hi
 
- SKIP 1024              \ Stores an angleHi value
+ SKIP 1024              \ Cache for the high byte of angle1(Hi Lo)
 
-.cornerAngle2Lo
+.angle2Lo
 
- SKIP 1024              \ Stores a shifted angleLo value
+ SKIP 1024              \ Cache for the low byte of angle2(Hi Lo)
 
-.cornerAngle2Hi
+.angle2Hi
 
- SKIP 1024              \ Stores a shifted angleHi value
+ SKIP 1024              \ Cache for the high byte of angle2(Hi Lo)
 

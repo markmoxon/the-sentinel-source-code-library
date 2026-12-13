@@ -40,9 +40,7 @@
 
  LDA yObjectHi,Y        \ At this point we have reached the object on the tile
  STA U                  \ itself, so set U to the y-coordinate of that object,
-                        \ which will be the tile altitude, and return from the
-                        \ subroutine with the C flag clear to denote a flat
-                        \ tile, as objects are only ever placed on flat tiles
+                        \ which will be the tile altitude
 
  JMP tang9              \ Jump to tang9 to keep going, leaving the tile's entry
                         \ in the tileViewData table alone (so it still contains

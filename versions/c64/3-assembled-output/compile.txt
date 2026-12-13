@@ -1179,19 +1179,17 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      00A3
 .shiftGenerator2
      00A5
-.cornerAngle1LoAddr
+.angle1LoAddr
      00A8
-.cornerAngle1HiAddr
+.angle1HiAddr
      00AA
-.cornerAngle2LoAddr
+.angle2LoAddr
      00AC
-.cornerAngle2HiAddr
+.angle2HiAddr
      00AE
-.L00B0
+.pitchAdjustment
      00B0
-.L00B1
-     00B1
-.L00B2
+.gameLeftYawHi
      00B2
 .soundIRQ
      00B3
@@ -3667,13 +3665,13 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      7F20
 .L7FE8
      7FE8
-.cornerAngle1Lo
+.angle1Lo
      BC00
-.cornerAngle1Hi
+.angle1Hi
      C000
-.cornerAngle2Lo
+.angle2Lo
      C400
-.cornerAngle2Hi
+.angle2Hi
      C800
 .iconBuffer
      E000
@@ -9843,7 +9841,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      36FD   BF
      36FE   00
      36FF   00
-.sub_C3700
+.CacheTileAngles
      3700   A6 6E      LDX &6E
      3702   BD 00 09   LDA &0900,X
      3705   85 03      STA &03
@@ -9851,11 +9849,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      370A   85 1D      STA &1D
      370C   A9 1F      LDA #&1F
      370E   85 26      STA &26
-.C3710
+.cang1
      3710   A9 1F      LDA #&1F
      3712   85 24      STA &24
      3714   20 2C 35   JSR &352C
-.C3717
+.cang2
      3717   A9 80      LDA #&80
      3719   85 80      STA &80
      371B   85 82      STA &82
@@ -9870,7 +9868,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      372B   85 80      STA &80
      372D   A9 00      LDA #&00
      372F   E5 86      SBC &86
-.C3731
+.cang3
      3731   85 83      STA &83
      3733   18         CLC
      3734   A5 26      LDA &26
@@ -9883,7 +9881,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3741   85 82      STA &82
      3743   A9 00      LDA #&00
      3745   E5 88      SBC &88
-.C3747
+.cang4
      3747   85 85      STA &85
      3749   20 87 92   JSR &9287
      374C   A5 24      LDA &24
@@ -9915,7 +9913,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      377C   B1 5E      LDA (&5E),Y
      377E   C9 C0      CMP #&C0
      3780   90 10      BCC &3792
-.loop_C3782
+.cang5
      3782   29 3F      AND #&3F
      3784   A8         TAY
      3785   B9 00 01   LDA &0100,Y
@@ -9923,12 +9921,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      378A   B0 F6      BCS &3782
      378C   B9 40 09   LDA &0940,Y
      378F   4C 96 37   JMP &3796
-.C3792
+.cang6
      3792   4A         LSR A
      3793   4A         LSR A
      3794   4A         LSR A
      3795   4A         LSR A
-.C3796
+.cang7
      3796   85 75      STA &75
      3798   A6 6E      LDX &6E
      379A   A9 00      LDA #&00
@@ -9945,7 +9943,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      37B0   85 80      STA &80
      37B2   A9 00      LDA #&00
      37B4   E5 86      SBC &86
-.C37B6
+.cang8
      37B6   85 83      STA &83
      37B8   A5 7C      LDA &7C
      37BA   85 82      STA &82
@@ -9968,20 +9966,20 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      37D8   28         PLP
      37D9   10 02      BPL &37DD
      37DB   09 F0      ORA #&F0
-.C37DD
+.cang9
      37DD   91 AE      STA (&AE),Y
      37DF   A5 8A      LDA &8A
      37E1   91 AC      STA (&AC),Y
      37E3   C6 24      DEC &24
      37E5   30 03      BMI &37EA
      37E7   4C 17 37   JMP &3717
-.C37EA
+.cang10
      37EA   C6 26      DEC &26
      37EC   30 03      BMI &37F1
      37EE   4C 10 37   JMP &3710
-.return_35
+.cang11
      37F1   60         RTS
-.sub_C37F2
+.SetTileViewAngles
      37F2   84 24      STY &24
      37F4   84 0F      STY &0F
      37F6   98         TYA
@@ -9993,14 +9991,14 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3801   A5 24      LDA &24
      3803   A4 26      LDY &26
      3805   4C 2A 38   JMP &382A
-.C3808
+.vang1
      3808   A9 1F      LDA #&1F
      380A   38         SEC
      380B   E5 24      SBC &24
      380D   A8         TAY
      380E   A5 26      LDA &26
      3810   4C 2A 38   JMP &382A
-.C3813
+.vang2
      3813   70 0E      BVS &3823
      3815   A9 1F      LDA #&1F
      3817   38         SEC
@@ -10010,12 +10008,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      381D   38         SEC
      381E   E5 24      SBC &24
      3820   4C 2A 38   JMP &382A
-.C3823
+.vang3
      3823   A9 1F      LDA #&1F
      3825   38         SEC
      3826   E5 26      SBC &26
      3828   A4 24      LDY &24
-.C382A
+.vang4
      382A   84 74      STY &74
      382C   AA         TAX
      382D   0A         ASL A
@@ -10066,7 +10064,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3882   39 DA 24   AND &24DA,Y
      3885   D0 03      BNE &388A
      3887   9D 80 01   STA &0180,X
-.C388A
+.vang5
      388A   A9 00      LDA #&00
      388C   BC 00 A8   LDY &A800,X
      388F   C4 07      CPY &07
@@ -10076,12 +10074,12 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3898   C4 28      CPY &28
      389A   90 0A      BCC &38A6
      389C   BC 00 A8   LDY &A800,X
-.C389F
+.vang6
      389F   6A         ROR A
      38A0   C4 12      CPY &12
      38A2   90 02      BCC &38A6
      38A4   69 00      ADC #&00
-.C38A6
+.vang7
      38A6   A4 0F      LDY &0F
      38A8   85 7F      STA &7F
      38AA   AA         TAX
