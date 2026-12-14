@@ -39,7 +39,11 @@
 \   (Q P)               The address of the table that contains the altitude and
 \                       shape data for tile row zTileRow, like this:
 \
+IF _BBC_VERSION
 \                         * (Q P) = &6000 + (zTileRow 0)
+ELIF _C64_VERSION
+\                         * (Q P) = &4000 + (zTileRow 0)
+ENDIF
 \
 \ ******************************************************************************
 
@@ -65,7 +69,7 @@ ELIF _C64_VERSION
                         \
                         \ This works because we only ever call this routine with
                         \ P = 0, and row zTile = 0 is at &4000, row zTile = 1 is
-                        \ at &4100 and so on ???
+                        \ at &4100 and so on
 
 ENDIF
 
@@ -325,7 +329,7 @@ ELIF _C64_VERSION
  STA S                  \ the extracted altitude data for the tile row on which
                         \ the player is standing (as zCoordHi is the integer
                         \ part of the player's z-coordinate, which is the number
-                        \ of the row containing the player) ???
+                        \ of the row containing the player)
 
 ENDIF
 

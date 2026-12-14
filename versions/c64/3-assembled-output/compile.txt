@@ -149,9 +149,9 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C0A9   85 01      STA &01
 .decr1
      C0AB   8A         TXA
-.mod1
+.decr2
      C0AC   4D 00 0D   EOR &0D00
-.mod2
+.decr3
      C0AF   8D 00 0D   STA &0D00
      C0B2   EE AD C0   INC &C0AD
      C0B5   EE B0 C0   INC &C0B0
@@ -1151,9 +1151,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0092
 .L0093
      0093
-.L0094
+.xScreenOffset
      0094
-.L0095
+.yScreenOffset
      0095
 .L0096
      0096
@@ -6384,13 +6384,13 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      1FE8   AD 19 21   LDA &2119
      1FEB   F0 02      BEQ &1FEF
      1FED   85 10      STA &10
-.C1FEF
+.updo4
      1FEF   2C 4D 0C   BIT &0C4D
      1FF2   10 08      BPL &1FFC
      1FF4   A4 91      LDY &91
      1FF6   20 33 85   JSR &8533
      1FF9   4C 2C 20   JMP &202C
-.updo4
+.updo5
      1FFC   20 25 26   JSR &2625
      1FFF   A6 6E      LDX &6E
      2001   A9 00      LDA #&00
@@ -6410,7 +6410,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2024   A9 03      LDA #&03
      2026   8D 19 21   STA &2119
      2029   4C C2 1F   JMP &1FC2
-.updo5
+.updo6
      202C   A0 00      LDY #&00
      202E   20 46 99   JSR &9946
      2031   A9 02      LDA #&02
@@ -6421,7 +6421,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      203B   C9 28      CMP #&28
      203D   90 02      BCC &2041
      203F   E9 28      SBC #&28
-.C2041
+.updo7
      2041   85 96      STA &96
      2043   A5 95      LDA &95
      2045   85 97      STA &97
@@ -6431,11 +6431,11 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      204F   10 05      BPL &2056
      2051   A9 28      LDA #&28
      2053   8D 99 20   STA &2099
-.updo7
+.updo8
      2056   20 A5 86   JSR &86A5
      2059   AD 4E 0C   LDA &0C4E
      205C   30 27      BMI &2085
-.updo8
+.updo9
      205E   78         SEI
      205F   20 56 9A   JSR &9A56
      2062   38         SEC
@@ -6444,29 +6444,29 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      2067   AD 1B 21   LDA &211B
      206A   85 15      STA &15
      206C   4C 7C 20   JMP &207C
-.updo9
+.updo10
      206F   A5 96      LDA &96
      2071   18         CLC
      2072   69 01      ADC #&01
      2074   C9 28      CMP #&28
      2076   90 02      BCC &207A
      2078   E9 28      SBC #&28
-.updo10
-     207A   85 96      STA &96
 .updo11
+     207A   85 96      STA &96
+.updo12
      207C   A4 08      LDY &08
      207E   20 4A 97   JSR &974A
      2081   C6 15      DEC &15
      2083   D0 EA      BNE &206F
-.updo12
 .updo13
+.updo14
      2085   4E D7 0C   LSR &0CD7
      2088   AD 5F 0C   LDA &0C5F
      208B   10 05      BPL &2092
      208D   78         SEI
      208E   20 F6 99   JSR &99F6
      2091   58         CLI
-.updo14
+.updo15
      2092   4C 93 1F   JMP &1F93
 .screenBufferAddr
      2095   00 00
@@ -13396,7 +13396,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89F8   F0
      89F9   F0
      89FA   00
-.chessBoardEnd
+.chessBoardEndCap
      89FB   F0
      89FC   F0
      89FD   00
@@ -14385,7 +14385,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9030   2C
      9031   3F
      9032   00
-.L9033
+.voiceFrequency
      9033   34
      9034   53
      9035   72
@@ -15210,14 +15210,14 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9422   30 03      BMI &9427
      9424   38         SEC
      9425   E9 20      SBC #&20
-.C9427
+.dots2
      9427   C9 FF      CMP #&FF
      9429   D0 08      BNE &9433
      942B   A5 22      LDA &22
      942D   C9 40      CMP #&40
      942F   B0 22      BCS &9453
      9431   A9 FF      LDA #&FF
-.dots2
+.dots3
      9433   85 23      STA &23
      9435   A5 2A      LDA &2A
      9437   2A         ROL A
@@ -15233,9 +15233,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9449   2C 5A 94   BIT &945A
      944C   10 03      BPL &9451
      944E   5D 8E 22   EOR &228E,X
-.dots3
-     9451   91 22      STA (&22),Y
 .dots4
+     9451   91 22      STA (&22),Y
+.dots5
      9453   CE 59 94   DEC &9459
      9456   D0 AB      BNE &9403
      9458   60         RTS

@@ -397,7 +397,7 @@
  TXA                    \ Set A to the seed value in X (which is set to &7B by
                         \ the copy protection code in GMA2)
 
-.mod1
+.decr2
 
  EOR &0D00              \ EOR the value in A with the next memory location to
                         \ decrypt, leaving the decrypted value in A
@@ -405,7 +405,7 @@
                         \ This address is modified by the loop code below to
                         \ cycle through memory from &0D00 to &3FFF
 
-.mod2
+.decr3
 
 IF _REMOVE_CHECKSUMS
 
@@ -422,26 +422,26 @@ ELSE
 
 ENDIF
 
- INC mod1+1             \ Increment the low byte of the address in the EOR
+ INC decr2+1            \ Increment the low byte of the address in the EOR
                         \ instruction above to move on to the next byte in
                         \ memory
 
- INC mod2+1             \ Increment the low byte of the address in the STA
+ INC decr3+1            \ Increment the low byte of the address in the STA
                         \ instruction above to move on to the next byte in
                         \ memory
 
  BNE decr1              \ Loop back to decrypt the next byte until we have done
                         \ a whole page of 256 bytes
 
- INC mod1+2             \ Increment the high byte of the address in the EOR
+ INC decr2+2            \ Increment the high byte of the address in the EOR
                         \ instruction above to move on to the next page in
                         \ memory
 
- INC mod2+2             \ Increment the high byte of the address in the STA
+ INC decr3+2            \ Increment the high byte of the address in the STA
                         \ instruction above to move on to the next page in
                         \ memory
 
- LDA mod1+2             \ Loop back tgo drceypt the next page until we have
+ LDA decr2+2            \ Loop back to drceypt the next page until we have
  CMP #&40               \ decrypted page &3F all the way to &3FFF
  BNE decr1
 

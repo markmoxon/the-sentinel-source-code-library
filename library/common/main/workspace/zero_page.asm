@@ -1441,11 +1441,11 @@ IF _C64_VERSION
 
  SKIP 1                 \ ???
 
-.L0094
+.xScreenOffset
 
  SKIP 1                 \ ???
 
-.L0095
+.yScreenOffset
 
  SKIP 1                 \ ???
 

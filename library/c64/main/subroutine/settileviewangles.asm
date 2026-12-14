@@ -424,11 +424,10 @@
  LDY T                  \ Fetch the Y-th bit from the visibility byte, which
  AND visibileBitMask,Y  \ contains the specific visibility bit for this tile
 
-
  BNE vang5              \ If the visibility bit is set then A will be non-zero,
                         \ so skip the following instruction, leaving the entry
                         \ for this tile to contain the non-zero tile data that
-                        \ we stored in tileViewData,X at the end of part 2 ???
+                        \ we stored in tileViewData,X above
 
  STA tileViewData,X     \ The visibility bit is zero, so zero the entry in the
                         \ tileViewData table for this tile (which otherwise
@@ -437,11 +436,14 @@
 .vang5
 
                         \ We now need to work out the value of tileIsOnScreen
-                        \ to return
+                        \ to return, which we build up in A
                         \
-                        \ We set tileIsOnScreen to zero at the start of the
-                        \ routine, to indicate that the tile is not on-screen
-                        \
+                        \ We start by setting A to zero, to indicate that the
+                        \ tile is not on-screen
+
+ LDA #0                 \ Set A = 0 so we can use it to build the value of
+                        \ tileIsOnScreen to return from the subroutine
+
                         \ We now set the following bits if applicable:
                         \
                         \   * Set bit 7 when
@@ -454,10 +456,7 @@
                         \ corner is inside (but not on) the maximum yaw limit
                         \
                         \ If the yaw limit is the screen size, then the two bits
-                        \ determine whether the tile is on-screen ???
-
- LDA #0                 \ Set A = 0 so we can use it to build the value of
-                        \ tileIsOnScreen to return from the subroutine
+                        \ determine whether the tile is on-screen
 
  LDY drawViewYawHi,X    \ If drawViewYawHi < bufferMinYawHi, jump to vang7 to
  CPY bufferMinYawHi     \ return with tileIsOnScreen = 0, as the tile is off the

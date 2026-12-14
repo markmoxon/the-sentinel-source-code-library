@@ -75,9 +75,9 @@ ELIF _C64_VERSION
  STA viewScreenAddr+1
 
  LDA #0                 \ ???
- STA L0094
+ STA xScreenOffset
 
- STA L0095
+ STA yScreenOffset
 
  JSR SetCharacters7C00  \ ???
 

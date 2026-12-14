@@ -837,7 +837,7 @@ INCLUDE "library/c64/main/variable/hyphen.asm"
 
 \ ******************************************************************************
 \
-\       Name: chessBoardEnd
+\       Name: chessBoardEndCap
 \       Type: Variable
 \   Category: Text
 \    Summary: A replacement character definition for the vertical bar character
@@ -845,7 +845,7 @@ INCLUDE "library/c64/main/variable/hyphen.asm"
 \
 \ ******************************************************************************
 
-.chessBoardEnd
+.chessBoardEndCap
 
  EQUB %11110000
  EQUB %11110000
@@ -1799,7 +1799,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDY #4
  LDA (L00F6),Y
  TAY
- LDA L9033,Y
+ LDA voiceFrequency,Y
  STA L8E80
  LDA L9133,Y
  BIT L8E82
@@ -1823,9 +1823,9 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .C8E1A
 
- STA SID+&01,X
+ STA SID+&01,X          \ Set SID register &01 (high byte of the frequency)
  LDA L8E80
- STA SID+&00,X
+ STA SID+&00,X          \ Set SID register &00 (low byte of the frequency)
  LDY #1
  LDA (L00F6),Y
  STA SID+&04,X
@@ -2230,13 +2230,14 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  ADC L8E8A,X
  STA L8E8A,X
  TAY
- LDA L9033,Y
+ LDA voiceFrequency,Y
  PHA
  LDA L9133,Y
  LDY L8EBB,X
- STA SID+&01,Y
+ STA SID+&01,Y          \ Set SID register &01 (high byte of the frequency)
  PLA
- STA SID+&00,Y
+
+ STA SID+&00,Y          \ Set SID register &00 (low byte of the frequency)
 
 .C8F6D
 
@@ -2333,14 +2334,14 @@ INCLUDE "library/c64/main/subroutine/ignoreirqs.asm"
 
 \ ******************************************************************************
 \
-\       Name: L9033
+\       Name: voiceFrequency
 \       Type: Variable
 \   Category: Sound
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.L9033
+.voiceFrequency
 
  EQUB &34, &53, &72, &91, &B1, &D1, &F2, &13
  EQUB &35, &57, &7A, &9E, &C1, &E6, &0B, &30
@@ -2481,7 +2482,7 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 
  STA L94CF
  CLC
- ADC L0095
+ ADC yScreenOffset
  CMP #&19
  BCC C947F
  SBC #&19
@@ -2727,7 +2728,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 .sub_C9596
 
  LDX #0
- LDA L0095
+ LDA yScreenOffset
  ASL A
  ASL A
  ASL A
@@ -2873,7 +2874,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
  LDY lastPanKeyPressed
  CPY #2
  BCS C970C
- LDA L0094
+ LDA xScreenOffset
  CLC
  ADC updateOffsetHi,Y
  BPL C96D2
@@ -2888,7 +2889,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .C96D8
 
- STA L0094
+ STA xScreenOffset
  CLC
  ADC updateOffsetLo,Y
  CMP #&28
@@ -2898,7 +2899,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 .C96E4
 
  STA L0096
- LDA L0095
+ LDA yScreenOffset
  STA L0097
  BIT sightsAreVisible
  BPL C9709
@@ -2920,7 +2921,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .C970C
 
- LDA L0095
+ LDA yScreenOffset
  CLC
  ADC updateOffsetHi,Y
  BPL C9718
@@ -2935,7 +2936,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .C971E
 
- STA L0095
+ STA yScreenOffset
  CLC
  ADC updateOffsetLo,Y
  CMP #&19
@@ -2945,7 +2946,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 .C972A
 
  STA L0097
- LDA L0094
+ LDA xScreenOffset
  STA L0096
  BIT sightsAreVisible
  BPL C9744
@@ -3239,8 +3240,8 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
  LDA #0
  STA L0096
  STA L0097
- STA L0094
- STA L0095
+ STA xScreenOffset
+ STA yScreenOffset
  JSR sub_C9596
  LDA #6
  STA VIC+&27
@@ -3879,10 +3880,10 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 .sub_CB006
 
- LDA L0094
+ LDA xScreenOffset
  ASL A
  ASL A
- ADC L0094
+ ADC xScreenOffset
  EOR #&FF
  SEC
  ADC #&C8
@@ -4516,10 +4517,10 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 .CB530
 
- LDX L0095
+ LDX yScreenOffset
  LDA L3A60,X
  CLC
- ADC L0094
+ ADC xScreenOffset
  STA L7FE8
  RTS
 

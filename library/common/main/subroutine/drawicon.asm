@@ -35,6 +35,8 @@
 \
 \                         * 9 = Scanner box (right)
 \
+\   xIconCounter        The column in which to draw the icon
+\
 \ ------------------------------------------------------------------------------
 \
 \ Returns:
@@ -111,10 +113,23 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDX xIconCounter       \ ???
- CLC
- ADC #240
- STA screenStrip4,X
+                        \ The energy icons are stored in character definitions
+                        \ 240 onwards
+                        \
+                        \  in the
+                        \ screen strip at the top of the screen (i.e. screen
+                        \ strip 4), so we 
+
+ LDX xIconCounter       \ Set X to the column in which we want to draw the icon
+
+ CLC                    \ The character definitions for the energy icons are
+ ADC #240               \ stored in character definitions 240 onwards, so set
+                        \ A = A + 240 to point to the character number for the
+                        \ icon we want to draw
+
+ STA screenStrip4,X     \ Draw the icon by storing the character number in A in
+                        \ the X-th character block in screen strip 4 (i.e. the
+                        \ character in column X in the first row of the strip)
 
 ENDIF
 

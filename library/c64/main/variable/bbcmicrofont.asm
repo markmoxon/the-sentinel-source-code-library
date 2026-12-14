@@ -846,7 +846,7 @@
 
 .verticalBar
 
- EQUB %00011000         \ ASCII 124 (&7C), replaced by chessBoardEnd
+ EQUB %00011000         \ ASCII 124 (&7C), replaced by chessBoardEndCap
  EQUB %00011000
  EQUB %00011000
  EQUB %00000000

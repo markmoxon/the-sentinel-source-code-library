@@ -38,8 +38,11 @@
 
 IF _C64_VERSION
 
- LDX traceStepCounter   \???
- LDY xCoordHi
+ LDX traceStepCounter   \ Set X to the step counter, so we can count the number
+                        \ of steps in the following
+
+ LDY xCoordHi           \ Set Y to the high byte of the x-coordinate that we
+                        \ start tracing from
 
 ENDIF
 
@@ -149,22 +152,43 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA xCoordLo           \ ???
- CLC
- ADC xVectorLo
- STA xCoordLo
- TYA
+ LDA xCoordLo           \ Set (Y xCoordLo) += xVector(Hi Lo) to move along the
+ CLC                    \ x-axis element of the gaze vector
+ ADC xVectorLo          \
+ STA xCoordLo           \ Starting with the low bytes
+
+ TYA                    \ And then the high bytes
  ADC xVectorHi
  TAY
- LDA zCoordLo
- CLC
- ADC zVectorLo
- STA zCoordLo
- LDA S
- ADC zDeltaHi
+
+ LDA zCoordLo           \ Set (S zCoordLo) += zVector(Hi Lo) to move along the
+ CLC                    \ z-axis element of the gaze vector
+ ADC zVectorLo          \
+ STA zCoordLo           \ Starting with the low bytes
+
+ LDA S                  \ And then the high bytes
+ ADC zVectorHi
  STA S
- LDA yCoordBot
- CLC
+
+                        \ Y starts at xCoordHi and we add xVectorHi in each step
+                        \ along the gaze vector, so this means Y contains the
+                        \ tile x-coordinate of the tile that the gaze vector is
+                        \ currently passing over
+                        \
+                        \ In part 1 we set S to the high byte of the address for
+                        \ the extracted altitude data for the tile row on which
+                        \ the player is standing
+                        \
+                        \ So adding zVector(Hi Lo) above updates (S R) to the
+                        \ address of the extracted altitude data for the tile
+                        \ over which we are passing
+                        \
+                        \ This means that (S R) + Y will contain the altitude
+                        \ of the highest tile corner for the tile that we are
+                        \ passing over
+
+ LDA yCoordBot          \ Set yCoord(Hi Lo Bot) += yVector(Hi Lo Bot) to move
+ CLC                    \ along the y-axis element of the gaze vector
  ADC yVectorBot
  STA yCoordBot
  LDA yCoordLo
@@ -173,9 +197,20 @@ ELIF _C64_VERSION
  LDA yCoordHi
  ADC yVectorHi
  STA yCoordHi
- CMP (R),Y
- BCC rvis9
- DEX
+
+ CMP (R),Y              \ If yCoordHi < (S R) + Y then the altitude of the gaze
+ BCC rvis9              \ vector is lower than the altitude of the highest point
+                        \ of the landscape on the tile over which we are
+                        \ passing, which means the gaze vector has hit the
+                        \ landscape before reaching the end
+                        \
+                        \ So jump to rvis9 to record that this tile corner is
+                        \ not visible from the player's perspective, as it is
+                        \ hidden behind a higher part of the landscape between
+                        \ the player and the tile corner
+
+ DEX                    \ Otherwise decrement the step counter in X to keep
+                        \ moving along the vector
 
 ENDIF
 

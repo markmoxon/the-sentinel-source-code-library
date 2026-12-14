@@ -119,7 +119,11 @@ ENDIF
 
 IF _C64_VERSION
 
- PHP                    \ ???
+ PHP                    \ This instruction has no effect, as the STY instruction
+                        \ below does not change the flags (it is unique to the
+                        \ Commodore 64 version of the game, so perhaps it is
+                        \ left over from code changes made for the Commodore 64
+                        \ and was never removed)
 
 ENDIF
 
@@ -134,7 +138,11 @@ ENDIF
 
 IF _C64_VERSION
 
- PLP                    \ ???
+ PLP                    \ This instruction has no effect, as the STY instruction
+                        \ above does not change the flags (it is unique to the
+                        \ Commodore 64 version of the game, so perhaps it is
+                        \ left over from code changes made for the Commodore 64
+                        \ and was never removed)
 
 ENDIF
 

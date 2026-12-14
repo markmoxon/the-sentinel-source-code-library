@@ -65,8 +65,8 @@
 
  INX                    \ Increment the character number
 
- CPX #80                \ Loop back until we have stored all 40 character numbers
- BNE setc3
+ CPX #80                \ Loop back until we have stored all 40 character
+ BNE setc3              \ numbers
 
  LDA #0                 \ Set &7FE8 = 0 ???
  STA L7FE8

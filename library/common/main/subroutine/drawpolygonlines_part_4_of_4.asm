@@ -130,7 +130,7 @@
 
 IF _C64_VERSION
 
-.dpol19                 \ ???
+.dpol19
 
 ENDIF
 

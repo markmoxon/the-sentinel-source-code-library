@@ -5441,9 +5441,9 @@
      1FCA   A4 01      LDY &01
      1FCC   20 33 5D   JSR &5D33
      1FCF   4C D5 1F   JMP &1FD5
-.updo4
-     1FD2   20 24 26   JSR &2624
 .updo5
+     1FD2   20 24 26   JSR &2624
+.updo6
      1FD5   A0 00      LDY #&00
      1FD7   20 FB 38   JSR &38FB
      1FDA   A6 6E      LDX &6E
@@ -5468,7 +5468,7 @@
      2002   C9 80      CMP #&80
      2004   90 02      BCC &2008
      2006   E9 20      SBC #&20
-.updo6
+.updo7
      2008   8D 93 20   STA &2093
      200B   2C 6D 0C   BIT &0C6D
      200E   50 12      BVC &2022
@@ -5476,11 +5476,11 @@
      2013   10 05      BPL &201A
      2015   A9 28      LDA #&28
      2017   8D 94 20   STA &2094
-.updo7
+.updo8
      201A   20 5F 5E   JSR &5E5F
      201D   AD 4E 0C   LDA &0C4E
      2020   30 3F      BMI &2061
-.updo8
+.updo9
      2022   78         SEI
      2023   20 A7 3A   JSR &3AA7
      2026   38         SEC
@@ -5493,7 +5493,7 @@
      2035   AD 69 0C   LDA &0C69
      2038   85 15      STA &15
      203A   4C 58 20   JMP &2058
-.updo9
+.updo10
      203D   AD 92 20   LDA &2092
      2040   18         CLC
      2041   69 08      ADC #&08
@@ -5504,15 +5504,15 @@
      204D   C9 80      CMP #&80
      204F   90 02      BCC &2053
      2051   E9 20      SBC #&20
-.updo10
+.updo11
      2053   8D 93 20   STA &2093
      2056   85 65      STA &65
-.updo11
+.updo12
      2058   A4 08      LDY &08
      205A   20 32 38   JSR &3832
      205D   C6 15      DEC &15
      205F   D0 DC      BNE &203D
-.updo12
+.updo13
      2061   AD 62 0C   LDA &0C62
      2064   18         CLC
      2065   6D 69 0C   ADC &0C69
@@ -5525,14 +5525,14 @@
      2077   8D 69 0C   STA &0C69
      207A   8D 94 20   STA &2094
      207D   4C 98 1F   JMP &1F98
-.updo13
+.updo14
      2080   4E D7 0C   LSR &0CD7
      2083   AD 5F 0C   LDA &0C5F
      2086   10 05      BPL &208D
      2088   78         SEI
      2089   20 D9 39   JSR &39D9
      208C   58         CLI
-.updo14
+.updo15
      208D   4C 78 1F   JMP &1F78
 .screenBufferAddr
      2090   00 00
@@ -16670,7 +16670,7 @@
      5702   C9 80      CMP #&80
      5704   90 02      BCC &5708
      5706   E9 20      SBC #&20
-.dots2
+.dots3
      5708   85 23      STA &23
      570A   A5 2A      LDA &2A
      570C   2A         ROL A
@@ -16686,7 +16686,7 @@
      571E   2C 2F 57   BIT &572F
      5721   10 03      BPL &5726
      5723   5D 7F 22   EOR &227F,X
-.dots3
+.dots4
      5726   91 22      STA (&22),Y
      5728   CE 2E 57   DEC &572E
      572B   D0 B6      BNE &56E3

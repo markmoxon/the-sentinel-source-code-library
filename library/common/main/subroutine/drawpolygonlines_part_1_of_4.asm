@@ -1,6 +1,6 @@
 \ ******************************************************************************
 \
-\       Name: DrawPolygonLines (Part 1 of 4)
+\       Name:  (Part 1 of 4)
 \       Type: Subroutine
 \   Category: Drawing polygons
 \    Summary: Draw an analysed polygon into the screen buffer
@@ -17,6 +17,17 @@
 \
 \   yPolygonBottom      The pixel line number of the bottom of the polygon (the
 \                       lowest y-coordinate in the polygon)
+\
+\   Y                   The value of screenBufferType, i.e. the type of screen
+\                       buffer that we want to draw into
+\
+\                         * 0 = left row buffer (for up/down pan)
+\                               for the first 256 bytes of the 320-byte row
+\
+\                         * 1 = right row buffer (for up/down pan)
+\                               for the last 64 bytes of the 320-byte row
+\
+\                         * 2 = column buffer (for left/right pan)
 \
 \ ------------------------------------------------------------------------------
 \
@@ -97,7 +108,16 @@ ENDIF
 
 IF _C64_VERSION
 
- LDY screenBufferType   \ ???
+ LDY screenBufferType   \ Set Y to the type of screen buffer that is currently
+                        \ being used, which will be one of the following:
+                        \
+                        \   * 0 = left row buffer (for up/down pan)
+                        \         for the first 256 bytes of the 320-byte row
+                        \
+                        \   * 1 = right row buffer (for up/down pan)
+                        \         for the last 64 bytes of the 320-byte row
+                        \
+                        \   * 2 = column buffer (for left/right pan)
 
 ENDIF
 
@@ -122,17 +142,35 @@ IF _BBC_VERSION
  STA R                  \
  LDA S                  \ This addition is performed for all buffer types, but
  ADC buffersOffsetHi,Y  \ the addition is only non-zero for the right row buffer
- STA S
+ STA S                  \
+                        \ So (S R) contains the screen address of the start of
+                        \ the pixel row containing the pixel line number in
+                        \ yPolygonTop, plus a buffer offset of 96 for the right
+                        \ row buffer
+
 
 ELIF _C64_VERSION
 
- ORA screenRowAddrLo,X  \ ???
- CLC
- ADC buffersOffsetLo,Y
- STA R
- LDA screenRowAddrHi,X
- ADC #0
- STA S
+ ORA screenRowAddrLo,X  \ Calculate the following:
+                        \
+                        \   (S R) = A + screenRowAddr(Hi Lo) for row X
+                        \
+                        \ starting with the low bytes
+
+ CLC                    \ And then the high bytes
+ ADC buffersOffsetLo,Y  \
+ STA R                  \ And if this is the right row screen buffer then Y = 1,
+ LDA screenRowAddrHi,X  \ so add the following to (S R):
+ ADC #0                 \
+ STA S                  \   (S R) = (screenRowAddrHi A) + 96
+                        \
+                        \ This addition is performed for all buffer types, but
+                        \ the addition is only non-zero for the right row buffer
+                        \
+                        \ So (S R) contains the screen address of the start of
+                        \ the pixel row containing the pixel line number in
+                        \ yPolygonTop, plus a buffer offset of 96 for the right
+                        \ row buffer
 
 ENDIF
 

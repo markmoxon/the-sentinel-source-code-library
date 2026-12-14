@@ -284,9 +284,9 @@ ELIF _C64_VERSION
  EQUB 200 + 8
  EQUB 48
 
- EQUB 200 + 1           \ Chord 5 = 16, 28, 28 with sound counter 11 * 4 = 44 and
- EQUB 16                \ the first two notes each introduced with a counter of
- EQUB 28                \ 1 * 4 = 4
+ EQUB 200 + 1           \ Chord 5 = 16, 28, 28 with sound counter 11 * 4 = 44
+ EQUB 16                \ and the first two notes each introduced with a counter
+ EQUB 28                \ of 1 * 4 = 4
  EQUB 200 + 11
  EQUB 28
 

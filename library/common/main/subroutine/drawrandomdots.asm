@@ -76,28 +76,28 @@ ENDIF
 IF _BBC_VERSION
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC dots2              \ past the end of screen memory, so subtract &20 from
+ BCC dots3              \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
 ELIF _C64_VERSION
 
- BMI C9427              \ ???
+ BMI dots2              \ ???
  SEC
  SBC #&20
 
-.C9427
+.dots2
 
  CMP #&FF
- BNE dots2
+ BNE dots3
  LDA screenAddr
  CMP #&40
- BCS dots4
+ BCS dots5
  LDA #&FF
 
 ENDIF
 
-.dots2
+.dots3
 
  STA screenAddr+1       \ Store the high byte of the result, so we now have:
                         \
@@ -127,17 +127,17 @@ ENDIF
                         \ slowly turn the screen to black
 
  BIT dotColour          \ If bit 7 of dotColour is set, flip the two bits of the
- BPL dots3              \ pixel so they are drawn in colour 2 (%10), for when we
+ BPL dots4              \ pixel so they are drawn in colour 2 (%10), for when we
  EOR pixelBitMask,X     \ we want to draw coloured stars instead
 
-.dots3
+.dots4
 
  STA (screenAddr),Y     \ Store the updated pixel byte in screenAddr(1 0) to
                         \ draw a black dot or a coloured star on-screen
 
 IF _C64_VERSION
 
-.dots4
+.dots5
 
 ENDIF
 

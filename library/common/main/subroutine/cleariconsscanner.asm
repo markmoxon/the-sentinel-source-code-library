@@ -33,18 +33,26 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDX #159               \ Clear 320 bytes
+ LDX #159               \ We clear the energy icon and scanner row by setting
+                        \ the 320 bytes in the character row to colour 1
+                        \ (black), so set a byte counter in X to clear 160 bytes
 
- LDA #%01010101         \ Colour 1
+ LDA #%01010101         \ Set A to a four-pixel byte in colour 1 (black)
 
 .enec1
 
- STA iconBuffer,X       \ ???
- STA iconBuffer+160,X
- DEX
- CPX #&FF
- BNE enec1
- RTS
+ STA iconBuffer,X       \ Set the X-th byte in the first half of the icon buffer
+                        \ to the pixel byte in A
+
+ STA iconBuffer+160,X   \ Set the X-th byte in the second half of the icon
+                        \ buffer to the pixel byte in A
+
+ DEX                    \ Decrement the byte counter
+
+ CPX #&FF               \ Loop back until we decrement the byte counter to -1,
+ BNE enec1              \ at which point we have cleared all 320 bytes
+
+ RTS                    \ Return from the subroutine
 
 ENDIF
 
