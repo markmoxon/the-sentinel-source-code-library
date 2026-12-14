@@ -72,14 +72,36 @@
  LDA zObject,X
  STA zTile
 
+IF _BBC_VERSION
+
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile), setting the C flag if the tile
                         \ contains an object
 
-IF _C64_VERSION
+ELIF _C64_VERSION
 
- LDA (tileDataPage),Y   \ ???
- CMP #&C0
+ JSR GetTileData        \ Set tileDataPage and Y to point to the tile data for
+                        \ the tile anchored at (xTile, zTile)
+
+ LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
+                        \ (xTile, zTile), which will be set as follows:
+                        \
+                        \   * If the tile does not contain an object, then:
+                        \
+                        \     * The tile shape is in the low nibble (0 to 15)
+                        \
+                        \     * The tile altitude is in the high nibble (1 to
+                        \       11)
+                        \
+                        \   * If the tile contains an object, then:
+                        \
+                        \     * Bits 0 to 5 contain the object number of the
+                        \       object on the tile (0 to 63)
+                        \
+                        \   * Bits 6 and 7 are both set
+
+ CMP #%11000000         \ Set the C flag if A >= %11000000, which will be the
+                        \ case if both bit 6 and bit 7 of A are set
 
 ENDIF
 

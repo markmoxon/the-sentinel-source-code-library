@@ -218,7 +218,20 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- ORA &3E00,X                \ ???
+ ORA edgePixelsLeft,X   \ This instruction is modified in part 1 to point to the
+                        \ correct entry for the specified polygon colour:
+                        \
+                        \   ORA edgePixelsLeft + polygonColours,X
+                        \
+                        \ So this inserts the left edge of the polygon into the
+                        \ right part of the pixel byte in the correct colours
+                        \ for the currently configured fill and edge colours,
+                        \ with the edge pixels starting at pixelnumber X within
+                        \ the byte and ending at the right end of the pixel byte
+                        \
+                        \ The original value of edgePixelsLeft is just workspace
+                        \ noise and has no meaning, it just sets the high byte
+                        \ to HI(edgePixelsLeft)
 
 ENDIF
 

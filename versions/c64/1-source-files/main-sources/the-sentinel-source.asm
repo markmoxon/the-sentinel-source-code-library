@@ -2744,28 +2744,28 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 .C95A9
 
  CLC
- ADC #&28
+ ADC #40
  BCS C95B2
 
 .C95AE
 
- CMP #&FB
+ CMP #251
  BCC C95B4
 
 .C95B2
 
- SBC #&C8
+ SBC #200
 
 .C95B4
 
  CMP #&33
  BCS C95BA
- ADC #&C8
+ ADC #200
 
 .C95BA
 
  STA screenStripLine,X
- CMP #&5B
+ CMP #91
  BCS C95C4
  STX L9594
 
@@ -2774,14 +2774,50 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
  DEX
  BNE C95A5
  LDX L9594
- STX screenStrip
- LDA screenStripLine,X
- STA VIC+&12
- LDA VIC+&11
- AND #&7F
- STA VIC+&11
- LDA screenStripAddr,X
- STA VIC+&18
+
+ STX screenStrip        \ Update screenStrip with the number of the screen strip
+                        \ we are about to draw
+
+ LDA screenStripLine,X  \ Set VIC register &12 to the X-th entry from the table
+ STA VIC+&12            \ at screenStripLine, which contains the raster line for
+                        \ the next strip line (i.e. the next strip line down the
+                        \ screen, which has a strip lower number as we are
+                        \ working through them in reverse numerical order)
+
+ LDA VIC+&11            \ Clear bit 7 of VIC register &11 to set the raster
+ AND #%01111111         \ interrupt to be generated at the scan line we just set
+ STA VIC+&11            \ in VIC register &12, so that it is generated at the
+                        \ start of the next screen strip
+
+ LDA screenStripAddr,X  \ Set VIC register &18 to the X-th entry from the table
+ STA VIC+&18            \ at screenStripAddr, which sets the addresses of
+                        \ character memory for the strip we are about to draw,
+                        \ as follows:
+                        \
+                        \   * When drawing strip 4 at the top of the screen,
+                        \     character memory is at offset &0000 to &07FF,
+                        \     which is &4000 to &47FF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 3 at the top of the screen,
+                        \     character memory is at offset &0800 to &0FFF,
+                        \     which is &4800 to &4FFF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 2 at the top of the screen,
+                        \     character memory is at offset &1000 to &17FF,
+                        \     which is &5000 to &57FF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 1 at the top of the screen,
+                        \     character memory is at offset &1800 to &1FFF,
+                        \     which is &5800 to &5FFF within VIC-II bank 1
+                        \
+                        \   * When drawing strip 0 at the top of the screen,
+                        \     character memory is at offset &2000 to &27FF,
+                        \     which is &6000 to &67FF within VIC-II bank 1
+                        \
+                        \ Screen memory remains at offset &3C00 to &3FFF
+                        \ throughout the drawing process (i.e. &7C00 to &7FFF
+                        \ within VIC-II bank 1
+
  TXA
  CLC
  ADC #2
@@ -2792,7 +2828,8 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 .C95EB
 
  STA L9593
- RTS
+
+ RTS                    \ Return from the subroutine
 
 INCLUDE "library/common/main/subroutine/irqhandler.asm"
 

@@ -89,12 +89,18 @@
                         \ other three corners, so now we can analyse how the
                         \ gaze interacts with the shape of the tile
 
+IF _BBC_VERSION
+
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
-IF _C64_VERSION
+ELIF _C64_VERSION
 
- LDA (tileDataPage),Y   \ ???
+ JSR GetTileData        \ Set tileDataPage and Y to point to the tile data for
+                        \ the tile anchored at (xTile, zTile)
+
+ LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
+                        \ (xTile, zTile)
 
 ENDIF
 

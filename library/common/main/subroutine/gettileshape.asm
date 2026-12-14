@@ -111,12 +111,24 @@
 
 .GetTileShape
 
+IF _BBC_VERSION
+
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
-IF _C64_VERSION
+ELIF _C64_VERSION
 
- LDA (tileDataPage),Y   \ ???
+ JSR GetTileData        \ Set tileDataPage and Y to point to the tile data for
+                        \ the tile anchored at (xTile, zTile)
+
+ LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
+                        \ (xTile, zTile), which will be set as follows (as the
+                        \ tile is empty at this stage and does not contain an
+                        \ object:
+                        \
+                        \   * The tile shape is in the low nibble (0 to 15)
+                        \
+                        \   * The tile altitude is in the high nibble (1 to 11)
 
 ENDIF
 
@@ -126,12 +138,24 @@ ENDIF
  INC xTile              \ Move along the x-axis to fetch the next tile to the
                         \ right
 
+IF _BBC_VERSION
+
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
-IF _C64_VERSION
+ELIF _C64_VERSION
 
- LDA (tileDataPage),Y   \ ???
+ JSR GetTileData        \ Set tileDataPage and Y to point to the tile data for
+                        \ the tile anchored at (xTile, zTile)
+
+ LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
+                        \ (xTile, zTile), which will be set as follows (as the
+                        \ tile is empty at this stage and does not contain an
+                        \ object:
+                        \
+                        \   * The tile shape is in the low nibble (0 to 15)
+                        \
+                        \   * The tile altitude is in the high nibble (1 to 11)
 
 ENDIF
 
@@ -141,12 +165,24 @@ ENDIF
  INC zTile              \ Move along the x-axis to fetch the next tile into the
                         \ screen
 
+IF _BBC_VERSION
+
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
-IF _C64_VERSION
+ELIF _C64_VERSION
 
- LDA (tileDataPage),Y   \ ???
+ JSR GetTileData        \ Set tileDataPage and Y to point to the tile data for
+                        \ the tile anchored at (xTile, zTile)
+
+ LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
+                        \ (xTile, zTile), which will be set as follows (as the
+                        \ tile is empty at this stage and does not contain an
+                        \ object:
+                        \
+                        \   * The tile shape is in the low nibble (0 to 15)
+                        \
+                        \   * The tile altitude is in the high nibble (1 to 11)
 
 ENDIF
 
@@ -156,12 +192,24 @@ ENDIF
  DEC xTile              \ Move back along the x-axis to fetch the next tile to
                         \ the left
 
+IF _BBC_VERSION
+
  JSR GetTileData        \ Set A to the tile data for the tile anchored at
                         \ (xTile, zTile)
 
-IF _C64_VERSION
+ELIF _C64_VERSION
 
- LDA (tileDataPage),Y   \ ???
+ JSR GetTileData        \ Set tileDataPage and Y to point to the tile data for
+                        \ the tile anchored at (xTile, zTile)
+
+ LDA (tileDataPage),Y   \ Set A to the tile data for the tile anchored at
+                        \ (xTile, zTile), which will be set as follows (as the
+                        \ tile is empty at this stage and does not contain an
+                        \ object:
+                        \
+                        \   * The tile shape is in the low nibble (0 to 15)
+                        \
+                        \   * The tile altitude is in the high nibble (1 to 11)
 
 ENDIF
 

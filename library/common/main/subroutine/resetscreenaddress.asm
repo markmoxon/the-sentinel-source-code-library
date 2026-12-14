@@ -4,6 +4,7 @@
 \       Type: Subroutine
 \   Category: Graphics
 \    Summary: Reset the address of the start of screen memory
+IF _BBC_VERSION
 \  Deep dive: The custom screen mode
 \
 \ ------------------------------------------------------------------------------
@@ -21,6 +22,7 @@
 \ Note that &7F80 + 320 = &60C0, when the wrapping of screen memory is taken
 \ into consideration, so the player's scrolling landscape view in memory is one
 \ character line after the icon and scanner row at the top of the screen.
+ENDIF
 \
 \ ******************************************************************************
 
@@ -67,13 +69,14 @@ ELIF _C64_VERSION
 
  SEI                    \ Disable interrupts so we can update the screen address
 
- LDA #LO(screenBufferRow0)  \ ???
+ LDA #LO(screenBufferRow0)  \ Set viewScreenAddr(1 0) = screenBufferRow0 ???
  STA viewScreenAddr
  LDA #HI(screenBufferRow0)
  STA viewScreenAddr+1
 
  LDA #0                 \ ???
  STA L0094
+
  STA L0095
 
  JSR SetCharacters7C00  \ ???

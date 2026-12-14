@@ -3,7 +3,8 @@
 \       Name: ConfigureMachine
 \       Type: Subroutine
 \   Category: Setup
-\    Summary: ???
+\    Summary: Configure the memory layout, set the interrupt handlers, install
+\             the OS routine handlers, configure sound, set up the screen mode
 \
 \ ******************************************************************************
 

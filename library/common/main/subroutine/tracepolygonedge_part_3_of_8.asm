@@ -278,7 +278,19 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- STX xPolygonLeft       \ ???
+ STX xPolygonLeft       \ This instruction is modified above to the following:
+                        \
+                        \   STX into address (xPolygonAddrHi yEdgeStartLo)
+                        \
+                        \ So this stores the current x-coordinate as we step
+                        \ along the edge, storing the coordinate in either the
+                        \ xPolygonRight or xPolygonLeft table, and storing the
+                        \ coordinate in the offset given by the y-coordinate
+                        \ of the current position along the edge we are tracing
+                        \
+                        \ The original value of xPolygonLeft is just workspace
+                        \ noise and has no meaning, as it is modified before we
+                        \ get here
 
 ENDIF
 
