@@ -126,7 +126,8 @@ ENDIF
 IF _C64_VERSION
 
  LDA screenMode         \ If screenMode = 0 then the screen is in multicolour
- BEQ irqh4              \ bitmap mode, so jump to irqh4
+ BEQ irqh4              \ bitmap mode and this is not the main game screen, so
+                        \ jump to irqh4
 
                         \ If we get here then then the screen is in multicolour
                         \ text mode, so this is the game screen
@@ -212,8 +213,9 @@ IF _C64_VERSION
 .irqh4
 
                         \ If we get here then then the screen is either in
-                        \ multicolour bitmap mode or it's in multicolour text
-                        \ mode and the strip number in X = L9593 above ???
+                        \ multicolour bitmap mode (so it's a title screen) or
+                        \ it's in multicolour text mode (for the main game) and
+                        \ the strip number in X = L9593 above ???
 
  LDA soundIRQ           \ If bit 7 of soundIRQ is set then jump to irqh13 via
  BMI irqh3              \ irqh3 to return from the interrupt handler
@@ -278,7 +280,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA #&80               \ ???
+ LDA #%10000000         \ Set bit 7 of L0CD8 ???
  STA L0CD8
 
 ENDIF

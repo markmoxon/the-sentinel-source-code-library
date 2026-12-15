@@ -14,11 +14,11 @@
                         \ the tile data from tileDataPage(1 0)
 
  CMP #%11000000         \ If both bits 6 and 7 are set in the tile data then the
- BCC tang8              \ tile we are analysing contains an object, in which
+ BCC tang9              \ tile we are analysing contains an object, in which
                         \ case keep going, otherwise there is no object on the
-                        \ tile so jump to tang8
+                        \ tile so jump to tang9
 
-.tang7
+.tang8
 
                         \ If we get here then the tile we are analysing contains
                         \ an object and the tile data is in A
@@ -31,9 +31,9 @@
  LDA objectFlags,Y      \ Set A to the object flags for the object on the tile
 
  CMP #%01000000         \ If bit 6 of the object flags for object #Y is set
- BCS tang7              \ then object #Y is stacked on top of another object,
+ BCS tang8              \ then object #Y is stacked on top of another object,
                         \ and that object number is in bits 0 to 5 of the object
-                        \ flags, so jump to tang7 to extract that object number
+                        \ flags, so jump to tang8 to extract that object number
                         \ from A and check the flags again (so this works down
                         \ through the stack of objects until we reach the object
                         \ at the bottom of the stack)
@@ -42,11 +42,11 @@
  STA U                  \ itself, so set U to the y-coordinate of that object,
                         \ which will be the tile altitude
 
- JMP tang9              \ Jump to tang9 to keep going, leaving the tile's entry
+ JMP tang10             \ Jump to tang10 to keep going, leaving the tile's entry
                         \ in the tileViewData table alone (so it still contains
                         \ the tile data that we stored in part 2)
 
-.tang8
+.tang9
 
                         \ If we get here then the tile we are analysing does not
                         \ contain an object and the tile data is in A, with Y
@@ -103,7 +103,7 @@
  LDY T                  \ Fetch the Y-th bit from the visibility byte, which
  AND visibileBitMask,Y  \ contains the specific visibility bit for this tile
 
- BNE tang9              \ If the visibility bit is set then A will be non-zero,
+ BNE tang10             \ If the visibility bit is set then A will be non-zero,
                         \ so skip the following instruction, leaving the entry
                         \ for this tile to contain the non-zero tile data that
                         \ we stored in tileViewData,X at the end of part 2
@@ -112,7 +112,7 @@
                         \ tileViewData table for this tile (which otherwise
                         \ would contain the tile data that we set in part 2)
 
-.tang9
+.tang10
 
  LDX viewingObject      \ Set X to the number of the object that is viewing the
                         \ landscape

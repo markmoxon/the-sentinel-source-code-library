@@ -214,7 +214,7 @@ ELIF _C64_VERSION
  CLC                    \
  ADC #&40               \ So this is the high byte of the address of the
                         \ extracted altitude for row X, starting from &5E and
-                        \ working down to &40 as we iterate over each row ???
+                        \ working down to &40 as we iterate over each row
 
 ENDIF
 

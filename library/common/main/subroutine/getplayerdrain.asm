@@ -110,7 +110,10 @@
 
 IF _C64_VERSION
 
- STA L1972              \ ???
+ STA soundEffectStore   \ Store the value of soundEffect in soundEffectStore so
+                        \ we can retrieve it below, though this isn't required
+                        \ as we don't change the value of A between now and the
+                        \ LDA soundEffectStore instruction below
 
 ENDIF
 
@@ -157,7 +160,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA L1972              \ ???
+ LDA soundEffectStore   \ Set A to the value of soundEffect that we stored above
 
 ENDIF
 

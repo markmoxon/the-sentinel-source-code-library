@@ -382,7 +382,7 @@
 
  CMP #%11000000         \ If both bits 6 and 7 are set in the tile data then the
  BCS vang5              \ tile we are analysing contains an object, in which
-                        \ case jump to tang8 to skip the following
+                        \ case jump to vang5 to skip the following
 
                         \ If we get here then there is no object on the tile
 

@@ -29,25 +29,25 @@
                         \ If the yaw limit is the screen size, then the two bits
                         \ determine whether the tile is on-screen
 
- LDA drawViewYawHi,Y    \ If drawViewYawHi < bufferMinYawHi, jump to tang11 to
+ LDA drawViewYawHi,Y    \ If drawViewYawHi < bufferMinYawHi, jump to tang12 to
  CMP bufferMinYawHi     \ return with tileIsOnScreen = 0, as the tile is off the
- BCC tang11             \ left of the screen edge
+ BCC tang12             \ left of the screen edge
 
- BNE tang10             \ If drawViewYawHi > bufferMinYawHi, jump to tang10 with
+ BNE tang11             \ If drawViewYawHi > bufferMinYawHi, jump to tang11 with
                         \ the C flag set to set bit 7 of tileIsOnScreen
 
                         \ If we get here then drawViewYawHi = bufferMinYawHi, so
                         \ we now check the low bytes
 
- LDA drawViewYawLo,Y    \ If drawViewYawLo < bufferMinYawLo, jump to tang11 to
+ LDA drawViewYawLo,Y    \ If drawViewYawLo < bufferMinYawLo, jump to tang12 to
  CMP bufferMinYawLo     \ return with tileIsOnScreen = 0
- BCC tang11
+ BCC tang12
 
  LDA drawViewYawHi,Y    \ If we get here then drawViewYawLo >= bufferMinYawLo,
                         \ so the C flag is set, and we set A to drawViewYawHi
                         \ for the comparison below
 
-.tang10
+.tang11
 
                         \ If we get here then the C flag is set, as we have to
                         \ pass through a BCC to get here
@@ -56,8 +56,8 @@
                         \ tile is on or to the right of the minimum yaw limit,
                         \ i.e. to the right of the left edge of the screen
 
- CMP bufferMaxYawHi     \ If drawViewYawHi < bufferMaxYawHi, jump to tang11 to
- BCC tang11             \ return from the routine with bit 0 of tileIsOnScreen
+ CMP bufferMaxYawHi     \ If drawViewYawHi < bufferMaxYawHi, jump to tang12 to
+ BCC tang12             \ return from the routine with bit 0 of tileIsOnScreen
                         \ clear
 
                         \ If we get here then drawViewYawHi >= bufferMaxYawHi,
@@ -67,7 +67,7 @@
                         \ is to the right of the maximum yaw limit, i.e. to the
                         \ right of the right edge of the screen
 
-.tang11
+.tang12
 
  LDY yStoreTileView     \ Restore Y so that it's preserved
 

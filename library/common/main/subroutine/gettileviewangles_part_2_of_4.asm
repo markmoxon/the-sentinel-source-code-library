@@ -55,10 +55,10 @@
                         \ DrawLandscapeView is working with tiles
 
  BIT viewingArcRightYaw \ If bit 7 of the quadrant containing the right edge of
- BMI tang4              \ the viewing arc is set, jump to tang4
+ BMI tang5              \ the viewing arc is set, jump to tang5
 
- BVS tang3              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to tang3
+ BVS tang4              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to tang4
 
                         \ If we get here then:
                         \
@@ -75,9 +75,9 @@
 
  LDY zTile              \ Set Y = zTile
 
- JMP tang6              \ Jump to tang6 to keep going
+ JMP tang7              \ Jump to tang7 to keep going
 
-.tang3
+.tang4
 
                         \ If we get here then:
                         \
@@ -100,15 +100,15 @@
  SBC xTile
  TAY
 
- JMP tang6              \ Jump to tang6 to keep going
+ JMP tang7              \ Jump to tang7 to keep going
 
-.tang4
+.tang5
 
                         \ If we get here then bit 7 of the quadrant containing
                         \ the right edge of the viewing arc is set
 
- BVS tang5              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to tang5
+ BVS tang6              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to tang6
 
                         \ If we get here then:
                         \
@@ -131,9 +131,9 @@
  SBC zTile
  TAY
 
- JMP tang6              \ Jump to tang6 to keep going
+ JMP tang7              \ Jump to tang7 to keep going
 
-.tang5
+.tang6
 
                         \ If we get here then:
                         \
@@ -156,7 +156,7 @@
 
  LDY xTile              \ Set Y = yTile
 
-.tang6
+.tang7
 
                         \ We now have the tile coordinates for the tile that we
                         \ are analysing, but in 3D world coordinates, so we can

@@ -124,17 +124,21 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA L0CD8              \ ???
- BPL C3680
+ LDA L0CD8              \ If bit 7 of L0CD8 is clear, jump to C3680 to skip the
+ BPL C3680              \ following ???
+
  JSR sub_C96C0
- JSR sub_CB006
- LDA activateSentinel
- BMI C367B
- JSR UpdateEnemyTimers
+ JSR ScrollCharacters
+
+ LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
+ BMI C367B              \ has not yet been activated at the start of the game,
+                        \ so jump to C367B to skip the following
+
+ JSR UpdateEnemyTimers  \ Update the timers that control the enemy tactics
 
 .C367B
 
- LDA #0
+ LDA #%00000000         \ Clear bit 7 of L0CD8 ???
  STA L0CD8
 
 .C3680

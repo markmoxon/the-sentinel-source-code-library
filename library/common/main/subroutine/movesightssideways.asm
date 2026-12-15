@@ -40,7 +40,9 @@ ENDIF
 
 IF _C64_VERSION
 
- STA xSightsSprite      \ ???
+ STA xSightsSprite      \ Store the updated on-screen x-coordinate of the sights
+                        \ in xSightsSprite so we can use it to position the
+                        \ sprite in DrawSights
 
 ENDIF
 
@@ -99,7 +101,9 @@ ENDIF
 
 IF _C64_VERSION
 
- STA xSightsSprite      \ ???
+ STA xSightsSprite      \ Store the updated on-screen x-coordinate of the sights
+                        \ in xSightsSprite so we can use it to position the
+                        \ sprite in DrawSights
 
 ENDIF
 

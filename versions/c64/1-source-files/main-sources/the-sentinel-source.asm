@@ -170,7 +170,7 @@ INCLUDE "library/c64/main/workspace/game_screen_memory.asm"
 \
 \       Name: L7FE8
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -240,7 +240,7 @@ INCLUDE "library/common/main/subroutine/processgameplay.asm"
 \
 \       Name: L130B
 \       Type: Variable
-\   Category: ???
+\   Category: Gameplay
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -328,14 +328,14 @@ INCLUDE "library/common/main/subroutine/getplayerdrain.asm"
 
 \ ******************************************************************************
 \
-\       Name: L1972
+\       Name: soundEffectStore
 \       Type: Variable
-\   Category: Gameplay
-\    Summary: ???
+\   Category: Sound
+\    Summary: Stores the value of soundEffect in GetPlayerDrain
 \
 \ ******************************************************************************
 
-.L1972
+.soundEffectStore
 
  EQUB 0
 
@@ -381,53 +381,54 @@ INCLUDE "library/common/main/variable/objecthalfwidth.asm"
 
 \ ******************************************************************************
 \
-\       Name: L2119
+\       Name: overflowBuffer
 \       Type: Variable
 \   Category: Drawing 3D objects
-\    Summary: ???
+\    Summary: A flag that stores the type of screen buffer needed when an object
+\             is being updated and is wider than the left row buffer
 \
 \ ******************************************************************************
 
-.L2119
+.overflowBuffer
 
  EQUB 0
 
 \ ******************************************************************************
 \
-\       Name: L211A
+\       Name: objYawAngleStore
 \       Type: Variable
 \   Category: Drawing 3D objects
-\    Summary: ???
+\    Summary: Stores the value of objectYawAngle in DrawUpdatedObject
 \
 \ ******************************************************************************
 
-.L211A
+.objYawAngleStore
 
  EQUB 0
 
 \ ******************************************************************************
 \
-\       Name: L211B
+\       Name: objYawWidthStore
 \       Type: Variable
 \   Category: Drawing 3D objects
-\    Summary: ???
+\    Summary: Stores the value of objYawWidth in GetObjVisibility
 \
 \ ******************************************************************************
 
-.L211B
+.objYawWidthStore
 
  EQUB 0
 
 \ ******************************************************************************
 \
-\       Name: L211C
+\       Name: objYawOffsetStore
 \       Type: Variable
 \   Category: Drawing 3D objects
-\    Summary: ???
+\    Summary: Stores the value of objYawOffset in GetObjVisibility
 \
 \ ******************************************************************************
 
-.L211C
+.objYawOffsetStore
 
  EQUB 0
 
@@ -598,7 +599,7 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 \
 \       Name: L3A00
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -619,7 +620,7 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 \
 \       Name: L3A20
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -640,7 +641,7 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 \
 \       Name: L3A40
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -661,7 +662,7 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 \
 \       Name: L3A60
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -1069,7 +1070,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
  CMP #&0A
  BNE C8B6C
- JSR sub_C8C8F
+ JSR PrintLineFeed
  JMP C8C85
 
 .C8B6C
@@ -1166,12 +1167,12 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  CLC
  ADC L8CE5
  STA L8CE1
- STA L00F2
+ STA osword10Block
  LDA L8CE8
  ADC #0
  STA L8CE2
  ADC #&CC
- STA L00F2+1
+ STA osword10Block+1
  LDA L8CE2
  ASL L8CE1
  ROL A
@@ -1198,7 +1199,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LSR A
  LSR A
  TAX
- JSR sub_C8CB6
+ JSR PrintCharacterHalf
  DEY
  BPL C8C46
  LDA L00F4
@@ -1218,7 +1219,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA (L00F0),Y
  AND #&0F
  TAX
- JSR sub_C8CB6
+ JSR PrintCharacterHalf
  DEY
  BPL C8C68
  LDA L8CE5
@@ -1226,7 +1227,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  ADC #2
  CMP #&28
  BCC C8C82
- JSR sub_C8C8F
+ JSR PrintLineFeed
  LDA #0
 
 .C8C82
@@ -1242,14 +1243,14 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C8C8F
+\       Name: PrintLineFeed
 \       Type: Subroutine
 \   Category: Text
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.sub_C8C8F
+.PrintLineFeed
 
  LDA L8CE6
  CLC
@@ -1370,14 +1371,14 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C8CB6
+\       Name: PrintCharacterHalf
 \       Type: Subroutine
 \   Category: Text
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.sub_C8CB6
+.PrintCharacterHalf
 
  LDA L8C9F,X
  STA L8CEE
@@ -1582,14 +1583,14 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C8CF9
+\       Name: CheckSpecificKey
 \       Type: Subroutine
 \   Category: Keyboard
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.sub_C8CF9
+.CheckSpecificKey
 
  SEI
  LDA #&FF
@@ -1649,7 +1650,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 .loop_C8D32
 
  LDX L8CF0
- JSR sub_C8CF9
+ JSR CheckSpecificKey
  BMI loop_C8D32
 
 .C8D3A
@@ -1657,10 +1658,10 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA #0
  STA L8CEF
  LDX #&39
- JSR sub_C8CF9
+ JSR CheckSpecificKey
  BMI C8D52
  LDX #&26
- JSR sub_C8CF9
+ JSR CheckSpecificKey
  BMI C8D52
  LDA #&40
  STA L8CEF
@@ -1676,7 +1677,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  BEQ C8D64
  CPX #&26
  BEQ C8D64
- JSR sub_C8CF9
+ JSR CheckSpecificKey
  BMI C8D6C
 
 .C8D64
@@ -1726,10 +1727,10 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD10
 
- STY L00F2+1
- STX L00F2
+ STY osword10Block+1
+ STX osword10Block
  LDY #0
- LDA (L00F2),Y
+ LDA (osword10Block),Y
  STA L00F0
  LDA #0
  ASL L00F0
@@ -1741,9 +1742,9 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  CLC
  ADC #&80
  STA L00F0+1
- INC L00F2
+ INC osword10Block
  BNE C8DAA
- INC L00F2+1
+ INC osword10Block+1
 
 .C8DAA
 
@@ -1752,7 +1753,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 .loop_C8DAC
 
  LDA (L00F0),Y
- STA (L00F2),Y
+ STA (osword10Block),Y
  DEY
  BPL loop_C8DAC
  RTS
@@ -1768,10 +1769,10 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD7
 
- STX L00F6
- STY L00F6+1
+ STX osword7Block
+ STY osword7Block+1
  LDY #0
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  TAX
  STA L8E83
  LDA #&80
@@ -1780,24 +1781,24 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA L8EBB,X
  TAX
  LDY #1
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  AND #&FE
  STA SID+&04,X
  LDY #2
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  STA SID+&05,X
  LDY #3
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  STA SID+&06,X
  LDA #0
  STA SID+&02,X
  LDY #5
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  STA L8E82
  AND #&0F
  STA SID+&03,X
  LDY #4
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  TAY
  LDA voiceFrequency,Y
  STA L8E80
@@ -1827,24 +1828,24 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA L8E80
  STA SID+&00,X          \ Set SID register &00 (low byte of the frequency)
  LDY #1
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  STA SID+&04,X
  LDX L8E83
  LDY #1
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  AND #&FE
  STA L8EA2,X
  LDY #4
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  STA L8E8A,X
  LDY #3
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  AND #&0F
  TAY
  LDA L8EC1,Y
  STA L8E8E,X
  LDY #7
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  TAY
  BMI C8E78
  LDA #0
@@ -1870,7 +1871,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 .C8E78
 
  LDY #6
- LDA (L00F6),Y
+ LDA (osword7Block),Y
  STA L8E86,X
  RTS
 
@@ -2255,7 +2256,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 \
 \       Name: HandleOSBYTE
 \       Type: Subroutine
-\   Category: ???
+\   Category: Sound
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -2299,7 +2300,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSBYTE129
 
- JMP sub_C8CF9
+ JMP CheckSpecificKey
 
 INCLUDE "library/c64/main/subroutine/ignorenmis.asm"
 INCLUDE "library/c64/main/subroutine/ignoreirqs.asm"
@@ -2453,7 +2454,7 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 \       Name: DrawBlackDots
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: Draw 27 randomly positioned dots on the screen in colour 1 (black) ???
+\    Summary: Draw 27 randomly positioned dots on the screen in colour 1 (black)
 \
 \ ------------------------------------------------------------------------------
 \
@@ -2694,7 +2695,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 \
 \       Name: L9593
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -2707,7 +2708,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 \
 \       Name: L9594
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -2720,7 +2721,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 \
 \       Name: sub_C9596
 \       Type: Subroutine
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -2838,7 +2839,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 \
 \       Name: L96BA
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -2851,7 +2852,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 \
 \       Name: L96BE
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -2864,7 +2865,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 \
 \       Name: sub_C96C0
 \       Type: Subroutine
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -3064,7 +3065,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  SEC
  SBC L0096
  TAX
- JSR sub_C9870
+ JSR ShowBufferBlocks
  LDX L0096
  BEQ return_40
  LDA toAddr
@@ -3074,7 +3075,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  LDA toAddr+1
  SBC #1
  STA toAddr+1
- JSR sub_C9870
+ JSR ShowBufferBlocks
 
 .return_40
 
@@ -3085,28 +3086,28 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA L982B
  CLC
  ADC toAddr+1
- STA L0099+1
+ STA toAddr2+1
  LDA toAddr
- STA L0099
+ STA toAddr2
  LDA #&28
  SEC
  SBC L0096
  TAX
- JSR sub_C982C
+ JSR ShowBufferBlocksx2
  LDX L0096
  BEQ return_41
  LDA toAddr
  SEC
  SBC #&40
  STA toAddr
- STA L0099
+ STA toAddr2
  LDA toAddr+1
  SBC #1
  STA toAddr+1
  CLC
  ADC L982B
- STA L0099+1
- JSR sub_C982C
+ STA toAddr2+1
+ JSR ShowBufferBlocksx2
 
 .return_41
 
@@ -3127,68 +3128,68 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C982C
+\       Name: ShowBufferBlocksx2
 \       Type: Subroutine
 \   Category: Screen buffer
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.sub_C982C
+.ShowBufferBlocksx2
 
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  LDA (fromAddr),Y
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  INY
  BNE C986C
  INC fromAddr+1
  INC toAddr+1
- INC L0099+1
+ INC toAddr2+1
 
 .C986C
 
  DEX
- BNE sub_C982C
+ BNE ShowBufferBlocksx2
  RTS
 
 \ ******************************************************************************
 \
-\       Name: sub_C9870
+\       Name: ShowBufferBlocks
 \       Type: Subroutine
 \   Category: Screen buffer
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.sub_C9870
+.ShowBufferBlocks
 
  LDA (fromAddr),Y
  STA (toAddr),Y
@@ -3221,7 +3222,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 .C989E
 
  DEX
- BNE sub_C9870
+ BNE ShowBufferBlocks
  RTS
 
 INCLUDE "library/common/main/subroutine/showbufferblock.asm"
@@ -3230,7 +3231,7 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 \
 \       Name: sub_C98CC
 \       Type: Subroutine
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -3834,7 +3835,7 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 \
 \       Name: LB000
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -3847,7 +3848,7 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 \
 \       Name: LB004
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -3860,7 +3861,7 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 \
 \       Name: LB005
 \       Type: Variable
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
@@ -3871,14 +3872,14 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_CB006
+\       Name: ScrollCharacters
 \       Type: Subroutine
-\   Category: ???
+\   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.sub_CB006
+.ScrollCharacters
 
  LDA xScreenOffset
  ASL A

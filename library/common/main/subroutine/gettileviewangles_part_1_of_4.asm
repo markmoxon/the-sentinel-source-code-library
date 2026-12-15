@@ -78,16 +78,22 @@
 
 IF _C64_VERSION
 
- BIT screenMode         \ ???
- BPL C2845
+ BIT screenMode         \ If bit 7 of screenMode is clear then the screen is in
+ BPL tang1              \ multicolour bitmap mode and this is not the main game
+                        \ screen, so skip the following to calculate the tile
+                        \ angles without using the cache
+
+                        \ This is the main game screen, so we can use the cache
+                        \ of tile pitch and yaw angles to speed up the
+                        \ calculation of the tile angles
 
  JMP SetTileViewAngles  \ Calculate the tile's visibility using the cache of
-                        \ pitch and yaw angles, which was populated by the
+                        \ tile pitch and yaw angles, which was populated by the
                         \ CacheTileAngles routine, and return the same set of
                         \ data as GetTileViewAngles, returning from the
                         \ subroutine using a tail call
 
-.C2845
+.tang1
 
 ENDIF
 
@@ -133,7 +139,7 @@ ENDIF
                         \ So this is the delta along the x-axis between the
                         \ viewer and the tile that we are analysing
 
- BPL tang1              \ If the result is positive then jump to tang1 to skip
+ BPL tang2              \ If the result is positive then jump to tang2 to skip
                         \ the following
 
  LDA #0                 \ Negate the result to make it positive, so we now have:
@@ -143,7 +149,7 @@ ENDIF
  LDA #0
  SBC xDeltaHi
 
-.tang1
+.tang2
 
  STA xDeltaAbsoluteHi   \ Set xDeltaAbsoluteHi = |xDeltaHi|
                         \
@@ -174,7 +180,7 @@ ENDIF
                         \ So this is the delta along the z-axis between the
                         \ viewer and the tile that we are analysing
 
- BPL tang2              \ If the result is positive then jump to tang2 to skip
+ BPL tang3              \ If the result is positive then jump to tang3 to skip
                         \ the following
 
  LDA #0                 \ Negate the result to make it positive, so we now have:
@@ -184,7 +190,7 @@ ENDIF
  LDA #0
  SBC zDeltaHi
 
-.tang2
+.tang3
 
  STA zDeltaAbsoluteHi   \ Set zDeltaAbsoluteHi = |zDeltaHi|
                         \

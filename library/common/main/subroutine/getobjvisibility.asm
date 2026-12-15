@@ -187,7 +187,8 @@
 
 IF _C64_VERSION
 
- STA L211C              \ ???
+ STA objYawOffsetStore  \ Store the yaw offset in objYawOffsetStore so we can
+                        \ retrieve it in DrawUpdateObject
 
 ENDIF
 
@@ -245,7 +246,8 @@ ENDIF
 
 IF _C64_VERSION
 
- STA L211B              \ ???
+ STA objYawWidthStore   \ Store the object width in objYawWidthStore so we can
+                        \ retrieve it in DrawUpdateObject and DitherScreenBuffer
 
 ENDIF
 

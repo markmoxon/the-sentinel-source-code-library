@@ -16,3 +16,8 @@
 
  EQUB LO(0)             \ Column buffer
 
+IF _C64_VERSION
+
+ EQUB LO(160)           \ ???
+
+ENDIF

@@ -128,8 +128,8 @@ IF _C64_VERSION
  LDY #24                \ Set Y = 24 to pass to FillScreen, so we fill 24
                         \ character rows of the screen buffer
 
- LDX L211B              \ Set X = L211B to pass to FillScreen, so we
-                        \ fill L211B character columns in the screen
+ LDX objYawWidthStore   \ Set X = objYawWidthStore to pass to FillScreen, so we
+                        \ fill objYawWidthStore character columns in the screen
                         \ buffer ???
 
  JSR FillScreen         \ Call FillScreen to fill the screen buffer with the
@@ -146,8 +146,9 @@ IF _C64_VERSION
                         \ then screenBackground will be 3 and the background
                         \ will be a black screen with stars
 
- LDA #0                 \ ???
- STA L2119
+ LDA #0                 \ Set overflowBuffer to zero so we start by drawing the
+ STA overflowBuffer     \ object in the left row buffer rather than the overflow
+                        \ buffer
 
 ENDIF
 
@@ -183,7 +184,8 @@ ELIF _C64_VERSION
 
  LDA objectYawAngle,X   \ Set A to the yaw angle for the viewing object
 
- STA L211A              \ ???
+ STA objYawAngleStore   \ Store the yaw angle in objYawAngleStore so we can
+                        \ retrieve it
 
  ADC yawAdjustmentHi    \ Add yawAdjustmentHi to the yaw angle for the viewing
  STA objectYawAngle,X   \ object, so the viewing object is now looking directly
@@ -242,9 +244,15 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA L2119              \ ???
- BEQ updo4
- STA screenBufferType
+ LDA overflowBuffer     \ If overflowBuffer is zero then we are not drawing an
+ BEQ updo4              \ object that it too wide to fit in the left row buffer,
+                        \ so skip the following instruction
+
+ STA screenBufferType   \ If we get here then overflowBuffer has been set to 3,
+                        \ so set screenBufferType = 3 to denote that we are
+                        \ drawing the overflow of the object from the left row
+                        \ buffer (as the object is too wide to fit into the 256
+                        \ bytes of the left part of the row)
 
 .updo4
 
@@ -349,7 +357,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA L211A              \ ???
+ LDA objYawAngleStore   \ ???
  STA objectYawAngle,X
  LDA objYawOffset
  CLC
@@ -361,8 +369,10 @@ ELIF _C64_VERSION
  BEQ updo6
  STA objYawWidth
  STA bufferColumns
- LDA #3
- STA L2119
+
+ LDA #3                 \ Set overflowBuffer to 3 so we draw the rest of the
+ STA overflowBuffer     \ object in the overflow buffer ???
+
  JMP updo3
 
 .updo6
@@ -376,7 +386,8 @@ ELIF _C64_VERSION
 
  LDA #2                 \ ???
  STA screenBufferType
- LDA L211C
+
+ LDA objYawOffsetStore
  CLC
  ADC xScreenOffset
  CMP #&28
@@ -465,7 +476,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA L211B              \ ???
+ LDA objYawWidthStore   \ ???
  STA loopCounter
 
 ENDIF

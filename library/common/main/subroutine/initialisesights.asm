@@ -67,9 +67,9 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA VIC+&10            \ ???
- AND #&FE
- STA VIC+&10
+ LDA VIC+&10            \ Clear bit 0 of VIC register &10 to clear bit 9 of the
+ AND #%11111110         \ x-coordinate for sprite 0, so it is in the range 0 to
+ STA VIC+&10            \ 255
 
 ENDIF
 
@@ -78,7 +78,9 @@ ENDIF
 
 IF _C64_VERSION
 
- STA xSightsSprite      \ ???
+ STA xSightsSprite      \ Store the on-screen x-coordinate of the sights in
+                        \ xSightsSprite so we can use it to position the sprite
+                        \ in DrawSights
 
 ENDIF
 
@@ -89,7 +91,9 @@ ENDIF
 
 IF _C64_VERSION
 
- STA ySightsSprite      \ ???
+ STA ySightsSprite      \ Store the on-screen y-coordinate of the sights in
+                        \ ySightsSprite so we can use it to position the sprite
+                        \ in DrawSights
 
 ENDIF
 

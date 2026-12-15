@@ -122,7 +122,8 @@ IF _BBC_VERSION
 
  BNE MakeSoundEnvelope  \ Jump to MakeSoundEnvelope to set up Y and apply the
                         \ OSWORD command to the (Y X) block, which makes the
-                        \ relevant sound (this BNE is effectively a JMP as A is
+                        \ relevant sound and returns fro mthe subroutine using
+                        \ a tail call (this BNE is effectively a JMP as A is
                         \ never zero)
 
 ELIF _C64_VERSION
@@ -136,7 +137,9 @@ ELIF _C64_VERSION
                         \ of data, so this sets (Y X) to the address within
                         \ the soundData table of the data block specified in A
 
- JMP OSWORD             \ ???
+ JMP OSWORD             \ Apply the OSWORD command to the (Y X) block, which
+                        \ makes the relevant sound, returning from the
+                        \ subroutine using a tail call
 
 ENDIF
 

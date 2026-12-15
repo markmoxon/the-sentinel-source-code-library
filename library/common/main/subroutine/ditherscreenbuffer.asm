@@ -40,7 +40,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA L211B              \ ???
+ LDA objYawWidthStore   \ ???
  STA bufferWidthBytes
 
 ENDIF
@@ -413,13 +413,13 @@ ELIF _C64_VERSION
  CLC
  ADC L0092
  STA toAddr
- STA L0099
+ STA toAddr2
  LDA L3A20,X
  ADC L0093
  STA toAddr+1
  CLC
  ADC L3A40,X
- STA L0099+1
+ STA toAddr2+1
  LDA ditherRandom
  LSR A
  LSR A
@@ -438,7 +438,7 @@ ELIF _C64_VERSION
  AND clearPixelMask,X
  ORA ditherStore
  STA (toAddr),Y
- STA (L0099),Y
+ STA (toAddr2),Y
  TXA
  EOR #3
  TAX

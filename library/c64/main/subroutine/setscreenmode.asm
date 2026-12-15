@@ -14,11 +14,12 @@
 \
 \                         * Bit 7 clear = multicolour bitmap mode with the
 \                                         bitmap at &E000 to &FFFF and colour
-\                                         data at &CC00 to &CFFF
+\                                         data at &CC00 to &CFFF (title screen)
 \
 \                         * Bit 7 set = multicolour text mode with character
 \                                       memory at &4000 to &47FF and screen
-\                                       memory at &7C00 to &7FFF
+\                                       memory at &7C00 to &7FFF (main game
+\                                       screen)
 \
 \ ******************************************************************************
 

@@ -227,6 +227,11 @@ ENDIF
                         \         for the last 64 bytes of the 320-byte row
                         \
                         \   * 2 = column buffer (for left/right pan)
+IF _C64_VERSION
+                        \
+                        \   * 3 = overflow buffer (for drawing objects that are
+                        \         too wide to fit into the left row buffer ???
+ENDIF
 
 .bufferOriginHi
 
@@ -1461,17 +1466,19 @@ IF _C64_VERSION
 
  SKIP 1                 \ ???
 
-.L0099
+.toAddr2
 
  SKIP 2                 \ ???
 
 .xSightsSprite
 
- SKIP 1                 \ ???
+ SKIP 1                 \ The on-screen x-coordinate of the sights to use when
+                        \ positioning the sights sprite
 
 .ySightsSprite
 
- SKIP 1                 \ ???
+ SKIP 1                 \ The on-screen x-coordinate of the sights to use when
+                        \ positioning the sights sprite
 
 .L009D
 
@@ -1499,19 +1506,27 @@ IF _C64_VERSION
 
 .angle1LoAddr
 
- SKIP 2                 \ ???
+ SKIP 2                 \ The address of the angle1Lo table, which caches the
+                        \ low byte of each tile corner's yaw angle from the
+                        \ perspective of the player
 
 .angle1HiAddr
 
- SKIP 2                 \ ???
+ SKIP 2                 \ The address of the angle1Hi table, which caches the
+                        \ high byte of each tile corner's yaw angle from the
+                        \ perspective of the player
 
 .angle2LoAddr
 
- SKIP 2                 \ ???
+ SKIP 2                 \ The address of the angle2Lo table, which caches the
+                        \ low byte of each tile corner's pitch angle from the
+                        \ perspective of the player
 
 .angle2HiAddr
 
- SKIP 2                 \ ???
+ SKIP 2                 \ The address of the angle2Hi table, which caches the
+                        \ high byte of each tile corner's pitch angle from the
+                        \ perspective of the player
 
 .pitchAdjustment
 
@@ -1534,17 +1549,19 @@ IF _C64_VERSION
 
  SKIP 2                 \ ???
 
-.L00F2
+.osword10Block
 
- SKIP 2                 \ ??? OSWORD 10 block address
+ SKIP 2                 \ The address of the parameter block passed to the
+                        \ OSWORD 10 call, as implemented in HandleOSWORD10
 
 .L00F4
 
  SKIP 2                 \ ???
 
-.L00F6
+.osword7Block
 
- SKIP 2                 \ ??? OSWORD 7 block address
+ SKIP 2                 \ The address of the parameter block passed to the
+                        \ OSWORD 7 call, as implemented in HandleOSWORD7
 
 ENDIF
 

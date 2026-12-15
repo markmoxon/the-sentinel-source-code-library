@@ -20,7 +20,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- EQUB &A0, 0, 0, 0, 0   \ This variable is unused in this version of the game
+ EQUB 0, 0, 0, 0        \ This variable is unused in this version of the game
 
 ENDIF
 

@@ -44,7 +44,9 @@ ENDIF
 
 IF _C64_VERSION
 
- STA ySightsSprite      \ ???
+ STA ySightsSprite      \ Store the updated on-screen y-coordinate of the sights
+                        \ in ySightsSprite so we can use it to position the
+                        \ sprite in DrawSights
 
 ENDIF
 
@@ -109,7 +111,9 @@ ENDIF
 
 IF _C64_VERSION
 
- STA ySightsSprite      \ ???
+ STA ySightsSprite      \ Store the updated on-screen y-coordinate of the sights
+                        \ in ySightsSprite so we can use it to position the
+                        \ sprite in DrawSights
 
 ENDIF
 
@@ -178,8 +182,9 @@ ELIF _C64_VERSION
 
 .siud4
 
- LDA ySights            \ ???
- STA ySightsSprite
+ LDA ySights            \ Restore the on-screen y-coordinate of the sights in
+ STA ySightsSprite      \ ySightsSprite to the unchanged value in ySights so we
+                        \ don't change the position of the sprite in DrawSights
 
  RTS                    \ Return from the subroutine
 
