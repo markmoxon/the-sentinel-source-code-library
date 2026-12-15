@@ -173,9 +173,9 @@
                         \ do, configure it to intercept the Kernal functions for
                         \ loading files
 
- JSR fast32             \ Call the fast loader code to set the GETIN vector
+ JSR fast34             \ Call the fast loader code to set the GETIN vector
 
- JSR fast34             \ Call the fast loader code to copy it into page 1
+ JSR fast36             \ Call the fast loader code to copy it into page 1
 
  LDA #2                 \ Call LoadGMAFile to load the GMA2 file, which contains
  JSR LoadGMAFile        \ the disk copy protection
@@ -326,10 +326,10 @@
  TAX                    \ so we can use X as an index into the trackSector
                         \ table, which has two bytes per entry
 
- LDA trackSector,X      \ Modify the code at mod3 and mod4 with the track
- STA mod3+1             \ and sector numbers for file X, so the fast loader
+ LDA trackSector,X      \ Modify the code at fast14 and fast15 with the track
+ STA fast14+1           \ and sector numbers for file X, so the fast loader
  LDA trackSector+1,X    \ knows where to find the file on disk
- STA mod4+1
+ STA fast15+1
 
  LDX #LO(filename)      \ Call SETNAM to set the filename parameters as follows:
  LDY #HI(filename)      \
@@ -487,8 +487,8 @@ ENDIF
 
 .SetUpFastLoader
 
- JSR fast34
- JSR fast31
+ JSR fast36
+ JSR fast33
 
  RTS
 
@@ -618,53 +618,53 @@ ENDIF
 
  JSR &D042
 
-.mod3
+.fast14
 
  LDA #&FF
  STA &0006
 
-.mod4
+.fast15
 
  LDA #&FF
  STA &0007
 
-.fast14
+.fast16
 
  LDA #&E0
  STA L0
 
-.fast15
+.fast17
 
  LDA L0
- BMI fast15
+ BMI fast17
  CMP #&7F
- BEQ fast16
- BCC fast14
+ BEQ fast18
+ BCC fast16
 
-.fast16
+.fast18
 
  JMP &D048
 
-.fast17
+.fast19
 
  LDA #&0F
  STA &DD00
 
-.fast18
+.fast20
 
  LDA &DD00
- BPL fast18
+ BPL fast20
 
-.fast19
+.fast21
 
  LDA &D012
  CMP #&31
- BCC fast20
+ BCC fast22
  AND #6
  CMP #2
- BEQ fast19
+ BEQ fast21
 
-.fast20
+.fast22
 
  LDA #7
  STA &DD00
@@ -692,14 +692,14 @@ ENDIF
  ORA &0118,X
  RTS
 
-.fast21
+.fast23
 
  LDA #0
  STA &0043
 
-.fast22
+.fast24
 
- JSR fast28
+ JSR fast30
  LDA #&57
  JSR &EDDD
  LDA &0043
@@ -714,18 +714,18 @@ ENDIF
  ADC #&20
  STA &0043
 
-.fast23
+.fast25
 
  LDA fast1,Y
  JSR &EDDD
  INY
  CPY &0043
- BNE fast23
+ BNE fast25
  JSR &FFCC
  LDA &0043
  CMP #&D2
- BCC fast22
- JSR fast28
+ BCC fast24
+ JSR fast30
  LDA #&45
  JSR &EDDD
  LDA #&B6
@@ -743,28 +743,28 @@ ENDIF
  PHA
  AND #&FD
  STA L1
- JSR fast29
+ JSR fast31
  LDY #0
 
-.fast24
+.fast26
 
- JSR fast37
- JSR fast17
+ JSR fast39
+ JSR fast19
  CMP #1
- BNE fast25
- JSR fast17
+ BNE fast27
+ JSR fast19
  CMP #1
- BNE fast26
+ BNE fast28
 
-.fast25
+.fast27
 
  STA (&00AE),Y
  INY
- BNE fast24
+ BNE fast26
  INC &00AF
- BNE fast24
+ BNE fast26
 
-.fast26
+.fast28
 
  LDA &0044
  STA &C32F
@@ -772,10 +772,10 @@ ENDIF
  STA L1
  JSR &F646
 
-.fast27
+.fast29
 
  LDA &D011
- BPL fast27
+ BPL fast29
  JSR &FDA3
  LDA &DD00
  AND #&FF
@@ -783,7 +783,7 @@ ENDIF
  STA &DD00
  RTS
 
-.fast28
+.fast30
 
  LDA #0
  JSR KERNALSETNAM
@@ -800,38 +800,38 @@ ENDIF
  JSR KERNALCHROUT
  RTS
 
-.fast29
+.fast31
 
- JSR fast17
+ JSR fast19
  STA &00AE
  STA &032C
  CMP #1
- BNE fast30
- JSR fast17
+ BNE fast32
+ JSR fast19
 
-.fast30
+.fast32
 
- JSR fast17
+ JSR fast19
  STA &00AF
  STA &032D
  RTS
 
-.fast31
+.fast33
 
- LDA #LO(fast21)
+ LDA #LO(fast23)
  STA &0330
- LDA #HI(fast21)
+ LDA #HI(fast23)
  STA &0331
 
-.fast32
+.fast34
 
- LDA #LO(fast33)
+ LDA #LO(fast35)
  STA &032A
- LDA #HI(fast33)
+ LDA #HI(fast35)
  STA &032B
  RTS
 
-.fast33
+.fast35
 
  PHP
  SEI
@@ -840,7 +840,7 @@ ENDIF
  AND #&FD
  ORA #5
  STA L1
- JSR fast17
+ JSR fast19
  TAY
  PLA
  STA L1
@@ -848,19 +848,19 @@ ENDIF
  PLP
  RTS
 
-.fast34
+.fast36
 
  LDX #0
  LDY #0
 
-.fast35
+.fast37
 
  LDA #8
  STA &C32F
 
  LDA fastTrackSector,X
 
-.fast36
+.fast38
 
  STA &0100,Y
 
@@ -868,16 +868,16 @@ ENDIF
 
  DEC &C32F
 
- BNE fast36
+ BNE fast38
 
  INX
 
  CPX #&1C
- BCC fast35
+ BCC fast37
 
  RTS
 
-.fast37
+.fast39
 
  LDA VIC+&12
  AND #8
