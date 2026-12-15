@@ -42,16 +42,31 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA #0                 \ ???
- STA &D015
- LDX #&27
- LDA #&F0
+                        \ Ww start by clearing the energy icon and scanner row
+                        \ at the top of the screen
 
-.loop_C87BE
+ LDA #%00000000         \ Clear bits 0 to 7 of VIC register &15 to disable all
+ STA VIC+&15            \ eight sprites
 
- STA screenStrip4,X
- DEX
- BPL loop_C87BE
+                        \ We now clear the top row by setting all characters in
+                        \ screen memory to character 240, which is the blank
+                        \ character
+
+ LDX #39                \ We need to set 40 characters to clear the whole row,
+                        \ so set a loop counter in X
+
+ LDA #240               \ Set A to 240, the character we want to poke into
+                        \ screen memory
+
+.gamo1
+
+ STA screenStrip4,X     \ Set the X-th character of screen strip 4 (the top
+                        \ strip) to 240
+
+ DEX                    \ Decrement the loop counter
+
+ BPL gamo1              \ Loop back until all 40 characters in the top row have
+                        \ been cleared
 
 ENDIF
 

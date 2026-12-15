@@ -261,12 +261,12 @@ ENDIF
  BEQ irqh6              \ player's landscape view, so jump to irqh6 to skip the
                         \ scrolling process
 
+IF _BBC_VERSION
+
                         \ If we get here then we still have scrollCounter steps
                         \ to complete in the current scrolling process, so we
                         \ now do one scrolling step (ScrollPlayerView decrements
                         \ the counter in scrollCounter)
-
-IF _BBC_VERSION
 
  JSR ScrollPlayerView   \ Scroll the screen and copy data from the screen buffer
                         \ into screen memory to implement the player's scrolling
@@ -280,8 +280,12 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA #%10000000         \ Set bit 7 of L0CD8 ???
- STA L0CD8
+                        \ If we get here then we still have scrollCounter steps
+                        \ to complete in the current scrolling process, so we
+                        \ now flag that we need to do one scrolling step
+
+ LDA #%10000000         \ Set bit 7 of performScroll to flag that we need to
+ STA performScroll      \ scroll the landscape view in the main game loop
 
 ENDIF
 
@@ -293,8 +297,14 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA L0CD8              \ ???
- BMI irqh7
+ LDA performScroll      \ If bit 7 of performScroll is set then we need to do a
+ BMI irqh7              \ scroll of the landscape view in the main game loop
+                        \ once we are done with the interrupt handler, so jump
+                        \ to irqh7 to skip the following
+                        \
+                        \ We will update the enemy timers in the main loop when
+                        \ scrolling, so this means we only update the scanner
+                        \ when we are not scrolling
 
 ENDIF
 

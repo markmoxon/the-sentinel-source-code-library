@@ -19,7 +19,7 @@
 \                         * 2 = fill with dithered pixels in colour 0 (blue)
 \                               and colour 3 (e.g. green in landscape 0000)
 \                               by alternating colour 3/0/3/0 and 0/3/0/3
-\                               pixel bytes
+\                               pixel bytes (this type is unused)
 \
 \                         * 3 = fill with solid colour 1 (black) and draw 240
 \                               randomly positioned stars on the background

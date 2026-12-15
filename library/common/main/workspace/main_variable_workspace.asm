@@ -250,7 +250,7 @@
                         \   * 2 = fill with dithered pixels in colour 0 (blue)
                         \         and colour 3 (e.g. green in landscape 0000)
                         \         by alternating colour 3/0/3/0 and 0/3/0/3
-                        \         pixel bytes
+                        \         pixel bytes (this type is unused)
                         \
                         \   * 3 = fill with solid colour 1 (black) and draw 240
                         \         randomly positioned stars on the background
@@ -863,9 +863,14 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
-.L0CD8
+.performScroll
 
- EQUB 0                 \ ???
+ EQUB 0                 \ A flag that controls whether we need to perform a
+                        \ scroll of the landscape view
+                        \
+                        \   * Bit 7 clear = do not scroll
+                        \
+                        \   * Bit 7 set = do a scroll
 
  EQUB 0, 0, 0           \ These bytes appear to be unused
 

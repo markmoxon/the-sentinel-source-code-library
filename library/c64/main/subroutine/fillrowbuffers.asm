@@ -68,8 +68,8 @@
  DEX                    \ Decrement the byte counter in X twice, so we fill
  DEX                    \ every other byte in the buffer
 
- BPL FillRowBuffers     \ Loop back until we have filled the number of bytes
-                        \ specified in X
+ BPL FillRowBuffers     \ Loop back until we have filled the buffer from the
+                        \ start
 
  RTS                    \ Return from the subroutine
 

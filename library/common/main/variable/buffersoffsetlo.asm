@@ -18,6 +18,6 @@
 
 IF _C64_VERSION
 
- EQUB LO(160)           \ ???
+ EQUB LO(160)           \ Overflow buffer for drawing wide objects
 
 ENDIF

@@ -272,37 +272,37 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C18C   8D 00 18   STA &1800
      C18F   60         RTS
      C190   20 42 D0   JSR &D042
-.mod3
+.fast14
      C193   A9 FF      LDA #&FF
      C195   85 06      STA &06
-.mod4
+.fast15
      C197   A9 FF      LDA #&FF
      C199   85 07      STA &07
-.fast14
+.fast16
      C19B   A9 E0      LDA #&E0
      C19D   85 00      STA &00
-.fast15
+.fast17
      C19F   A5 00      LDA &00
      C1A1   30 FC      BMI &C19F
      C1A3   C9 7F      CMP #&7F
      C1A5   F0 02      BEQ &C1A9
      C1A7   90 F2      BCC &C19B
-.fast16
+.fast18
      C1A9   4C 48 D0   JMP &D048
-.fast17
+.fast19
      C1AC   A9 0F      LDA #&0F
      C1AE   8D 00 DD   STA &DD00
-.fast18
+.fast20
      C1B1   AD 00 DD   LDA &DD00
      C1B4   10 FB      BPL &C1B1
-.fast19
+.fast21
      C1B6   AD 12 D0   LDA &D012
      C1B9   C9 31      CMP #&31
      C1BB   90 06      BCC &C1C3
      C1BD   29 06      AND #&06
      C1BF   C9 02      CMP #&02
      C1C1   F0 F3      BEQ &C1B6
-.fast20
+.fast22
      C1C3   A9 07      LDA #&07
      C1C5   8D 00 DD   STA &DD00
      C1C8   EA         NOP
@@ -328,10 +328,10 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C1E8   AE 00 DD   LDX &DD00
      C1EB   1D 18 01   ORA &0118,X
      C1EE   60         RTS
-.fast21
+.fast23
      C1EF   A9 00      LDA #&00
      C1F1   85 43      STA &43
-.fast22
+.fast24
      C1F3   20 8D C2   JSR &C28D
      C1F6   A9 57      LDA #&57
      C1F8   20 DD ED   JSR &EDDD
@@ -346,7 +346,7 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C20D   A5 43      LDA &43
      C20F   69 20      ADC #&20
      C211   85 43      STA &43
-.fast23
+.fast25
      C213   B9 DA C0   LDA &C0DA,Y
      C216   20 DD ED   JSR &EDDD
      C219   C8         INY
@@ -376,7 +376,7 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C24D   85 01      STA &01
      C24F   20 AD C2   JSR &C2AD
      C252   A0 00      LDY #&00
-.fast24
+.fast26
      C254   20 0A C3   JSR &C30A
      C257   20 AC C1   JSR &C1AC
      C25A   C9 01      CMP #&01
@@ -384,19 +384,19 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C25E   20 AC C1   JSR &C1AC
      C261   C9 01      CMP #&01
      C263   D0 09      BNE &C26E
-.fast25
+.fast27
      C265   91 AE      STA (&AE),Y
      C267   C8         INY
      C268   D0 EA      BNE &C254
      C26A   E6 AF      INC &AF
      C26C   D0 E6      BNE &C254
-.fast26
+.fast28
      C26E   A5 44      LDA &44
      C270   8D 2F C3   STA &C32F
      C273   68         PLA
      C274   85 01      STA &01
      C276   20 46 F6   JSR &F646
-.fast27
+.fast29
      C279   AD 11 D0   LDA &D011
      C27C   10 FB      BPL &C279
      C27E   20 A3 FD   JSR &FDA3
@@ -405,7 +405,7 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C286   0D 2F C3   ORA &C32F
      C289   8D 00 DD   STA &DD00
      C28C   60         RTS
-.fast28
+.fast30
      C28D   A9 00      LDA #&00
      C28F   20 BD FF   JSR &FFBD
      C292   A9 0F      LDA #&0F
@@ -420,30 +420,30 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C2A7   A9 2D      LDA #&2D
      C2A9   20 D2 FF   JSR &FFD2
      C2AC   60         RTS
-.fast29
+.fast31
      C2AD   20 AC C1   JSR &C1AC
      C2B0   85 AE      STA &AE
      C2B2   8D 2C 03   STA &032C
      C2B5   C9 01      CMP #&01
      C2B7   D0 03      BNE &C2BC
      C2B9   20 AC C1   JSR &C1AC
-.fast30
+.fast32
      C2BC   20 AC C1   JSR &C1AC
      C2BF   85 AF      STA &AF
      C2C1   8D 2D 03   STA &032D
      C2C4   60         RTS
-.fast31
+.fast33
      C2C5   A9 EF      LDA #&EF
      C2C7   8D 30 03   STA &0330
      C2CA   A9 C1      LDA #&C1
      C2CC   8D 31 03   STA &0331
-.fast32
+.fast34
      C2CF   A9 DA      LDA #&DA
      C2D1   8D 2A 03   STA &032A
      C2D4   A9 C2      LDA #&C2
      C2D6   8D 2B 03   STA &032B
      C2D9   60         RTS
-.fast33
+.fast35
      C2DA   08         PHP
      C2DB   78         SEI
      C2DC   A5 01      LDA &01
@@ -458,14 +458,14 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C2EC   98         TYA
      C2ED   28         PLP
      C2EE   60         RTS
-.fast34
+.fast36
      C2EF   A2 00      LDX #&00
      C2F1   A0 00      LDY #&00
-.fast35
+.fast37
      C2F3   A9 08      LDA #&08
      C2F5   8D 2F C3   STA &C32F
      C2F8   BD 13 C3   LDA &C313,X
-.fast36
+.fast38
      C2FB   99 00 01   STA &0100,Y
      C2FE   C8         INY
      C2FF   CE 2F C3   DEC &C32F
@@ -474,7 +474,7 @@ Saving file 'versions/c64/3-assembled-output/firebird.bin'
      C305   E0 1C      CPX #&1C
      C307   90 EA      BCC &C2F3
      C309   60         RTS
-.fast37
+.fast39
      C30A   AD 12 D0   LDA &D012
      C30D   29 08      AND #&08
      C30F   8D 20 D0   STA &D020
@@ -3589,7 +3589,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0CD6   00
 .doNotDrawSights
      0CD7   00
-.L0CD8
+.performScroll
      0CD8   00
      0CD9   00
      0CDA   00
@@ -13062,7 +13062,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      87B7   8D 15 D0   STA &D015
      87BA   A2 27      LDX #&27
      87BC   A9 F0      LDA #&F0
-.loop_C87BE
+.gamo1
      87BE   9D 00 7C   STA &7C00,X
      87C1   CA         DEX
      87C2   10 FA      BPL &87BE

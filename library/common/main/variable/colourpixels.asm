@@ -22,7 +22,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- EQUB %00000000         \ Four pixels of colour 0 ???
+ EQUB %00000000         \ Four pixels of colour 0
 
  EQUB %01010101         \ Four pixels of colour 1
 

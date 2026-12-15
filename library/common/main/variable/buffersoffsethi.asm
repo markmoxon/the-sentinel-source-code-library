@@ -4,13 +4,11 @@
 \       Type: Variable
 \   Category: Screen buffer
 \    Summary: An offset to add to the address of the right column screen buffer
-\             (low byte)
+\             (high byte)
 \
 \ ******************************************************************************
 
 .buffersOffsetHi
-
-IF _BBC_VERSION
 
  EQUB HI(0)             \ Left row buffer
 
@@ -18,9 +16,9 @@ IF _BBC_VERSION
 
  EQUB HI(0)             \ Column buffer
 
-ELIF _C64_VERSION
+IF _C64_VERSION
 
- EQUB 0, 0, 0, 0        \ This variable is unused in this version of the game
+ EQUB HI(160)           \ Overflow buffer for drawing wide objects
 
 ENDIF
 

@@ -56,8 +56,8 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA #0                 \ ???
- STA VIC+&15
+ LDA #%00000000         \ Clear bits 0 to 7 of VIC register &15 to disable all
+ STA VIC+&15            \ eight sprites
 
 ENDIF
 

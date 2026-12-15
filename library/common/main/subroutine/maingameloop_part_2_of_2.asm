@@ -124,10 +124,12 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA L0CD8              \ If bit 7 of L0CD8 is clear, jump to C3680 to skip the
- BPL C3680              \ following ???
+ LDA performScroll      \ If bit 7 of performScroll is clear then we do not need
+ BPL C3680              \ to do a scroll of the landscape view, sojump to C3680
+                        \ to skip the following
 
- JSR sub_C96C0
+ JSR sub_C96C0          \ ???
+
  JSR ScrollCharacters
 
  LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
@@ -138,8 +140,9 @@ IF _C64_VERSION
 
 .C367B
 
- LDA #%00000000         \ Clear bit 7 of L0CD8 ???
- STA L0CD8
+ LDA #%00000000         \ Clear bit 7 of performScroll to flag that we have done
+ STA performScroll      \ a scroll of the landscape view, as flagged in the
+                        \ interrupt routine
 
 .C3680
 

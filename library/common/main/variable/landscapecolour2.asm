@@ -31,7 +31,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- EQUB 1                 \ Enemy count = 1: blue, black, white, green ???
+ EQUB 1                 \ Enemy count = 1: blue, black, white, green
 
  EQUB 7                 \ Enemy count = 2: blue, black, yellow, red
 

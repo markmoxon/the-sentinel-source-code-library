@@ -22,7 +22,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- EQUB %11000000         \ Pixel bit mask with pixel 0 set ???
+ EQUB %11000000         \ Pixel bit mask with pixel 0 set
 
  EQUB %00110000         \ Pixel bit mask with pixel 1 set
 

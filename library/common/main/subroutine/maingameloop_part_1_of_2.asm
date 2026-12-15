@@ -96,7 +96,8 @@ ELIF _C64_VERSION
 
  STA scannerUpdate      \ Set scannerUpdate to zero to prevent scanner updates
 
- STA &D015              \ ???
+ STA VIC+&15            \ Clear bits 0 to 7 of VIC register &15 to disable all
+                        \ eight sprites
 
 ENDIF
 

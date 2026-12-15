@@ -40,6 +40,7 @@
 \
 \ If the argument to SetColourPalette is &87, the palette is set as follows:
 \
+IF _BBC_VERSION
 \   * Colour 0 = 4 (blue)
 \
 \   * Colour 1 = 0 (black)
@@ -47,6 +48,15 @@
 \   * Colour 2 = 1 (red)
 \
 \   * Colour 3 = 3 (yellow)
+ELIF _C64_VERSION
+\   * Colour 0 = 6 (blue)
+\
+\   * Colour 1 = 0 (black)
+\
+\   * Colour 2 = 2 (red)
+\
+\   * Colour 3 = 7 (yellow)
+ENDIF
 \
 \ This palette is fixed and is used for the title screens.
 \
@@ -62,7 +72,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- EQUB 6, 0, 3, 7        \ Palette with SetColourPalette offset 3 ???
+ EQUB 6, 0, 3, 7        \ Palette with SetColourPalette offset 3
 
  EQUB 6, 0, 2, 7        \ Palette with SetColourPalette offset 7
 
