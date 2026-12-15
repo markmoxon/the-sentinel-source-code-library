@@ -913,7 +913,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWRCH
 
- STA L8CEB
+ STA L8CEB              \ ???
  STX L8CEC
  STY L8CED
  LDA L8A69
@@ -1252,7 +1252,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .PrintLineFeed
 
- LDA L8CE6
+ LDA L8CE6              \ ???
  CLC
  ADC #1
  CMP #&19
@@ -1380,7 +1380,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .PrintCharacterHalf
 
- LDA L8C9F,X
+ LDA L8C9F,X            \ ???
  STA L8CEE
  EOR #&FF
  STA L8CE8
@@ -1583,55 +1583,147 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 \ ******************************************************************************
 \
-\       Name: CheckSpecificKey
+\       Name: ScanForSpecificKey
 \       Type: Subroutine
 \   Category: Keyboard
-\    Summary: ???
+\    Summary: Scan the keyboard for a specific key press
+\
+\ ------------------------------------------------------------------------------
+\
+\ The Commodore 64 keyboard matrix is exposed to our code via port A on the CIA1
+\ interface chip, through the memory-mapped locations CIA1 registers &00 and
+\ &01. To read a key, you first set the column to scan by writing to CIA1
+\ register &00, and the details of any key that is bring pressed in that column
+\ are returned in CIA1 register &01.
+\
+\ The keyboard matrix layout can be seen at https://sta.c64.org/cbm64kbdlay.html
+\
+\ ------------------------------------------------------------------------------
+\
+\ Arguments:
+\
+\   X                   The number of the key to scan for, taken from the
+\                       gameKeys table, which contains key numbers in this
+\                       format:
+\
+\                         * Bits 0-2 = column number on the keyboard matrix
+\
+\                         * Bits 3-5 = row number on the keyboard matrix
+\                       
+\ ------------------------------------------------------------------------------
+\
+\ Returns:
+\
+\   X                   The result of the scan:
+\
+\                         * 0 if the key is not being pressed
+\
+\                         * &FF if the key is being pressed
 \
 \ ******************************************************************************
 
-.CheckSpecificKey
+.ScanForSpecificKey
 
- SEI
- LDA #&FF
- STA CIA1+&02
- LDA #0
- STA CIA1+&03
- TXA
- AND #7
+ SEI                    \ Disable interrupts while we scan the keyboard
+
+ LDA #%11111111         \ Set all eight bits in the CIA1 port A data direction
+ STA CIA1+&02           \ register in CIA1 register &02 so that all eight bits
+                        \ in port A can be read and written
+
+ LDA #%00000000         \ Clear all eight bits in the CIA1 port B data direction
+ STA CIA1+&03           \ register in CIA1 register &03 so that all eight bits
+                        \ in port B are read-only
+
+                        \ We can check whether anything is being pressed in a
+                        \ particular column in the keyboard matrix by clearing
+                        \ the corresponding bit in CIA1 register &00
+
+ TXA                    \ Set Y to bits 0-2 of the key number in X, which
+ AND #%00000111         \ contain the column number of the key within the
+ TAY                    \ keyboard matrix
+
+ LDA keyboardMask,Y     \ Use the lookup table at keyboardMask to convert the
+                        \ column numbers into a byte with the corresponding bit
+                        \ set (so column 0 sets bit 0, column 1 sets bit 1 and
+                        \ so on)
+
+ EOR #%11111111         \ We scan a particular column in the keyboard matrix by
+                        \ clearing the corresponding bit in CIA1 register &00,
+                        \ so we invert the byte in A to set all bits apart from
+                        \ the column bit
+
+ STA CIA1+&00           \ Set CIA1 register &00 so we scan the specified column
+                        \ in the keyboard matrix
+
+                        \ We now fetch the results of the column scan in CIA1
+                        \ register &01, and check whether a key is being pressed
+                        \ in the relevant row for the key we are checking, in
+                        \ which case the corresponding bit in the result will be
+                        \ clear
+
+ TXA                    \ Set Y to bits 3-5 of the key number in X, which
+ LSR A                  \ contain the row number of the key within the keyboard
+ LSR A                  \ matrix (bits 6 and 7 of the key number are always
+ LSR A                  \ clear
  TAY
- LDA L8D24,Y
- EOR #&FF
- STA CIA1+&00
- TXA
- LSR A
- LSR A
- LSR A
- TAY
- LDX #0
- LDA CIA1+&01
- EOR #&FF
- AND L8D24,Y
- BEQ C8D22
- DEX
 
-.C8D22
+ LDX #0                 \ Set X = 0 to return from the subroutine if the key is
+                        \ not being pressed
 
- CLI
- RTS
+ LDA CIA1+&01           \ Read CIA register &01 to see whether any keys are
+                        \ being pressed in the column we specified in CIA1
+                        \ register &00
+
+ EOR #%11111111         \ CIA1 register &01 will return a clear bit if a key is
+                        \ being pressed, so this flips A around to contain a set
+                        \ bit for a key press
+
+ AND keyboardMask,Y     \ Use the lookup table at keyboardMask to fetch a byte
+                        \ with a set bit in the keyboard row given in Y, and
+                        \ AND it with the flipped result from CIA1 register &01
+                        \
+                        \ If a key is being pressed in the correct row for the
+                        \ key we are checking, then A will have that bit set and
+                        \ so will the byte we fetched from keyboardMask, so the
+                        \ result will be non-zero
+                        \
+                        \ If a key is not being pressed in the correct row for
+                        \ the key we are checking, then A will not have that bit
+                        \ set and the result of the AND will be zero
+
+ BEQ skey1              \ If the result is zero, then the key is not being
+                        \ pressed, so skip the following instruction to return
+                        \ X = 0 from the subroutine
+
+ DEX                    \ The key is being pressed, so decrement X to &FF to
+                        \ return X = &FF from the subroutine
+
+.skey1
+
+ CLI                    \ Enable interrupts again
+
+ RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
-\       Name: L8D24
+\       Name: keyboardMask
 \       Type: Variable
 \   Category: Keyboard
-\    Summary: ???
+\    Summary: A lookup table to convert a keyboard matrix column or row number
+\             into a byte with the corresponding bit set
 \
 \ ******************************************************************************
 
-.L8D24
+.keyboardMask
 
- EQUB &01, &02, &04, &08, &10, &20, &40, &80
+ EQUB %00000001
+ EQUB %00000010
+ EQUB %00000100
+ EQUB %00001000
+ EQUB %00010000
+ EQUB %00100000
+ EQUB %01000000
+ EQUB %10000000
 
 \ ******************************************************************************
 \
@@ -1644,13 +1736,13 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSRDCH
 
- STX L8CEC
+ STX L8CEC              \ ???
  STY L8CED
 
 .loop_C8D32
 
  LDX L8CF0
- JSR CheckSpecificKey
+ JSR ScanForSpecificKey
  BMI loop_C8D32
 
 .C8D3A
@@ -1658,10 +1750,10 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA #0
  STA L8CEF
  LDX #&39
- JSR CheckSpecificKey
+ JSR ScanForSpecificKey
  BMI C8D52
  LDX #&26
- JSR CheckSpecificKey
+ JSR ScanForSpecificKey
  BMI C8D52
  LDA #&40
  STA L8CEF
@@ -1677,7 +1769,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  BEQ C8D64
  CPX #&26
  BEQ C8D64
- JSR CheckSpecificKey
+ JSR ScanForSpecificKey
  BMI C8D6C
 
 .C8D64
@@ -1710,7 +1802,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD
 
- CMP #&0A
+ CMP #10                \ ???
  BEQ HandleOSWORD10
  CMP #7
  BEQ HandleOSWORD7
@@ -1727,7 +1819,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD10
 
- STY osword10Block+1
+ STY osword10Block+1    \ ???
  STX osword10Block
  LDY #0
  LDA (osword10Block),Y
@@ -1769,7 +1861,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleOSWORD7
 
- STX osword7Block
+ STX osword7Block       \ ???
  STY osword7Block+1
  LDY #0
  LDA (osword7Block),Y
@@ -1800,9 +1892,9 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDY #4
  LDA (osword7Block),Y
  TAY
- LDA voiceFrequency,Y
+ LDA voiceFrequencyLo,Y
  STA L8E80
- LDA L9133,Y
+ LDA voiceFrequencyHi,Y
  BIT L8E82
  BPL C8E1A
  PHA
@@ -2136,7 +2228,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleSID2
 
- LDX #2
+ LDX #2                 \ ???
 
 .C8ED3
 
@@ -2181,7 +2273,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .HandleSID1
 
- LDX #2
+ LDX #2                 \ ???
  STA L8E85
 
 .C8F11
@@ -2231,9 +2323,9 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  ADC L8E8A,X
  STA L8E8A,X
  TAY
- LDA voiceFrequency,Y
+ LDA voiceFrequencyLo,Y
  PHA
- LDA L9133,Y
+ LDA voiceFrequencyHi,Y
  LDY L8EBB,X
  STA SID+&01,Y          \ Set SID register &01 (high byte of the frequency)
  PLA
@@ -2257,15 +2349,15 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 \       Name: HandleOSBYTE
 \       Type: Subroutine
 \   Category: Sound
-\    Summary: ???
+\    Summary: Implement the BBC Micro's OSBYTE call
 \
 \ ******************************************************************************
 
 .HandleOSBYTE
 
- CMP #&81
+ CMP #&81               \ ???
  BEQ HandleOSBYTE129
- CMP #&15
+ CMP #21
  BEQ HandleOSBYTE21
  RTS
 
@@ -2274,13 +2366,13 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 \       Name: HandleOSBYTE21
 \       Type: Subroutine
 \   Category: Sound
-\    Summary: ???
+\    Summary: Implement OSBYTE 21, which makes a sound ????
 \
 \ ******************************************************************************
 
 .HandleOSBYTE21
 
- LDY L8EBB,X
+ LDY L8EBB,X            \ ???
  LDA #&80
  STA L8E96,X
  STA L8E86,X
@@ -2294,13 +2386,16 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 \       Name: HandleOSBYTE129
 \       Type: Subroutine
 \   Category: Keyboard
-\    Summary: ???
+\    Summary: Implement OSBYTE 129, which scans the keyboard for a specific key
+\             press
 \
 \ ******************************************************************************
 
 .HandleOSBYTE129
 
- JMP CheckSpecificKey
+ JMP ScanForSpecificKey \ Jump to ScanForSpecificKey to scan the keyboard for a
+                        \ specific key press, returning from the subroutine
+                        \ using a tail call
 
 INCLUDE "library/c64/main/subroutine/ignorenmis.asm"
 INCLUDE "library/c64/main/subroutine/ignoreirqs.asm"
@@ -2335,14 +2430,14 @@ INCLUDE "library/c64/main/subroutine/ignoreirqs.asm"
 
 \ ******************************************************************************
 \
-\       Name: voiceFrequency
+\       Name: voiceFrequencyLo
 \       Type: Variable
 \   Category: Sound
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.voiceFrequency
+.voiceFrequencyLo
 
  EQUB &34, &53, &72, &91, &B1, &D1, &F2, &13
  EQUB &35, &57, &7A, &9E, &C1, &E6, &0B, &30
@@ -2379,14 +2474,14 @@ INCLUDE "library/c64/main/subroutine/ignoreirqs.asm"
 
 \ ******************************************************************************
 \
-\       Name: L9133
+\       Name: voiceFrequencyHi
 \       Type: Variable
 \   Category: Sound
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.L9133
+.voiceFrequencyHi
 
  EQUB &08, &08, &08, &08, &08, &08, &08, &09
  EQUB &09, &09, &09, &09, &09, &09, &0A, &0A
@@ -2471,7 +2566,7 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 
 .C9464
 
- JSR GetRandomNumber
+ JSR GetRandomNumber    \ ???
  AND #&0F
  CLC
  ADC L94CF
@@ -2728,7 +2823,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 
 .sub_C9596
 
- LDX #0
+ LDX #0                 \ ???
  LDA yScreenOffset
  ASL A
  ASL A
@@ -2820,7 +2915,7 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
                         \ throughout the drawing process (i.e. &7C00 to &7FFF
                         \ within VIC-II bank 1
 
- TXA
+ TXA                    \ ???
  CLC
  ADC #2
  CMP #5
@@ -2872,7 +2967,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .sub_C96C0
 
- LDY lastPanKeyPressed
+ LDY lastPanKeyPressed  \ ???
  CPY #2
  BCS C970C
  LDA xScreenOffset
@@ -2977,7 +3072,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferColumn
 
- LDA L0096
+ LDA L0096              \ ???
  ASL A
  ASL A
  ASL A
@@ -3042,7 +3137,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferRow
 
- LDA L0096
+ LDA L0096              \ ???
  ASL A
  ASL A
  ASL A
@@ -3137,7 +3232,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferBlocksx2
 
- LDA (fromAddr),Y
+ LDA (fromAddr),Y       \ ???
  STA (toAddr),Y
  STA (toAddr2),Y
  INY
@@ -3191,7 +3286,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferBlocks
 
- LDA (fromAddr),Y
+ LDA (fromAddr),Y       \ ???
  STA (toAddr),Y
  INY
  LDA (fromAddr),Y
@@ -3238,7 +3333,7 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 
 .sub_C98CC
 
- LDA #0
+ LDA #0                 \ ???
  STA L0096
  STA L0097
  STA xScreenOffset
@@ -3313,7 +3408,7 @@ INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
 
 .DrawSights
 
- LDA doNotDrawSights
+ LDA doNotDrawSights    \ ???
  BMI return_43
  LDA #&F9
  SEC
@@ -3372,7 +3467,7 @@ INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
 
 .RemoveSights
 
- LDA VIC+&15
+ LDA VIC+&15            \ ???
  AND #&FE
  STA VIC+&15
  RTS
@@ -3380,7 +3475,7 @@ INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
 INCLUDE "library/common/main/variable/sightsmoveaddrlo.asm"
 INCLUDE "library/common/main/variable/sightsmoveaddrhi.asm"
 INCLUDE "library/c64/main/subroutine/setscreenmode.asm"
-INCLUDE "library/c64/main/subroutine/setcharacters7c00.asm"
+INCLUDE "library/c64/main/subroutine/resetgamescreen.asm"
 INCLUDE "library/c64/main/subroutine/setcolourram.asm"
 INCLUDE "library/c64/main/variable/screenmode.asm"
 
@@ -3881,7 +3976,7 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 .ScrollCharacters
 
- LDA xScreenOffset
+ LDA xScreenOffset      \ ???
  ASL A
  ASL A
  ADC xScreenOffset

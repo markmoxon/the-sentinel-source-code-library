@@ -163,8 +163,17 @@ ENDIF
  JSR GetPlayerDrain     \ Calculate whether the player is being scanned by an
                         \ enemy and whether the enemy can see the player's tile
 
+IF _BBC_VERSION
+
  JSR ProcessPauseKeys   \ Pause or unpause the game when COPY or DELETE are
                         \ pressed
+
+ELIF _C64_VERSION
+
+ JSR ProcessPauseKeys   \ Pause or unpause the game when cursor left/right or
+                        \ cursor up/down are pressed
+
+ENDIF
 
  JSR ProcessSound       \ Process any sounds or music that are being made in the
                         \ background

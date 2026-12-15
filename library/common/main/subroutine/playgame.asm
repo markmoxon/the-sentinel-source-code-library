@@ -45,8 +45,8 @@
 
 IF _C64_VERSION
 
- LDA #&80               \ ???
- JSR SetScreenMode
+ LDA #%10000000         \ Switch to the multicolour text screen mode that we use
+ JSR SetScreenMode      \ for gameplay
 
 ENDIF
 

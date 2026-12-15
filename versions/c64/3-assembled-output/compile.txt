@@ -13828,7 +13828,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CF6   04
      8CF7   03
      8CF8   01
-.CheckSpecificKey
+.ScanForSpecificKey
      8CF9   78         SEI
      8CFA   A9 FF      LDA #&FF
      8CFC   8D 02 DC   STA &DC02
@@ -13851,10 +13851,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8D1C   39 24 8D   AND &8D24,Y
      8D1F   F0 01      BEQ &8D22
      8D21   CA         DEX
-.C8D22
+.skey1
      8D22   58         CLI
      8D23   60         RTS
-.L8D24
+.keyboardMask
      8D24   01
      8D25   02
      8D26   04
@@ -14385,7 +14385,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9030   2C
      9031   3F
      9032   00
-.voiceFrequency
+.voiceFrequencyLo
      9033   34
      9034   53
      9035   72
@@ -14642,7 +14642,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9130   B5
      9131   50
      9132   FD
-.L9133
+.voiceFrequencyHi
      9133   08
      9134   08
      9135   08
@@ -16226,7 +16226,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9ABE   20 FE 9A   JSR &9AFE
      9AC1   A9 05      LDA #&05
      9AC3   8D 26 D0   STA &D026
-.SetCharacters7C00
+.ResetGameScreen
      9AC6   A9 04      LDA #&04
      9AC8   85 74      STA &74
      9ACA   A9 00      LDA #&00

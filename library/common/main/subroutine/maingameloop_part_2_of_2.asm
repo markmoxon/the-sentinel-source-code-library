@@ -130,7 +130,7 @@ IF _C64_VERSION
 
  JSR sub_C96C0          \ ???
 
- JSR ScrollCharacters
+ JSR ScrollCharacters   \ ???
 
  LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
  BMI C367B              \ has not yet been activated at the start of the game,

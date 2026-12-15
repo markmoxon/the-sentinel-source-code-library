@@ -69,17 +69,20 @@ ELIF _C64_VERSION
 
  SEI                    \ Disable interrupts so we can update the screen address
 
- LDA #LO(screenBufferRow0)  \ Set viewScreenAddr(1 0) = screenBufferRow0 ???
- STA viewScreenAddr
- LDA #HI(screenBufferRow0)
- STA viewScreenAddr+1
+ LDA #LO(screenBufferRow0)  \ Set viewScreenAddr(1 0) = screenBufferRow0
+ STA viewScreenAddr         \
+ LDA #HI(screenBufferRow0)  \ So the address of the player's scrolling landscape
+ STA viewScreenAddr+1       \ view in viewScreenAddr(1 0) is set to the address
+                            \ of the first screen buffer
 
- LDA #0                 \ ???
- STA xScreenOffset
+ LDA #0                 \ Zero the screen offsets to reset the scrolling
+ STA xScreenOffset      \ position of the main game screen so the top-left
+ STA yScreenOffset      \ corner of screen memory matches the first character
+                        \ definition in character memory
 
- STA yScreenOffset
-
- JSR SetCharacters7C00  \ ???
+ JSR ResetGameScreen    \ Reset the characters in screen memory for the main
+                        \ game screen by filling screen memory at &7C00 with
+                        \ ascending character numbers
 
 ENDIF
 

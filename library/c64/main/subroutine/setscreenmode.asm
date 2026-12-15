@@ -135,6 +135,8 @@
  LDA #5                 \ Set VIC register &26 to set sprite extra colour 2 to
  STA VIC+&26            \ the colour number in bits 0-3 (i.e. colour 5, green)
 
-                        \ Fall into SetCharacters7C00 to fill screen memory with
-                        \ ascending character numbers
+                        \ Fall into ResetGameScreen to reset the characters in
+                        \ screen memory for the main game screen by filling
+                        \ screen memory at &7C00 with ascending character
+                        \ numbers
 

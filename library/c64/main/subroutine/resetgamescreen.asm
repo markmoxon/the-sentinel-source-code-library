@@ -1,14 +1,14 @@
 \ ******************************************************************************
 \
-\       Name: SetCharacters7C00
+\       Name: ResetGameScreen
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: Fill the first 240 bytes of the pages at &7C00, &7D00, &7E00 and
-\             &7E00 with ascending character numbers
+\    Summary: Reset the characters in screen memory for the main game screen by
+\             filling screen memory at &7C00 with ascending character numbers
 \
 \ ******************************************************************************
 
-.SetCharacters7C00
+.ResetGameScreen
 
  LDA #4                 \ Set T = 4, to use as a counter for filling four pages
  STA T                  \ of screen memory with character numbers

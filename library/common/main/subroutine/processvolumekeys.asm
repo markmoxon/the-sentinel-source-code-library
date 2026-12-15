@@ -17,11 +17,23 @@
 
  LDA volumeLevel        \ Set A to the current volume level
 
+IF _BBC_VERSION
+
  LDX keyLogger+3        \ Set X to the key logger entry for "7", "8", COPY and
                         \ DELETE (volume down, volume up, pause, unpause)
 
+ELIF _C64_VERSION
+
+ LDX keyLogger+3        \ Set X to the key logger entry for "7", "8", cursor
+                        \ left/right and cursor up/down (volume down, volume up,
+                        \ pause, unpause)
+
+ENDIF
+
  BEQ volk1              \ If X = 0 then "7" (volume down) has been pressed, so
                         \ jump to volk1 to process it
+
+IF _BBC_VERSION
 
                         \ If we get here then X must be 1, 2 or 3 (for "8",
                         \ COPY and DELETE)
@@ -29,6 +41,17 @@
  DEX                    \ If X - 1 <> 0 then the original key logger entry must
  BNE volk6              \ be 2 or 3 (COPY or DELETE), so jump to volk6 to
                         \ return from the subroutine
+
+ELIF _C64_VERSION
+
+                        \ If we get here then X must be 1, 2 or 3 (for "8",
+                        \ cursor left/right and cursor up/down)
+
+ DEX                    \ If X - 1 <> 0 then the original key logger entry must
+ BNE volk6              \ be 2 or 3 (cursor left/right or cursor up/down), so
+                        \ jump to volk6 to return from the subroutine
+
+ENDIF
 
                         \ If we get here then the key logger entry must be 1,
                         \ so "8" (volume up) has been pressed
@@ -123,10 +146,24 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LSR A                  \ ???
- LSR A
- LSR A
- STA SID+&18
+ LSR A                  \ Set A = A / 8
+ LSR A                  \
+ LSR A                  \ So A is now the volume setting, reduced from the range
+                        \ 0 to 120 into the range 0 to 15
+
+ STA SID+&18            \ Set SID register &18 to control the sound as follows:
+                        \
+                        \   * Bits 0-3: set the volume to A
+                        \
+                        \   * Bit 4 clear: disable the low-pass filter
+                        \
+                        \   * Bit 5 clear: disable the bandpass filter
+                        \
+                        \   * Bit 6 clear: disable the high-pass filter
+                        \
+                        \   * Bit 7 clear: enable voice 3
+                        \
+                        \ So this sets the volume to the value of A
 
 ENDIF
 
