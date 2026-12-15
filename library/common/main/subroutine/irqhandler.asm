@@ -169,19 +169,19 @@ IF _C64_VERSION
                         \     character memory is at offset &0000 to &07FF,
                         \     which is &4000 to &47FF within VIC-II bank 1
                         \
-                        \   * When drawing strip 3 at the top of the screen,
+                        \   * When drawing strip 3 further down the screen,
                         \     character memory is at offset &0800 to &0FFF,
                         \     which is &4800 to &4FFF within VIC-II bank 1
                         \
-                        \   * When drawing strip 2 at the top of the screen,
+                        \   * When drawing strip 2 in the middle of the screen,
                         \     character memory is at offset &1000 to &17FF,
                         \     which is &5000 to &57FF within VIC-II bank 1
                         \
-                        \   * When drawing strip 1 at the top of the screen,
+                        \   * When drawing strip 1 further down the screen,
                         \     character memory is at offset &1800 to &1FFF,
                         \     which is &5800 to &5FFF within VIC-II bank 1
                         \
-                        \   * When drawing strip 0 at the top of the screen,
+                        \   * When drawing strip 0 at the bottom of the screen,
                         \     character memory is at offset &2000 to &27FF,
                         \     which is &6000 to &67FF within VIC-II bank 1
                         \
@@ -237,9 +237,11 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA #3                 \ ???
- JSR IRQHandlerSID1
- JSR IRQHandlerSID2
+ LDA #3                 \ Process any sound effects in the background by calling
+ JSR IRQHandlerSID1     \ the HandleSID1 and HandleSID2 via the vectors at
+ JSR IRQHandlerSID2     \ IRQHandlerSID1 and IRQHandlerSID2
+                        \
+                        \ We call HandleSID1 with A = 3 because ???
 
 ENDIF
 
@@ -321,11 +323,24 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA L130B              \ ???
- BEQ irqh8
+ LDA skipKeyboardCheck  \ If skipKeyboardCheck is zero then we do not need to
+ BEQ irqh8              \ skip the keyboard check, so jump to irqh8 to check for
+                        \ game key presses
 
- DEC L130B
- BNE irqh12
+ DEC skipKeyboardCheck  \ Otherwise decrement the skipKeyboardCheck counter
+
+ BNE irqh12             \ If skipKeyboardCheck is still non-zero then jump to
+                        \ irqh12 to return from the interrupt handler without
+                        \ checking the keyboard
+                        \
+                        \ This configures the interrupt handler to skip a number
+                        \ of keyboard checks, specifically at the start of the
+                        \ ProcessGameplay routine where skipKeyboardCheck is set
+                        \ to 2
+                        \
+                        \ Setting skipKeyboardCheck to 2 only skips keyboard
+                        \ checking in one call to the interrupt handler rather
+                        \ than two
 
 .irqh8
 

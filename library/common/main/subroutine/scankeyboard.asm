@@ -44,9 +44,19 @@ ENDIF
  TYA                    \ Store Y on the stack so we can preserve it
  PHA
 
- LDA #129               \ Call OSBYTE with A = 129, Y = &FF and the key value
+IF _BBC_VERSION
+
+ LDA #129               \ Call OSBYTE with A = 129, Y = &FF and the inkey value
  LDY #&FF               \ in X, to scan the keyboard for key X
  JSR OSBYTE
+
+ELIF _C64_VERSION
+
+ LDA #129               \ Call OSBYTE with A = 129, Y = &FF and the key number
+ LDY #&FF               \ in X, to scan the keyboard for key X
+ JSR OSBYTE
+
+ENDIF
 
  PLA                    \ Retrieve Y from the stack so it is unchanged
  TAY

@@ -20,7 +20,8 @@ IF _BBC_VERSION
 ELIF _C64_VERSION
 
  SKIP 0                 \ This variable shares the same memory location as the
-                        \ Entry routine ???
+                        \ Entry routine, which is no longer needed once the game
+                        \ has started
 
 ENDIF
 

@@ -4566,7 +4566,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      1307   60         RTS
 .play9
      1308   4C 7C 12   JMP &127C
-.L130B
+.skipKeyboardCheck
      130B   00
 .UpdateEnemyTimers
      130C   AD 35 13   LDA &1335
@@ -14090,7 +14090,6 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8EA5   00
 .L8EA6
      8EA6   00
-.L8EA7
      8EA7   00
      8EA8   00
      8EA9   00

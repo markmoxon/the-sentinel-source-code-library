@@ -323,13 +323,13 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA zCoordHi           \ Set zCoordHi = zCoordHi + &40
+ LDA zCoordHi           \ Set S = zCoordHi + &40
  CLC                    \
- ADC #&40               \ This sets zCoordHi to the high byte of the address for
- STA S                  \ the extracted altitude data for the tile row on which
-                        \ the player is standing (as zCoordHi is the integer
-                        \ part of the player's z-coordinate, which is the number
-                        \ of the row containing the player)
+ ADC #&40               \ This sets S to the high byte of the address for the
+ STA S                  \ extracted altitude data for the tile row on which the
+                        \ player is standing (as zCoordHi is the integer part of
+                        \ the player's z-coordinate, which is the number of the
+                        \ row containing the player)
 
 ENDIF
 

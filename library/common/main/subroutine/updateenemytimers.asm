@@ -14,11 +14,18 @@
 
 IF _C64_VERSION
 
- LDA timerAdjust        \ Adjust the timer speed ???
+ LDA timerAdjust        \ Set timerAdjust = timerAdjust + 205
  CLC
  ADC #205
  STA timerAdjust
- BCC time3
+
+ BCC time3              \ If the addition did not overflow, jump to time3 to
+                        \ return from the subroutine without updating the enemy
+                        \ timers
+                        \
+                        \ This means that we only update the timers on 205 out
+                        \ of every 256 calls to this routine, so that's on 80%
+                        \ of calls ???
 
 ENDIF
 

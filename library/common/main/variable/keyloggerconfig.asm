@@ -45,8 +45,13 @@
 
  EQUB 3 +  0 << 2       \ Put  0 in logger entry 3 for "7" (volume down)
  EQUB 3 +  1 << 2       \ Put  1 in logger entry 3 for "8" (volume up)
+IF _BBC_VERSION
+ EQUB 3 +  2 << 2       \ Put  2 in logger entry 3 for COPY (pause)
+ EQUB 3 +  3 << 2       \ Put  3 in logger entry 3 for DELETE (unpause)
+ELIF _C64_VERSION
  EQUB 3 +  2 << 2       \ Put  2 in logger entry 3 for cursor left/right (pause)
  EQUB 3 +  3 << 2       \ Put  3 in logger entry 3 for cursor up/down (unpause)
+ENDIF
 
  EQUB 1 + 35 << 2       \ Put 35 in logger entry 1 for "U" (U-turn)
 

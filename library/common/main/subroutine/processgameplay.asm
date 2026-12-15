@@ -42,8 +42,9 @@
 
 IF _C64_VERSION
 
- LDA #2                 \ ???
- STA L130B
+ LDA #2                 \ Set skipKeyboardCheck = 2 so we skip checking the
+ STA skipKeyboardCheck  \ keyboard for game keys in the interrupt handler, but
+                        \ only for one interrupt ???
 
 ENDIF
 
