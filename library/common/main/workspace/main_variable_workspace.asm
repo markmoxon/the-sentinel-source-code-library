@@ -756,16 +756,26 @@
  EQUB 0                 \ The pixel x-coordinate of the sights on-screen (i.e.
                         \ of the top pixel in the sights)
                         \
+IF _BBC_VERSION
                         \ The centre of the crosshair sights is at coordinates
                         \ (xSights, ySights - 5)
+ELIF _C64_VERSION
+                        \ The centre of the crosshair sights is at coordinates
+                        \ ((xSights + 7) * 2, 256 - (ySights + 7))
+ENDIF
 
 .ySights
 
  EQUB 0                 \ The pixel y-coordinate of the sights on-screen (i.e.
                         \ of the top pixel in the sights)
                         \
+IF _BBC_VERSION
                         \ The centre of the crosshair sights is at coordinates
                         \ (xSights, ySights - 5)
+ELIF _C64_VERSION
+                        \ The centre of the crosshair sights is at coordinates
+                        \ ((xSights + 7) * 2, 256 - (ySights + 7))
+ENDIF
 
 .sightsInitialMoves
 

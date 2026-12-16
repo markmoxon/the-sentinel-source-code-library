@@ -835,7 +835,7 @@
 
 .openCurlyBracket
 
- EQUB %00001100         \ ASCII 123 (&7B), replaced by chessBoard
+ EQUB %00001100         \ ASCII 123 (&7B), replaced by chequeredFlag
  EQUB %00011000
  EQUB %00011000
  EQUB %01110000

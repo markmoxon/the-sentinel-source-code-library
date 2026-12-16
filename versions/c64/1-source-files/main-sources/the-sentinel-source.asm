@@ -235,37 +235,9 @@ INCLUDE "library/common/main/variable/spacekeydebounce.asm"
 INCLUDE "library/common/main/subroutine/spawnobjectbelow.asm"
 INCLUDE "library/common/main/subroutine/getnextseed0to30.asm"
 INCLUDE "library/common/main/subroutine/processgameplay.asm"
-
-\ ******************************************************************************
-\
-\       Name: skipKeyboardCheck
-\       Type: Variable
-\   Category: Gameplay
-\    Summary: Skip keyboard checks in the interrupt handler until we reach the
-\             frame number specified in this variable
-\
-\ ******************************************************************************
-
-.skipKeyboardCheck
-
- EQUB 0
-
+INCLUDE "library/c64/main/variable/skipkeyboardcheck.asm"
 INCLUDE "library/common/main/subroutine/updateenemytimers.asm"
-
-\ ******************************************************************************
-\
-\       Name: timerAdjust
-\       Type: Variable
-\   Category: Gameplay
-\    Summary: A tally counter that is used to reduce the rate at which we update
-\             the enemy timers in the UpdateEnemyTimers routine
-\
-\ ******************************************************************************
-
-.timerAdjust
-
- EQUB 0
-
+INCLUDE "library/c64/main/variable/timeradjust.asm"
 INCLUDE "library/common/main/subroutine/resetscreenaddress.asm"
 INCLUDE "library/common/main/subroutine/initialisesights.asm"
 INCLUDE "library/common/main/subroutine/scanforgamekeys.asm"
@@ -327,20 +299,7 @@ INCLUDE "library/common/main/subroutine/altercrackerseed.asm"
 INCLUDE "library/common/main/subroutine/checkenemygaze_part_2_of_2.asm"
 INCLUDE "library/common/main/variable/xstoreenemygaze.asm"
 INCLUDE "library/common/main/subroutine/getplayerdrain.asm"
-
-\ ******************************************************************************
-\
-\       Name: soundEffectStore
-\       Type: Variable
-\   Category: Sound
-\    Summary: Stores the value of soundEffect in GetPlayerDrain
-\
-\ ******************************************************************************
-
-.soundEffectStore
-
- EQUB 0
-
+INCLUDE "library/c64/main/variable/soundeffectstore.asm"
 INCLUDE "library/common/main/subroutine/resetmeaniescan.asm"
 INCLUDE "library/common/main/subroutine/scanformeanietree.asm"
 INCLUDE "library/common/main/subroutine/drainobjectenergy.asm"
@@ -380,60 +339,10 @@ INCLUDE "library/common/main/variable/ditherouterloop.asm"
 INCLUDE "library/common/main/variable/yawadjustmenthi.asm"
 INCLUDE "library/common/main/subroutine/getobjvisibility.asm"
 INCLUDE "library/common/main/variable/objecthalfwidth.asm"
-
-\ ******************************************************************************
-\
-\       Name: overflowBuffer
-\       Type: Variable
-\   Category: Drawing 3D objects
-\    Summary: A flag that stores the type of screen buffer needed when an object
-\             is being updated and is wider than the left row buffer
-\
-\ ******************************************************************************
-
-.overflowBuffer
-
- EQUB 0
-
-\ ******************************************************************************
-\
-\       Name: objYawAngleStore
-\       Type: Variable
-\   Category: Drawing 3D objects
-\    Summary: Stores the value of objectYawAngle in DrawUpdatedObject
-\
-\ ******************************************************************************
-
-.objYawAngleStore
-
- EQUB 0
-
-\ ******************************************************************************
-\
-\       Name: objYawWidthStore
-\       Type: Variable
-\   Category: Drawing 3D objects
-\    Summary: Stores the value of objYawWidth in GetObjVisibility
-\
-\ ******************************************************************************
-
-.objYawWidthStore
-
- EQUB 0
-
-\ ******************************************************************************
-\
-\       Name: objYawOffsetStore
-\       Type: Variable
-\   Category: Drawing 3D objects
-\    Summary: Stores the value of objYawOffset in GetObjVisibility
-\
-\ ******************************************************************************
-
-.objYawOffsetStore
-
- EQUB 0
-
+INCLUDE "library/c64/main/variable/overflowbuffer.asm"
+INCLUDE "library/c64/main/variable/objyawanglestore.asm"
+INCLUDE "library/c64/main/variable/objyawwidthstore.asm"
+INCLUDE "library/c64/main/variable/objyawoffsetstore.asm"
 INCLUDE "library/common/main/subroutine/getobjectnumber.asm"
 INCLUDE "library/common/main/subroutine/updateplayerenergy.asm"
 INCLUDE "library/common/main/variable/objecttypeenergy.asm"
@@ -816,49 +725,8 @@ INCLUDE "library/c64/main/subroutine/configuremachine.asm"
 INCLUDE "library/c64/main/subroutine/updatefont.asm"
 INCLUDE "library/c64/main/variable/rightarrow.asm"
 INCLUDE "library/c64/main/variable/hyphen.asm"
-
-\ ******************************************************************************
-\
-\       Name: chessBoard
-\       Type: Variable
-\   Category: Text
-\    Summary: A replacement character definition for the open curly bracket
-\             character in the BBC Micro font at ASCII 123 (&7B)
-\
-\ ******************************************************************************
-
-.chessBoard
-
- EQUB %11110000
- EQUB %11110000
- EQUB %00001111
- EQUB %00001111
- EQUB %00001111
- EQUB %11110000
- EQUB %11110000
- EQUB %00000000
-
-\ ******************************************************************************
-\
-\       Name: chessBoardEndCap
-\       Type: Variable
-\   Category: Text
-\    Summary: A replacement character definition for the vertical bar character
-\             in the BBC Micro font at ASCII 124 (&7C)
-\
-\ ******************************************************************************
-
-.chessBoardEndCap
-
- EQUB %11110000
- EQUB %11110000
- EQUB %00000000
- EQUB %00000000
- EQUB %00000000
- EQUB %11110000
- EQUB %11110000
- EQUB %00000000
-
+INCLUDE "library/c64/main/variable/chequeredflag.asm"
+INCLUDE "library/c64/main/variable/chequeredflagend.asm"
 INCLUDE "library/c64/main/subroutine/setscreenaddresses.asm"
 INCLUDE "library/c64/main/subroutine/resetcolourram.asm"
 INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
@@ -1583,149 +1451,8 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
  EQUB 0, 0, 2, 5, 7, 6, 4, 3, 1
 
-\ ******************************************************************************
-\
-\       Name: ScanForSpecificKey
-\       Type: Subroutine
-\   Category: Keyboard
-\    Summary: Scan the keyboard for a specific key press
-\
-\ ------------------------------------------------------------------------------
-\
-\ The Commodore 64 keyboard matrix is exposed to our code via port A on the CIA1
-\ interface chip, through the memory-mapped locations CIA1 registers &00 and
-\ &01. To read a key, you first set the column to scan by writing to CIA1
-\ register &00, and the details of any key that is bring pressed in that column
-\ are returned in CIA1 register &01.
-\
-\ The keyboard matrix layout can be seen at https://sta.c64.org/cbm64kbdlay.html
-\
-\ ------------------------------------------------------------------------------
-\
-\ Arguments:
-\
-\   X                   The number of the key to scan for, taken from the
-\                       gameKeys table, which contains key numbers in this
-\                       format:
-\
-\                         * Bits 0-2 = column number on the keyboard matrix
-\
-\                         * Bits 3-5 = row number on the keyboard matrix
-\                       
-\ ------------------------------------------------------------------------------
-\
-\ Returns:
-\
-\   X                   The result of the scan:
-\
-\                         * 0 if the key is not being pressed
-\
-\                         * &FF if the key is being pressed
-\
-\ ******************************************************************************
-
-.ScanForSpecificKey
-
- SEI                    \ Disable interrupts while we scan the keyboard
-
- LDA #%11111111         \ Set all eight bits in the CIA1 port A data direction
- STA CIA1+&02           \ register in CIA1 register &02 so that all eight bits
-                        \ in port A can be read and written
-
- LDA #%00000000         \ Clear all eight bits in the CIA1 port B data direction
- STA CIA1+&03           \ register in CIA1 register &03 so that all eight bits
-                        \ in port B are read-only
-
-                        \ We can check whether anything is being pressed in a
-                        \ particular column in the keyboard matrix by clearing
-                        \ the corresponding bit in CIA1 register &00
-
- TXA                    \ Set Y to bits 0-2 of the key number in X, which
- AND #%00000111         \ contain the column number of the key within the
- TAY                    \ keyboard matrix
-
- LDA keyboardMask,Y     \ Use the lookup table at keyboardMask to convert the
-                        \ column numbers into a byte with the corresponding bit
-                        \ set (so column 0 sets bit 0, column 1 sets bit 1 and
-                        \ so on)
-
- EOR #%11111111         \ We scan a particular column in the keyboard matrix by
-                        \ clearing the corresponding bit in CIA1 register &00,
-                        \ so we invert the byte in A to set all bits apart from
-                        \ the column bit
-
- STA CIA1+&00           \ Set CIA1 register &00 so we scan the specified column
-                        \ in the keyboard matrix
-
-                        \ We now fetch the results of the column scan in CIA1
-                        \ register &01, and check whether a key is being pressed
-                        \ in the relevant row for the key we are checking, in
-                        \ which case the corresponding bit in the result will be
-                        \ clear
-
- TXA                    \ Set Y to bits 3-5 of the key number in X, which
- LSR A                  \ contain the row number of the key within the keyboard
- LSR A                  \ matrix (bits 6 and 7 of the key number are always
- LSR A                  \ clear
- TAY
-
- LDX #0                 \ Set X = 0 to return from the subroutine if the key is
-                        \ not being pressed
-
- LDA CIA1+&01           \ Read CIA register &01 to see whether any keys are
-                        \ being pressed in the column we specified in CIA1
-                        \ register &00
-
- EOR #%11111111         \ CIA1 register &01 will return a clear bit if a key is
-                        \ being pressed, so this flips A around to contain a set
-                        \ bit for a key press
-
- AND keyboardMask,Y     \ Use the lookup table at keyboardMask to fetch a byte
-                        \ with a set bit in the keyboard row given in Y, and
-                        \ AND it with the flipped result from CIA1 register &01
-                        \
-                        \ If a key is being pressed in the correct row for the
-                        \ key we are checking, then A will have that bit set and
-                        \ so will the byte we fetched from keyboardMask, so the
-                        \ result will be non-zero
-                        \
-                        \ If a key is not being pressed in the correct row for
-                        \ the key we are checking, then A will not have that bit
-                        \ set and the result of the AND will be zero
-
- BEQ skey1              \ If the result is zero, then the key is not being
-                        \ pressed, so skip the following instruction to return
-                        \ X = 0 from the subroutine
-
- DEX                    \ The key is being pressed, so decrement X to &FF to
-                        \ return X = &FF from the subroutine
-
-.skey1
-
- CLI                    \ Enable interrupts again
-
- RTS                    \ Return from the subroutine
-
-\ ******************************************************************************
-\
-\       Name: keyboardMask
-\       Type: Variable
-\   Category: Keyboard
-\    Summary: A lookup table to convert a keyboard matrix column or row number
-\             into a byte with the corresponding bit set
-\
-\ ******************************************************************************
-
-.keyboardMask
-
- EQUB %00000001
- EQUB %00000010
- EQUB %00000100
- EQUB %00001000
- EQUB %00010000
- EQUB %00100000
- EQUB %01000000
- EQUB %10000000
+INCLUDE "library/c64/main/subroutine/scanforspecifickey.asm"
+INCLUDE "library/c64/main/variable/keyboardmask.asm"
 
 \ ******************************************************************************
 \
@@ -1872,7 +1599,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA #&80
  STA L8E96,X
  STA L8E86,X
- LDA L8EBB,X
+ LDA voiceOffset,X
  TAX
  LDY #1
  LDA (osword7Block),Y
@@ -2167,16 +1894,20 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 \ ******************************************************************************
 \
-\       Name: L8EBB
+\       Name: voiceOffset
 \       Type: Variable
 \   Category: Sound
-\    Summary: ???
+\    Summary: The offset from SID+&00 of each voice's SID registers
 \
 \ ******************************************************************************
 
-.L8EBB
+.voiceOffset
 
- EQUB &00, &07, &0E
+ EQUB 0                 \ Offset from SID+&00 of voice 1's SID registers
+
+ EQUB 7                 \ Offset from SID+&00 of voice 2's SID registers
+
+ EQUB 14                \ Offset from SID+&00 of voice 3's SID registers
 
 \ ******************************************************************************
 \
@@ -2189,7 +1920,11 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .L8EBE
 
- EQUB &00, &07, &0E
+ EQUB 0
+
+ EQUB 7
+
+ EQUB 14
 
 \ ******************************************************************************
 \
@@ -2226,7 +1961,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  BMI C8F08
  DEC L8E86,X
  BNE C8F08
- LDY L8EBB,X
+ LDY voiceOffset,X
  LDA L8EA2,X
  STA SID+&04,Y
  LDA L8E8E,X
@@ -2240,7 +1975,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  BNE C8F08
  LDA #&80
  STA L8E96,X
- LDY L8EBB,X
+ LDY voiceOffset,X
  LDA #0
  STA SID+&06,Y
  STA SID+&04,Y
@@ -2315,7 +2050,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA voiceFrequencyLo,Y
  PHA
  LDA voiceFrequencyHi,Y
- LDY L8EBB,X
+ LDY voiceOffset,X
  STA SID+&01,Y          \ Set SID register &01 (high byte of the frequency)
  PLA
 
@@ -2333,59 +2068,9 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  STA L8E96,X
  BNE C8F6D
 
-\ ******************************************************************************
-\
-\       Name: HandleOSBYTE
-\       Type: Subroutine
-\   Category: Sound
-\    Summary: Implement the BBC Micro's OSBYTE call
-\
-\ ******************************************************************************
-
-.HandleOSBYTE
-
- CMP #&81               \ ???
- BEQ HandleOSBYTE129
- CMP #21
- BEQ HandleOSBYTE21
- RTS
-
-\ ******************************************************************************
-\
-\       Name: HandleOSBYTE21
-\       Type: Subroutine
-\   Category: Sound
-\    Summary: Implement OSBYTE 21, which makes a sound ????
-\
-\ ******************************************************************************
-
-.HandleOSBYTE21
-
- LDY L8EBB,X            \ ???
- LDA #&80
- STA L8E96,X
- STA L8E86,X
- LDA #0
- STA SID+&06,Y
- STA SID+&04,Y
- RTS
-
-\ ******************************************************************************
-\
-\       Name: HandleOSBYTE129
-\       Type: Subroutine
-\   Category: Keyboard
-\    Summary: Implement OSBYTE 129, which scans the keyboard for a specific key
-\             press
-\
-\ ******************************************************************************
-
-.HandleOSBYTE129
-
- JMP ScanForSpecificKey \ Jump to ScanForSpecificKey to scan the keyboard for a
-                        \ specific key press, returning from the subroutine
-                        \ using a tail call
-
+INCLUDE "library/c64/main/subroutine/handleosbyte.asm"
+INCLUDE "library/c64/main/subroutine/handleosbyte21.asm"
+INCLUDE "library/c64/main/subroutine/handleosbyte129.asm"
 INCLUDE "library/c64/main/subroutine/ignorenmis.asm"
 INCLUDE "library/c64/main/subroutine/ignoreirqs.asm"
 
@@ -2662,118 +2347,9 @@ INCLUDE "library/common/main/variable/clearpixelmask.asm"
 INCLUDE "library/common/main/variable/setpixelmask.asm"
 INCLUDE "library/common/main/subroutine/updateiconsscanner.asm"
 INCLUDE "library/common/main/subroutine/drawicon.asm"
-
-\ ******************************************************************************
-\
-\       Name: screenStrip
-\       Type: Variable
-\   Category: Graphics
-\    Summary: The number of the screen strip we are currently drawing
-\
-\ ******************************************************************************
-
-.screenStrip
-
- EQUB 0
-
-\ ******************************************************************************
-\
-\       Name: screenStripLine
-\       Type: Variable
-\   Category: Graphics
-\    Summary: The raster line of the start of the next screen strip, as we work
-\             through the strips in reverse numerical order (4, 3, 2, 1, 0)
-\
-\ ******************************************************************************
-
-.screenStripLine
-
- EQUB 53                \ Screen strip 4 starts at raster line 53
-
- EQUB 213               \ Screen strip 0 starts at raster line 213
-
- EQUB 173               \ Screen strip 1 starts at raster line 173
-
- EQUB 133               \ Screen strip 2 starts at raster line 133
-
- EQUB 93                \ Screen strip 3 starts at raster line 93
-
-\ ******************************************************************************
-\
-\       Name: screenStripAddr
-\       Type: Variable
-\   Category: Graphics
-\    Summary: VIC-II values for setting the addresses of character memory and
-\             screen memory for each screen strip
-\
-\ ******************************************************************************
-
-.screenStripAddr
-
- EQUB %11111000         \ When drawing screen strip 0, set VIC register &18 as
-                        \ follows:
-                        \
-                        \   * Bits 1-3 = %100, so set the address of character
-                        \     memory to offset &2000 to &27FF within the VIC-II
-                        \     bank at &4000 (so the screen's character memory is
-                        \     at &6000 to &67FF, i.e. characterStrip0)
-                        \
-                        \   * Bits 4-7 = %1111, so set the address of screen
-                        \     memory to offset &3C00 to &3FFF within the VIC-II
-                        \     bank at &4000 (so screen memory is at &7C00 to
-                        \     &7FFF)
-
- EQUB %11110110         \ When drawing screen strip 1, set VIC register &18 as
-                        \ follows:
-                        \
-                        \   * Bits 1-3 = %011, so set the address of character
-                        \     memory to offset &1800 to &1FFF within the VIC-II
-                        \     bank at &4000 (so the screen's character memory is
-                        \     at &5800 to &5FFF, i.e. characterStrip1)
-                        \
-                        \   * Bits 4-7 = %1111, so set the address of screen
-                        \     memory to offset &3C00 to &3FFF within the VIC-II
-                        \     bank at &4000 (so screen memory is at &7C00 to
-                        \     &7FFF)
-
- EQUB %11110100         \ When drawing screen strip 2, set VIC register &18 as
-                        \ follows:
-                        \
-                        \   * Bits 1-3 = %010, so set the address of character
-                        \     memory to offset &1000 to &17FF within the VIC-II
-                        \     bank at &4000 (so the screen's character memory is
-                        \     at &5000 to &57FF, i.e. characterStrip2)
-                        \
-                        \   * Bits 4-7 = %1111, so set the address of screen
-                        \     memory to offset &3C00 to &3FFF within the VIC-II
-                        \     bank at &4000 (so screen memory is at &7C00 to
-                        \     &7FFF)
-
- EQUB %11110010         \ When drawing screen strip 3, set VIC register &18 as
-                        \ follows:
-                        \
-                        \   * Bits 1-3 = %001, so set the address of character
-                        \     memory to offset &0800 to &0FFF within the VIC-II
-                        \     bank at &4000 (so the screen's character memory is
-                        \     at &4800 to &4FFF, i.e. characterStrip4)
-                        \
-                        \   * Bits 4-7 = %1111, so set the address of screen
-                        \     memory to offset &3C00 to &3FFF within the VIC-II
-                        \     bank at &4000 (so screen memory is at &7C00 to
-                        \     &7FFF)
-
- EQUB %11110000         \ When drawing screen strip 4, set VIC register &18 as
-                        \ follows:
-                        \
-                        \   * Bits 1-3 = %000, so set the address of character
-                        \     memory to offset &0000 to &07FF within the VIC-II
-                        \     bank at &4000 (so the screen's character memory is
-                        \     at &4000 to &47FF, i.e. characterStrip5)
-                        \
-                        \   * Bits 4-7 = %1111, so set the address of screen
-                        \     memory to offset &3C00 to &3FFF within the VIC-II
-                        \     bank at &4000 (so screen memory is at &7C00 to
-                        \     &7FFF)
+INCLUDE "library/c64/main/variable/screenstrip.asm"
+INCLUDE "library/c64/main/variable/screenstripline.asm"
+INCLUDE "library/c64/main/variable/screenstripaddr.asm"
 
 \ ******************************************************************************
 \
@@ -3077,7 +2653,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA L0092
  LDA #0
  ROL A
- STA L0093
+ STA L0092+1
  LDX L0097
  LDA #&18
  STA L0098
@@ -3089,7 +2665,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  ADC L0092
  STA toAddr
  LDA L3A20,X
- ADC L0093
+ ADC L0092+1
  STA toAddr+1
  JSR ShowBufferBlock
  LDA L3A40,X
@@ -3142,7 +2718,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA L0092
  LDA #0
  ROL A
- STA L0093
+ STA L0092+1
  LDX L0097
  LDY #0
  LDA L3A00,X
@@ -3150,7 +2726,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  ADC L0092
  STA toAddr
  LDA L3A20,X
- ADC L0093
+ ADC L0092+1
  STA toAddr+1
  LDA L3A40,X
  BNE C97F9
@@ -3414,59 +2990,8 @@ INCLUDE "library/common/main/subroutine/setcolumnbuffermax.asm"
 INCLUDE "library/common/main/subroutine/movesights.asm"
 INCLUDE "library/common/main/subroutine/movesightssideways.asm"
 INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
-
-\ ******************************************************************************
-\
-\       Name: DrawSights
-\       Type: Subroutine
-\   Category: Sights
-\    Summary: Draw the sights on the screen
-\
-\ ******************************************************************************
-
-.DrawSights
-
- LDA doNotDrawSights    \ ???
- BMI return_43
- LDA #&F9
- SEC
- SBC ySightsSprite
- STA VIC+&01
- LDA #0
- STA L9A30
- LDA xSightsSprite
- ASL A
- ROL L9A30
- CLC
- ADC #&0E
- STA VIC+&00
- LDA L9A30
- ADC #0
- STA L9A30
- LDA VIC+&10
- AND #&FE
- ORA L9A30
- STA VIC+&10
- LDA VIC+&15
- ORA #1
- STA VIC+&15
-
-.return_43
-
- RTS
-
-\ ******************************************************************************
-\
-\       Name: L9A30
-\       Type: Variable
-\   Category: Sights
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.L9A30
-
- EQUB 0
+INCLUDE "library/c64/main/subroutine/drawsights.asm"
+INCLUDE "library/c64/main/variable/xsightsspritehi.asm"
 
  EQUB &3F, &CF, &F3, &FC, &40, &10, &04, &01    \ These bytes appear to be
  EQUB &80, &20, &08, &02, &00, &00, &00, &FB    \ unused
@@ -3474,22 +2999,7 @@ INCLUDE "library/common/main/subroutine/movesightsupdown.asm"
  EQUB &00, &02, &02, &01, &00, &00, &00, &00    \ These values are workspace
  EQUB &00, &01, &02, &02, &80                   \ noise and have no meaning
 
-\ ******************************************************************************
-\
-\       Name: RemoveSights
-\       Type: Subroutine
-\   Category: Sights
-\    Summary: Remove the sights from the screen
-\
-\ ******************************************************************************
-
-.RemoveSights
-
- LDA VIC+&15            \ ???
- AND #&FE
- STA VIC+&15
- RTS
-
+INCLUDE "library/c64/main/subroutine/removesights.asm"
 INCLUDE "library/common/main/variable/sightsmoveaddrlo.asm"
 INCLUDE "library/common/main/variable/sightsmoveaddrhi.asm"
 INCLUDE "library/c64/main/subroutine/setscreenmode.asm"

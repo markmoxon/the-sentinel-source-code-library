@@ -230,7 +230,7 @@ ENDIF
 IF _C64_VERSION
                         \
                         \   * 3 = overflow buffer (for drawing objects that are
-                        \         too wide to fit into the left row buffer ???
+                        \         too wide to fit into the column buffer) ???
 ENDIF
 
 .bufferOriginHi
@@ -1440,11 +1440,7 @@ IF _C64_VERSION
 
 .L0092
 
- SKIP 1                 \ ???
-
-.L0093
-
- SKIP 1                 \ ???
+ SKIP 2                 \ ???
 
 .xScreenOffset
 
@@ -1472,13 +1468,13 @@ IF _C64_VERSION
 
 .xSightsSprite
 
- SKIP 1                 \ The on-screen x-coordinate of the sights to use when
-                        \ positioning the sights sprite
+ SKIP 1                 \ The x-coordinate of the sights to use when positioning
+                        \ the sights sprite (in the range 0 to 160)
 
 .ySightsSprite
 
- SKIP 1                 \ The on-screen x-coordinate of the sights to use when
-                        \ positioning the sights sprite
+ SKIP 1                 \ The y-coordinate of the sights to use when positioning
+                        \ the sights sprite (in the range 0 to 256)
 
 .L009D
 

@@ -1149,8 +1149,6 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0091
 .L0092
      0092
-.L0093
-     0093
 .xScreenOffset
      0094
 .yScreenOffset
@@ -13387,7 +13385,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89F0   00
      89F1   00
      89F2   00
-.chessBoard
+.chequeredFlag
      89F3   F0
      89F4   F0
      89F5   0F
@@ -13396,7 +13394,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      89F8   F0
      89F9   F0
      89FA   00
-.chessBoardEndCap
+.chequeredFlagEnd
      89FB   F0
      89FC   F0
      89FD   00
@@ -14111,7 +14109,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8EB8   00
      8EB9   00
      8EBA   00
-.L8EBB
+.voiceOffset
      8EBB   00
      8EBC   07
      8EBD   0E
@@ -16124,9 +16122,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9A27   AD 15 D0   LDA &D015
      9A2A   09 01      ORA #&01
      9A2C   8D 15 D0   STA &D015
-.return_43
+.dras1
      9A2F   60         RTS
-.L9A30
+.xSightsSpriteHi
      9A30   00
      9A31   3F
      9A32   CF

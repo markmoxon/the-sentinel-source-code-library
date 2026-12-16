@@ -147,8 +147,9 @@ IF _C64_VERSION
                         \ will be a black screen with stars
 
  LDA #0                 \ Set overflowBuffer to zero so we start by drawing the
- STA overflowBuffer     \ object in the left row buffer rather than the overflow
-                        \ buffer
+ STA overflowBuffer     \ object in the column buffer and only switch to the
+                        \ overflow buffer if the object is too wide to fit into
+                        \ the column buffer
 
 ENDIF
 
@@ -250,9 +251,9 @@ ELIF _C64_VERSION
 
  STA screenBufferType   \ If we get here then overflowBuffer has been set to 3,
                         \ so set screenBufferType = 3 to denote that we are
-                        \ drawing the overflow of the object from the left row
+                        \ drawing the overflow of the object from the column
                         \ buffer (as the object is too wide to fit into the 256
-                        \ bytes of the left part of the row)
+                        \ byte width of the column buffer)
 
 .updo4
 

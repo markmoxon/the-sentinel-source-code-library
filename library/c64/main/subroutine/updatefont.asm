@@ -15,9 +15,10 @@
 \
 \   * The "_" character at ASCII 95 (&5F) is replaced by a hyphen
 \
-\   * The "{" character at ASCII 123 (&7B) is replaced by a chess board pattern
+\   * The "{" character at ASCII 123 (&7B) is replaced by a chequered flag
 \
-\   * The "|" character at ASCII 124 (&7C) is replaced by a chess board end cap
+\   * The "|" character at ASCII 124 (&7C) is replaced by a chequered flag end
+\     cap
 \
 \ ******************************************************************************
 
@@ -37,13 +38,13 @@
  STA underline,X        \ definition to the X-th byte of the hyphen character
                         \ definition
 
- LDA chessBoard,X       \ Set the X-th byte of the open curly bracket character
- STA openCurlyBracket,X \ definition to the X-th byte of the chess board
+ LDA chequeredFlag,X    \ Set the X-th byte of the open curly bracket character
+ STA openCurlyBracket,X \ definition to the X-th byte of the chequered flag
                         \ character definition
 
- LDA chessBoardEndCap,X \ Set the X-th byte of the vertical bar character
- STA verticalBar,X      \ definition to the X-th byte of the chess board end cap
-                        \ character definition
+ LDA chequeredFlagEnd,X \ Set the X-th byte of the vertical bar character
+ STA verticalBar,X      \ definition to the X-th byte of the chequered flag end
+                        \ cap character definition
 
  DEX                    \ Decrement the byte counter
 
