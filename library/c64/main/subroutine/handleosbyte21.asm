@@ -56,6 +56,5 @@
                         \
                         \   * Bit 7 clear = noise waveform disabled
 
-
  RTS                    \ Return from the subroutine
 

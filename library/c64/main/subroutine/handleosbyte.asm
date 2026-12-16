@@ -3,7 +3,8 @@
 \       Name: HandleOSBYTE
 \       Type: Subroutine
 \   Category: Sound
-\    Summary: Implement the BBC Micro's OSBYTE call
+\    Summary: Implement the operating system's OSBYTE call to flush a sound
+\             buffer or scan the keyboard for a specific key press
 \
 \ ------------------------------------------------------------------------------
 \

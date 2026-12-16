@@ -1541,9 +1541,10 @@ IF _C64_VERSION
 
  ORG &00F0
 
-.L00F0
+.characterFont
 
- SKIP 2                 \ ???
+ SKIP 2                 \ The address of the character definition returned by
+                        \ the OSWORD 10 call in HandleOSWORD10
 
 .osword10Block
 

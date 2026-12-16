@@ -1191,7 +1191,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      00B2
 .soundIRQ
      00B3
-.L00F0
+.characterFont
      00F0
 .osword10Block
      00F2
@@ -13468,7 +13468,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A77   D0 06      BNE &8A7F
      8A79   AD EB 8C   LDA &8CEB
      8A7C   4C 13 8B   JMP &8B13
-.C8A7F
+.wrch1
      8A7F   EE 6A 8A   INC &8A6A
      8A82   C9 19      CMP #&19
      8A84   D0 13      BNE &8A99
@@ -13478,9 +13478,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A8D   AD EB 8C   LDA &8CEB
      8A90   8D B5 8C   STA &8CB5
      8A93   4C 0B 8B   JMP &8B0B
-.C8A96
+.wrch2
      8A96   4C 85 8C   JMP &8C85
-.C8A99
+.wrch3
      8A99   C9 1F      CMP #&1F
      8A9B   D0 1A      BNE &8AB7
      8A9D   AD 6A 8A   LDA &8A6A
@@ -13490,11 +13490,11 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8AA7   0A         ASL A
      8AA8   8D E5 8C   STA &8CE5
      8AAB   4C 10 8B   JMP &8B10
-.C8AAE
+.wrch4
      8AAE   AD EB 8C   LDA &8CEB
      8AB1   8D E6 8C   STA &8CE6
      8AB4   4C 0B 8B   JMP &8B0B
-.C8AB7
+.wrch5
      8AB7   C9 12      CMP #&12
      8AB9   D0 36      BNE &8AF1
      8ABB   AD 6A 8A   LDA &8A6A
@@ -13512,16 +13512,16 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8AD6   D0 16      BNE &8AEE
      8AD8   8D E4 8C   STA &8CE4
      8ADB   4C 0B 8B   JMP &8B0B
-.C8ADE
+.wrch6
      8ADE   BD 65 8A   LDA &8A65,X
      8AE1   8D B3 8C   STA &8CB3
      8AE4   AE AF 8C   LDX &8CAF
      8AE7   E0 05      CPX #&05
      8AE9   D0 03      BNE &8AEE
      8AEB   8D E3 8C   STA &8CE3
-.C8AEE
+.wrch7
      8AEE   4C 0B 8B   JMP &8B0B
-.C8AF1
+.wrch8
      8AF1   C9 11      CMP #&11
      8AF3   D0 16      BNE &8B0B
      8AF5   AD EB 8C   LDA &8CEB
@@ -13533,12 +13533,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8B04   E0 04      CPX #&04
      8B06   D0 03      BNE &8B0B
      8B08   8D E4 8C   STA &8CE4
-.C8B0B
+.wrch9
      8B0B   A9 00      LDA #&00
      8B0D   8D 69 8A   STA &8A69
-.C8B10
+.wrch10
      8B10   4C 85 8C   JMP &8C85
-.C8B13
+.wrch11
      8B13   C9 1F      CMP #&1F
      8B15   F0 0C      BEQ &8B23
      8B17   C9 12      CMP #&12
@@ -13547,12 +13547,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8B1D   F0 04      BEQ &8B23
      8B1F   C9 11      CMP #&11
      8B21   D0 0B      BNE &8B2E
-.C8B23
+.wrch12
      8B23   8D 69 8A   STA &8A69
      8B26   A9 00      LDA #&00
      8B28   8D 6A 8A   STA &8A6A
      8B2B   4C 85 8C   JMP &8C85
-.C8B2E
+.wrch13
      8B2E   C9 09      CMP #&09
      8B30   D0 12      BNE &8B44
      8B32   AD E5 8C   LDA &8CE5
@@ -13561,10 +13561,10 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8B38   C9 28      CMP #&28
      8B3A   90 02      BCC &8B3E
      8B3C   A9 00      LDA #&00
-.C8B3E
+.wrch14
      8B3E   8D E5 8C   STA &8CE5
      8B41   4C 85 8C   JMP &8C85
-.C8B44
+.wrch15
      8B44   C9 08      CMP #&08
      8B46   D0 1A      BNE &8B62
      8B48   CE E5 8C   DEC &8CE5
@@ -13574,23 +13574,23 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8B53   10 05      BPL &8B5A
      8B55   A9 18      LDA #&18
      8B57   8D E6 8C   STA &8CE6
-.C8B5A
+.wrch16
      8B5A   A9 26      LDA #&26
      8B5C   8D E5 8C   STA &8CE5
-.C8B5F
+.wrch17
      8B5F   4C 85 8C   JMP &8C85
-.C8B62
+.wrch18
      8B62   C9 0A      CMP #&0A
      8B64   D0 06      BNE &8B6C
      8B66   20 8F 8C   JSR &8C8F
      8B69   4C 85 8C   JMP &8C85
-.C8B6C
+.wrch19
      8B6C   C9 0D      CMP #&0D
      8B6E   D0 08      BNE &8B78
      8B70   A9 00      LDA #&00
      8B72   8D E5 8C   STA &8CE5
      8B75   4C 85 8C   JMP &8C85
-.C8B78
+.wrch20
      8B78   C9 20      CMP #&20
      8B7A   B0 36      BCS &8BB2
      8B7C   C9 04      CMP #&04
@@ -13603,7 +13603,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8B8E   AD B1 8C   LDA &8CB1
      8B91   8D E3 8C   STA &8CE3
      8B94   4C 85 8C   JMP &8C85
-.C8B97
+.wrch21
      8B97   C9 05      CMP #&05
      8B99   D0 14      BNE &8BAF
      8B9B   8D AF 8C   STA &8CAF
@@ -13613,9 +13613,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8BA6   8D E4 8C   STA &8CE4
      8BA9   AD B3 8C   LDA &8CB3
      8BAC   8D E3 8C   STA &8CE3
-.C8BAF
+.wrch22
      8BAF   4C 85 8C   JMP &8C85
-.C8BB2
+.wrch23
      8BB2   C9 7F      CMP #&7F
      8BB4   D0 1F      BNE &8BD5
      8BB6   A9 08      LDA #&08
@@ -13631,11 +13631,11 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8BCD   A9 08      LDA #&08
      8BCF   20 6B 8A   JSR &8A6B
      8BD2   4C 85 8C   JMP &8C85
-.C8BD5
+.wrch24
      8BD5   C9 80      CMP #&80
      8BD7   90 03      BCC &8BDC
      8BD9   4C 85 8C   JMP &8C85
-.C8BDC
+.wrch25
      8BDC   85 F0      STA &F0
      8BDE   A9 00      LDA #&00
      8BE0   06 F0      ASL &F0
@@ -13688,7 +13688,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8C41   10 03      BPL &8C46
      8C43   E6 F4      INC &F4
      8C45   88         DEY
-.C8C46
+.wrch26
      8C46   B1 F0      LDA (&F0),Y
      8C48   4A         LSR A
      8C49   4A         LSR A
@@ -13709,7 +13709,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8C62   2C B5 8C   BIT &8CB5
      8C65   10 01      BPL &8C68
      8C67   88         DEY
-.C8C68
+.wrch27
      8C68   B1 F0      LDA (&F0),Y
      8C6A   29 0F      AND #&0F
      8C6C   AA         TAX
@@ -13723,9 +13723,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8C7B   90 05      BCC &8C82
      8C7D   20 8F 8C   JSR &8C8F
      8C80   A9 00      LDA #&00
-.C8C82
+.wrch28
      8C82   8D E5 8C   STA &8CE5
-.C8C85
+.wrch29
      8C85   AD EB 8C   LDA &8CEB
      8C88   AE EC 8C   LDX &8CEC
      8C8B   AC ED 8C   LDY &8CED
@@ -13737,7 +13737,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8C95   C9 19      CMP #&19
      8C97   90 02      BCC &8C9B
      8C99   A9 00      LDA #&00
-.C8C9B
+.prlf1
      8C9B   8D E6 8C   STA &8CE6
      8C9E   60         RTS
 .L8C9F
@@ -13806,11 +13806,11 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CE8   00
      8CE9   00
      8CEA   00
-.L8CEB
+.characterOSWRCH
      8CEB   00
-.L8CEC
+.xStoreOS
      8CEC   00
-.L8CED
+.yStoreOS
      8CED   00
 .L8CEE
      8CEE   00
@@ -13929,9 +13929,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8DA4   E6 F2      INC &F2
      8DA6   D0 02      BNE &8DAA
      8DA8   E6 F3      INC &F3
-.C8DAA
+.font1
      8DAA   A0 07      LDY #&07
-.loop_C8DAC
+.font2
      8DAC   B1 F0      LDA (&F0),Y
      8DAE   91 F2      STA (&F2),Y
      8DB0   88         DEY

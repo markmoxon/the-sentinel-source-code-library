@@ -20,6 +20,8 @@
 \   * The "|" character at ASCII 124 (&7C) is replaced by a chequered flag end
 \     cap
 \
+\ The last two characters are from Revs and aren't used in this game.
+\
 \ ******************************************************************************
 
 .UpdateFont
