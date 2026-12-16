@@ -27,9 +27,9 @@
 
  CLI                    \ Re-enable interrupts
 
-                        \ We now set up page &7000 for storing the game's four
-                        \ sprite definitions, so we start by zeroing the entire
-                        \ page
+                        \ We now set up the page at SPRITES for storing the
+                        \ game's four sprite definitions, so we start by zeroing
+                        \ the entire page
 
  LDX #0                 \ Set a counter in X to count 256 bytes
 
@@ -37,12 +37,11 @@
 
 .entr1
 
- STA &7000,X            \ Zero the X-th byte of the page at &7000
+ STA SPRITES,X          \ Zero the X-th byte of the page at SPRITES
 
  DEX                    \ Decrement the byte counter
 
- BNE entr1              \ Loop back until we have zeroed the whole page from
-                        \ &7000 to &7FFF
+ BNE entr1              \ Loop back until we have zeroed the whole page
 
                         \ We now set up the sprite pointers for when screen
                         \ memory is from &7C00 to &7FFF
@@ -56,23 +55,25 @@
                         \ sprite definitions, divided by 64
                         \
                         \ In the ConfigureMachine routine we configured the
-                        \ VIC-II to use bank 1 from &4000 to &7FFF
+                        \ VIC-II to use bank 1 from &4000 to &7FFF, and the
+                        \ sprite definitions are at SPRITES, which is set to
+                        \ &7000
 
  LDA #&C0               \ Set the pointer for sprite 0 to the following:
  STA &7FF8              \
-                        \   &4000 + &C0 * 64 = &7000
+                        \   &4000 + &C0 * 64 = &7000 = SPRITES + &00
 
  LDA #&C1               \ Set the pointer for sprite 1 to the following:
  STA &7FF9              \
-                        \   &4000 + &C1 * 64 = &7040
+                        \   &4000 + &C1 * 64 = &7040 = SPRITES + &40
 
  LDA #&C2               \ Set the pointer for sprite 2 to the following:
  STA &7FFA              \
-                        \   &4000 + &C2 * 64 = &7080
+                        \   &4000 + &C2 * 64 = &7080 = SPRITES + &80
 
  LDA #&C3               \ Set the pointer for sprite 3 to the following:
  STA &7FFB              \
-                        \   &4000 + &C3 * 64 = &70C0
+                        \   &4000 + &C3 * 64 = &70C0 = SPRITES + &C0
 
                         \ We now create the sprite for the sights, which looks
                         \ like this, where a dot is transparent and the numbers
@@ -110,32 +111,32 @@
                         \   1B-1D   00000000 00010000 00000000
                         \   1E-20   00000000 00100000 00000000
                         \
-                        \ The sprite definition for sprite 0 lives at &7000,
+                        \ The sprite definition for sprite 0 lives at SPRITES,
                         \ which has already been filled with zeroes, so now we
                         \ just poke in the non-zero values from above
 
  LDA #%00100000         \ Set three bytes of the top and bottom crosshairs
- STA &7001
- STA &7007
- STA &700D
- STA &7013
- STA &7019
- STA &701F
+ STA SPRITES+&01
+ STA SPRITES+&07
+ STA SPRITES+&0D
+ STA SPRITES+&13
+ STA SPRITES+&19
+ STA SPRITES+&1F
 
  LDA #%00010000         \ Set two bytes of the top and bottom crosshairs
- STA &7004
- STA &700A
- STA &7016
- STA &701C
+ STA SPRITES+&04
+ STA SPRITES+&0A
+ STA SPRITES+&16
+ STA SPRITES+&1C
 
  LDA #%10011001         \ Set the left arm of the crosshairs
- STA &700F
+ STA SPRITES+&0F
 
  LDA #%10011001         \ Set the centre of the crosshairs
- STA &7010
+ STA SPRITES+&10
 
  LDA #%10011000         \ Set the right arm of the crosshairs
- STA &7011
+ STA SPRITES+&11
 
  LDA #%00001110         \ Set bits 1 to 3 of VIC register &10 to set bit 9 of
  STA VIC+&10            \ the x-coordinate for sprites 1 to 3, so when we set

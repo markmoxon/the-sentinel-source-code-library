@@ -75,17 +75,25 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA lastScannerState   \ ???
- BEQ scan1
- LDA #&0E
+ LDA lastScannerState   \ If the new state of the scanner is 0 then jump to
+ BEQ scan1              \ scan1 to set scannerBlock to zero, so we disable the
+                        \ three scanner sprites and blank the scanner
+
+ LDA #%00001110         \ If we get here then the new state of the scanner is
+                        \ not 0, so set bits 1 to 3 of A so we enable the three
+                        \ below
 
 .scan1
 
- STA scannerBlock
- LDA VIC+&15
- AND #&F1
- ORA scannerBlock
- STA VIC+&15
+ STA scannerBlock       \ Store the sprite configuration in scannerBlock so we
+                        \ can use it in the following block (we overwrite it
+                        \ afterwards)
+
+ LDA VIC+&15            \ Set bits 1 to 3 of VIC register &15 to the value in A,
+ AND #%11110001         \ so we disable sprites 1 to 3 if the new state of the
+ ORA scannerBlock       \ scanner is 0 (so the scanner is blank), or enable them
+ STA VIC+&15            \ otherwise (so the scanner is populated by the three
+                        \ sprites)
 
 ENDIF
 
@@ -131,20 +139,70 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDX scannerBlock       \ ???
- LDA L16AD-1,X
- STA screenAddr
- LDA #&70
- STA screenAddr+1
- LDY #9
+                        \ The scanner is displayed with sprites 1 to 3 from left
+                        \ to right, in the following fixed positions (which were
+                        \ configured in the Entry routine):
+                        \
+                        \   * Sprite 1 at pixel coordinate (264, 51)
+                        \
+                        \   * Sprite 2 at pixel coordinate (288, 51)
+                        \
+                        \   * Sprite 3 at pixel coordinate (312, 51)
+                        \
+                        \ Each sprite is three bytes wide, so the addresses of
+                        \ the top row of the scanner contents are as follows:
+                        \
+                        \   * Sprite 1's top row is at SPRITES + &40, &41, &42
+                        \
+                        \   * Sprite 2's top row is at SPRITES + &80, &81, &82
+                        \
+                        \   * Sprite 3's top row is at SPRITES + &C0, &C1
+                        \
+                        \ The scanner is eight pixel bytes wide, so we only need
+                        \ two bytes at the top of sprite 3
+                        \
+                        \ The scannerSprite table contains these offsets in
+                        \ reverse order (as we are decrementing the counter in
+                        \ scannerBlock to work along the scanner), and the
+                        \ counter is going from 8 to 1 rather than 7 to 0
+                        \
+                        \ So we can work out the address of the top pixel byte
+                        \ in the relevant sprite for the scanner block we are
+                        \ updating, by fetching the offset from entry X - 1 in
+                        \ the scannerSprite table and adding the offset to
+                        \ SPRITES
+
+ LDX scannerBlock       \ Set screenAddr(1 0) = SPRITES + entry X-1 from the
+ LDA scannerSprite-1,X  \                       scannerSprite table
+ STA screenAddr         \
+ LDA #HI(SPRITES)       \ So screenAddr(1 0) is the address of the top pixel
+ STA screenAddr+1       \ byte in the sprite we want to update
+
+ LDY #9                 \ We now populate the top four pixel bytes in the sprite
+                        \ to fill this part of the scanner
+                        \
+                        \ Each sprite is three pixels wide, so we set an offset
+                        \ into the sprite definition in Y for the byte we want
+                        \ to update, and decrement by three on each loop to work
+                        \ our way through the four pixel rows (as decrementing
+                        \ by three will move up one row in the definition)
+                        \
+                        \ Y therefore iterates through 9, 6, 3 and 0 from the
+                        \ start of the sprite definition, which we can use as an
+                        \ offset from screenAddr(1 0) for the pixel byte we need
+                        \ to update
 
 .scan3
 
- DEC scan4+1
+ DEC scan4+1            \ Decrement the address in the LDA instruction at scan4
+                        \ so we work our way backwards through the set of random
+                        \ numbers atrandomStatic
 
 .scan4
 
- LDA randomStatic
+ LDA randomStatic       \ Set A to the next random number from the page of 256
+                        \ random numbers at randomStatic, which we randomised
+                        \ in the Entry routine
 
 ENDIF
 
@@ -181,8 +239,8 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- DEY                    \ ???
- DEY
+ DEY                    \ Decrement the sprite byte counter in Y by three to
+ DEY                    \ move up a row in the sprite definition
  DEY
 
 ENDIF

@@ -62,6 +62,10 @@
                         \ to configure the Commodore 64 memory layout (see page
                         \ 260 of the Programmer's Reference Guide)
 
+ SPRITES = &7000        \ The address of the four sprite definitions (sprite 0
+                        \ contains the sights, sprites 1 to 3 are the scanner
+                        \ contents)
+
  VIC = &D000            \ Registers for the VIC-II video controller chip, which
                         \ are memory-mapped to the 46 bytes from &D000 to &D02E
                         \ (see page 454 of the Programmer's Reference Guide)
@@ -268,20 +272,7 @@ INCLUDE "library/common/main/variable/scannerstatic.asm"
 INCLUDE "library/common/main/variable/scannerblock.asm"
 INCLUDE "library/common/main/variable/scannerstate.asm"
 INCLUDE "library/common/main/variable/scannerpixelbyte.asm"
-
-\ ******************************************************************************
-\
-\       Name: L16AD
-\       Type: Variable
-\   Category: Scanner/energy row
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.L16AD
-
- EQUB &C1, &C0, &82, &81, &80, &42, &41, &40
-
+INCLUDE "library/c64/main/variable/scannersprite.asm"
 INCLUDE "library/common/main/subroutine/applyenemytactics.asm"
 INCLUDE "library/common/main/subroutine/moveontonextenemy.asm"
 INCLUDE "library/common/main/subroutine/applytactics_part_1_of_10.asm"
@@ -822,13 +813,13 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  BEQ wrch4
  LDA characterOSWRCH
  ASL A
- STA L8CE5
+ STA xTextCursor
  JMP wrch10
 
 .wrch4
 
  LDA characterOSWRCH
- STA L8CE6
+ STA yTextCursor
  JMP wrch9
 
 .wrch5
@@ -909,34 +900,34 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
  CMP #9
  BNE wrch15
- LDA L8CE5
+ LDA xTextCursor
  CLC
  ADC #2
- CMP #&28
+ CMP #40
  BCC wrch14
  LDA #0
 
 .wrch14
 
- STA L8CE5
+ STA xTextCursor
  JMP wrch29
 
 .wrch15
 
  CMP #8
  BNE wrch18
- DEC L8CE5
- DEC L8CE5
+ DEC xTextCursor
+ DEC xTextCursor
  BPL wrch17
- DEC L8CE6
+ DEC yTextCursor
  BPL wrch16
- LDA #&18
- STA L8CE6
+ LDA #24
+ STA yTextCursor
 
 .wrch16
 
- LDA #&26
- STA L8CE5
+ LDA #38
+ STA xTextCursor
 
 .wrch17
 
@@ -954,7 +945,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  CMP #&0D
  BNE wrch20
  LDA #0
- STA L8CE5
+ STA xTextCursor
  JMP wrch29
 
 .wrch20
@@ -1025,11 +1016,11 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  CLC
  ADC #&80
  STA &00F1
- LDA L8CE6
+ LDA yTextCursor
  ASL A
  ASL A
  CLC
- ADC L8CE6
+ ADC yTextCursor
  STA L8CE7
  LDA #0
  ASL L8CE7
@@ -1041,7 +1032,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  STA L8CE8
  LDA L8CE7
  CLC
- ADC L8CE5
+ ADC xTextCursor
  STA L8CE1
  STA osword10Block
  LDA L8CE8
@@ -1098,7 +1089,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  JSR PrintCharacterHalf
  DEY
  BPL wrch27
- LDA L8CE5
+ LDA xTextCursor
  CLC
  ADC #2
  CMP #&28
@@ -1108,7 +1099,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .wrch28
 
- STA L8CE5
+ STA xTextCursor
 
 .wrch29
 
@@ -1126,28 +1117,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
  RTS                    \ Return from the subroutine
 
-\ ******************************************************************************
-\
-\       Name: PrintLineFeed
-\       Type: Subroutine
-\   Category: Text
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.PrintLineFeed
-
- LDA L8CE6              \ ???
- CLC
- ADC #1
- CMP #&19
- BCC prlf1
- LDA #0
-
-.prlf1
-
- STA L8CE6
- RTS
+INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 
 \ ******************************************************************************
 \
@@ -1334,31 +1304,8 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
  EQUB 0
 
-\ ******************************************************************************
-\
-\       Name: L8CE5
-\       Type: Variable
-\   Category: Text
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.L8CE5
-
- EQUB 0
-
-\ ******************************************************************************
-\
-\       Name: L8CE6
-\       Type: Variable
-\   Category: Text
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.L8CE6
-
- EQUB 0
+INCLUDE "library/c64/main/variable/xtextcursor.asm"
+INCLUDE "library/c64/main/variable/ytextcursor.asm"
 
 \ ******************************************************************************
 \

@@ -5108,7 +5108,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      16AA   FF
      16AB   FF
      16AC   FF
-.L16AD
+.scannerSprite
      16AD   C1
      16AE   C0
      16AF   82
@@ -13796,9 +13796,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CE3   FF
 .L8CE4
      8CE4   00
-.L8CE5
+.xTextCursor
      8CE5   00
-.L8CE6
+.yTextCursor
      8CE6   00
 .L8CE7
      8CE7   00
