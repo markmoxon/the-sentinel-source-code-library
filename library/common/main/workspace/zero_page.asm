@@ -230,7 +230,7 @@ ENDIF
 IF _C64_VERSION
                         \
                         \   * 3 = overflow buffer (for drawing objects that are
-                        \         too wide to fit into the column buffer) ???
+                        \         too wide to fit into the column buffer)
 ENDIF
 
 .bufferOriginHi
@@ -1535,9 +1535,9 @@ IF _C64_VERSION
 
 .soundIRQ
 
- SKIP 1                 \ A toggle to determine whether the current raster
-                        \ interrupt should update the sound effects in the SID
-                        \ ship
+ SKIP 1                 \ A toggle to determine whether the current interrupt
+                        \ should update the sound effects in the SID ship, so
+                        \ we only update the sound every other frame
 
  ORG &00F0
 

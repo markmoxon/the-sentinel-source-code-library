@@ -2280,155 +2280,323 @@ INCLUDE "library/common/main/subroutine/drawicon.asm"
 INCLUDE "library/c64/main/variable/screenstrip.asm"
 INCLUDE "library/c64/main/variable/screenstripline.asm"
 INCLUDE "library/c64/main/variable/screenstripaddr.asm"
+INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 
 \ ******************************************************************************
 \
-\       Name: L9593
+\       Name: topScreenStrip
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: The number of the screen strip at the top of the screen
 \
 \ ******************************************************************************
 
-.L9593
+.topScreenStrip
 
- EQUB 2
+ EQUB 0
 
-\ ******************************************************************************
-\
-\       Name: L9594
-\       Type: Variable
-\   Category: Graphics
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.L9594
-
- EQUB 0, 0
+ EQUB &00               \ This byte appears to be unused
 
 \ ******************************************************************************
 \
-\       Name: sub_C9596
+\       Name: SetupScreenStrips
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: ???
+\    Summary: Popluate the screenStripLine table with the raster interrupt lines
+\             for the screen strip
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine popluates the screenStripLine table.
+\
+\ The screenStripLine table contains a number for each screen strip. This is the
+\ number of the raster line that runs through the middle of the last character
+\ row of that screen strip, which is where the interrupt handler switches the
+\ character set to the new screen strip.
+\
+\ The last row of each screen strip contains the same content as the first row
+\ of the next screen strip, so the switch between character sets is not visible
+\ on-screen (as the content of that character row is the same in both strips).
+\
+\ The visible screen on a PAL system runs from raster line 50 to 250, with the
+\ screen border above and below, so that's a screen height of 200 pixels. There
+\ are five screen strips, each of which is 40 pixels, or five character rows
+\ tall.
+
+\ The duplicate row at the bottom of each strip is in addition to the five rows
+\ of content, so each strip actually consists of five rows of unique content
+\ plus an extra row of duplicate content from the next strip. It might help to
+\ think of the duplicate row as overlapping the first row of the next strip.
+\
+\ Ignoring the duplicate rows, the layout of the visible part of an unscrolled
+\ landscape screen looks like this in terms of raster lines:
+\
+\    51 -  90    Screen strip 4
+\    91 - 130    Screen strip 3
+\   131 - 170    Screen strip 2
+\   171 - 210    Screen strip 1
+\   211 - 250    Screen strip 0
+\
+\ To display each strip, the raster interrupt needs to fire between each strip,
+\ so we can switch the character set from one strip to the next. To ensure that
+\ the switchover isn't visible, we allow for a couple of raster lines to be
+\ drawn from the duplicate row at the end of the first strip before switching to
+\ the new character set, so we set the raster interrupts at two lines after the
+\ start of each strip, like this:
+\
+\    51 -  90    Screen strip 4, fire raster interrupt at 53 to swap to strip 4
+\    91 - 130    Screen strip 3, fire raster interrupt at 93 to swap to strip 3
+\   131 - 170    Screen strip 2, fire raster interrupt at 133 to swap to strip 2
+\   171 - 210    Screen strip 1, fire raster interrupt at 173 to swap to strip 1
+\   211 - 250    Screen strip 0, fire raster interrupt at 213 to swap to strip 0
+\
+\ The latter figures (53, 83 etc.) are stored in the screenStripLine table.
+\
+\ The above examples are from an unscrolled landscape screen, such as the
+\ initial landscape at the start of the game before any keys have beeen pressed.
+\ Panning the landscape vertically changes these figures.
+\
+\ The amount of scrolling is stored in the xScreenOffset and yScreenOffset
+\ variables. These start at (0, 0) for the unscrolled landscape, and they
+\ effectively demote the origin of the visible screen in terms of character
+\ blocks, so (xScreenOffset, yScreenOffset) is the location of the character
+\ block within screen memory that's shown at the top-left corner of the screen.
+\
+\ This means that:
+\
+\   * Panning right moves the landscape to the left, increasing xScreenOffset
+\
+\   * Panning left moves the landscape to the right, decreasing xScreenOffset
+\
+\   * Panning down moves the landscape up the screen, increasing yScreenOffset
+\
+\   * Panning up moves the landscape down the screen, decreasing yScreenOffset
+\
+\ For the raster line calculations, we only care about yScreenOffset. When the
+\ screen is first set up and nothing has been scrolled, then the strips appear
+\ on-screen in order, from the top down as 4, 3, 2, 1 and 0. But if the screen
+\ has been panned then there may be a different strip number at the top, even
+\ though the overall order will remain the same (with a decreasing strip number
+\ as we go down the screen).
+\
+\ We therefore need to apply the amount of vertical scrolling in yScreenOffset
+\ to the raster line numbers to ensure that they are in the correct order for
+\ the strips on-screen. If we consider the raster interrupt at line 133, where
+\ we switch from strip 3 to strip 2 in the unscrolled view, then we apply the
+\ vertical scroll like this as there are eight raster lines in each character
+\ row):
+\
+\   133 - (yScreenOffset * 8)
+\
+\ You can think about it like this: when the screen starts out with no panning
+\ applied, yScreenOffset is zero. If we pan the screen down by yScreenOffset
+\ character word, then the screen contents moves up by yScreenOffset * 8 pixels,
+\ so any content that was on raster line 133 before the pan would now be on
+\ raster line 133 - (yScreenOffset * 8), i.e. further up the screen by the
+\ amount of scrolling. So the routine applies this to each of the raster line
+\ calculations to get the correct line value.
+\
+\ As a concrete example, when panning up, the screen moves down by eight
+\ character rows, one row at a time. So the content on raster line 133 would
+\ change to the following values on each subsequent call to SetupScreenStrips:
+\
+\   133, 125, 118, 110, 102, 94, 86, 78, 70
+\
+\ These lines are the points where we need to change the character set between
+\ screen strips at each point in the eight-step panning action.
 \
 \ ******************************************************************************
 
-.sub_C9596
+.SetupScreenStrips
 
- LDX #0                 \ ???
- LDA yScreenOffset
- ASL A
- ASL A
- ASL A
- EOR #&FF
- SEC
- ADC #&FD
- JMP C95AE
+ LDX #0                 \ We calculate the raster lines for five screen strips,
+                        \ so set a screen strip counter in X which we will
+                        \ iterate through 0, 4, 3, 2 and 1
 
-.C95A5
+ LDA yScreenOffset      \ Set A = 253 - (yScreenOffset * 8)
+ ASL A                  \
+ ASL A                  \ So A contains raster line 253, but with the correct
+ ASL A                  \ amount of vertical scrolling applied
+ EOR #&FF               \
+ SEC                    \ Specifically, either A or A - 200 gives us the raster
+ ADC #253               \ line in the middle of the last character row in screen
+                        \ strip 0 (the amount of scrolling determines whether we
+                        \ need to subtract 200 to get within the visible range
+                        \ of 51 to 250)
 
- BPL C95A9
- LDX #4
+ JMP strp3              \ Jump into the main loop at strp3 to start the
+                        \ calculation from raster line A and screen strip X = 0,
+                        \ with X iterating through 0, 4, 3, 2 and 1
 
-.C95A9
+.strp1
 
- CLC
- ADC #40
- BCS C95B2
+ BPL strp2              \ If X is positive then skip the following instruction,
+                        \ as X is one of 3, 2, 1 (as we jumped here with a BNE)
 
-.C95AE
+ LDX #4                 \ If we get here then we decremented X from 0 to 1, so
+                        \ set X = 4 so X iterates through 0, 4, 3, 2 and 1
 
- CMP #251
- BCC C95B4
+.strp2
 
-.C95B2
+ CLC                    \ Set A = A + 40
+ ADC #40                \
+                        \ So we move the raster line down by a screen strip (as
+                        \ each screen strip is five charater rows or 40 raster
+                        \ lines tall)
 
- SBC #200
+ BCS strp4              \ If the addition overflowed then the raster line in A
+                        \ just went past the bottom of the screen, so jump to
+                        \ strp4 to subtract 200 to move us back up the screen
+                        \ by the screen height
 
-.C95B4
+.strp3
 
- CMP #&33
- BCS C95BA
- ADC #200
+                        \ This is the entry point for the loop, in which we do
+                        \ the following:
+                        \
+                        \   * Check whether the raster line in A has moved
+                        \     outside the visible range 51 to 250, and if it has
+                        \     then add or subtract 200 to roll it back around
+                        \     and into the visible range again
+                        \
+                        \   * Store A in the screenStripLine table
+                        \
+                        \   * Jump up to strp1 to add 40 to the raster line in A
+                        \     to move it down a strip
+                        \
+                        \   * Repeat this process until we have done all five
+                        \     raster lines
+                        \
+                        \ This creates a sequence of raster lines that start at
+                        \ the end of strip 0 and work down the screen i
 
-.C95BA
+ CMP #251               \ If A < 251 then the raster line in A is within the
+ BCC strp5              \ visible screen (which goes from raster line 51 to 250
+                        \ inclusive on a PAL screen), so jump to strp5
 
- STA screenStripLine,X
- CMP #91
- BCS C95C4
- STX L9594
+                        \ If we get here then A >= 251 and the raster line in A
+                        \ is off the bottom of the visible screen
 
-.C95C4
+.strp4
 
- DEX
- BNE C95A5
- LDX L9594
+                        \ If we get here then we have either moved past the
+                        \ bottom of the screen or we are after raster line 251,
+                        \ so we need to subtract 200 to move us back up the
+                        \ screen by the screen height
 
- STX screenStrip        \ Update screenStrip with the number of the screen strip
-                        \ we are about to draw
+ SBC #200               \ Set A = A - 200
+                        \
+                        \ So the raster line is on-screen again
+                        \
+                        \ The subtraction works because we only ever get here
+                        \ when the C flag is set
+
+.strp5
+
+ CMP #51                \ If A >= 51 then the raster line in A is within the
+ BCS strp6              \ visible screen (which goes from raster line 51 to 250
+                        \ inclusive on a PAL screen), so jump to strp6
+
+                        \ If we get here then A < 51 and the raster line in A
+                        \ is before the beginning of the visible screen, so we
+                        \ need to add 200 to move us back down the screen by
+                        \ the screen height
+
+ ADC #200               \ Set A = A + 200
+                        \
+                        \ So the raster line is on-screen again
+                        \
+                        \ The addition works because we only ever get here
+                        \ when the C flag is clear
+
+.strp6
+
+ STA screenStripLine,X  \ Store the raster line in A in screenStripLine for
+                        \ strip number X, so this sets the the raster line for
+                        \ the middle of the last character row in screen strip X
+
+ CMP #91                \ If A < 91 then X is the screen strip at the top of the
+ BCS strp7              \ screen, so set topScreenStrip to the strip number in X
+ STX topScreenStrip
+
+.strp7
+
+ DEX                    \ Decrement the screen strip counter in X
+
+ BNE strp1              \ Loop back to strp1 so X iterates through 0, 4, 3, 2
+                        \ and 1
+
+                        \ We now configure the first raster interrupt, which
+                        \ fires in the middle of the last character row of the
+                        \ strip at the top of the screen
+
+ LDX topScreenStrip     \ Set screenStrip to the number of the screen strip at
+ STX screenStrip        \ the top of the screen, as this is the first to be
+                        \ drawn by the raster line
 
  LDA screenStripLine,X  \ Set VIC register &12 to the X-th entry from the table
  STA VIC+&12            \ at screenStripLine, which contains the raster line for
-                        \ the next strip line (i.e. the next strip line down the
-                        \ screen, which has a strip lower number as we are
-                        \ working through them in reverse numerical order)
+                        \ the middle of the last character row of the strip at
+                        \ the top of the screen
 
  LDA VIC+&11            \ Clear bit 7 of VIC register &11 to set the raster
  AND #%01111111         \ interrupt to be generated at the scan line we just set
- STA VIC+&11            \ in VIC register &12, so that it is generated at the
-                        \ start of the next screen strip
+ STA VIC+&11            \ in VIC register &12
 
  LDA screenStripAddr,X  \ Set VIC register &18 to the X-th entry from the table
  STA VIC+&18            \ at screenStripAddr, which sets the addresses of
                         \ character memory for the strip we are about to draw,
                         \ as follows:
                         \
-                        \   * When drawing strip 4 at the top of the screen,
-                        \     character memory is at offset &0000 to &07FF,
-                        \     which is &4000 to &47FF within VIC-II bank 1
+                        \   * When drawing strip 4, character memory is at
+                        \     offset &0000 to &07FF, which is &4000 to &47FF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 3 further down the screen,
-                        \     character memory is at offset &0800 to &0FFF,
-                        \     which is &4800 to &4FFF within VIC-II bank 1
+                        \   * When drawing strip 3, character memory is at
+                        \     offset &0800 to &0FFF, which is &4800 to &4FFF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 2 in the middle of the screen,
-                        \     character memory is at offset &1000 to &17FF,
-                        \     which is &5000 to &57FF within VIC-II bank 1
+                        \   * When drawing strip 2, character memory is at
+                        \     offset &1000 to &17FF, which is &5000 to &57FF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 1 further down the screen,
-                        \     character memory is at offset &1800 to &1FFF,
-                        \     which is &5800 to &5FFF within VIC-II bank 1
+                        \   * When drawing strip 1, character memory is at
+                        \     offset &1800 to &1FFF, which is &5800 to &5FFF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 0 at the bottom of the screen,
-                        \     character memory is at offset &2000 to &27FF,
-                        \     which is &6000 to &67FF within VIC-II bank 1
+                        \   * When drawing strip 0, character memory is at
+                        \     offset &2000 to &27FF, which is &6000 to &67FF
+                        \     within VIC-II bank 1
                         \
                         \ Screen memory remains at offset &3C00 to &3FFF
                         \ throughout the drawing process (i.e. &7C00 to &7FFF
-                        \ within VIC-II bank 1
+                        \ within VIC-II bank 1)
 
  TXA                    \ Set A = X + 2
  CLC                    \
- ADC #2                 \ So A iterates through the range 6, 5, 4, 3, 2 as the
-                        \ strips are drawn from top to bottom
+ ADC #2                 \ X contains the number of the screen strip at the top
+                        \ of the screen, and the strip numbers ascend as we
+                        \ move up the screen, so X + 1 would contain the number
+                        \ of the bottom strip on-screen, and X + 2 contains the
+                        \ number of the penultimate strip on-screen
 
  CMP #5                 \ If A < 5 then skip the following instruction
- BCC C95EB
+ BCC strp8
 
  SBC #5                 \ Set A = A - 5
                         \
-                        \ So A iterates through the range 1, 0, 4, 3, 2 as the
-                        \ strips are drawn from top to bottom
+                        \ This ensures that A is in the range 0 to 4 by setting
+                        \ A = A mod 5, so it's a valid strip number
                         \
                         \ The subtraction works because we know the C flag is
                         \ set
 
-.C95EB
+.strp8
 
- STA L9593              \ Store the value of A in L9593
+ STA doGameInterrupts   \ Store the value of A in doGameInterrupts, so we only
+                        \ run the game-related parts of the interrupt handler
+                        \ once on each frame (and specifically when the raster
+                        \ reaches the start of the penultimate strip on-screen)
 
  RTS                    \ Return from the subroutine
 
@@ -2828,16 +2996,16 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C98CC
+\       Name: ShowNewLandscape
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: ???
+\    Summary: Initialise the game screen and draw a new, unscrolled landscape
 \
 \ ******************************************************************************
 
-.sub_C98CC
+.ShowNewLandscape
 
- LDA #0                 \ ???
+ LDA #0                 \ Zero L0096 and L0097 ???
  STA L0096
  STA L0097
 
@@ -2846,7 +3014,7 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
                         \ corner of screen memory matches the first character
                         \ definition in character memory
 
- JSR sub_C9596          \ ???
+ JSR SetupScreenStrips          \ ???
 
  LDA #6                 \ Set VIC register &27 to set the colour for sprite 0 to
  STA VIC+&27            \ colour 6 (blue)
@@ -3705,7 +3873,7 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
  STY LB005
  JSR ShowScreenBuffer-2
- JSR sub_C9596
+ JSR SetupScreenStrips
  LDY LB005
  LDX #0
  CLC

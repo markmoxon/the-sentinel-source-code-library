@@ -147,50 +147,52 @@ IF _C64_VERSION
 .irqh2
 
  STX screenStrip        \ Update screenStrip with the number of the screen strip
-                        \ we are about to draw
+                        \ is about to be drawn by the raster line
 
  LDA screenStripLine,X  \ Set VIC register &12 to the X-th entry from the table
  STA VIC+&12            \ at screenStripLine, which contains the raster line for
-                        \ the next strip line (i.e. the next strip line down the
-                        \ screen, which has a strip lower number as we are
-                        \ working through them in reverse numerical order)
+                        \ the middle of the last character row of the strip we
+                        \ are about to draw
 
  LDA VIC+&11            \ Clear bit 7 of VIC register &11 to set the raster
  AND #%01111111         \ interrupt to be generated at the scan line we just set
- STA VIC+&11            \ in VIC register &12, so that it is generated at the
-                        \ start of the next screen strip
+ STA VIC+&11            \ in VIC register &12
 
  LDA screenStripAddr,X  \ Set VIC register &18 to the X-th entry from the table
  STA VIC+&18            \ at screenStripAddr, which sets the addresses of
                         \ character memory for the strip we are about to draw,
                         \ as follows:
                         \
-                        \   * When drawing strip 4 at the top of the screen,
-                        \     character memory is at offset &0000 to &07FF,
-                        \     which is &4000 to &47FF within VIC-II bank 1
+                        \   * When drawing strip 4, character memory is at
+                        \     offset &0000 to &07FF, which is &4000 to &47FF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 3 further down the screen,
-                        \     character memory is at offset &0800 to &0FFF,
-                        \     which is &4800 to &4FFF within VIC-II bank 1
+                        \   * When drawing strip 3, character memory is at
+                        \     offset &0800 to &0FFF, which is &4800 to &4FFF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 2 in the middle of the screen,
-                        \     character memory is at offset &1000 to &17FF,
-                        \     which is &5000 to &57FF within VIC-II bank 1
+                        \   * When drawing strip 2, character memory is at
+                        \     offset &1000 to &17FF, which is &5000 to &57FF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 1 further down the screen,
-                        \     character memory is at offset &1800 to &1FFF,
-                        \     which is &5800 to &5FFF within VIC-II bank 1
+                        \   * When drawing strip 1, character memory is at
+                        \     offset &1800 to &1FFF, which is &5800 to &5FFF
+                        \     within VIC-II bank 1
                         \
-                        \   * When drawing strip 0 at the bottom of the screen,
-                        \     character memory is at offset &2000 to &27FF,
-                        \     which is &6000 to &67FF within VIC-II bank 1
+                        \   * When drawing strip 0, character memory is at
+                        \     offset &2000 to &27FF, which is &6000 to &67FF
+                        \     within VIC-II bank 1
                         \
                         \ Screen memory remains at offset &3C00 to &3FFF
                         \ throughout the drawing process (i.e. &7C00 to &7FFF
-                        \ within VIC-II bank 1
+                        \ within VIC-II bank 1)
 
- CPX L9593              \ ???
- BEQ irqh4
+ CPX doGameInterrupts   \ If doGameInterrupts = X then this is the penultimate
+ BEQ irqh4              \ strip on-screen, which we chose in SetupScreenStrips
+                        \ as the point in the raster process where we should run
+                        \ the game-related parts of the interrupt handler
+                        \
+                        \ So jump to irqh4 to so this
 
  LDA drawLandscape      \ If bit 7 of drawLandscape is clear, skip the following
  BPL irqh3              \ to return from the interrupt handler
@@ -215,7 +217,12 @@ IF _C64_VERSION
                         \ If we get here then then the screen is either in
                         \ multicolour bitmap mode (so it's a title screen) or
                         \ it's in multicolour text mode (for the main game) and
-                        \ the strip number in X = L9593 above ???
+                        \ we have reached the screen strip in doGameInterrupts
+                        \
+                        \ In either case we now process the sound, and if
+                        \ gameplay is in progress, we run the game-related part
+                        \ of the interrupt handler (i.e. updating the enemy
+                        \ timers, the scanner and so on)
 
  LDA soundIRQ           \ If bit 7 of soundIRQ is set then jump to irqh13 via
  BMI irqh3              \ irqh3 to return from the interrupt handler
@@ -225,7 +232,7 @@ IF _C64_VERSION
 
  LDA #%10000000         \ Set bit 7 of soundIRQ so we do not process the sound
  STA soundIRQ           \ in the next interrupt (so this ensures we only process
-                        \ the sound on every other interrupt)
+                        \ the sound on every other frame)
 
 ENDIF
 
@@ -414,8 +421,9 @@ ENDIF
 
 IF _C64_VERSION
 
- LDA #0                 \ ???
- STA soundIRQ
+ LDA #0                 \ Clear bit 7 of soundIRQ so we process the sound in the
+ STA soundIRQ           \ next interrupt (so this ensures we only process the
+                        \ sound on every other frame)
 
 .irqh13
 

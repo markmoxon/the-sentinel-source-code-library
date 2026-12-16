@@ -15447,12 +15447,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9590   F4
      9591   F2
      9592   F0
-.L9593
+.doGameInterrupts
      9593   02
-.L9594
+.topScreenStrip
      9594   00
      9595   00
-.sub_C9596
+.SetupScreenStrips
      9596   A2 00      LDX #&00
      9598   A5 95      LDA &95
      959A   0A         ASL A
@@ -15462,28 +15462,28 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      959F   38         SEC
      95A0   69 FD      ADC #&FD
      95A2   4C AE 95   JMP &95AE
-.C95A5
+.strp1
      95A5   10 02      BPL &95A9
      95A7   A2 04      LDX #&04
-.C95A9
+.strp2
      95A9   18         CLC
      95AA   69 28      ADC #&28
      95AC   B0 04      BCS &95B2
-.C95AE
+.strp3
      95AE   C9 FB      CMP #&FB
      95B0   90 02      BCC &95B4
-.C95B2
+.strp4
      95B2   E9 C8      SBC #&C8
-.C95B4
+.strp5
      95B4   C9 33      CMP #&33
      95B6   B0 02      BCS &95BA
      95B8   69 C8      ADC #&C8
-.C95BA
+.strp6
      95BA   9D 89 95   STA &9589,X
      95BD   C9 5B      CMP #&5B
      95BF   B0 03      BCS &95C4
      95C1   8E 94 95   STX &9594
-.C95C4
+.strp7
      95C4   CA         DEX
      95C5   D0 DE      BNE &95A5
      95C7   AE 94 95   LDX &9594
@@ -15501,7 +15501,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      95E5   C9 05      CMP #&05
      95E7   90 02      BCC &95EB
      95E9   E9 05      SBC #&05
-.C95EB
+.strp8
      95EB   8D 93 95   STA &9593
      95EE   60         RTS
 .irqh1
@@ -15915,7 +15915,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      98C7   B1 62      LDA (&62),Y
      98C9   91 64      STA (&64),Y
      98CB   60         RTS
-.sub_C98CC
+.ShowNewLandscape
      98CC   A9 00      LDA #&00
      98CE   85 96      STA &96
      98D0   85 97      STA &97

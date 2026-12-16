@@ -161,7 +161,8 @@ ENDIF
 
 IF _C64_VERSION
 
- JSR sub_C98CC          \ ???
+ JSR ShowNewLandscape   \ Initialise the game screen and draw a new, unscrolled
+                        \ landscape
 
 ENDIF
 
