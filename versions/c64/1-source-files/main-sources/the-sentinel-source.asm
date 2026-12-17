@@ -499,19 +499,41 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
 \ ******************************************************************************
 \
-\       Name: L3A00
+\       Name: rowToCharAddrLo
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: A table to convert a screen buffer character row number into the
+\             address of that row within the character sets (low byte)
 \
 \ ******************************************************************************
 
-.L3A00
+.rowToCharAddrLo
 
- EQUB &40, &80, &C0, &00, &40, &00, &40, &80
- EQUB &C0, &00, &40, &00, &40, &80, &C0, &00
- EQUB &40, &00, &40, &80, &C0, &00, &40, &40
- EQUB &00
+ EQUB LO(characterSet4 + 40*8 * 1)
+ EQUB LO(characterSet4 + 40*8 * 2)
+ EQUB LO(characterSet4 + 40*8 * 3)
+ EQUB LO(characterSet4 + 40*8 * 4)
+ EQUB LO(characterSet4 + 40*8 * 5)
+ EQUB LO(characterSet3)
+ EQUB LO(characterSet3 + 40*8 * 1)
+ EQUB LO(characterSet3 + 40*8 * 2)
+ EQUB LO(characterSet3 + 40*8 * 3)
+ EQUB LO(characterSet3 + 40*8 * 4)
+ EQUB LO(characterSet2 + 40*8 * 5)
+ EQUB LO(characterSet2)
+ EQUB LO(characterSet2 + 40*8 * 1)
+ EQUB LO(characterSet2 + 40*8 * 2)
+ EQUB LO(characterSet2 + 40*8 * 3)
+ EQUB LO(characterSet1 + 40*8 * 4)
+ EQUB LO(characterSet1 + 40*8 * 5)
+ EQUB LO(characterSet1)
+ EQUB LO(characterSet1 + 40*8 * 1)
+ EQUB LO(characterSet1 + 40*8 * 2)
+ EQUB LO(characterSet0 + 40*8 * 3)
+ EQUB LO(characterSet0 + 40*8 * 4)
+ EQUB LO(characterSet0 + 40*8 * 5)
+ EQUB LO(characterSet0 + 40*8 * 1)
+ EQUB LO(characterSet4)
 
  EQUB &FF, &FF          \ These bytes appear to be unused
  EQUB &FF, &FF          \
@@ -520,19 +542,41 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
 \ ******************************************************************************
 \
-\       Name: L3A20
+\       Name: rowToCharAddrHi
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: A table to convert a screen buffer character row number into the
+\             address of that row within the character sets (low byte)
 \
 \ ******************************************************************************
 
-.L3A20
+.rowToCharAddrHi
 
- EQUB &41, &42, &43, &45, &46, &48, &49, &4A
- EQUB &4B, &4D, &56, &50, &51, &52, &53, &5D
- EQUB &5E, &58, &59, &5A, &63, &65, &66, &61
- EQUB &40
+ EQUB HI(characterSet4 + 40*8 * 1)
+ EQUB HI(characterSet4 + 40*8 * 2)
+ EQUB HI(characterSet4 + 40*8 * 3)
+ EQUB HI(characterSet4 + 40*8 * 4)
+ EQUB HI(characterSet4 + 40*8 * 5)
+ EQUB HI(characterSet3)
+ EQUB HI(characterSet3 + 40*8 * 1)
+ EQUB HI(characterSet3 + 40*8 * 2)
+ EQUB HI(characterSet3 + 40*8 * 3)
+ EQUB HI(characterSet3 + 40*8 * 4)
+ EQUB HI(characterSet2 + 40*8 * 5)
+ EQUB HI(characterSet2)
+ EQUB HI(characterSet2 + 40*8 * 1)
+ EQUB HI(characterSet2 + 40*8 * 2)
+ EQUB HI(characterSet2 + 40*8 * 3)
+ EQUB HI(characterSet1 + 40*8 * 4)
+ EQUB HI(characterSet1 + 40*8 * 5)
+ EQUB HI(characterSet1)
+ EQUB HI(characterSet1 + 40*8 * 1)
+ EQUB HI(characterSet1 + 40*8 * 2)
+ EQUB HI(characterSet0 + 40*8 * 3)
+ EQUB HI(characterSet0 + 40*8 * 4)
+ EQUB HI(characterSet0 + 40*8 * 5)
+ EQUB HI(characterSet0 + 40*8 * 1)
+ EQUB HI(characterSet4)
 
  EQUB &00, &00          \ These bytes appear to be unused
  EQUB &00, &00
@@ -550,10 +594,11 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
 .L3A40
 
- EQUB &00, &00, &00, &00, &08, &00, &00, &00
- EQUB &00, &08, &00, &00, &00, &00, &08, &00
- EQUB &00, &00, &00, &08, &00, &00, &00, &00
- EQUB &20
+ EQUB &00, &00, &00, &00, &08 \ Add this to get address of second copy in x2?
+ EQUB &00, &00, &00, &00, &08
+ EQUB &00, &00, &00, &00, &08
+ EQUB &00, &00, &00, &00, &08
+ EQUB &00, &00, &00, &00, &20
 
  EQUB &FF, &FF          \ These bytes appear to be unused
  EQUB &FF, &FF          \
@@ -571,10 +616,11 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
 .L3A60
 
- EQUB &00, &28, &50, &78, &A0, &C8, &00, &28
- EQUB &50, &78, &A0, &C8, &00, &28, &50, &78
- EQUB &A0, &C8, &00, &28, &50, &78, &A0, &C8
- EQUB &28
+ EQUB 0, 40, 80, 120, 160, 200  \ Start char number for each row in char screen?
+ EQUB 0, 40, 80, 120, 160, 200
+ EQUB 0, 40, 80, 120, 160, 200
+ EQUB 0, 40, 80, 120, 160, 200
+ EQUB 40
 
  EQUB &00, &00, &00, &08, &00, &00, &00, &FE    \ These bytes appear to be
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ unused
@@ -2206,10 +2252,10 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 
  STA L94D0
  CLC
- ADC L3A00,X
+ ADC rowToCharAddrLo,X
  STA screenAddr
  STA L00A1
- LDA L3A20,X
+ LDA rowToCharAddrHi,X
  ADC #0
  STA screenAddr+1
  CLC
@@ -2278,7 +2324,7 @@ INCLUDE "library/common/main/variable/setpixelmask.asm"
 INCLUDE "library/common/main/subroutine/updateiconsscanner.asm"
 INCLUDE "library/common/main/subroutine/drawicon.asm"
 INCLUDE "library/c64/main/variable/screenstrip.asm"
-INCLUDE "library/c64/main/variable/screenstripline.asm"
+INCLUDE "library/c64/main/variable/rasterlines.asm"
 INCLUDE "library/c64/main/variable/screenstripaddr.asm"
 INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 
@@ -2299,17 +2345,17 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 
 \ ******************************************************************************
 \
-\       Name: SetupScreenStrips
+\       Name: SetupRasterLines
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: Popluate the screenStripLine table with the raster interrupt lines
+\    Summary: Popluate the rasterLines table with the raster interrupt lines
 \             for the screen strip
 \
 \ ------------------------------------------------------------------------------
 \
-\ This routine popluates the screenStripLine table.
+\ This routine popluates the rasterLines table.
 \
-\ The screenStripLine table contains a number for each screen strip. This is the
+\ The rasterLines table contains a number for each screen strip. This is the
 \ number of the raster line that runs through the middle of the last character
 \ row of that screen strip, which is where the interrupt handler switches the
 \ character set to the new screen strip.
@@ -2322,7 +2368,7 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 \ screen border above and below, so that's a screen height of 200 pixels. There
 \ are five screen strips, each of which is 40 pixels, or five character rows
 \ tall.
-
+\
 \ The duplicate row at the bottom of each strip is in addition to the five rows
 \ of content, so each strip actually consists of five rows of unique content
 \ plus an extra row of duplicate content from the next strip. It might help to
@@ -2350,7 +2396,7 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 \   171 - 210    Screen strip 1, fire raster interrupt at 173 to swap to strip 1
 \   211 - 250    Screen strip 0, fire raster interrupt at 213 to swap to strip 0
 \
-\ The latter figures (53, 83 etc.) are stored in the screenStripLine table.
+\ The latter figures (53, 83 etc.) are stored in the rasterLines table.
 \
 \ The above examples are from an unscrolled landscape screen, such as the
 \ initial landscape at the start of the game before any keys have beeen pressed.
@@ -2398,7 +2444,7 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 \
 \ As a concrete example, when panning up, the screen moves down by eight
 \ character rows, one row at a time. So the content on raster line 133 would
-\ change to the following values on each subsequent call to SetupScreenStrips:
+\ change to the following values on each subsequent call to SetupRasterLines:
 \
 \   133, 125, 118, 110, 102, 94, 86, 78, 70
 \
@@ -2407,7 +2453,7 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 \
 \ ******************************************************************************
 
-.SetupScreenStrips
+.SetupRasterLines
 
  LDX #0                 \ We calculate the raster lines for five screen strips,
                         \ so set a screen strip counter in X which we will
@@ -2459,7 +2505,7 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
                         \     then add or subtract 200 to roll it back around
                         \     and into the visible range again
                         \
-                        \   * Store A in the screenStripLine table
+                        \   * Store A in the rasterLines table
                         \
                         \   * Jump up to strp1 to add 40 to the raster line in A
                         \     to move it down a strip
@@ -2511,7 +2557,7 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
 
 .strp6
 
- STA screenStripLine,X  \ Store the raster line in A in screenStripLine for
+ STA rasterLines,X  \ Store the raster line in A in rasterLines for
                         \ strip number X, so this sets the the raster line for
                         \ the middle of the last character row in screen strip X
 
@@ -2534,8 +2580,8 @@ INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
  STX screenStrip        \ the top of the screen, as this is the first to be
                         \ drawn by the raster line
 
- LDA screenStripLine,X  \ Set VIC register &12 to the X-th entry from the table
- STA VIC+&12            \ at screenStripLine, which contains the raster line for
+ LDA rasterLines,X  \ Set VIC register &12 to the X-th entry from the table
+ STA VIC+&12            \ at rasterLines, which contains the raster line for
                         \ the middle of the last character row of the strip at
                         \ the top of the screen
 
@@ -2737,8 +2783,8 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 \       Name: ShowBufferColumn
 \       Type: Subroutine
 \   Category: Screen buffer
-\    Summary: Update the player's scrolling landscape view by copying a 2-pixel
-\             wide column from the screen buffer into screen memory
+\    Summary: Update the player's scrolling landscape view by copying a 4-pixel
+\             wide column from the screen buffer into the character set
 \
 \ ******************************************************************************
 
@@ -2758,20 +2804,20 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .C9777
 
- LDA L3A00,X
+ LDA rowToCharAddrLo,X
  CLC
  ADC L0092
  STA toAddr
- LDA L3A20,X
+ LDA rowToCharAddrHi,X
  ADC L0092+1
  STA toAddr+1
- JSR ShowBufferBlock
+ JSR CopyToCharacter
  LDA L3A40,X
  BEQ C979E
  CLC
  ADC toAddr+1
  STA toAddr+1
- JSR ShowBufferBlock
+ JSR CopyToCharacter
  LDA toAddr+1
  SEC
  SBC L3A40,X
@@ -2819,11 +2865,11 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA L0092+1
  LDX L0097
  LDY #0
- LDA L3A00,X
+ LDA rowToCharAddrLo,X
  CLC
  ADC L0092
  STA toAddr
- LDA L3A20,X
+ LDA rowToCharAddrHi,X
  ADC L0092+1
  STA toAddr+1
  LDA L3A40,X
@@ -2832,7 +2878,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  SEC
  SBC L0096
  TAX
- JSR ShowBufferBlocks
+ JSR CopyToCharacters
  LDX L0096
  BEQ return_40
  LDA toAddr
@@ -2842,7 +2888,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  LDA toAddr+1
  SBC #1
  STA toAddr+1
- JSR ShowBufferBlocks
+ JSR CopyToCharacters
 
 .return_40
 
@@ -2860,7 +2906,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  SEC
  SBC L0096
  TAX
- JSR ShowBufferBlocksx2
+ JSR CopyTo2Characters
  LDX L0096
  BEQ return_41
  LDA toAddr
@@ -2874,7 +2920,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  CLC
  ADC L982B
  STA toAddr2+1
- JSR ShowBufferBlocksx2
+ JSR CopyTo2Characters
 
 .return_41
 
@@ -2895,14 +2941,33 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 \ ******************************************************************************
 \
-\       Name: ShowBufferBlocksx2
+\       Name: CopyTo2Characters
 \       Type: Subroutine
 \   Category: Screen buffer
-\    Summary: ???
+\    Summary: Copy a specified number of eight-byte character blocks into two
+\             different character sets
+\
+\ ------------------------------------------------------------------------------
+\
+\ Arguments:
+\
+\   X                   The number of character blocks to copy
+\
+\   Y                   The offset from fromAddr(1 0) from which to copy the
+\                       eight-byte character blocks
+\
+\   fromAddr(1 0)       The source address from which we copy the eight-byte
+\                       character block
+\
+\   toAddr(1 0)         The first destination address to which we copy the
+\                       eight-byte character block
+\
+\   toAddr2(1 0)        The second destination address to which we copy the
+\                       eight-byte character block
 \
 \ ******************************************************************************
 
-.ShowBufferBlocksx2
+.CopyTo2Characters
 
  LDA (fromAddr),Y       \ ???
  STA (toAddr),Y
@@ -2944,19 +3009,35 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 .C986C
 
  DEX
- BNE ShowBufferBlocksx2
+ BNE CopyTo2Characters
  RTS
 
 \ ******************************************************************************
 \
-\       Name: ShowBufferBlocks
+\       Name: CopyToCharacters
 \       Type: Subroutine
 \   Category: Screen buffer
-\    Summary: ???
+\    Summary: Copy a specified number of eight-byte character blocks into a
+\             character set
+\
+\ ------------------------------------------------------------------------------
+\
+\ Arguments:
+\
+\   X                   The number of character blocks to copy
+\
+\   Y                   The offset from fromAddr(1 0) from which to copy the
+\                       eight-byte character blocks
+\
+\   fromAddr(1 0)       The source address from which we copy the eight-byte
+\                       character block
+\
+\   toAddr(1 0)         The destination address to which we copy the eight-byte
+\                       character block
 \
 \ ******************************************************************************
 
-.ShowBufferBlocks
+.CopyToCharacters
 
  LDA (fromAddr),Y       \ ???
  STA (toAddr),Y
@@ -2989,10 +3070,63 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 .C989E
 
  DEX
- BNE ShowBufferBlocks
+ BNE CopyToCharacters
  RTS
 
-INCLUDE "library/common/main/subroutine/showbufferblock.asm"
+\ ******************************************************************************
+\
+\       Name: CopyToCharacter
+\       Type: Subroutine
+\   Category: Screen buffer
+\    Summary: Copy an eight-byte character block into a character set
+\
+\ ------------------------------------------------------------------------------
+\
+\ Arguments:
+\
+\   fromAddr(1 0)       The source address from which we copy the eight-byte
+\                       character block
+\
+\   toAddr(1 0)         The destination address to which we copy the eight-byte
+\                       character block
+\
+\ ******************************************************************************
+
+.CopyToCharacter
+
+ LDY #0                 \ Copy byte #0 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ INY                    \ Copy byte #1 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ INY                    \ Copy byte #2 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ INY                    \ Copy byte #3 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ INY                    \ Copy byte #4 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ INY                    \ Copy byte #5 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ INY                    \ Copy byte #6 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ INY                    \ Copy byte #7 of fromAddr(1 0) to toAddr(1 0)
+ LDA (fromAddr),Y
+ STA (toAddr),Y
+
+ RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
@@ -3014,7 +3148,7 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
                         \ corner of screen memory matches the first character
                         \ definition in character memory
 
- JSR SetupScreenStrips          \ ???
+ JSR SetupRasterLines   \ ???
 
  LDA #6                 \ Set VIC register &27 to set the colour for sprite 0 to
  STA VIC+&27            \ colour 6 (blue)
@@ -3053,11 +3187,11 @@ INCLUDE "library/common/main/subroutine/showbufferblock.asm"
 .loop_C9904
 
  LDA iconData,X
- STA characterStrip4+240*8,X      \ Character 240 definition in strip 4 character set
- STA characterStrip3+240*8,X      \ Character 240 definition in strip 3 character set
- STA characterStrip2+240*8,X      \ Character 240 definition in strip 2 character set
- STA characterStrip1+240*8,X      \ Character 240 definition in strip 1 character set
- STA characterStrip0+240*8,X      \ Character 240 definition in strip 0 character set
+ STA characterSet4+240*8,X      \ Character 240 definition in character set 4
+ STA characterSet3+240*8,X      \ Character 240 definition in character set 3
+ STA characterSet2+240*8,X      \ Character 240 definition in character set 2
+ STA characterSet1+240*8,X      \ Character 240 definition in character set 1
+ STA characterSet0+240*8,X      \ Character 240 definition in character set 0
  DEX
  BPL loop_C9904
 
@@ -3873,7 +4007,7 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
  STY LB005
  JSR ShowScreenBuffer-2
- JSR SetupScreenStrips
+ JSR SetupRasterLines
  LDY LB005
  LDX #0
  CLC

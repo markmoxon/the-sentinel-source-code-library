@@ -3,7 +3,7 @@
 \       Name: ShowBufferColumn
 \       Type: Subroutine
 \   Category: Screen buffer
-\    Summary: Update the player's scrolling landscape view by copying a 2-pixel
+\    Summary: Update the player's scrolling landscape view by copying a 4-pixel
 \             wide column from the screen buffer into screen memory
 \  Deep dive: Panning and hardware scrolling
 \
@@ -30,7 +30,7 @@
 
 .dcol1
 
- JSR ShowBufferBlock    \ Copy an eight-byte 8x2-pixel character block from the
+ JSR ShowBufferBlock    \ Copy an eight-byte 8x4-pixel character block from the
                         \ screen buffer at fromAddr(1 0) into screen memory at
                         \ toAddr(1 0)
 

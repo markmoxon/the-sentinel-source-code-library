@@ -4,30 +4,30 @@
 \       Type: Workspace
 \    Address: &4000 to &67FF
 \   Category: Workspaces
-\    Summary: Character memory for the game screen, comprising five sets of 256
-\             character definitions, one for each 40x5-character screen strip
+\    Summary: Character memory for the game screen, into which the screen bitmap
+\             is copied from the screen buffers for the character mode screen
 \
 \ ******************************************************************************
 
  ORG &4000              \ Set the assembly address to &4000
 
-.characterStrip4
+.characterSet4
 
  SKIP 256 * 8           \ Character definitions for screen strip 4
 
-.characterStrip3
+.characterSet3
 
  SKIP 256 * 8           \ Character definitions for screen strip 3
 
-.characterStrip2
+.characterSet2
 
  SKIP 256 * 8           \ Character definitions for screen strip 2
 
-.characterStrip1
+.characterSet1
 
  SKIP 256 * 8           \ Character definitions for screen strip 1
 
-.characterStrip0
+.characterSet0
 
  SKIP 256 * 8           \ Character definitions for screen strip 0
 

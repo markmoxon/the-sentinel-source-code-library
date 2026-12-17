@@ -79,6 +79,6 @@ ENDIF
                         \ Otherwise we are panning left or right, and we are
                         \ scrolling right or left, so fall through into
                         \ ShowBufferColumn to update the player's scrolling
-                        \ landscape view by copying a two-pixel wide column from
-                        \ the screen buffer into screen memory
+                        \ landscape view by copying a four-pixel wide column
+                        \ from the screen buffer into screen memory
 

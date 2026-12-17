@@ -149,8 +149,8 @@ IF _C64_VERSION
  STX screenStrip        \ Update screenStrip with the number of the screen strip
                         \ is about to be drawn by the raster line
 
- LDA screenStripLine,X  \ Set VIC register &12 to the X-th entry from the table
- STA VIC+&12            \ at screenStripLine, which contains the raster line for
+ LDA rasterLines,X      \ Set VIC register &12 to the X-th entry from the table
+ STA VIC+&12            \ at rasterLines, which contains the raster line for
                         \ the middle of the last character row of the strip we
                         \ are about to draw
 
@@ -188,7 +188,7 @@ IF _C64_VERSION
                         \ within VIC-II bank 1)
 
  CPX doGameInterrupts   \ If doGameInterrupts = X then this is the penultimate
- BEQ irqh4              \ strip on-screen, which we chose in SetupScreenStrips
+ BEQ irqh4              \ strip on-screen, which we chose in SetupRasterLines
                         \ as the point in the raster process where we should run
                         \ the game-related parts of the interrupt handler
                         \

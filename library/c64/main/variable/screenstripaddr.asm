@@ -16,7 +16,7 @@
                         \   * Bits 1-3 = %100, so set the address of character
                         \     memory to offset &2000 to &27FF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &6000 to &67FF, i.e. characterStrip0)
+                        \     at &6000 to &67FF, i.e. characterSet0)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -29,7 +29,7 @@
                         \   * Bits 1-3 = %011, so set the address of character
                         \     memory to offset &1800 to &1FFF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &5800 to &5FFF, i.e. characterStrip1)
+                        \     at &5800 to &5FFF, i.e. characterSet1)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -42,7 +42,7 @@
                         \   * Bits 1-3 = %010, so set the address of character
                         \     memory to offset &1000 to &17FF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &5000 to &57FF, i.e. characterStrip2)
+                        \     at &5000 to &57FF, i.e. characterSet2)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -55,7 +55,7 @@
                         \   * Bits 1-3 = %001, so set the address of character
                         \     memory to offset &0800 to &0FFF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &4800 to &4FFF, i.e. characterStrip4)
+                        \     at &4800 to &4FFF, i.e. characterSet4)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II
@@ -68,7 +68,7 @@
                         \   * Bits 1-3 = %000, so set the address of character
                         \     memory to offset &0000 to &07FF within the VIC-II
                         \     bank at &4000 (so the screen's character memory is
-                        \     at &4000 to &47FF, i.e. characterStrip5)
+                        \     at &4000 to &47FF, i.e. characterSet5)
                         \
                         \   * Bits 4-7 = %1111, so set the address of screen
                         \     memory to offset &3C00 to &3FFF within the VIC-II

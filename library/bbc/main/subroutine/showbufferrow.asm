@@ -32,7 +32,7 @@
 
 .drow1
 
- JSR ShowBufferBlock    \ Copy an eight-byte 8x2-pixel character block from the
+ JSR ShowBufferBlock    \ Copy an eight-byte 8x4-pixel character block from the
                         \ screen buffer at fromAddr(1 0) into screen memory at
                         \ toAddr(1 0)
 

@@ -3641,15 +3641,15 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
 .landscapeNumberHi
      0CFE   00
      0CFF   00
-.characterStrip4
+.characterSet4
      4000
-.characterStrip3
+.characterSet3
      4800
-.characterStrip2
+.characterSet2
      5000
-.characterStrip1
+.characterSet1
      5800
-.characterStrip0
+.characterSet0
      6000
 .screenStrip4
      7C00
@@ -10310,7 +10310,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      39FD   40
      39FE   FF
      39FF   FF
-.L3A00
+.rowToCharAddrLo
      3A00   40
      3A01   80
      3A02   C0
@@ -10343,7 +10343,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3A1D   FF
      3A1E   FF
      3A1F   FF
-.L3A20
+.rowToCharAddrHi
      3A20   41
      3A21   42
      3A22   43
@@ -15435,7 +15435,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9587   60         RTS
 .screenStrip
      9588   00
-.screenStripLine
+.rasterLines
      9589   35
      958A   D5
      958B   AD
@@ -15452,7 +15452,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
 .topScreenStrip
      9594   00
      9595   00
-.SetupScreenStrips
+.SetupRasterLines
      9596   A2 00      LDX #&00
      9598   A5 95      LDA &95
      959A   0A         ASL A
@@ -15816,7 +15816,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      982A   60         RTS
 .L982B
      982B   00
-.ShowBufferBlocksx2
+.CopyTo2Characters
      982C   B1 62      LDA (&62),Y
      982E   91 64      STA (&64),Y
      9830   91 99      STA (&99),Y
@@ -15857,7 +15857,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      986C   CA         DEX
      986D   D0 BD      BNE &982C
      986F   60         RTS
-.ShowBufferBlocks
+.CopyToCharacters
      9870   B1 62      LDA (&62),Y
      9872   91 64      STA (&64),Y
      9874   C8         INY
@@ -15889,7 +15889,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      989E   CA         DEX
      989F   D0 CF      BNE &9870
      98A1   60         RTS
-.ShowBufferBlock
+.CopyToCharacter
      98A2   A0 00      LDY #&00
      98A4   B1 62      LDA (&62),Y
      98A6   91 64      STA (&64),Y

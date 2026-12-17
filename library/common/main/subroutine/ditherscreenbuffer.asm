@@ -409,12 +409,12 @@ ELIF _C64_VERSION
 .dith7
 
  TAX
- LDA L3A00,X
+ LDA rowToCharAddrLo,X
  CLC
  ADC L0092
  STA toAddr
  STA toAddr2
- LDA L3A20,X
+ LDA rowToCharAddrHi,X
  ADC L0092+1
  STA toAddr+1
  CLC
