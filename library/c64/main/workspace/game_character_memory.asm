@@ -13,21 +13,21 @@
 
 .characterSet4
 
- SKIP 256 * 8           \ Character definitions for screen strip 4
+ SKIP 256 * 8           \ Character definitions in character set 4
 
 .characterSet3
 
- SKIP 256 * 8           \ Character definitions for screen strip 3
+ SKIP 256 * 8           \ Character definitions in character set 3
 
 .characterSet2
 
- SKIP 256 * 8           \ Character definitions for screen strip 2
+ SKIP 256 * 8           \ Character definitions in character set 2
 
 .characterSet1
 
- SKIP 256 * 8           \ Character definitions for screen strip 1
+ SKIP 256 * 8           \ Character definitions in character set 1
 
 .characterSet0
 
- SKIP 256 * 8           \ Character definitions for screen strip 0
+ SKIP 256 * 8           \ Character definitions in character set 0
 

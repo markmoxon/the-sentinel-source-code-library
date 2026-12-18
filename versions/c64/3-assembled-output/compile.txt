@@ -15433,7 +15433,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9583   EE 05 0C   INC &0C05
      9586   68         PLA
      9587   60         RTS
-.screenStrip
+.characterSet
      9588   00
 .rasterLines
      9589   35
@@ -15441,7 +15441,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      958B   AD
      958C   85
      958D   5D
-.screenStripAddr
+.vicCharacterSet
      958E   F8
      958F   F6
      9590   F4
@@ -15449,7 +15449,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9592   F0
 .doGameInterrupts
      9593   02
-.topScreenStrip
+.firstCharacterSet
      9594   00
      9595   00
 .SetupRasterLines

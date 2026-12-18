@@ -113,12 +113,10 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
-                        \ The energy icons are stored in character definitions
-                        \ 240 onwards
-                        \
-                        \  in the
-                        \ screen strip at the top of the screen (i.e. screen
-                        \ strip 4), so we 
+                        \ The energy icons are defined in character definitions
+                        \ 240 onwards, so we set the character number for the
+                        \ X-th character in the top screen row to character
+                        \ number 220 + xIconCounter
 
  LDX xIconCounter       \ Set X to the column in which we want to draw the icon
 
@@ -128,8 +126,11 @@ ELIF _C64_VERSION
                         \ icon we want to draw
 
  STA screenStrip4,X     \ Draw the icon by storing the character number in A in
-                        \ the X-th character block in screen strip 4 (i.e. the
-                        \ character in column X in the first row of the strip)
+                        \ the X-th character block in screen strip 4, which is
+                        \ the strip along the top of the screen
+                        \
+                        \ So this sets the character in column X in the top row
+                        \ of the screen
 
 ENDIF
 

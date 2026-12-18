@@ -132,8 +132,8 @@ IF _C64_VERSION
                         \ If we get here then then the screen is in multicolour
                         \ text mode, so this is the game screen
 
- LDX screenStrip        \ Set X to the number of the screen strip that we drew
-                        \ in the last interrupt
+ LDX characterSet       \ Set X to the number of the character set that we used
+                        \ to draw the game screen in the last interrupt
 
  DEX                    \ Decrement X to give us the number of the screen strip
                         \ we need to draw in this interrupt (as we work through
@@ -146,53 +146,29 @@ IF _C64_VERSION
 
 .irqh2
 
- STX screenStrip        \ Update screenStrip with the number of the screen strip
-                        \ is about to be drawn by the raster line
+ STX characterSet       \ Update characterSet with the number of the character
+                        \ set that is about to be used to draw the game screen
 
  LDA rasterLines,X      \ Set VIC register &12 to the X-th entry from the table
- STA VIC+&12            \ at rasterLines, which contains the raster line for
-                        \ the middle of the last character row of the strip we
-                        \ are about to draw
+ STA VIC+&12            \ at rasterLines, which contains the raster line where
+                        \ we switch out of character set X and into the next one
 
  LDA VIC+&11            \ Clear bit 7 of VIC register &11 to set the raster
  AND #%01111111         \ interrupt to be generated at the scan line we just set
- STA VIC+&11            \ in VIC register &12
+ STA VIC+&11            \ in VIC register &12, so this will fire when we need to
+                        \ switch out of character set X and into the next one
 
- LDA screenStripAddr,X  \ Set VIC register &18 to the X-th entry from the table
- STA VIC+&18            \ at screenStripAddr, which sets the addresses of
-                        \ character memory for the strip we are about to draw,
-                        \ as follows:
-                        \
-                        \   * When drawing strip 4, character memory is at
-                        \     offset &0000 to &07FF, which is &4000 to &47FF
-                        \     within VIC-II bank 1
-                        \
-                        \   * When drawing strip 3, character memory is at
-                        \     offset &0800 to &0FFF, which is &4800 to &4FFF
-                        \     within VIC-II bank 1
-                        \
-                        \   * When drawing strip 2, character memory is at
-                        \     offset &1000 to &17FF, which is &5000 to &57FF
-                        \     within VIC-II bank 1
-                        \
-                        \   * When drawing strip 1, character memory is at
-                        \     offset &1800 to &1FFF, which is &5800 to &5FFF
-                        \     within VIC-II bank 1
-                        \
-                        \   * When drawing strip 0, character memory is at
-                        \     offset &2000 to &27FF, which is &6000 to &67FF
-                        \     within VIC-II bank 1
-                        \
-                        \ Screen memory remains at offset &3C00 to &3FFF
-                        \ throughout the drawing process (i.e. &7C00 to &7FFF
-                        \ within VIC-II bank 1)
+ LDA vicCharacterSet,X  \ Set VIC register &18 to the X-th entry from the table
+ STA VIC+&18            \ at vicCharacterSet, to switch the screen display to
+                        \ character set X
 
  CPX doGameInterrupts   \ If doGameInterrupts = X then this is the penultimate
- BEQ irqh4              \ strip on-screen, which we chose in SetupRasterLines
-                        \ as the point in the raster process where we should run
-                        \ the game-related parts of the interrupt handler
+ BEQ irqh4              \ character set change, as set by the SetupRasterLines
+                        \ routine, which is is the point in the raster process
+                        \ where we run the game-related parts of the interrupt
+                        \ handler
                         \
-                        \ So jump to irqh4 to so this
+                        \ So jump to irqh4 to do this
 
  LDA drawLandscape      \ If bit 7 of drawLandscape is clear, skip the following
  BPL irqh3              \ to return from the interrupt handler
@@ -217,7 +193,7 @@ IF _C64_VERSION
                         \ If we get here then then the screen is either in
                         \ multicolour bitmap mode (so it's a title screen) or
                         \ it's in multicolour text mode (for the main game) and
-                        \ we have reached the screen strip in doGameInterrupts
+                        \ we have reached the penultimate character set change
                         \
                         \ In either case we now process the sound, and if
                         \ gameplay is in progress, we run the game-related part

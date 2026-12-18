@@ -3,8 +3,8 @@
 \       Name: rasterLines
 \       Type: Variable
 \   Category: Graphics
-\    Summary: The five raster lines where we change the character set in the
-\             interrupt handler to support five strips of character graphics
+\    Summary: The five raster lines where we switch the character set in the
+\             interrupt handler to support the scrolling landscape view
 \
 \ ------------------------------------------------------------------------------
 \
@@ -16,18 +16,18 @@
 
 .rasterLines
 
- EQUB 53                \ The raster line where we need to change character set
-                        \ within screen strip 0
+ EQUB 53                \ The raster line where we switch to the next set after
+                        \ character set 0 (i.e. to character set 4)
 
- EQUB 213               \ The raster line where we need to change character set
-                        \ within screen strip 1
+ EQUB 213               \ The raster line where we switch to the next set after
+                        \ character set 1 (i.e. to character set 0)
 
- EQUB 173               \ The raster line where we need to change character set
-                        \ within screen strip 2
+ EQUB 173               \ The raster line where we switch to the next set after
+                        \ character set 2 (i.e. to character set 1)
 
- EQUB 133               \ The raster line where we need to change character set
-                        \ within screen strip 3
+ EQUB 133               \ The raster line where we switch to the next set after
+                        \ character set 3 (i.e. to character set 2)
 
- EQUB 93                \ The raster line where we need to change character set
-                        \ within screen strip 4
+ EQUB 93                \ The raster line where we switch to the next set after
+                        \ character set 4 (i.e. to character set 3)
 

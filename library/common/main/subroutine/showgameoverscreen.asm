@@ -60,8 +60,12 @@ ELIF _C64_VERSION
 
 .gamo1
 
- STA screenStrip4,X     \ Set the X-th character of screen strip 4 (the top
-                        \ strip) to 240
+ STA screenStrip4,X     \ Store character number 240 in the X-th character block
+                        \ in screen strip 4, which is the strip along the top of
+                        \ the screen
+                        \
+                        \ So this clears the character in column X in the top
+                        \ row of the screen
 
  DEX                    \ Decrement the loop counter
 
