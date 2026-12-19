@@ -384,7 +384,7 @@ ELIF _C64_VERSION
  STA fromAddr+1
  LDA L009D
  CLC
- ADC xL0096
+ ADC xCharacterOffset
  CMP #&28
  BCC dith6
  SBC #&28
@@ -395,13 +395,13 @@ ELIF _C64_VERSION
  ASL A
  ASL A
  ORA L009F
- STA L0092
+ STA xByteOffset
  LDA #0
  ROL A
- STA L0092+1
+ STA xByteOffset+1
  LDA L009E
  CLC
- ADC yL0097
+ ADC yCharacterOffset
  CMP #&19
  BCC dith7
  SBC #&19
@@ -411,14 +411,14 @@ ELIF _C64_VERSION
  TAX
  LDA rowToCharAddrLo,X
  CLC
- ADC L0092
+ ADC xByteOffset
  STA toAddr
  STA toAddr2
  LDA rowToCharAddrHi,X
- ADC L0092+1
+ ADC xByteOffset+1
  STA toAddr+1
  CLC
- ADC L3A40,X
+ ADC rowsToDuplicate,X
  STA toAddr2+1
  LDA ditherRandom
  LSR A

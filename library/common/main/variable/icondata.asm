@@ -3,8 +3,13 @@
 \       Name: iconData
 \       Type: Variable
 \   Category: Graphics
+IF _BBC_VERSION
 \    Summary: Screen mode 5 bitmap data for the ten icons that make up the
 \             energy icon and scanner row at the top of the screen
+ELIF _C64_VERSION
+\    Summary: Multicolour chararacter definitions for the ten icons that make up
+\             the energy icon and scanner row at the top of the screen
+ENDIF
 \  Deep dive: The energy icons
 \             The scanner
 \

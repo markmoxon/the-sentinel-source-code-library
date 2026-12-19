@@ -1147,15 +1147,15 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0090
 .currentObject
      0091
-.L0092
+.xByteOffset
      0092
 .xScreenOffset
      0094
 .yScreenOffset
      0095
-.xL0096
+.xCharacterOffset
      0096
-.yL0097
+.yCharacterOffset
      0097
 .L0098
      0098
@@ -10376,7 +10376,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3A3D   00
      3A3E   00
      3A3F   00
-.L3A40
+.rowsToDuplicate
      3A40   00
      3A41   00
      3A42   00
@@ -15714,7 +15714,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9771   A6 97      LDX &97
      9773   A9 18      LDA #&18
      9775   85 98      STA &98
-.C9777
+.dcol1
      9777   BD 00 3A   LDA &3A00,X
      977A   18         CLC
      977B   65 92      ADC &92
@@ -15733,7 +15733,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9798   38         SEC
      9799   FD 40 3A   SBC &3A40,X
      979C   85 65      STA &65
-.C979E
+.dcol2
      979E   A5 62      LDA &62
      97A0   18         CLC
      97A1   69 40      ADC #&40
@@ -15745,7 +15745,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      97AC   E0 19      CPX #&19
      97AE   90 02      BCC &97B2
      97B0   A2 00      LDX #&00
-.C97B2
+.dcol3
      97B2   C6 98      DEC &98
      97B4   D0 C1      BNE &9777
      97B6   60         RTS
@@ -15784,9 +15784,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      97F1   E9 01      SBC #&01
      97F3   85 65      STA &65
      97F5   20 70 98   JSR &9870
-.return_40
+.drow1
      97F8   60         RTS
-.C97F9
+.drow2
      97F9   8D 2B 98   STA &982B
      97FC   18         CLC
      97FD   65 65      ADC &65
@@ -15812,9 +15812,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9822   6D 2B 98   ADC &982B
      9825   85 9A      STA &9A
      9827   20 2C 98   JSR &982C
-.return_41
+.drow3
      982A   60         RTS
-.L982B
+.duplicateOffset
      982B   00
 .CopyTo2Characters
      982C   B1 62      LDA (&62),Y
@@ -15853,7 +15853,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9866   E6 63      INC &63
      9868   E6 65      INC &65
      986A   E6 9A      INC &9A
-.C986C
+.copt1
      986C   CA         DEX
      986D   D0 BD      BNE &982C
      986F   60         RTS
@@ -15885,7 +15885,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9898   D0 04      BNE &989E
      989A   E6 63      INC &63
      989C   E6 65      INC &65
-.C989E
+.copy1
      989E   CA         DEX
      989F   D0 CF      BNE &9870
      98A1   60         RTS
@@ -15927,7 +15927,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      98DE   8D 25 D0   STA &D025
      98E1   20 4C 13   JSR &134C
      98E4   20 F6 99   JSR &99F6
-.loop_C98E7
+.snew1
      98E7   A9 19      LDA #&19
      98E9   18         CLC
      98EA   65 97      ADC &97
@@ -15942,7 +15942,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      98FE   E0 19      CPX #&19
      9900   D0 E5      BNE &98E7
      9902   A2 4F      LDX #&4F
-.loop_C9904
+.snew2
      9904   BD B0 AB   LDA &ABB0,X
      9907   9D 80 47   STA &4780,X
      990A   9D 80 4F   STA &4F80,X

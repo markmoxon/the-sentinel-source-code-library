@@ -176,7 +176,7 @@
                         \ We now set viewScreenAddr(1 0) to the new address of
                         \ the start of the player's landscape view, so that's
                         \ the address of the top-left corner of the view, just
-                        \ below the energy icon and scanner bar at the top of
+                        \ below the energy icon and scanner row at the top of
                         \ the screen
                         \
                         \ We now need to set toAddr(1 0) to the address in

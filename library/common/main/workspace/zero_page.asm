@@ -1447,25 +1447,43 @@ IF _C64_VERSION
 
  SKIP 1                 \ The number of the object we are currently processing
 
-.L0092
+.xByteOffset
 
- SKIP 2                 \ ???
+ SKIP 2                 \ The offset into each character set caused by the
+                        \ current amount of scrolling, in terms of bytes in
+                        \ the x-axis, i.e. character columns * 8
 
 .xScreenOffset
 
- SKIP 1                 \ ???
+ SKIP 1                 \ The current amount of scrolling in terms of characters
+                        \ in the x-axis, i.e. character columns
+                        \
+                        \ This is the equivalent to the offset within character
+                        \ memory of the origin at the top-left of the visible
+                        \ screen (or, in BBC Micro terms, the amount of hardware
+                        \ scrolling being applied horizontally)
 
 .yScreenOffset
 
- SKIP 1                 \ ???
+ SKIP 1                 \ The current amount of scrolling in terms of characters
+                        \ in the y-axis, i.e. character rows
+                        \
+                        \ This is the equivalent to the offset within character
+                        \ memory of the origin at the top-left of the visible
+                        \ screen (or, in BBC Micro terms, the amount of hardware
+                        \ scrolling being applied vertically)
 
-.xL0096
+.xCharacterOffset
 
- SKIP 1                 \ ???
+ SKIP 1                 \ The offset into each character set caused by the
+                        \ current amount of scrolling, in terms of characters in
+                        \ the x-axis, i.e. character columns
 
-.yL0097
+.yCharacterOffset
 
- SKIP 1                 \ ???
+ SKIP 1                 \ The offset into each character set caused by the
+                        \ current amount of scrolling, in terms of characters in
+                        \ the y-axis, i.e. character rows
 
 .L0098
 

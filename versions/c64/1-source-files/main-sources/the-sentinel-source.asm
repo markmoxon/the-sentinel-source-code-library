@@ -585,20 +585,58 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
 \ ******************************************************************************
 \
-\       Name: L3A40
+\       Name: rowsToDuplicate
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: A table that identifies which rows within the character sets need
+\             duplicating to enable a smooth switch between sets
+\
+\ ------------------------------------------------------------------------------
+\
+\ When switching between character sets, we ensure that the switch between sets
+\ won't change the contents of the character row where the raster line interrupt
+\ fires. We do this by ensuring that the characters in the first character set
+\ match those in the second character set for the row where the switching
+\ occurs.
+\
+\ This table maps rows within character memory to a value. A value of zero means
+\ that we do not need to duplicate the characters on this row within the
+\ character set, while a non-zero means we do need to duplicate the content,
+\ with the value giving the offset of ???
 \
 \ ******************************************************************************
 
-.L3A40
+.rowsToDuplicate
 
- EQUB &00, &00, &00, &00, &08 \ Add this to get address of second copy in x2?
- EQUB &00, &00, &00, &00, &08
- EQUB &00, &00, &00, &00, &08
- EQUB &00, &00, &00, &00, &08
- EQUB &00, &00, &00, &00, &20
+ EQUB 0                 \ Duplicate the last row of the first character set on
+ EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0
+ EQUB 0
+ EQUB 8
+
+ EQUB 0                 \ Duplicate the last row of the second character set on
+ EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0
+ EQUB 0
+ EQUB 8
+
+ EQUB 0                 \ Duplicate the last row of the third character set on
+ EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0
+ EQUB 0
+ EQUB 8
+
+ EQUB 0                 \ Duplicate the last row of the fourth character set on
+ EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0
+ EQUB 0
+ EQUB 8
+
+ EQUB 0                 \ Duplicate the last row of the fifth character set on
+ EQUB 0                 \ the screen, with an offset of 32
+ EQUB 0
+ EQUB 0
+ EQUB 32
 
  EQUB &FF, &FF          \ These bytes appear to be unused
  EQUB &FF, &FF          \
@@ -2259,7 +2297,7 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
  ADC #0
  STA screenAddr+1
  CLC
- ADC L3A40,X
+ ADC rowsToDuplicate,X
  STA L00A1+1
  LDA randomGenerator+2
  ASL A
@@ -2327,222 +2365,11 @@ INCLUDE "library/c64/main/variable/characterset.asm"
 INCLUDE "library/c64/main/variable/rasterlines.asm"
 INCLUDE "library/c64/main/variable/viccharacterset.asm"
 INCLUDE "library/c64/main/variable/dogameinterrupts.asm"
-
-\ ******************************************************************************
-\
-\       Name: firstCharacterSet
-\       Type: Variable
-\   Category: Graphics
-\    Summary: The number of the character set that we use for drawing the first
-\             part of the game screen, right at the top of the screen
-\
-\ ******************************************************************************
-
-.firstCharacterSet
-
- EQUB 0
+INCLUDE "library/c64/main/variable/firstcharacterset.asm"
 
  EQUB &00               \ This byte appears to be unused
 
-\ ******************************************************************************
-\
-\       Name: SetupRasterLines
-\       Type: Subroutine
-\   Category: Graphics
-\    Summary: Populate the rasterLines table with the raster interrupt lines
-\             for switching between the five character sets
-\
-\ ------------------------------------------------------------------------------
-\
-\ This routine populates the rasterLines table.
-\
-\ The rasterLines table contains a set of five raster line numbers. These raster
-\ lines define the points at the interrupt handler switches to the next
-\ character set.
-\
-\ The line numbers in the rasterLines table are recalculated every time the
-\ screen scrolls.
-\
-\ ******************************************************************************
-
-.SetupRasterLines
-
- LDX #0                 \ We calculate the raster lines for switching between
-                        \ five character sets,so set a counter in X which we
-                        \ will iterate through 0, 4, 3, 2 and 1
-
- LDA yScreenOffset      \ Set A = 253 - (yScreenOffset * 8)
- ASL A                  \
- ASL A                  \ So A contains raster line 253, but with the correct
- ASL A                  \ amount of vertical scrolling applied
- EOR #&FF               \
- SEC                    \ Specifically, this gives us the raster line where we
- ADC #253               \ we switch to the next set after character set 0 (i.e.
-                        \ to character set 4)
-                        \
-                        \ The amount of scrolling determines whether we need to
-                        \ subtract 200 from A to get within the visible range
-                        \ of 51 to 250, which gets done in the loop we are about
-                        \ to join
-                        \
-                        \ If there is no scrolling then yScreenOffset is zero
-                        \ and A is 253, which gets subtracted to 53 in the loop
-                        \ and stored as the raster line for switching out of
-                        \ character set 0 (used at the bottom of the unscrolled
-                        \ screen) and into character set 4 (used at the top of
-                        \ the unscrolled screen)
-
- JMP strp3              \ Jump into the main loop at strp3 to start the
-                        \ calculation from raster line A and character set X = 0,
-                        \ with X iterating through 0, 4, 3, 2 and 1
-
-.strp1
-
- BPL strp2              \ If X is positive then skip the following instruction,
-                        \ as X is one of 3, 2, 1 (as we jumped here with a BNE)
-
- LDX #4                 \ If we get here then we decremented X from 0 to 1, so
-                        \ set X = 4 so X iterates through 0, 4, 3, 2 and 1
-
-.strp2
-
- CLC                    \ Set A = A + 40
- ADC #40                \
-                        \ So we move the raster line down by a screen strip (as
-                        \ each screen strip is five charater rows or 40 raster
-                        \ lines tall)
-
- BCS strp4              \ If the addition overflowed then the raster line in A
-                        \ just went past the bottom of the screen, so jump to
-                        \ strp4 to subtract 200 to move us back up the screen
-                        \ by the screen height
-
-.strp3
-
-                        \ This is the entry point for the loop, in which we do
-                        \ the following:
-                        \
-                        \   * Check whether the raster line in A has moved
-                        \     outside the visible range 51 to 250, and if it has
-                        \     then add or subtract 200 to roll it back around
-                        \     and into the visible range again
-                        \
-                        \   * Store A in the rasterLines table
-                        \
-                        \   * Jump up to strp1 to add 40 to the raster line in A
-                        \     to move it down a strip
-                        \
-                        \   * Repeat this process until we have done all five
-                        \     raster lines
-                        \
-                        \ This creates a sequence of raster lines that start at
-                        \ the end of strip 0 and work down the screen i
-
- CMP #251               \ If A < 251 then the raster line in A is within the
- BCC strp5              \ visible screen (which goes from raster line 51 to 250
-                        \ inclusive on a PAL screen), so jump to strp5
-
-                        \ If we get here then A >= 251 and the raster line in A
-                        \ is off the bottom of the visible screen
-
-.strp4
-
-                        \ If we get here then we have either moved past the
-                        \ bottom of the screen or we are after raster line 251,
-                        \ so we need to subtract 200 to move us back up the
-                        \ screen by the screen height
-
- SBC #200               \ Set A = A - 200
-                        \
-                        \ So the raster line is on-screen again
-                        \
-                        \ The subtraction works because we only ever get here
-                        \ when the C flag is set
-
-.strp5
-
- CMP #51                \ If A >= 51 then the raster line in A is within the
- BCS strp6              \ visible screen (which goes from raster line 51 to 250
-                        \ inclusive on a PAL screen), so jump to strp6
-
-                        \ If we get here then A < 51 and the raster line in A
-                        \ is before the beginning of the visible screen, so we
-                        \ need to add 200 to move us back down the screen by
-                        \ the screen height
-
- ADC #200               \ Set A = A + 200
-                        \
-                        \ So the raster line is on-screen again
-                        \
-                        \ The addition works because we only ever get here
-                        \ when the C flag is clear
-
-.strp6
-
- STA rasterLines,X      \ Store the raster line in A in rasterLines as this is
-                        \ the raster line where we need to switch to character
-                        \ set X
-
- CMP #91                \ If A < 91 then X is the number of the first character
- BCS strp7              \ set at we use for the top of the screen, so store this
- STX firstCharacterSet  \ in firstCharacterSet
-
-.strp7
-
- DEX                    \ Decrement the screen strip counter in X
-
- BNE strp1              \ Loop back to strp1 so X iterates through 0, 4, 3, 2
-                        \ and 1
-
-                        \ We now configure the first raster interrupt, which is
-                        \ the first character set we make as the raster works
-                        \ down the screen
-
- LDX firstCharacterSet  \ Set characterSet to the number of the first character
- STX characterSet       \ set to be used for drawing the top part of the screen
-
- LDA rasterLines,X      \ Set VIC register &12 to the X-th entry from the table
- STA VIC+&12            \ at rasterLines, which contains the raster line where
-                        \ we switch out of character set X and into the next one
-
- LDA VIC+&11            \ Clear bit 7 of VIC register &11 to set the raster
- AND #%01111111         \ interrupt to be generated at the scan line we just set
- STA VIC+&11            \ in VIC register &12, so this will fire when we need to
-                        \ switch out of character set X and into the next one
-
- LDA vicCharacterSet,X  \ Set VIC register &18 to the X-th entry from the table
- STA VIC+&18            \ at vicCharacterSet, to switch the screen display to
-                        \ character set X
-
- TXA                    \ Set A = X + 2
- CLC                    \
- ADC #2                 \ X contains the number of the first character set
-                        \ change at the top of the screen, and the raster line
-                        \ numbers ascend as we move up the screen, so X + 1 is
-                        \ the number of the last character set change on-screen,
-                        \ and X + 2 is the number of the raster line for the
-                        \ penultimate character set change
-
- CMP #5                 \ If A < 5 then skip the following instruction
- BCC strp8
-
- SBC #5                 \ Set A = A - 5
-                        \
-                        \ This ensures that A is in the range 0 to 4 by setting
-                        \ A = A mod 5, so it's a valid raster line number
-                        \
-                        \ The subtraction works because we know the C flag is
-                        \ set
-
-.strp8
-
- STA doGameInterrupts   \ Store the value of A in doGameInterrupts, so we only
-                        \ run the game-related parts of the interrupt handler
-                        \ once on each frame (and specifically when the raster
-                        \ reaches the penultimate character set change)
-
- RTS                    \ Return from the subroutine
-
+INCLUDE "library/c64/main/subroutine/setuprasterlines.asm"
 INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 \ ******************************************************************************
@@ -2610,9 +2437,9 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .C96E4
 
- STA xL0096
+ STA xCharacterOffset
  LDA yScreenOffset
- STA yL0097
+ STA yCharacterOffset
  BIT sightsAreVisible
  BPL C9709
  SEI
@@ -2657,9 +2484,9 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .C972A
 
- STA yL0097
+ STA yCharacterOffset
  LDA xScreenOffset
- STA xL0096
+ STA xCharacterOffset
  BIT sightsAreVisible
  BPL C9744
  LDA VIC+&01
@@ -2688,40 +2515,40 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferColumn
 
- LDA xL0096             \ ???
+ LDA xCharacterOffset   \ ???
  ASL A
  ASL A
  ASL A
- STA L0092
+ STA xByteOffset
  LDA #0
  ROL A
- STA L0092+1
- LDX yL0097
+ STA xByteOffset+1
+ LDX yCharacterOffset
  LDA #&18
  STA L0098
 
-.C9777
+.dcol1
 
  LDA rowToCharAddrLo,X
  CLC
- ADC L0092
+ ADC xByteOffset
  STA toAddr
  LDA rowToCharAddrHi,X
- ADC L0092+1
+ ADC xByteOffset+1
  STA toAddr+1
  JSR CopyToCharacter
- LDA L3A40,X
- BEQ C979E
+ LDA rowsToDuplicate,X
+ BEQ dcol2
  CLC
  ADC toAddr+1
  STA toAddr+1
  JSR CopyToCharacter
  LDA toAddr+1
  SEC
- SBC L3A40,X
+ SBC rowsToDuplicate,X
  STA toAddr+1
 
-.C979E
+.dcol2
 
  LDA fromAddr
  CLC
@@ -2732,13 +2559,13 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA fromAddr+1
  INX
  CPX #&19
- BCC C97B2
+ BCC dcol3
  LDX #0
 
-.C97B2
+.dcol3
 
  DEC L0098
- BNE C9777
+ BNE dcol1
  RTS
 
 \ ******************************************************************************
@@ -2747,38 +2574,55 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 \       Type: Subroutine
 \   Category: Screen buffer
 \    Summary: Update the player's scrolling landscape view by copying an 8-pixel
-\             high character row from the screen buffer into screen memory
+\             high character row from the screen buffer into character memory
 \
 \ ******************************************************************************
 
 .ShowBufferRow
 
- LDA xL0096             \ ???
+ LDA xCharacterOffset   \ Set xByteOffset(1 0) = xCharacterOffset * 8
  ASL A
  ASL A
  ASL A
- STA L0092
+ STA xByteOffset
  LDA #0
  ROL A
- STA L0092+1
- LDX yL0097
- LDY #0
- LDA rowToCharAddrLo,X
- CLC
- ADC L0092
- STA toAddr
- LDA rowToCharAddrHi,X
- ADC L0092+1
+ STA xByteOffset+1
+
+ LDX yCharacterOffset   \ Set X = yCharacterOffset
+
+ LDY #0                 \ Set Y = 0 so the calls to CopyToCharacters and
+                        \ CopyTo2Characters start by copying from fromAddr(1 0)
+
+ LDA rowToCharAddrLo,X  \ Set toAddr(1 0) = rowToCharAddr(Hi Lo) + xByteOffset(1 0)
+ CLC                    \
+ ADC xByteOffset              \ Where rowToCharAddr(Hi Lo) is the address of the row
+ STA toAddr             \ with the character sets that corresponds to the screen
+ LDA rowToCharAddrHi,X  \ buffer character row in X (i.e. yCharacterOffset)
+ ADC xByteOffset+1
  STA toAddr+1
- LDA L3A40,X
- BNE C97F9
- LDA #&28
+
+ LDA rowsToDuplicate,X  \ Set A to the value from the rowsToDuplicate table for
+                        \ character row X (i.e. yCharacterOffset)
+
+ BNE drow2              \ If A is non-zero then we need to duplicate this row in
+                        \ the character set to enable a smooth switch between
+                        \ character sets at the raster interrupt, so jump to
+                        \ drow2 to copy the bitmap data into two places in the
+                        \ character set
+
+ LDA #40                \ Set X = 40 - xCharacterOffset
  SEC
- SBC xL0096
+ SBC xCharacterOffset
  TAX
- JSR CopyToCharacters
- LDX xL0096
- BEQ return_40
+
+ JSR CopyToCharacters   \ Copy X character blocks from the screen bitmap in
+                        \ fromAddr(1 0) into the character definitions in
+                        \ toAddr(1 0), starting from the offset in Y
+
+ LDX xCharacterOffset   \ ???
+ BEQ drow1
+
  LDA toAddr
  SEC
  SBC #&40
@@ -2786,27 +2630,37 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  LDA toAddr+1
  SBC #1
  STA toAddr+1
- JSR CopyToCharacters
 
-.return_40
+ JSR CopyToCharacters   \ Copy X character blocks from the screen bitmap in
+                        \ fromAddr(1 0) into the character definitions in
+                        \ toAddr(1 0), starting from the offset in Y
 
- RTS
+.drow1
 
-.C97F9
+ RTS                    \ Return from the subroutine
 
- STA L982B
- CLC
+.drow2
+
+ STA duplicateOffset    \ Store the non-zero offset from the rowsToDuplicate
+                        \ table in duplicateOffset so we can retrieve it below
+
+ CLC                    \ ???
  ADC toAddr+1
  STA toAddr2+1
  LDA toAddr
  STA toAddr2
  LDA #&28
  SEC
- SBC xL0096
+ SBC xCharacterOffset
  TAX
- JSR CopyTo2Characters
- LDX xL0096
- BEQ return_41
+
+ JSR CopyTo2Characters  \ Copy X character blocks from the screen bitmap in
+                        \ fromAddr(1 0) into the character definitions in
+                        \ toAddr(1 0) and toAddr2(1 0), starting from the offset
+                        \ in Y
+
+ LDX xCharacterOffset
+ BEQ drow3
  LDA toAddr
  SEC
  SBC #&40
@@ -2816,215 +2670,22 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  SBC #1
  STA toAddr+1
  CLC
- ADC L982B
+ ADC duplicateOffset
  STA toAddr2+1
- JSR CopyTo2Characters
 
-.return_41
+ JSR CopyTo2Characters  \ Copy X character blocks from the screen bitmap in
+                        \ fromAddr(1 0) into the character definitions in
+                        \ toAddr(1 0) and toAddr2(1 0), starting from the offset
+                        \ in Y
+
+.drow3
 
  RTS
 
-\ ******************************************************************************
-\
-\       Name: L982B
-\       Type: Variable
-\   Category: Screen buffer
-\    Summary: ???
-\
-\ ******************************************************************************
-
-.L982B
-
- EQUB 0
-
-\ ******************************************************************************
-\
-\       Name: CopyTo2Characters
-\       Type: Subroutine
-\   Category: Screen buffer
-\    Summary: Copy a specified number of eight-byte character blocks into two
-\             different character sets
-\
-\ ------------------------------------------------------------------------------
-\
-\ Arguments:
-\
-\   X                   The number of character blocks to copy
-\
-\   Y                   The offset from fromAddr(1 0) from which to copy the
-\                       eight-byte character blocks
-\
-\   fromAddr(1 0)       The source address from which we copy the eight-byte
-\                       character block
-\
-\   toAddr(1 0)         The first destination address to which we copy the
-\                       eight-byte character block
-\
-\   toAddr2(1 0)        The second destination address to which we copy the
-\                       eight-byte character block
-\
-\ ******************************************************************************
-
-.CopyTo2Characters
-
- LDA (fromAddr),Y       \ ???
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- STA (toAddr2),Y
- INY
- BNE C986C
- INC fromAddr+1
- INC toAddr+1
- INC toAddr2+1
-
-.C986C
-
- DEX
- BNE CopyTo2Characters
- RTS
-
-\ ******************************************************************************
-\
-\       Name: CopyToCharacters
-\       Type: Subroutine
-\   Category: Screen buffer
-\    Summary: Copy a specified number of eight-byte character blocks into a
-\             character set
-\
-\ ------------------------------------------------------------------------------
-\
-\ Arguments:
-\
-\   X                   The number of character blocks to copy
-\
-\   Y                   The offset from fromAddr(1 0) from which to copy the
-\                       eight-byte character blocks
-\
-\   fromAddr(1 0)       The source address from which we copy the eight-byte
-\                       character block
-\
-\   toAddr(1 0)         The destination address to which we copy the eight-byte
-\                       character block
-\
-\ ******************************************************************************
-
-.CopyToCharacters
-
- LDA (fromAddr),Y       \ ???
- STA (toAddr),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- INY
- LDA (fromAddr),Y
- STA (toAddr),Y
- INY
- BNE C989E
- INC fromAddr+1
- INC toAddr+1
-
-.C989E
-
- DEX
- BNE CopyToCharacters
- RTS
-
-\ ******************************************************************************
-\
-\       Name: CopyToCharacter
-\       Type: Subroutine
-\   Category: Screen buffer
-\    Summary: Copy an eight-byte character block into a character set
-\
-\ ------------------------------------------------------------------------------
-\
-\ Arguments:
-\
-\   fromAddr(1 0)       The source address from which we copy the eight-byte
-\                       character block
-\
-\   toAddr(1 0)         The destination address to which we copy the eight-byte
-\                       character block
-\
-\ ******************************************************************************
-
-.CopyToCharacter
-
- LDY #0                 \ Copy byte #0 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- INY                    \ Copy byte #1 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- INY                    \ Copy byte #2 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- INY                    \ Copy byte #3 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- INY                    \ Copy byte #4 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- INY                    \ Copy byte #5 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- INY                    \ Copy byte #6 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- INY                    \ Copy byte #7 of fromAddr(1 0) to toAddr(1 0)
- LDA (fromAddr),Y
- STA (toAddr),Y
-
- RTS                    \ Return from the subroutine
+INCLUDE "library/c64/main/variable/duplicateoffset.asm"
+INCLUDE "library/c64/main/subroutine/copyto2characters.asm"
+INCLUDE "library/c64/main/subroutine/copytocharacters.asm"
+INCLUDE "library/c64/main/subroutine/copytocharacter.asm"
 
 \ ******************************************************************************
 \
@@ -3037,9 +2698,9 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowNewLandscape
 
- LDA #0                 \ Zero xL0096 and yL0097 ???
- STA xL0096
- STA yL0097
+ LDA #0                 \ Zero xCharacterOffset and yCharacterOffset ???
+ STA xCharacterOffset
+ STA yCharacterOffset
 
  STA xScreenOffset      \ Zero the screen offsets to reset the scrolling
  STA yScreenOffset      \ position of the main game screen so the top-left
@@ -3060,14 +2721,14 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
  JSR DrawSights         \ Draw the sights on the screen
 
-.loop_C98E7
+.snew1
 
- LDA #25                \ Set X = yL0097 + 25
+ LDA #25                \ Set X = yCharacterOffset + 25
  CLC
- ADC yL0097
+ ADC yCharacterOffset
  TAX
 
- LDA screenRowAddrLo,X
+ LDA screenRowAddrLo,X  \ ???
  STA fromAddr
  LDA screenRowAddrHi,X
  STA fromAddr+1
@@ -3075,24 +2736,55 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  JSR ShowBufferRow      \ Call ShowBufferRow to copy the contents of the screen
                         \ buffer into screen memory
 
- INC yL0097
+ INC yCharacterOffset   \ ???
 
- LDX yL0097
+ LDX yCharacterOffset
  CPX #25
- BNE loop_C98E7
+ BNE snew1
 
- LDX #79
+                        \ We now copy the character definitions for the energy
+                        \ icon and scanner row at the top of the screen from the
+                        \ multicolour chararacter definitions at iconData into
+                        \ the character sets
+                        \
+                        \ We copy the icon character definitions into characters
+                        \ 240 to 249 in all five character sets, as any of the
+                        \ character sets can end being used to draw the top part
+                        \ of the screen
+                        \
+                        \ We can therefore display the energy icon and scanner
+                        \ row using a combination of characters 240 to 249, and
+                        \ it will display correctly irrespective of how far the
+                        \ screen has been scrolled
 
-.loop_C9904
+ LDX #79                \ We need to copy ten character definitions with eight
+                        \ bytes per definition, so set a byte counter in X to
+                        \ to copy 80 bytes
 
- LDA iconData,X
- STA characterSet4+240*8,X      \ Character 240 definition in character set 4
- STA characterSet3+240*8,X      \ Character 240 definition in character set 3
- STA characterSet2+240*8,X      \ Character 240 definition in character set 2
- STA characterSet1+240*8,X      \ Character 240 definition in character set 1
- STA characterSet0+240*8,X      \ Character 240 definition in character set 0
- DEX
- BPL loop_C9904
+.snew2
+
+ LDA iconData,X         \ Set A to the X-th byte of iconData, which is where the
+                        \ character definitions for the icons live
+
+ STA characterSet4+240*8,X  \ Set the X-th byte of the character definition in
+                            \ character set 4 to the byte in A
+
+ STA characterSet3+240*8,X  \ Set the X-th byte of the character definition in
+                            \ character set 3 to the byte in A
+
+ STA characterSet2+240*8,X  \ Set the X-th byte of the character definition in
+                            \ character set 2 to the byte in A
+
+ STA characterSet1+240*8,X  \ Set the X-th byte of the character definition in
+                            \ character set 1 to the byte in A
+
+ STA characterSet0+240*8,X  \ Set the X-th byte of the character definition in
+                            \ character set 0 to the byte in A
+
+ DEX                    \ Decrement the byte counter
+
+ BPL snew2              \ Loop back until we have defined characters 240 to 249
+                        \ in all five character sets
 
  JSR RemoveSights       \ Remove the sights from the screen
 
