@@ -34,6 +34,28 @@ IF _BBC_VERSION
                         \ to ensure that we generate an exact match for the game
                         \ binary
 
+ELIF _C64_VERSION
+
+ CLEAR &AD00, &AF00     \ Memory from &AD00 to &AEFF has two separate uses
+ ORG &AD00              \
+                        \ During the landscape generation process, it is used
+                        \ for storing tile data that can be discarded once the
+                        \ landscape is generated (this is stored in stripData,
+                        \ tilesAtAltitude, maxAltitude, xTileMaxAltitude and
+                        \ zTileMaxAltitude)
+                        \
+                        \ During gameplay it is used to store the xPolygonLeft
+                        \ and xPolygonRight tables
+                        \
+                        \ These lines rewind BeebAsm's assembly back to &AD00
+                        \ and clear the block from that point to the end of the
+                        \ xPolygonLeft and xPolygonRight variables at &AF00,
+                        \ so we can assemble the landscape variables
+                        \
+                        \ The game binary contains workspace noise at this point
+                        \ which we include to ensure that we generate an exact
+                        \ match for the game binary
+
 ENDIF
 
 .stripData
@@ -51,15 +73,14 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- SKIP 0                 \ Memory from &AD00 to &ADFF has two separate uses
-                        \
-                        \ During the landscape generation process, it is used
-                        \ for storing tile data that can be discarded once the
-                        \ landscape is generated (this is stored in stripData
-                        \ and tilesAtAltitude)
-                        \
-                        \ During gameplay it is used to store the xPolygonLeft
-                        \ table
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF    ; These values are workspace
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF    ; noise and have no meaning
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
 
 ENDIF
 

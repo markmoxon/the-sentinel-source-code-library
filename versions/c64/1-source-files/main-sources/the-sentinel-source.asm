@@ -3545,8 +3545,61 @@ INCLUDE "library/common/main/variable/icondata.asm"
  EQUB &20, &EC, &AD, &F0, &1E, &10, &1B, &A5
 
 INCLUDE "library/common/main/variable/sin.asm"
-INCLUDE "library/common/main/variable/stripdata.asm"
 INCLUDE "library/common/main/variable/xpolygonleft.asm"
+
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These bytes appear to be
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ unused
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+
+INCLUDE "library/common/main/variable/xpolygonright.asm"
+
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These bytes appear to be
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ unused
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00
+
+INCLUDE "library/common/main/variable/stripdata.asm"
 INCLUDE "library/common/main/variable/tilesataltitude.asm"
 
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
@@ -3566,7 +3619,6 @@ INCLUDE "library/common/main/variable/tilesataltitude.asm"
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
 
-INCLUDE "library/common/main/variable/xpolygonright.asm"
 INCLUDE "library/common/main/variable/maxaltitude.asm"
 
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These bytes appear to be
