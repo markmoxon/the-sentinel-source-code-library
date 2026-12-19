@@ -397,9 +397,9 @@ ELIF _C64_VERSION
 
 .updo7
 
- STA L0096
+ STA xL0096
  LDA yScreenOffset
- STA L0097
+ STA yL0097
 
 ENDIF
 
@@ -522,7 +522,7 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA L0096              \ ???
+ LDA xL0096             \ ???
  CLC
  ADC #1
  CMP #&28
@@ -531,7 +531,7 @@ ELIF _C64_VERSION
 
 .updo11
 
- STA L0096              \ ???
+ STA xL0096             \ ???
 
 ENDIF
 

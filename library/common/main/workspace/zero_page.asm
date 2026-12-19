@@ -1211,8 +1211,17 @@ ENDIF
 
 .screenAddrHi
 
+IF _BBC_VERSION
+
  SKIP 1                 \ The high byte of the screen memory address in the
                         \ ScrollPlayerView routine
+
+ELIF _C64_VERSION
+
+ SKIP 1                 \ This variable is unused in this version of The
+                        \ Sentinel
+
+ENDIF
 
 .viewingObject
 
@@ -1450,11 +1459,11 @@ IF _C64_VERSION
 
  SKIP 1                 \ ???
 
-.L0096
+.xL0096
 
  SKIP 1                 \ ???
 
-.L0097
+.yL0097
 
  SKIP 1                 \ ???
 

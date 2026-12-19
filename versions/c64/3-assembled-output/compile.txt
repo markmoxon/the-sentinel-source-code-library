@@ -1153,9 +1153,9 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0094
 .yScreenOffset
      0095
-.L0096
+.xL0096
      0096
-.L0097
+.yL0097
      0097
 .L0098
      0098
@@ -9711,10 +9711,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      3673   AD E5 0C   LDA &0CE5
      3676   30 03      BMI &367B
      3678   20 0C 13   JSR &130C
-.C367B
+.game11
      367B   A9 00      LDA #&00
      367D   8D D8 0C   STA &0CD8
-.C3680
+.game12
      3680   AD C1 0C   LDA &0CC1
      3683   D0 E3      BNE &3668
      3685   F0 B6      BEQ &363D
@@ -15616,7 +15616,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
 .L96BE
      96BE   FF
      96BF   00
-.sub_C96C0
+.ScrollPlayerView
      96C0   A4 08      LDY &08
      96C2   C0 02      CPY #&02
      96C4   B0 46      BCS &970C
@@ -15957,12 +15957,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      9921   A9 00      LDA #&00
      9923   8D 25 D0   STA &D025
      9926   60         RTS
-.updateOffsetLo
+.L9927
      9927   27
      9928   00
      9929   00
      992A   17
-.updateOffsetHi
+.L992B
      992B   01
      992C   FF
      992D   FF

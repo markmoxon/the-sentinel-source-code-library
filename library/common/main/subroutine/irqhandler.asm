@@ -31,8 +31,13 @@
 \   * If a game is in progress and the Sentinel has not won and the game is not
 \     paused, then:
 \
+IF _BBC_VERSION
 \     * If scrollCounter is non-zero then call ScrollPlayerView (which
 \       decrements scrollCounter) and ShowIconBuffer
+ELIF _C64_VERSION
+\     * If scrollCounter is non-zero then set bit 7 of performScroll to flag
+\       that we need to scroll the landscape view in the main game loop
+ENDIF
 \
 \     * If the Sentinel has been activated, call UpdateEnemyTimers and
 \       UpdateScanner

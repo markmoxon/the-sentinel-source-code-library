@@ -48,11 +48,19 @@ ENDIF
                         \ the content that we need to copy into the screen area
                         \ following the hardware scroll
                         \
+IF _BBC_VERSION
                         \ We do this by taking the current value of the address
                         \ in screenBufferAddr(1 0) and applying the change in
                         \ scrollScreen(Hi Lo) for the current pan direction in
                         \ Y, just as we did when we updated the screen address
                         \ in viewScreenAddr(1 0) in the ScrollPlayerView routine
+
+ELIF _C64_VERSION
+                        \ We do this by taking the current value of the address
+                        \ in screenBufferAddr(1 0) and applying the change in
+                        \ scrollScreen(Hi Lo) for the current pan direction in Y
+
+ENDIF
 
  LDA screenBufferAddr   \ Add scrollScreen(Hi Lo) for this pan direction to the
  CLC                    \ address in screenBufferAddr(1 0), starting with the

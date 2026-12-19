@@ -2573,21 +2573,22 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 \ ******************************************************************************
 \
-\       Name: sub_C96C0
+\       Name: ScrollPlayerView
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: ???
+\    Summary: Configure scrolling of the screen to implement the player's
+\             scrolling landscape view
 \
 \ ******************************************************************************
 
-.sub_C96C0
+.ScrollPlayerView
 
  LDY lastPanKeyPressed  \ ???
  CPY #2
  BCS C970C
  LDA xScreenOffset
  CLC
- ADC updateOffsetHi,Y
+ ADC L992B,Y
  BPL C96D2
  LDA #&27
  BNE C96D8
@@ -2602,16 +2603,16 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
  STA xScreenOffset
  CLC
- ADC updateOffsetLo,Y
+ ADC L9927,Y
  CMP #&28
  BCC C96E4
  SBC #&28
 
 .C96E4
 
- STA L0096
+ STA xL0096
  LDA yScreenOffset
- STA L0097
+ STA yL0097
  BIT sightsAreVisible
  BPL C9709
  SEI
@@ -2634,7 +2635,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
  LDA yScreenOffset
  CLC
- ADC updateOffsetHi,Y
+ ADC L992B,Y
  BPL C9718
  LDA #&18
  BNE C971E
@@ -2649,16 +2650,16 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
  STA yScreenOffset
  CLC
- ADC updateOffsetLo,Y
+ ADC L9927,Y
  CMP #&19
  BCC C972A
  SBC #&19
 
 .C972A
 
- STA L0097
+ STA yL0097
  LDA xScreenOffset
- STA L0096
+ STA xL0096
  BIT sightsAreVisible
  BPL C9744
  LDA VIC+&01
@@ -2687,7 +2688,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferColumn
 
- LDA L0096              \ ???
+ LDA xL0096             \ ???
  ASL A
  ASL A
  ASL A
@@ -2695,7 +2696,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  LDA #0
  ROL A
  STA L0092+1
- LDX L0097
+ LDX yL0097
  LDA #&18
  STA L0098
 
@@ -2752,7 +2753,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowBufferRow
 
- LDA L0096              \ ???
+ LDA xL0096             \ ???
  ASL A
  ASL A
  ASL A
@@ -2760,7 +2761,7 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  LDA #0
  ROL A
  STA L0092+1
- LDX L0097
+ LDX yL0097
  LDY #0
  LDA rowToCharAddrLo,X
  CLC
@@ -2773,10 +2774,10 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  BNE C97F9
  LDA #&28
  SEC
- SBC L0096
+ SBC xL0096
  TAX
  JSR CopyToCharacters
- LDX L0096
+ LDX xL0096
  BEQ return_40
  LDA toAddr
  SEC
@@ -2801,10 +2802,10 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  STA toAddr2
  LDA #&28
  SEC
- SBC L0096
+ SBC xL0096
  TAX
  JSR CopyTo2Characters
- LDX L0096
+ LDX xL0096
  BEQ return_41
  LDA toAddr
  SEC
@@ -3036,9 +3037,9 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .ShowNewLandscape
 
- LDA #0                 \ Zero L0096 and L0097 ???
- STA L0096
- STA L0097
+ LDA #0                 \ Zero xL0096 and yL0097 ???
+ STA xL0096
+ STA yL0097
 
  STA xScreenOffset      \ Zero the screen offsets to reset the scrolling
  STA yScreenOffset      \ position of the main game screen so the top-left
@@ -3061,9 +3062,9 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
 .loop_C98E7
 
- LDA #25                \ Set X = L0097 + 25
+ LDA #25                \ Set X = yL0097 + 25
  CLC
- ADC L0097
+ ADC yL0097
  TAX
 
  LDA screenRowAddrLo,X
@@ -3074,9 +3075,9 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
  JSR ShowBufferRow      \ Call ShowBufferRow to copy the contents of the screen
                         \ buffer into screen memory
 
- INC L0097
+ INC yL0097
 
- LDX L0097
+ LDX yL0097
  CPX #25
  BNE loop_C98E7
 
@@ -3103,8 +3104,38 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
  RTS                    \ Return from the subroutine
 
-INCLUDE "library/common/main/variable/updateoffsetlo.asm"
-INCLUDE "library/common/main/variable/updateoffsethi.asm"
+\ ******************************************************************************
+\
+\       Name: L9927
+\       Type: Variable
+\   Category: ???
+\    Summary: ???
+\
+\ ******************************************************************************
+
+.L9927
+
+ EQUB 39                \ Direction 0 = 39 (pan right, scroll left) ???
+ EQUB 0                 \ Direction 1 = 0 (pan left, scroll right)
+ EQUB 0                 \ Direction 2 = 0 (pan up, scroll down)
+ EQUB 23                \ Direction 3 = 23 (pan down, scroll up)
+
+\ ******************************************************************************
+\
+\       Name: L992B
+\       Type: Variable
+\   Category: ???
+\    Summary: ???
+\
+\ ******************************************************************************
+
+.L992B
+
+ EQUB 1                 \ Direction 0 = 1 (pan right, scroll left) ???
+ EQUB -1                \ Direction 1 = -1 (pan left, scroll right)
+ EQUB -1                \ Direction 2 = -1 (pan up, scroll down)
+ EQUB 1                 \ Direction 3 = 1 (pan down, scroll up)
+
 INCLUDE "library/common/main/variable/scrollscreenlo.asm"
 INCLUDE "library/common/main/variable/scrollscreenhi.asm"
 INCLUDE "library/common/main/variable/screenbufferhi.asm"

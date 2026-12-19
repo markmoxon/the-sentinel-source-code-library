@@ -125,26 +125,26 @@ ENDIF
 IF _C64_VERSION
 
  LDA performScroll      \ If bit 7 of performScroll is clear then we do not need
- BPL C3680              \ to do a scroll of the landscape view, sojump to C3680
-                        \ to skip the following
+ BPL game12             \ to do a scroll of the landscape view, so jump to
+                        \ game12 to skip the following
 
- JSR sub_C96C0          \ ???
+ JSR ScrollPlayerView   \ ???
 
  JSR ScrollCharacters   \ ???
 
  LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
- BMI C367B              \ has not yet been activated at the start of the game,
-                        \ so jump to C367B to skip the following
+ BMI game11             \ has not yet been activated at the start of the game,
+                        \ so jump to game11 to skip the following
 
  JSR UpdateEnemyTimers  \ Update the timers that control the enemy tactics
 
-.C367B
+.game11
 
  LDA #%00000000         \ Clear bit 7 of performScroll to flag that we have done
  STA performScroll      \ a scroll of the landscape view, as flagged in the
                         \ interrupt routine
 
-.C3680
+.game12
 
 ENDIF
 

@@ -13,7 +13,7 @@
 IF _C64_VERSION
 
  LDA #%00000000         \ Switch to the multicolour bitmap screen mode that we
- JSR SetScreenMode      \ for the title screens
+ JSR SetScreenMode      \ use for the title screens
 
 ENDIF
 

@@ -743,9 +743,23 @@
 
 .viewScreenAddr
 
+IF _BBC_VERSION
+
  EQUW &60C0             \ The screen address of the player's scrolling landscape
                         \ view, which is just below the icon and scanner row at
                         \ the top of the screen
+
+ELIF _C64_VERSION
+
+ EQUW &60C0             \ The address of screen memory for the multicolour
+                        \ bitmap mode that's used for the title screens (this is
+                        \ set to &E000 in ResetScreenAddress and is not changed
+                        \ again)
+                        \
+                        \ The value shown here is workspace noise and has no
+                        \ no meaning
+
+ENDIF
 
 .sightsScreenAddr
 
