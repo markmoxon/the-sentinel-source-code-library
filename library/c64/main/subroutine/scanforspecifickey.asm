@@ -37,6 +37,9 @@
 \
 \                         * &FF if the key is being pressed
 \
+\   N flag              The N flag is set if the key is being pressed (so a BMI
+\                       branch will be taken)
+\
 \ ******************************************************************************
 
 .ScanForSpecificKey

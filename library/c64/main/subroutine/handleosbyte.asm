@@ -31,7 +31,8 @@
  BEQ HandleOSBYTE21     \ OSBYTE 21 command (flush sound buffer X)
 
                         \ Only OSBYTEs 21 and 129 are implemented; all others
-                        \ are ignored
+                        \ are ignored (e.g. the call to OSBYTE 126 has no effect
+                        \ in the ReadCharacter routine)
 
  RTS                    \ Return from the subroutine
 

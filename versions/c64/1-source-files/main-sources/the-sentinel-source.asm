@@ -1402,6 +1402,19 @@ INCLUDE "library/c64/main/variable/ytextcursor.asm"
 
 .L8CE7
 
+ SKIP 0
+
+\ ******************************************************************************
+\
+\       Name: keyToScan
+\       Type: Variable
+\   Category: Text
+\    Summary: The key we are currently scanning for in the OSRDCH routine
+\
+\ ******************************************************************************
+
+.keyToScan
+
  EQUB 0
 
 \ ******************************************************************************
@@ -1475,112 +1488,35 @@ INCLUDE "library/c64/main/variable/ytextcursor.asm"
 
 \ ******************************************************************************
 \
-\       Name: L8CEF
+\       Name: lowerCaseMask
 \       Type: Variable
 \   Category: Text
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.L8CEF
+.lowerCaseMask
 
  EQUB 0
 
 \ ******************************************************************************
 \
-\       Name: L8CF0
+\       Name: previousKeyPress
 \       Type: Variable
 \   Category: Text
-\    Summary: ???
+\    Summary: The key number of the key that was pressed and returned by the
+\             previous call to OSRDCH
 \
 \ ******************************************************************************
 
-.L8CF0
+.previousKeyPress
 
- EQUB 0, 0, 2, 5, 7, 6, 4, 3, 1
+ EQUB 0
 
+INCLUDE "library/c64/main/variable/bbccolourtoc64.asm"
 INCLUDE "library/c64/main/subroutine/scanforspecifickey.asm"
 INCLUDE "library/c64/main/variable/keyboardmask.asm"
-
-\ ******************************************************************************
-\
-\       Name: HandleOSRDCH
-\       Type: Subroutine
-\   Category: Keyboard
-\    Summary: Implement the BBC Micro operating system's OSRDCH call to read a
-\             character
-\
-\ ******************************************************************************
-
-.HandleOSRDCH
-
- STX xStoreOS           \ Store X in xStoreOS so it can be preserved across
-                        \ calls to OSRDCH
-
- STY yStoreOS           \ Store Y in yStoreOS so it can be preserved across
-                        \ calls to OSRDCH
-
-.loop_C8D32
-
- LDX L8CF0              \ ???
- JSR ScanForSpecificKey
- BMI loop_C8D32
-
-.C8D3A
-
- LDA #0
- STA L8CEF
- LDX #&39
- JSR ScanForSpecificKey
- BMI C8D52
- LDX #&26
- JSR ScanForSpecificKey
- BMI C8D52
- LDA #&40
- STA L8CEF
-
-.C8D52
-
- LDX #&3F
-
-.loop_C8D54
-
- STX L8CE7
- CPX #&39
- BEQ C8D64
- CPX #&26
- BEQ C8D64
- JSR ScanForSpecificKey
- BMI C8D6C
-
-.C8D64
-
- LDX L8CE7
- DEX
- BPL loop_C8D54
- BMI C8D3A
-
-.C8D6C
-
- LDA L8CE7
- STA L8CF0
- ORA L8CEF
- TAX
- LDA L8FB3,X
-
- LDX xStoreOS           \ Restore the value of X from xStoreOS that we
-                        \ stored at the start of the routine, so that it's
-                        \ preserved
-
- LDY yStoreOS           \ Restore the value of Y from yStoreOS that we
-                        \ stored at the start of the routine, so that it's
-                        \ preserved
-
- CLC                    \ Clear the C flag to indicate that a valud character
-                        \ has been read
-
- RTS                    \ Return from the subroutine
-
+INCLUDE "library/c64/main/subroutine/handleosrdch.asm"
 INCLUDE "library/c64/main/subroutine/handleosword.asm"
 INCLUDE "library/c64/main/subroutine/handleosword10.asm"
 
@@ -2090,31 +2026,35 @@ INCLUDE "library/c64/main/subroutine/ignoreirqs.asm"
 
 \ ******************************************************************************
 \
-\       Name: L8FB3
+\       Name: keyNumberToASCII
 \       Type: Variable
 \   Category: Keyboard
-\    Summary: ???
+\    Summary: A table for converting keyboard matrix numbers into upper case or
+\             lower case ASCII characters
 \
 \ ******************************************************************************
 
-.L8FB3
+.keyNumberToASCII
 
- EQUB &7F, &33, &35, &37, &39, &2B, &5C, &31
- EQUB &0D, &57, &52, &59, &49, &50, &2A, &00
- EQUB &00, &41, &44, &47, &4A, &4C, &3B, &00
- EQUB &00, &34, &36, &38, &30, &2D, &1E, &32
- EQUB &00, &5A, &43, &42, &4D, &2E, &10, &20
- EQUB &00, &53, &46, &48, &4B, &3A, &3D, &00
- EQUB &00, &45, &54, &55, &4F, &40, &5E, &51
- EQUB &00, &10, &58, &56, &4E, &2C, &2F, &00
- EQUB &7F, &33, &35, &37, &39, &2B, &5C, &31
- EQUB &0D, &77, &72, &79, &69, &70, &2A, &00
- EQUB &00, &61, &64, &67, &6A, &6C, &3B, &00
- EQUB &00, &34, &36, &38, &30, &2D, &1E, &32
- EQUB &00, &7A, &63, &62, &6D, &2E, &00, &20
- EQUB &00, &73, &66, &68, &6B, &3A, &3D, &00
- EQUB &00, &65, &74, &75, &6F, &40, &5E, &71
- EQUB &00, &00, &78, &76, &6E, &2C, &3F, &00
+ EQUB &7F, "3579+\1"        \ Row 0 (&7F is INSERT/DELETE)
+ EQUB &0D, "WRYIP*", 0      \ Row 1 (&0D is RETURN, 0 is left arrow)
+ EQUB 0, "ADGJL;", 0        \ Row 2 (0 is cursor left/right, 0 is CTRL)
+ EQUB 0, "4680-", &1E, "2"  \ Row 3 (0 is F7, &1E is CLR/HOME)
+ EQUB 0, "ZCBM.", &10, " "  \ Row 4 (0 is F1, &10 is right SHIFT)
+ EQUB 0, "SFHK:=", 0        \ Row 5 (0 is F3, 0 is C=)
+ EQUB 0, "ETUO@^Q"          \ Row 6 (0 is F5)
+ EQUB 0, &10, "XVN,/", 0    \ Row 7 (0 is cursor up/down, &10 is right SHIFT,
+                            \        0 is RUN/STOP)
+
+ EQUB &7F, "3579+\1"        \ Row 0 (&7F is INSERT/DELETE)
+ EQUB &0D, "wryip*", 0      \ Row 1 (&0D is RETURN, 0 is left arrow)
+ EQUB 0, "adgjl;", 0        \ Row 2 (0 is cursor left/right, 0 is CTRL)
+ EQUB 0, "4680-", &1E, "2"  \ Row 3 (0 is F7, &1E is CLR/HOME)
+ EQUB 0, "zcbm.", 0, " "    \ Row 4 (0 is F1, 0 is right SHIFT)
+ EQUB 0, "sfhk:=", 0        \ Row 5 (0 is F3, 0 is C=)
+ EQUB 0, "etuo@^q"          \ Row 6 (0 is F5)
+ EQUB 0, 0, "xvn,?", 0      \ Row 7 (0 is cursor up/down, 0 is right SHIFT,
+                            \        0 is RUN/STOP)
 
 \ ******************************************************************************
 \
@@ -2383,7 +2323,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .L96BA
 
- EQUB &F8, 8, 8, &F8
+ EQUB -8, 8, 8, -8
 
 \ ******************************************************************************
 \
@@ -2396,11 +2336,11 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 .L96BE
 
- EQUB &FF, 0
+ EQUB -1, 0
 
 \ ******************************************************************************
 \
-\       Name: ScrollPlayerView
+\       Name: UpdateScreenOffset
 \       Type: Subroutine
 \   Category: Graphics
 \    Summary: Configure scrolling of the screen to implement the player's
@@ -2408,7 +2348,7 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 \
 \ ******************************************************************************
 
-.ScrollPlayerView
+.UpdateScreenOffset
 
  LDY lastPanKeyPressed  \ ???
  CPY #2
@@ -2686,115 +2626,7 @@ INCLUDE "library/c64/main/variable/duplicateoffset.asm"
 INCLUDE "library/c64/main/subroutine/copyto2characters.asm"
 INCLUDE "library/c64/main/subroutine/copytocharacters.asm"
 INCLUDE "library/c64/main/subroutine/copytocharacter.asm"
-
-\ ******************************************************************************
-\
-\       Name: ShowNewLandscape
-\       Type: Subroutine
-\   Category: Graphics
-\    Summary: Initialise the game screen and draw a new, unscrolled landscape
-\
-\ ******************************************************************************
-
-.ShowNewLandscape
-
- LDA #0                 \ Zero xCharacterOffset and yCharacterOffset ???
- STA xCharacterOffset
- STA yCharacterOffset
-
- STA xScreenOffset      \ Zero the screen offsets to reset the scrolling
- STA yScreenOffset      \ position of the main game screen so the top-left
-                        \ corner of screen memory matches the first character
-                        \ definition in character memory
-
- JSR SetupRasterLines   \ Calculate the raster interrupt lines for switching
-                        \ between the five character sets
-
- LDA #6                 \ Set VIC register &27 to set the colour for sprite 0 to
- STA VIC+&27            \ colour 6 (blue)
-
- STA VIC+&25            \ Set VIC register &25 to set sprite extra colour 1 to
-                        \ colour 6 (blue)
-
- JSR InitialiseSights   \ Initialise the variables used to manage the sights, so
-                        \ the sights appear in the middle of the screen
-
- JSR DrawSights         \ Draw the sights on the screen
-
-.snew1
-
- LDA #25                \ Set X = yCharacterOffset + 25
- CLC
- ADC yCharacterOffset
- TAX
-
- LDA screenRowAddrLo,X  \ ???
- STA fromAddr
- LDA screenRowAddrHi,X
- STA fromAddr+1
-
- JSR ShowBufferRow      \ Call ShowBufferRow to copy the contents of the screen
-                        \ buffer into screen memory
-
- INC yCharacterOffset   \ ???
-
- LDX yCharacterOffset
- CPX #25
- BNE snew1
-
-                        \ We now copy the character definitions for the energy
-                        \ icon and scanner row at the top of the screen from the
-                        \ multicolour chararacter definitions at iconData into
-                        \ the character sets
-                        \
-                        \ We copy the icon character definitions into characters
-                        \ 240 to 249 in all five character sets, as any of the
-                        \ character sets can end being used to draw the top part
-                        \ of the screen
-                        \
-                        \ We can therefore display the energy icon and scanner
-                        \ row using a combination of characters 240 to 249, and
-                        \ it will display correctly irrespective of how far the
-                        \ screen has been scrolled
-
- LDX #79                \ We need to copy ten character definitions with eight
-                        \ bytes per definition, so set a byte counter in X to
-                        \ to copy 80 bytes
-
-.snew2
-
- LDA iconData,X         \ Set A to the X-th byte of iconData, which is where the
-                        \ character definitions for the icons live
-
- STA characterSet4+240*8,X  \ Set the X-th byte of the character definition in
-                            \ character set 4 to the byte in A
-
- STA characterSet3+240*8,X  \ Set the X-th byte of the character definition in
-                            \ character set 3 to the byte in A
-
- STA characterSet2+240*8,X  \ Set the X-th byte of the character definition in
-                            \ character set 2 to the byte in A
-
- STA characterSet1+240*8,X  \ Set the X-th byte of the character definition in
-                            \ character set 1 to the byte in A
-
- STA characterSet0+240*8,X  \ Set the X-th byte of the character definition in
-                            \ character set 0 to the byte in A
-
- DEX                    \ Decrement the byte counter
-
- BPL snew2              \ Loop back until we have defined characters 240 to 249
-                        \ in all five character sets
-
- JSR RemoveSights       \ Remove the sights from the screen
-
- LDA #1                 \ Set VIC register &27 to set the colour for sprite 0 to
- STA VIC+&27            \ colour 1 (white)
-
- LDA #0                 \ Set VIC register &25 to set sprite extra colour 1 to
- STA VIC+&25            \ colour 0 (black)
-
- RTS                    \ Return from the subroutine
+INCLUDE "library/c64/main/subroutine/shownewlandscape.asm"
 
 \ ******************************************************************************
 \

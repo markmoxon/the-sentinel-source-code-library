@@ -202,8 +202,8 @@ ENDIF
 
                         \ We now set (ditherStore A) to the address of a random
                         \ row in the screen buffer, as an offset from the first
-                        \ screen row buffer at screenBufferRow0, using bits 0 to
-                        \ 4 of the random number in ditherRandom
+                        \ screen buffer at screenBufferRow0, using bits 0 to 4
+                        \ of the random number in ditherRandom
 
  LDA ditherRandom       \ Set ditherStore to bits 0 to 4 of our random number,
  AND #%00011111         \ so that's a number in the range 0 to &1F

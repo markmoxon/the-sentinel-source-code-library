@@ -732,10 +732,17 @@
                         \ need to scroll in the player's scrolling landscape
                         \ view when the player pans
                         \
+IF _BBC_VERSION
                         \ Scrolling is implemented in the interrupt handler one
                         \ column or row at a time, scrolling one character block
                         \ width or height at each step via the ScrollPlayerView
                         \ routine
+ELIF _C64_VERSION
+                        \ Scrolling is implemented in the main game loop one
+                        \ column or row at a time, scrolling one character block
+                        \ width or height at each step via the
+                        \ UpdateScreenOffset and ScrollCharacters routines
+ENDIF
                         \
                         \ This counter keeps track of each step, decrementing
                         \ after each column or row is scrolled, so we only

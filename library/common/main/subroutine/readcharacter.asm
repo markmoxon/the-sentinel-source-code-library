@@ -31,8 +31,18 @@
  TYA                    \ Store Y on the stack to we can preserve it through the
  PHA                    \ call to OSBYTE
 
+IF _BBC_VERSION
+
  LDA #126               \ Call OSBYTE with A = 126 to acknowledge the ESCAPE
  JSR OSBYTE             \ condition
+
+ELIF _C64_VERSION
+
+ LDA #126               \ Call OSBYTE with A = 126 to acknowledge the ESCAPE
+ JSR OSBYTE             \ condition (this has no effect as the HandleOSBYTE
+                        \ routine does nothing when A = 126)
+
+ENDIF
 
  PLA                    \ Retrieve Y from the stack
  TAY

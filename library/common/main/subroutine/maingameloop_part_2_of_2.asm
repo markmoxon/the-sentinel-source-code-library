@@ -128,7 +128,7 @@ IF _C64_VERSION
  BPL game12             \ to do a scroll of the landscape view, so jump to
                         \ game12 to skip the following
 
- JSR ScrollPlayerView   \ ???
+ JSR UpdateScreenOffset \ ???
 
  JSR ScrollCharacters   \ ???
 

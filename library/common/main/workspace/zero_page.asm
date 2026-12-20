@@ -1451,7 +1451,10 @@ IF _C64_VERSION
 
  SKIP 2                 \ The offset into each character set caused by the
                         \ current amount of scrolling, in terms of bytes in
-                        \ the x-axis, i.e. character columns * 8
+                        \ the x-axis, i.e. xByteOffset = xCharacterOffset * 8
+                        \
+                        \ This is calculated from the value of xCharacterOffset
+                        \ in the ShowBufferColumn and ShowBufferRow routines
 
 .xScreenOffset
 
@@ -1475,15 +1478,31 @@ IF _C64_VERSION
 
 .xCharacterOffset
 
- SKIP 1                 \ The offset into each character set caused by the
-                        \ current amount of scrolling, in terms of characters in
-                        \ the x-axis, i.e. character columns
+ SKIP 1                 \ The offset within screen memory of the first character
+                        \ from each character set, which changes depending on
+                        \ the amount of scrolling
+                        \
+                        \ This is given in terms of characters in the x-axis,
+                        \ i.e. character columns, relative to the start of each
+                        \ screen strip (so that's relative to the starting point
+                        \ for a new landscape view)
+                        \
+                        \ This is calculated from the value of xScreenOffset in
+                        \ the UpdateScreenOffset routine
 
 .yCharacterOffset
 
- SKIP 1                 \ The offset into each character set caused by the
-                        \ current amount of scrolling, in terms of characters in
-                        \ the y-axis, i.e. character rows
+ SKIP 1                 \ The offset within screen memory of the first character
+                        \ from each character set, which changes depending on
+                        \ the amount of scrolling
+                        \
+                        \ This is given in terms of characters in the y-axis,
+                        \ i.e. character rows, relative to the start of each
+                        \ screen strip (so that's relative to the starting point
+                        \ for a new landscape view)
+                        \
+                        \ This is calculated from the value of yScreenOffset in
+                        \ the UpdateScreenOffset routine
 
 .L0098
 
