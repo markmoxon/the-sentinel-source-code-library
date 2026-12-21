@@ -602,41 +602,45 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 \ This table maps rows within character memory to a value. A value of zero means
 \ that we do not need to duplicate the characters on this row within the
 \ character set, while a non-zero means we do need to duplicate the content,
-\ with the value giving the offset of ???
+\ with the value giving the offset of the duplicate character from the original.
+\
+\ The offset is given as a high byte with a low byte of 0, so a value of &08 in
+\ the table means the second character is stored at an offset of &0800 from the
+\ first.
 \
 \ ******************************************************************************
 
 .rowsToDuplicate
 
  EQUB 0                 \ Duplicate the last row of the first character set on
- EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0                 \ the screen, with an offset of &0800
  EQUB 0
  EQUB 0
- EQUB 8
+ EQUB &08
 
  EQUB 0                 \ Duplicate the last row of the second character set on
- EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0                 \ the screen, with an offset of &0800
  EQUB 0
  EQUB 0
- EQUB 8
+ EQUB &08
 
  EQUB 0                 \ Duplicate the last row of the third character set on
- EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0                 \ the screen, with an offset of &0800
  EQUB 0
  EQUB 0
- EQUB 8
+ EQUB &08
 
  EQUB 0                 \ Duplicate the last row of the fourth character set on
- EQUB 0                 \ the screen, with an offset of 8
+ EQUB 0                 \ the screen, with an offset of &0800
  EQUB 0
  EQUB 0
- EQUB 8
+ EQUB &08
 
  EQUB 0                 \ Duplicate the last row of the fifth character set on
- EQUB 0                 \ the screen, with an offset of 32
+ EQUB 0                 \ the screen, with an offset of &2000
  EQUB 0
  EQUB 0
- EQUB 32
+ EQUB &20
 
  EQUB &FF, &FF          \ These bytes appear to be unused
  EQUB &FF, &FF          \
@@ -2314,132 +2318,375 @@ INCLUDE "library/common/main/subroutine/irqhandler.asm"
 
 \ ******************************************************************************
 \
-\       Name: L96BA
+\       Name: sightsDeltaLo
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: Pixel values to add to the coordinates of the sights sprite when
+\             panning the screen (low bytes)
 \
 \ ******************************************************************************
 
-.L96BA
+.sightsDeltaLo
 
- EQUB -8, 8, 8, -8
+ EQUB LO(-8)            \ Direction 0 = -8 (pan right, scroll left)
+ EQUB LO(8)             \ Direction 1 =  8 (pan left, scroll right)
+ EQUB LO(8)             \ Direction 2 =  8 (pan up, scroll down)
+ EQUB LO(-8)            \ Direction 3 = -8 (pan down, scroll up)
 
 \ ******************************************************************************
 \
-\       Name: L96BE
+\       Name: sightsDeltaHi
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: Pixel values to add to the coordinates of the sights sprite when
+\             panning the screen (high bytes)
 \
 \ ******************************************************************************
 
-.L96BE
+.sightsDeltaHi
 
- EQUB -1, 0
+ EQUB HI(-8)            \ Direction 0 = -8 (pan right, scroll left)
+ EQUB HI(8)             \ Direction 1 =  8 (pan left, scroll right)
 
 \ ******************************************************************************
 \
 \       Name: UpdateScreenOffset
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: Configure scrolling of the screen to implement the player's
-\             scrolling landscape view
+\    Summary: Update the screen and character offsets to implement a screen pan,
+\             and move the sights along with the pan if required
+\
+\ ------------------------------------------------------------------------------
+\
+\ This routine performs the following sequential calculations on a pan:
+\
+\   * Pan right (so screen moves left):
+\
+\       xScreenOffset = (xScreenOffset + 1) mod 40
+\       yScreenOffset = yScreenOffset
+\
+\       xCharacterOffset = (xScreenOffset + 39) mod 40
+\       yCharacterOffset = yScreenOffset
+\
+\   * Pan left (so screen moves right):
+\
+\       xScreenOffset = (xScreenOffset - 1) mod 40
+\       yScreenOffset = yScreenOffset
+\
+\       xCharacterOffset = xScreenOffset
+\       yCharacterOffset = yScreenOffset
+\
+\   * Pan up (so screen moves down):
+\
+\       xScreenOffset = xScreenOffset
+\       yScreenOffset = (yScreenOffset - 1) mod 25
+\
+\       xCharacterOffset = xScreenOffset
+\       yCharacterOffset = yScreenOffset
+\
+\   * Pan down (so screen moves up):
+\
+\       xScreenOffset = xScreenOffset
+\       yScreenOffset = (yScreenOffset + 1) mod 25
+\
+\       xCharacterOffset = xScreenOffset
+\       yCharacterOffset = (yScreenOffset + 23) mod 25
+\
+\ The calculations are sequential, so here they are expressed in terms of before
+\ and after values:
+\
+\   * Pan right (so screen moves left):
+\
+\       xScreenOffset' = (xScreenOffset + 1) mod 40
+\       yScreenOffset' = yScreenOffset
+\
+\       xCharacterOffset' = (xScreenOffset + 40) mod 40
+\       yCharacterOffset' = yScreenOffset
+\
+\   * Pan left (so screen moves right):
+\
+\       xScreenOffset' = (xScreenOffset - 1) mod 40
+\       yScreenOffset' = yScreenOffset
+\
+\       xCharacterOffset' = (xScreenOffset - 1) mod 40
+\       yCharacterOffset' = yScreenOffset
+\
+\   * Pan up (so screen moves down):
+\
+\       xScreenOffset' = xScreenOffset
+\       yScreenOffset' = (yScreenOffset - 1) mod 25
+\
+\       xCharacterOffset' = xScreenOffset
+\       yCharacterOffset' = (yScreenOffset - 1) mod 25
+\
+\   * Pan down (so screen moves up):
+\
+\       xScreenOffset' = xScreenOffset
+\       yScreenOffset' = (yScreenOffset + 1) mod 25
+\
+\       xCharacterOffset' = xScreenOffset
+\       yCharacterOffset' = (yScreenOffset + 24) mod 25
 \
 \ ******************************************************************************
 
 .UpdateScreenOffset
 
- LDY lastPanKeyPressed  \ ???
- CPY #2
- BCS C970C
- LDA xScreenOffset
- CLC
- ADC L992B,Y
- BPL C96D2
- LDA #&27
- BNE C96D8
+ LDY lastPanKeyPressed  \ Set Y to the direction of the last pan key that was
+                        \ pressed (which may not still be held down)
+                        \
+                        \ So this contains the direction of any scrolling that
+                        \ we still need to apply, as follows:
+                        \
+                        \   * 0 = pan right
+                        \
+                        \   * 1 = pan left
+                        \
+                        \   * 2 = pan up
+                        \
+                        \   * 3 = pan down
+                        \
+                        \ We use this as an index into various tables, to look
+                        \ up the correct values for the direction in which we
+                        \ want to scroll
 
-.C96D2
+ CPY #2                 \ If the panning direction in Y is up or down, jump to
+ BCS soff5              \ soff5 to pan vertically
 
- CMP #&28
- BCC C96D8
- LDA #0
+                        \ If we get here then Y is 0 or 1 and the panning
+                        \ direction is right or left
 
-.C96D8
+ LDA xScreenOffset      \ Set A to xScreenOffset plus the Y-th entry from the
+ CLC                    \ screenDelta table, which calculates the following:
+ ADC screenDelta,Y      \
+                        \   * Pan right (so screen moves left):
+                        \     A = xScreenOffset + 1
+                        \
+                        \   * Pan left (so screen moves right):
+                        \     A = xScreenOffset - 1
 
- STA xScreenOffset
- CLC
- ADC L9927,Y
- CMP #&28
- BCC C96E4
- SBC #&28
+ BPL soff1              \ If the result is positive then skip the following two
+                        \ instructions
 
-.C96E4
+ LDA #39                \ We just decremented A below zero, so set A = 39 to
+                        \ keep A in the range 0 to 39 like this:
+                        \
+                        \   A = (xScreenOffset - 1) mod 40
 
- STA xCharacterOffset
- LDA yScreenOffset
- STA yCharacterOffset
- BIT sightsAreVisible
- BPL C9709
- SEI
- LDA VIC+&00
- CLC
- ADC L96BA,Y
- STA VIC+&00
- LDA VIC+&10
- ADC L96BE,Y
+ BNE soff2              \ Jump to soff2 to set this as the value of
+                        \ xScreenOffset (this BNE is effectively a JMP as A is
+                        \ never zero)
+
+.soff1
+
+ CMP #40                \ If A < 40 then A is in the range 0 to 39, so jump to
+ BCC soff2              \ soff2 to set this as the value of xScreenOffset
+
+ LDA #0                 \ We just incremented A past 39, so set A = 0 to use as
+                        \ the new value of xScreenOffset, so A is kept in the
+                        \ range 0 to 39 and we have this:
+                        \
+                        \   A = (xScreenOffset + 1) mod 40
+
+.soff2
+
+ STA xScreenOffset      \ Store the value of A in xScreenOffset, so we have the
+                        \ following:
+                        \
+                        \   * Pan right (so screen moves left):
+                        \     xScreenOffset = (xScreenOffset + 1) mod 40
+                        \
+                        \   * Pan left (so screen moves right):
+                        \     xScreenOffset = (xScreenOffset - 1) mod 40
+
+ CLC                    \ Set A to the new value of xScreenOffset plus the Y-th
+ ADC characterDelta,Y   \ entry from the characterDelta table, which calculates
+                        \ the following:
+                        \
+                        \   * Pan right (so screen moves left):
+                        \     A = xScreenOffset + 39
+                        \
+                        \   * Pan left (so screen moves right):
+                        \     A = xScreenOffset + 0
+
+ CMP #40                \ If A < 40 then A is in the range 0 to 39, so jump to
+ BCC soff3              \ soff3 to set this as the value of xCharacterOffset
+
+ SBC #40                \ We just incremented A past 39, so set A = A - 40 to
+                        \ keep A in the range 0 to 39 like this:
+                        \
+                        \   A = (xScreenOffset + 39) mod 40
+                        \
+                        \ The subtraction works because we passed through a BCC,
+                        \ so we know the C flag is set
+
+.soff3
+
+ STA xCharacterOffset   \ Store the value of A in xCharacterOffset, so we have the
+                        \ following:
+                        \
+                        \   * Pan right (so screen moves left):
+                        \     xCharacterOffset = (xScreenOffset + 39) mod 40
+                        \
+                        \   * Pan left (so screen moves right):
+                        \     xCharacterOffset = xScreenOffset
+
+ LDA yScreenOffset      \ Set yCharacterOffset = yScreenOffset
+ STA yCharacterOffset   \
+                        \ So we have now updated both xCharacterOffset and
+                        \ yCharacterOffset to the required values
+
+ BIT sightsAreVisible   \ If bit 7 of sightsAreVisible is clear then the sights
+ BPL soff4              \ are not being shown, so jump to soff4 to skip the
+                        \ following
+
+                        \ The sights are being shown so we must be scrolling the
+                        \ screen because the sights are moving off the side of
+                        \ the screen, so we move the sights along with the
+                        \ scroll by updating the x-coordinate of sprite 0, which
+                        \ contains the sights
+
+ SEI                    \ Disable interrupts while we configure the VIC-II
+
+ LDA VIC+&00            \ Update the nine-bit x-coordinate of sprite 0 (the
+ CLC                    \ sights) in VIC registers &00 and &10 as follows:
+ ADC sightsDeltaLo,Y    \
+ STA VIC+&00            \   * Pan right (so screen moves left):
+                        \     x = x + 8
+                        \
+                        \   * Pan left (so screen moves right):
+                        \     x = x - 8
+                        \
+                        \ Starting with the low bytes
+
+ LDA VIC+&10            \ And then the high bytes
+ ADC sightsDeltaHi,Y
  STA VIC+&10
- CLI
- LDA xSights
- STA xSightsSprite
 
-.C9709
+ CLI                    \ Enable interrupts again
 
- JMP C9744
+ LDA xSights            \ Set xSightsSprite = xSights to undo any movement
+ STA xSightsSprite      \ applied in the MoveSightsSideways routine that
+                        \ triggered the scroll
 
-.C970C
+.soff4
 
- LDA yScreenOffset
- CLC
- ADC L992B,Y
- BPL C9718
- LDA #&18
- BNE C971E
+ JMP soff9              \ Jump to soff9 to decrement the scroll counter and
+                        \ return from the sburoutine
 
-.C9718
+.soff5
 
- CMP #&19
- BCC C971E
- LDA #0
+                        \ If we get here then Y is 2 or 3 and the panning
+                        \ direction is up or down
 
-.C971E
+ LDA yScreenOffset      \ Set A to yScreenOffset plus the Y-th entry from the
+ CLC                    \ screenDelta table, which calculates the following:
+ ADC screenDelta,Y      \
+                        \   * Pan up (so screen moves down):
+                        \     A = yScreenOffset - 1
+                        \
+                        \   * Pan down (so screen moves up):
+                        \     A = yScreenOffset + 1
 
- STA yScreenOffset
- CLC
- ADC L9927,Y
- CMP #&19
- BCC C972A
- SBC #&19
+ BPL soff6              \ If the result is positive then skip the following two
+                        \ instructions
 
-.C972A
+ LDA #24                \ We just decremented A below zero, so set A = 24 to
+                        \ keep A in the range 0 to 24 like this:
+                        \
+                        \   A = (yScreenOffset - 1) mod 25
 
- STA yCharacterOffset
- LDA xScreenOffset
- STA xCharacterOffset
- BIT sightsAreVisible
- BPL C9744
- LDA VIC+&01
- CLC
- ADC L96BA,Y
- STA VIC+&01
- LDA ySights
- STA ySightsSprite
+ BNE soff7              \ Jump to soff7 to set this as the value of
+                        \ yScreenOffset (this BNE is effectively a JMP as A is
+                        \ never zero)
 
-.C9744
+.soff6
 
- DEC scrollCounter
- RTS
+ CMP #25                \ If A < 25 then A is in the range 0 to 24, so jump to
+ BCC soff7              \ soff7 to set this as the value of yScreenOffset
+
+ LDA #0                 \ We just incremented A past 24, so set A = 0 to use as
+                        \ the new value of yScreenOffset, so A is kept in the
+                        \ range 0 to 24 and we have this:
+                        \
+                        \   A = (yScreenOffset + 1) mod 25
+
+.soff7
+
+ STA yScreenOffset      \ Store the value of A in yScreenOffset, so we have the
+                        \ following:
+                        \
+                        \   * Pan up (so screen moves down):
+                        \     yScreenOffset = (yScreenOffset - 1) mod 25
+                        \
+                        \   * Pan down (so screen moves up):
+                        \     yScreenOffset = (yScreenOffset + 1) mod 25
+
+ CLC                    \ Set A to the new value of yScreenOffset plus the Y-th
+ ADC characterDelta,Y   \ entry from the characterDelta table, which calculates
+                        \ the following:
+                        \
+                        \   * Pan up (so screen moves down):
+                        \     A = yScreenOffset + 0
+                        \
+                        \   * Pan down (so screen moves up):
+                        \     A = yScreenOffset + 23
+
+ CMP #25                \ If A < 25 then A is in the range 0 to 24, so jump to
+ BCC soff8              \ soff8 to set this as the value of yCharacterOffset
+
+ SBC #25                \ We just incremented A past 24, so set A = A - 25 to
+                        \ keep A in the range 0 to 24 like this:
+                        \
+                        \   A = (xScreenOffset + 23) mod 25
+                        \
+                        \ The subtraction works because we passed through a BCC,
+                        \ so we know the C flag is set
+
+.soff8
+
+ STA yCharacterOffset   \ Store the value of A in yCharacterOffset, so we have the
+                        \ following:
+                        \
+                        \   * Pan up (so screen moves down):
+                        \     yCharacterOffset = yScreenOffset
+                        \
+                        \   * Pan down (so screen moves up):
+                        \     yCharacterOffset = (yScreenOffset + 23) mod 25
+
+ LDA xScreenOffset      \ Set xCharacterOffset = xScreenOffset
+ STA xCharacterOffset   \
+                        \ So we have now updated both xCharacterOffset and
+                        \ yCharacterOffset to the required values
+
+ BIT sightsAreVisible   \ If bit 7 of sightsAreVisible is clear then the sights
+ BPL soff9              \ are not being shown, so jump to soff9 to skip the
+                        \ following
+
+                        \ The sights are being shown so we must be scrolling the
+                        \ screen because the sights are moving off the side of
+                        \ the screen, so we move the sights along with the
+                        \ scroll by updating the y-coordinate of sprite 0, which
+                        \ contains the sights
+
+ LDA VIC+&01            \ Update the y-coordinate of sprite 0 (the sights) in
+ CLC                    \ VIC register &01 as follows:
+ ADC sightsDeltaLo,Y    \
+ STA VIC+&01            \   y = y + 8 (for pan up, scroll down, so this moves
+                        \              the sights down by one character row)
+                        \
+                        \   y = y - 8 (for pan down, scroll up, so this moves
+                        \              the sights up by one character row)
+
+ LDA ySights            \ Set ySightsSprite = ySights to undo any movement
+ STA ySightsSprite      \ applied in the MoveSightsUpDown routine that triggered
+                        \ the scroll
+
+.soff9
+
+ DEC scrollCounter      \ Decrement the scroll counter, as we have just scrolled
+                        \ the screen by one more step
+
+ RTS                    \ Return from the subroutine
 
 INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 
@@ -2451,62 +2698,128 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 \    Summary: Update the player's scrolling landscape view by copying a 4-pixel
 \             wide column from the screen buffer into the character set
 \
+\ ------------------------------------------------------------------------------
+\
+\ Copies a column of screen buffer bitmap data, with the top of the column in
+\ the screen buffer going into offset (xCharacterOffset, yCharacterOffset) of
+\ the character set.
+\
+\ The column wraps around at the bottom of character memory so the top of the
+\ column is from:
+\
+\  (xCharacterOffset, yCharacterOffset) to (xCharacterOffset, 24)
+\
+\ and it then wraps around to go from:
+\
+\  (xCharacterOffset, 0) to (xCharacterOffset, yCharacterOffset - 1) ???
+\
 \ ******************************************************************************
 
 .ShowBufferColumn
 
- LDA xCharacterOffset   \ ???
- ASL A
- ASL A
- ASL A
- STA xByteOffset
+ LDA xCharacterOffset   \ Set xByteOffset(1 0) = xCharacterOffset * 8
+ ASL A                  \
+ ASL A                  \ This converts the offset in yCharacterOffset from
+ ASL A                  \ character blocks into bytes (as each character block
+ STA xByteOffset        \ contains eight bytes)
  LDA #0
  ROL A
  STA xByteOffset+1
- LDX yCharacterOffset
- LDA #&18
- STA L0098
+
+ LDX yCharacterOffset   \ Set X = yCharacterOffset
+                        \
+                        \ So X is the number of the first row in character
+                        \ memory where we copy bitmap data from the top of the
+                        \ column in the screen buffer
+                        \
+                        \ We use this an index into the rowToCharAddrLo and
+                        \ rowsToDuplicate tables to ensure we copy the bitmap
+                        \ data into the row with offset yCharacterOffset within
+                        \ the character set
+                        \
+                        \ We increment X as we copy each character row, and set
+                        \ it back to 0 when it reaches the end, so X iterates
+                        \ through the following:
+                        \
+                        \   yCharacterOffset to 24
+                        \
+                        \ and then:
+                        \
+                        \   0 to yCharacterOffset - 1
+                        \
+                        \ as we work through the 24 rows to copy
+
+ LDA #24                \ The landscape view contains 24 character rows, so set
+ STA rowCounter         \ a row counter in rowCounter to iterate through each
+                        \ row from 24 down to 1
 
 .dcol1
 
- LDA rowToCharAddrLo,X
- CLC
- ADC xByteOffset
- STA toAddr
- LDA rowToCharAddrHi,X
- ADC xByteOffset+1
- STA toAddr+1
- JSR CopyToCharacter
- LDA rowsToDuplicate,X
- BEQ dcol2
- CLC
- ADC toAddr+1
- STA toAddr+1
- JSR CopyToCharacter
- LDA toAddr+1
- SEC
+ LDA rowToCharAddrLo,X  \ Set toAddr(1 0) = rowToCharAddr(Hi Lo)
+ CLC                    \                                     + xByteOffset(1 0)
+ ADC xByteOffset        \
+ STA toAddr             \ Where rowToCharAddr(Hi Lo) is the address of the row
+ LDA rowToCharAddrHi,X  \ with the character sets that corresponds to the screen
+ ADC xByteOffset+1      \ buffer character row in X
+ STA toAddr+1           \
+                        \ So this gives us the address of the character within
+                        \ the character set that corresponds to the offset given
+                        \ by (xCharacterOffset, yCharacterOffset)
+
+ JSR CopyToCharacter    \ Copy the eight-byte character block from the screen
+                        \ bitmap in fromAddr(1 0) into the character definition
+                        \ in toAddr(1 0)
+
+ LDA rowsToDuplicate,X  \ Set A to the value from the rowsToDuplicate table for
+                        \ character row X
+
+ BEQ dcol2              \ If A is zero then we do not need to duplicate this row
+                        \ in the character set, so jump to dcol2 to skip the
+                        \ extra copy
+
+                        \ A is non-zero so we need to duplicate this row in the
+                        \ character set to enable a smooth switch between
+                        \ character sets at the raster interrupt, so we now copy
+                        \ the bitmap data into a second character definition in
+                        \ the character set, at offset (A 0) from the first
+
+ CLC                    \ Add A to the high byte of toAddr(1 0), so this does
+ ADC toAddr+1           \ the followins:
+ STA toAddr+1           \
+                        \   toAddr(1 0) = toAddr(1 0) + (A 0)
+
+ JSR CopyToCharacter    \ Copy the eight-byte character block from the screen
+                        \ bitmap in fromAddr(1 0) into the character definition
+                        \ in toAddr(1 0)
+
+ LDA toAddr+1           \ We now revert toAddr(1 0) to its previous value by
+ SEC                    \ subtracting (A 0)
  SBC rowsToDuplicate,X
  STA toAddr+1
 
 .dcol2
 
- LDA fromAddr
- CLC
- ADC #&40
- STA fromAddr
+ LDA fromAddr           \ Set fromAddr(1 0) = fromAddr(1 0) + 320
+ CLC                    \
+ ADC #&40               \ This moves down a character row in the screen buffer
+ STA fromAddr           \ (as 40 characters of eight bytes each is 320 bytes)
  LDA fromAddr+1
- ADC #1
+ ADC #&01
  STA fromAddr+1
- INX
- CPX #&19
- BCC dcol3
+
+ INX                    \ Increment the character row in X
+
+ CPX #25                \ If we just incremented X to 25, set X = 0 to jump up
+ BCC dcol3              \ to the top of the column in character memory
  LDX #0
 
 .dcol3
 
- DEC L0098
- BNE dcol1
- RTS
+ DEC rowCounter         \ Decrement the row counter
+
+ BNE dcol1              \ Loop back until we have copied all 24 rows
+
+ RTS                    \ Return from the subroutine
 
 \ ******************************************************************************
 \
@@ -2516,34 +2829,61 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 \    Summary: Update the player's scrolling landscape view by copying an 8-pixel
 \             high character row from the screen buffer into character memory
 \
+\ ------------------------------------------------------------------------------
+\
+\ Copies a row of screen buffer bitmap data, with the start of the row in the
+\ screen buffer going into offset (xCharacterOffset, yCharacterOffset) of the
+\ character set.
+\
+\ The row wraps around at the right edge of character memory so the start of
+\ the row is from:
+\
+\  (xCharacterOffset, yCharacterOffset) to (39, yCharacterOffset)
+\
+\ and it then wraps around to go from:
+\
+\  (0, yCharacterOffset) to (xCharacterOffset - 1, yCharacterOffset) ???
+\
 \ ******************************************************************************
 
 .ShowBufferRow
 
  LDA xCharacterOffset   \ Set xByteOffset(1 0) = xCharacterOffset * 8
- ASL A
- ASL A
- ASL A
- STA xByteOffset
+ ASL A                  \
+ ASL A                  \ This converts the offset in yCharacterOffset from
+ ASL A                  \ character blocks into bytes (as each character block
+ STA xByteOffset        \ contains eight bytes)
  LDA #0
  ROL A
  STA xByteOffset+1
 
  LDX yCharacterOffset   \ Set X = yCharacterOffset
+                        \
+                        \ So X is the number of the row that we want to copy
+                        \ from the screen buffer to character memory
+                        \
+                        \ We use this an index into the rowToCharAddrLo and
+                        \ rowsToDuplicate tables to ensure we copy the bitmap
+                        \ data into the row with offset yCharacterOffset within
+                        \ the character set
 
  LDY #0                 \ Set Y = 0 so the calls to CopyToCharacters and
                         \ CopyTo2Characters start by copying from fromAddr(1 0)
+                        \ (as these routines copy from fromAddr(1 0) + Y)
 
- LDA rowToCharAddrLo,X  \ Set toAddr(1 0) = rowToCharAddr(Hi Lo) + xByteOffset(1 0)
- CLC                    \
- ADC xByteOffset              \ Where rowToCharAddr(Hi Lo) is the address of the row
- STA toAddr             \ with the character sets that corresponds to the screen
- LDA rowToCharAddrHi,X  \ buffer character row in X (i.e. yCharacterOffset)
- ADC xByteOffset+1
- STA toAddr+1
+ LDA rowToCharAddrLo,X  \ Set toAddr(1 0) = rowToCharAddr(Hi Lo)
+ CLC                    \                                     + xByteOffset(1 0)
+ ADC xByteOffset        \
+ STA toAddr             \ Where rowToCharAddr(Hi Lo) is the address of the row
+ LDA rowToCharAddrHi,X  \ with the character sets that corresponds to the screen
+ ADC xByteOffset+1      \ buffer character row in X
+ STA toAddr+1           \
+                        \ So this gives us the address of the character within
+                        \ the character set that corresponds to the offset given
+                        \ by (xCharacterOffset, yCharacterOffset)
 
  LDA rowsToDuplicate,X  \ Set A to the value from the rowsToDuplicate table for
-                        \ character row X (i.e. yCharacterOffset)
+                        \ character row X
 
  BNE drow2              \ If A is non-zero then we need to duplicate this row in
                         \ the character set to enable a smooth switch between
@@ -2552,23 +2892,31 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
                         \ character set
 
  LDA #40                \ Set X = 40 - xCharacterOffset
- SEC
- SBC xCharacterOffset
- TAX
+ SEC                    \
+ SBC xCharacterOffset   \ So X is the number of characters on the row from the
+ TAX                    \ origin at (xCharacterOffset, yCharacterOffset) to the
+                        \ end of the character line
 
  JSR CopyToCharacters   \ Copy X character blocks from the screen bitmap in
                         \ fromAddr(1 0) into the character definitions in
                         \ toAddr(1 0), starting from the offset in Y
 
- LDX xCharacterOffset   \ ???
- BEQ drow1
+ LDX xCharacterOffset   \ Set X = xCharacterOffset
+                        \
+                        \ So X is the number of characters on the row from the
+                        \ start of the character line to the origin at
+                        \ (xCharacterOffset, yCharacterOffset)
 
- LDA toAddr
- SEC
- SBC #&40
- STA toAddr
- LDA toAddr+1
- SBC #1
+ BEQ drow1              \ If X = 0 then we already copied an entire line as
+                        \ there is no horizontal scroll, so jump to drow1 to
+                        \ return from the subroutine
+
+ LDA toAddr             \ Set toAddr(1 0) = toAddr(1 0) - 320
+ SEC                    \
+ SBC #&40               \ So we move the address back to the start of the
+ STA toAddr             \ character line (as 40 characters of eight bytes each
+ LDA toAddr+1           \ is 320 bytes)
+ SBC #&01
  STA toAddr+1
 
  JSR CopyToCharacters   \ Copy X character blocks from the screen bitmap in
@@ -2582,45 +2930,59 @@ INCLUDE "library/common/main/subroutine/showscreenbuffer.asm"
 .drow2
 
  STA duplicateOffset    \ Store the non-zero offset from the rowsToDuplicate
-                        \ table in duplicateOffset so we can retrieve it below
+                        \ table in duplicateOffset, so we can use it as the high
+                        \ byte of the offset to add to get the address of the
+                        \ duplicate character definitions
 
- CLC                    \ ???
- ADC toAddr+1
- STA toAddr2+1
- LDA toAddr
+ CLC                    \ Set toAddr2(1 0) = toAddr(1 0) + (duplicateOffset 0)
+ ADC toAddr+1           \
+ STA toAddr2+1          \ So toAddr2(1 0) points to the address of the duplicate
+ LDA toAddr             \ set of characters
  STA toAddr2
- LDA #&28
- SEC
- SBC xCharacterOffset
- TAX
+
+ LDA #40                \ Set X = 40 - xCharacterOffset
+ SEC                    \
+ SBC xCharacterOffset   \ So X is the number of characters on the row from the
+ TAX                    \ origin at (xCharacterOffset, yCharacterOffset) to the
+                        \ end of the character line
 
  JSR CopyTo2Characters  \ Copy X character blocks from the screen bitmap in
-                        \ fromAddr(1 0) into the character definitions in
+                        \ fromAddr(1 0) into the character definitions in both
                         \ toAddr(1 0) and toAddr2(1 0), starting from the offset
                         \ in Y
 
- LDX xCharacterOffset
- BEQ drow3
- LDA toAddr
- SEC
- SBC #&40
- STA toAddr
- STA toAddr2
+ LDX xCharacterOffset   \ Set X = xCharacterOffset
+                        \
+                        \ So X is the number of characters on the row from the
+                        \ start of the character line to the origin at
+                        \ (xCharacterOffset, yCharacterOffset)
+
+ BEQ drow3              \ If X = 0 then we already copied an entire line as
+                        \ there is no horizontal scroll, so jump to drow3 to
+                        \ return from the subroutine
+
+ LDA toAddr             \ Set toAddr(1 0) = toAddr(1 0) - 320
+ SEC                    \
+ SBC #&40               \ So we move the address back to the start of the
+ STA toAddr             \ character line (as 40 characters of eight bytes each
+ STA toAddr2            \ is 320 bytes)
  LDA toAddr+1
- SBC #1
+ SBC #&01
  STA toAddr+1
- CLC
- ADC duplicateOffset
- STA toAddr2+1
+
+ CLC                    \ Set toAddr2(1 0) = toAddr(1 0) + (duplicateOffset 0)
+ ADC duplicateOffset    \
+ STA toAddr2+1          \ So toAddr2(1 0) points to the address of the duplicate
+                        \ set of characters
 
  JSR CopyTo2Characters  \ Copy X character blocks from the screen bitmap in
-                        \ fromAddr(1 0) into the character definitions in
+                        \ fromAddr(1 0) into the character definitions in both
                         \ toAddr(1 0) and toAddr2(1 0), starting from the offset
                         \ in Y
 
 .drow3
 
- RTS
+ RTS                    \ Return from the subroutine
 
 INCLUDE "library/c64/main/variable/duplicateoffset.asm"
 INCLUDE "library/c64/main/subroutine/copyto2characters.asm"
@@ -2630,35 +2992,37 @@ INCLUDE "library/c64/main/subroutine/shownewlandscape.asm"
 
 \ ******************************************************************************
 \
-\       Name: L9927
+\       Name: characterDelta
 \       Type: Variable
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: The values to add to xCharacterOffset and yCharacterOffset when
+\             panning the screen
 \
 \ ******************************************************************************
 
-.L9927
+.characterDelta
 
- EQUB 39                \ Direction 0 = 39 (pan right, scroll left) ???
- EQUB 0                 \ Direction 1 = 0 (pan left, scroll right)
- EQUB 0                 \ Direction 2 = 0 (pan up, scroll down)
+ EQUB 39                \ Direction 0 = 39 (pan right, scroll left)
+ EQUB 0                 \ Direction 1 =  0 (pan left, scroll right)
+ EQUB 0                 \ Direction 2 =  0 (pan up, scroll down)
  EQUB 23                \ Direction 3 = 23 (pan down, scroll up)
 
 \ ******************************************************************************
 \
-\       Name: L992B
+\       Name: screenDelta
 \       Type: Variable
-\   Category: ???
-\    Summary: ???
+\   Category: Graphics
+\    Summary: The values to add to xScreenOffset and yScreenOffset when panning
+\             the screen
 \
 \ ******************************************************************************
 
-.L992B
+.screenDelta
 
- EQUB 1                 \ Direction 0 = 1 (pan right, scroll left) ???
+ EQUB 1                 \ Direction 0 =  1 (pan right, scroll left)
  EQUB -1                \ Direction 1 = -1 (pan left, scroll right)
  EQUB -1                \ Direction 2 = -1 (pan up, scroll down)
- EQUB 1                 \ Direction 3 = 1 (pan down, scroll up)
+ EQUB 1                 \ Direction 3 =  1 (pan down, scroll up)
 
 INCLUDE "library/common/main/variable/scrollscreenlo.asm"
 INCLUDE "library/common/main/variable/scrollscreenhi.asm"

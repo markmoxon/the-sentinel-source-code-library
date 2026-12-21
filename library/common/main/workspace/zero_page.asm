@@ -1504,13 +1504,19 @@ IF _C64_VERSION
                         \ This is calculated from the value of yScreenOffset in
                         \ the UpdateScreenOffset routine
 
-.L0098
+.rowCounter
 
- SKIP 1                 \ ???
+ SKIP 1                 \ A counter for character rows in the screen buffers as
+                        \ we copy bitmap data from the buffers to the character
+                        \ sets in the ShowBufferColumn routine
 
 .toAddr2
 
- SKIP 2                 \ ???
+ SKIP 2                 \ The address of the duplicate character definitions in
+                        \ the character sets that we use to ensure a smooth
+                        \ transition between sets in the raster interrupt, as
+                        \ used by the ShowBufferRow and CopyTo2Characters
+                        \ routines
 
 .xSightsSprite
 
