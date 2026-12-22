@@ -98,32 +98,32 @@ IF _BBC_VERSION
 ELIF _C64_VERSION
 
  LDA U                  \ ???
- BNE C865D
+ BNE pall3
  STX VIC+&21
- JMP C8696
+ JMP pall8
 
-.C865D
+.pall3
 
  CMP #2
- BNE C866A
+ BNE pall4
  STX L869C
  STX VIC+&23
- JMP C8696
+ JMP pall8
 
-.C866A
+.pall4
 
- BCC C867A
+ BCC pall6
  TXA
  BIT screenMode
- BPL C8674
+ BPL pall5
  ORA #8
 
-.C8674
+.pall5
 
  JSR SetColourRAM
- JMP C8696
+ JMP pall8
 
-.C867A
+.pall6
 
  TXA
  STA VIC+&22
@@ -134,16 +134,16 @@ ELIF _C64_VERSION
  ORA L869C
  LDX #0
 
-.loop_C8687
+.pall7
 
  STA &CC00,X
  STA &CD00,X
  STA &CE00,X
  STA &CF00,X
  DEX
- BNE loop_C8687
+ BNE pall7
 
-.C8696
+.pall8
 
 ENDIF
 

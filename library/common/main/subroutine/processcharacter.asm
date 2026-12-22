@@ -20,13 +20,13 @@
 .ProcessCharacter
 
  CMP #200               \ If the character in A >= 200 then it represents a text
- BCS char1              \ token, so jump to char1 to print the token
+ BCS pchr1              \ token, so jump to pchr1 to print the token
 
  JMP PrintVduCharacter  \ Otherwise the character in A is a simple one-byte
                         \ character or VDU command, so jump to PrintVduCharacter
                         \ to print it
 
-.char1
+.pchr1
 
  SBC #200               \ Set A = A - 200
                         \

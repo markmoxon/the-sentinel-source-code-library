@@ -6,6 +6,10 @@
 \    Summary: The change to apply to the screen address of the sights when they
 \             move into a new character block or row (high byte)
 \
+\ ------------------------------------------------------------------------------
+\
+\ This variable is unused in this version of The Sentinel.
+\
 \ ******************************************************************************
 
 .sightsMoveAddrHi

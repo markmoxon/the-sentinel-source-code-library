@@ -8,7 +8,7 @@
 \
 \ ******************************************************************************
 
-.dlan18
+.dlan19
 
                         \ If we get here then the tile row we are drawing
                         \ contains the viewer
@@ -24,8 +24,8 @@
  LDY xTileViewLeftEdge  \ Set Y to the tile number just inside the left edge of
  INY                    \ the visible portion of the row
 
- CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan19 to
- BNE dlan19             \ perform the same check on the right side
+ CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan20 to
+ BNE dlan20             \ perform the same check on the right side
 
                         \ If we get here then the visible part of the viewer's
                         \ tile row starts on the tile just to the left of their
@@ -36,10 +36,10 @@
                         \ from the left edge up to (but not including) the
                         \ viewer's tile
 
- JMP dlan20             \ Jump to dlan20 to draw the tile row containing the
+ JMP dlan21             \ Jump to dlan21 to draw the tile row containing the
                         \ viewer
 
-.dlan19
+.dlan20
 
                         \ If we get here then the left edge is not just to the
                         \ left of the viewer, so now we check the right edge
@@ -48,8 +48,8 @@
  DEY                    \ right edge of the visible portion
  DEY
 
- CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan21 to
- BNE dlan21             \ skip drawing the tile row altogether, as we can't see
+ CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan22 to
+ BNE dlan22             \ skip drawing the tile row altogether, as we can't see
                         \ it to the left or the right (so instead we move on to
                         \ drawing the player's tile)
 
@@ -62,7 +62,7 @@
  STY xTileViewLeftEdge  \ viewer's tile, so we draw from just right of the
                         \ viewer's tile to the right edge
 
-.dlan20
+.dlan21
 
                         \ We now draw the tile row containing the viewer, but
                         \ first we need to ensure we have the data for the tiles
@@ -102,7 +102,7 @@
                         \ xTileViewLeftEdge and xTileViewRightEdge, including
                         \ any objects on any of the tiles
 
-.dlan21
+.dlan22
 
                         \ We now draw the tile row beneath the viewer, but first
                         \ we need to ensure we have the data for the tile just
@@ -165,7 +165,7 @@
 
  LDA drawViewPitchHi,Y  \ If the high byte of the pitch angle of the front-left
  CMP #2                 \ edge of the viewer's tile is 2 or more, then it is off
- BCS dlan22             \ the top of the screen, so jump to dlan22 to skip
+ BCS dlan23             \ the top of the screen, so jump to dlan23 to skip
                         \ drawing it and instead return from the subroutine
 
  STA drawViewPitchHi+1,Y    \ Set the pitch angle for the tile corner in the
@@ -203,7 +203,7 @@
 
  JSR DrawFlatTile       \ Draw the flat tile under the viewer
 
-.dlan22
+.dlan23
 
  CLC                    \ Clear the C flag to indicate that we have drawn the
                         \ whole landscape

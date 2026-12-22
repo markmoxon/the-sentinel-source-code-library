@@ -1579,7 +1579,7 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
  STA L8E80
  LDA voiceFrequencyHi,Y
  BIT L8E82
- BPL C8E1A
+ BPL make2
  PHA
  LDA L8E82
  LSR A
@@ -1590,14 +1590,14 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
  TAY
  PLA
 
-.loop_C8E13
+.make1
 
  LSR A
  ROR L8E80
  DEY
- BPL loop_C8E13
+ BPL make1
 
-.C8E1A
+.make2
 
  STA SID+&01,X          \ Set SID register &01 (high byte of the frequency)
  LDA L8E80
@@ -1622,7 +1622,7 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
  LDY #7
  LDA (osword7Block),Y
  TAY
- BMI C8E78
+ BMI make4
  LDA #0
  STA L8E9A,X
  STA L8E9E,X
@@ -1631,19 +1631,19 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
  LDA L8EBE,X
  TAX
 
-.loop_C8E62
+.make3
 
  LDA LAC40,Y
  STA L8EA6,X
  INX
  INY
  DEC L8E84
- BNE loop_C8E62
+ BNE make3
  LDX L8E83
  LDA L8EBE,X
  STA L8E96,X
 
-.C8E78
+.make4
 
  LDY #6
  LDA (osword7Block),Y
@@ -1908,25 +1908,25 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
 
  LDX #2                 \ ???
 
-.C8ED3
+.sidj1
 
  LDA L8E86,X
- BEQ C8EEE
- BMI C8F08
+ BEQ sidj2
+ BMI sidj3
  DEC L8E86,X
- BNE C8F08
+ BNE sidj3
  LDY voiceOffset,X
  LDA L8EA2,X
  STA SID+&04,Y
  LDA L8E8E,X
  STA L8E92,X
 
-.C8EEE
+.sidj2
 
  LDA L8E92,X
- BEQ C8F08
+ BEQ sidj3
  DEC L8E92,X
- BNE C8F08
+ BNE sidj3
  LDA #&80
  STA L8E96,X
  LDY voiceOffset,X
@@ -1934,10 +1934,10 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
  STA SID+&06,Y
  STA SID+&04,Y
 
-.C8F08
+.sidj3
 
  DEX
- BPL C8ED3
+ BPL sidj1
  RTS
 
 \ ******************************************************************************
@@ -1954,33 +1954,33 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
  LDX #2                 \ ???
  STA L8E85
 
-.C8F11
+.sidi1
 
  LDY L8E96,X
- BMI C8F6D
+ BMI sidi6
  LDA L8EA6,Y
  AND L8E85
- BEQ C8F6D
+ BEQ sidi6
  DEC L8E9A,X
- BMI C8F37
- BNE C8F49
+ BMI sidi3
+ BNE sidi5
 
-.C8F25
+.sidi2
 
  LDA L8E9E,X
  CLC
  ADC #1
  CMP #3
- BCC C8F39
+ BCC sidi4
  LDY L8E96,X
  LDA L8EA6,Y
- BMI C8F71
+ BMI sidi7
 
-.C8F37
+.sidi3
 
  LDA #0
 
-.C8F39
+.sidi4
 
  STA L8E9E,X
  CLC
@@ -1988,9 +1988,9 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
  TAY
  LDA L8EAA,Y
  STA L8E9A,X
- BEQ C8F25
+ BEQ sidi2
 
-.C8F49
+.sidi5
 
  LDA L8E9E,X
  CLC
@@ -2010,17 +2010,17 @@ INCLUDE "library/c64/main/subroutine/handleosword10.asm"
 
  STA SID+&00,Y          \ Set SID register &00 (low byte of the frequency)
 
-.C8F6D
+.sidi6
 
  DEX
- BPL C8F11
+ BPL sidi1
  RTS
 
-.C8F71
+.sidi7
 
  LDA #&80
  STA L8E96,X
- BNE C8F6D
+ BNE sidi6
 
 INCLUDE "library/c64/main/subroutine/handleosbyte.asm"
 INCLUDE "library/c64/main/subroutine/handleosbyte21.asm"
@@ -2196,41 +2196,41 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
  LDA #27                \ Set dotCounter = 27 so we draw 27 dots on the screen
  STA dotCounter
 
-.C9464
+.bdot1
 
  JSR GetRandomNumber    \ ???
  AND #&0F
  CLC
  ADC L94CF
  CMP #&18
- BCC C9473
+ BCC bdot2
  SBC #&18
 
-.C9473
+.bdot2
 
  STA L94CF
  CLC
  ADC yScreenOffset
  CMP #&19
- BCC C947F
+ BCC bdot3
  SBC #&19
 
-.C947F
+.bdot3
 
  TAX
  LDA randomGenerator+1
  AND #&3F
  CLC
  ADC L94D0
- BCS C948F
+ BCS bdot4
  CMP #&50
- BCC C9491
+ BCC bdot5
 
-.C948F
+.bdot4
 
  SBC #&50
 
-.C9491
+.bdot5
 
  STA L94D0
  CLC
@@ -2251,7 +2251,7 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
  TAX
  LDY #&F0
 
-.loop_C94B4
+.bdot6
 
  LDA (screenAddr),Y
  AND clearPixelMask,X
@@ -2263,9 +2263,9 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
  SBC #&50
  TAY
  CPY #&B0
- BNE loop_C94B4
+ BNE bdot6
  DEC dotCounter
- BNE C9464
+ BNE bdot1
  RTS
 
 \ ******************************************************************************
@@ -3566,7 +3566,10 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 .LB000
 
- EQUB &00, &06, &12, &0C
+ EQUB char3 - char2 - 2
+ EQUB char4 - char2 - 2
+ EQUB char6 - char2 - 2
+ EQUB char5 - char2 - 2
 
 \ ******************************************************************************
 \
@@ -3611,645 +3614,725 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
  ADC xScreenOffset
  EOR #&FF
  SEC
- ADC #&C8
+ ADC #200
  TAX
  STX LB004
- CPX #&C8
- BCS CB03F
- LDA #&D9
- STA CB072+2,X
- STA CB15D+2,X
- STA CB258+2,X
- STA CB345+2,X
- STA CB432+2,X
- CPX #&C3
- BCS CB03F
- LDA #0
- STA CB076+1,X
- STA CB163+1,X
- STA CB25C+1,X
- STA CB349+1,X
- STA CB436+1,X
 
-.CB03F
+ CPX #200
+ BCS char1
+
+ LDA #&D9
+ STA char7+2,X
+ STA char16+2,X
+ STA char25+2,X
+ STA char34+2,X
+ STA char43+2,X
+
+ CPX #195
+ BCS char1
+
+ LDA #0
+ STA char9+1,X
+ STA char18+1,X
+ STA char27+1,X
+ STA char36+1,X
+ STA char45+1,X
+
+.char1
 
  LDY lastPanKeyPressed
  LDA LB000,Y
- STA CB05B+1
- STA CB148+1
- STA CB241+1
- STA CB32E+1
- STA CB41B+1
- LDX #&28
+ STA char2+1
+ STA char11+1
+ STA char20+1
+ STA char29+1
+ STA char38+1
+
+ LDX #40
  LDY L7FE8
  NOP
  NOP
  CLC
 
-.CB05B
+.char2
 
- BCC CB073
+ BCC char8
 
- LDA screenStrip4+&01,X
- JMP CB073
+.char3
 
- LDA screenStrip4+&27,X
- JMP CB073
+ LDA screenStrip4+1,X
+ JMP char8
 
- LDA screenStrip4+&28,X
- JMP CB073
+.char4
+
+ LDA screenStrip4+39,X
+ JMP char8
+
+.char5
+
+ LDA screenStrip4+40,X
+ JMP char8
+
+.char6
 
  TYA
 
-.CB072
+.char7
 
  LDY screenStrip4,X
 
-.CB073
+.char8
 
  STA screenStrip4,X
 
-.CB076
+.char9
 
  ADC #1
- STA screenStrip4+&01,X
+
+ STA screenStrip4+1,X
  ADC #1
- STA screenStrip4+&02,X
+ STA screenStrip4+2,X
  ADC #1
- STA screenStrip4+&03,X
+ STA screenStrip4+3,X
  ADC #1
- STA screenStrip4+&04,X
+ STA screenStrip4+4,X
  ADC #1
- STA screenStrip4+&05,X
+ STA screenStrip4+5,X
  ADC #1
- STA screenStrip4+&06,X
+ STA screenStrip4+6,X
  ADC #1
- STA screenStrip4+&07,X
+ STA screenStrip4+7,X
  ADC #1
- STA screenStrip4+&08,X
+ STA screenStrip4+8,X
  ADC #1
- STA screenStrip4+&09,X
+ STA screenStrip4+9,X
  ADC #1
- STA screenStrip4+&0A,X
+ STA screenStrip4+10,X
  ADC #1
- STA screenStrip4+&0B,X
+ STA screenStrip4+11,X
  ADC #1
- STA screenStrip4+&0C,X
+ STA screenStrip4+12,X
  ADC #1
- STA screenStrip4+&0D,X
+ STA screenStrip4+13,X
  ADC #1
- STA screenStrip4+&0E,X
+ STA screenStrip4+14,X
  ADC #1
- STA screenStrip4+&0F,X
+ STA screenStrip4+15,X
  ADC #1
- STA screenStrip4+&10,X
+ STA screenStrip4+16,X
  ADC #1
- STA screenStrip4+&11,X
+ STA screenStrip4+17,X
  ADC #1
- STA screenStrip4+&12,X
+ STA screenStrip4+18,X
  ADC #1
- STA screenStrip4+&13,X
+ STA screenStrip4+19,X
  ADC #1
- STA screenStrip4+&14,X
+ STA screenStrip4+20,X
  ADC #1
- STA screenStrip4+&15,X
+ STA screenStrip4+21,X
  ADC #1
- STA screenStrip4+&16,X
+ STA screenStrip4+22,X
  ADC #1
- STA screenStrip4+&17,X
+ STA screenStrip4+23,X
  ADC #1
- STA screenStrip4+&18,X
+ STA screenStrip4+24,X
  ADC #1
- STA screenStrip4+&19,X
+ STA screenStrip4+25,X
  ADC #1
- STA screenStrip4+&1A,X
+ STA screenStrip4+26,X
  ADC #1
- STA screenStrip4+&1B,X
+ STA screenStrip4+27,X
  ADC #1
- STA screenStrip4+&1C,X
+ STA screenStrip4+28,X
  ADC #1
- STA screenStrip4+&1D,X
+ STA screenStrip4+29,X
  ADC #1
- STA screenStrip4+&1E,X
+ STA screenStrip4+30,X
  ADC #1
- STA screenStrip4+&1F,X
+ STA screenStrip4+31,X
  ADC #1
- STA screenStrip4+&20,X
+ STA screenStrip4+32,X
  ADC #1
- STA screenStrip4+&21,X
+ STA screenStrip4+33,X
  ADC #1
- STA screenStrip4+&22,X
+ STA screenStrip4+34,X
  ADC #1
- STA screenStrip4+&23,X
+ STA screenStrip4+35,X
  ADC #1
- STA screenStrip4+&24,X
+ STA screenStrip4+36,X
  ADC #1
- STA screenStrip4+&25,X
+ STA screenStrip4+37,X
  ADC #1
- STA screenStrip4+&26,X
+ STA screenStrip4+38,X
  ADC #1
- STA screenStrip4+&27,X
+ STA screenStrip4+39,X
+
  TXA
  CLC
- ADC #&28
+ ADC #40
  TAX
- CPX #&C8
- BCS CB145
- JMP CB05B
 
-.CB145
+ CPX #200
+ BCS char10
+
+ JMP char2
+
+.char10
 
  LDX #0
  CLC
 
-.CB148
+.char11
 
- BCC CB160
- LDA screenStrip3+&01,X
- JMP CB160
+ BCC char17
 
- LDA screenStrip3+&27,X
- JMP CB160
+.char12
 
- LDA screenStrip3+&28,X
- JMP CB160
+ LDA screenStrip3+1,X
+ JMP char17
+
+.char13
+
+ LDA screenStrip3+39,X
+ JMP char17
+
+.char14
+
+ LDA screenStrip3+40,X
+ JMP char17
+
+.char15
 
  TYA
 
-.CB15D
+.char16
 
  LDY screenStrip3+&00,X
 
-.CB160
+.char17
 
  STA screenStrip3+&00,X
 
-.CB163
+.char18
 
  ADC #1
- STA screenStrip3+&01,X
+
+ STA screenStrip3+1,X
  ADC #1
- STA screenStrip3+&02,X
+ STA screenStrip3+2,X
  ADC #1
- STA screenStrip3+&03,X
+ STA screenStrip3+3,X
  ADC #1
- STA screenStrip3+&04,X
+ STA screenStrip3+4,X
  ADC #1
- STA screenStrip3+&05,X
+ STA screenStrip3+5,X
  ADC #1
- STA screenStrip3+&06,X
+ STA screenStrip3+6,X
  ADC #1
- STA screenStrip3+&07,X
+ STA screenStrip3+7,X
  ADC #1
- STA screenStrip3+&08,X
+ STA screenStrip3+8,X
  ADC #1
- STA screenStrip3+&09,X
+ STA screenStrip3+9,X
  ADC #1
- STA screenStrip3+&0A,X
+ STA screenStrip3+10,X
  ADC #1
- STA screenStrip3+&0B,X
+ STA screenStrip3+11,X
  ADC #1
- STA screenStrip3+&0C,X
+ STA screenStrip3+12,X
  ADC #1
- STA screenStrip3+&0D,X
+ STA screenStrip3+13,X
  ADC #1
- STA screenStrip3+&0E,X
+ STA screenStrip3+14,X
  ADC #1
- STA screenStrip3+&0F,X
+ STA screenStrip3+15,X
  ADC #1
- STA screenStrip3+&10,X
+ STA screenStrip3+16,X
  ADC #1
- STA screenStrip3+&11,X
+ STA screenStrip3+17,X
  ADC #1
- STA screenStrip3+&12,X
+ STA screenStrip3+18,X
  ADC #1
- STA screenStrip3+&13,X
+ STA screenStrip3+19,X
  ADC #1
- STA screenStrip3+&14,X
+ STA screenStrip3+20,X
  ADC #1
- STA screenStrip3+&15,X
+ STA screenStrip3+21,X
  ADC #1
- STA screenStrip3+&16,X
+ STA screenStrip3+22,X
  ADC #1
- STA screenStrip3+&17,X
+ STA screenStrip3+23,X
  ADC #1
- STA screenStrip3+&18,X
+ STA screenStrip3+24,X
  ADC #1
- STA screenStrip3+&19,X
+ STA screenStrip3+25,X
  ADC #1
- STA screenStrip3+&1A,X
+ STA screenStrip3+26,X
  ADC #1
- STA screenStrip3+&1B,X
+ STA screenStrip3+27,X
  ADC #1
- STA screenStrip3+&1C,X
+ STA screenStrip3+28,X
  ADC #1
- STA screenStrip3+&1D,X
+ STA screenStrip3+29,X
  ADC #1
- STA screenStrip3+&1E,X
+ STA screenStrip3+30,X
  ADC #1
- STA screenStrip3+&1F,X
+ STA screenStrip3+31,X
  ADC #1
- STA screenStrip3+&20,X
+ STA screenStrip3+32,X
  ADC #1
- STA screenStrip3+&21,X
+ STA screenStrip3+33,X
  ADC #1
- STA screenStrip3+&22,X
+ STA screenStrip3+34,X
  ADC #1
- STA screenStrip3+&23,X
+ STA screenStrip3+35,X
  ADC #1
- STA screenStrip3+&24,X
+ STA screenStrip3+36,X
  ADC #1
- STA screenStrip3+&25,X
+ STA screenStrip3+37,X
  ADC #1
- STA screenStrip3+&26,X
+ STA screenStrip3+38,X
  ADC #1
- STA screenStrip3+&27,X
+ STA screenStrip3+39,X
+
  TXA
  CLC
- ADC #&28
+ ADC #40
  TAX
- CPX #&C8
- BCS CB232
- JMP CB148
 
-.CB232
+ CPX #200
+ BCS char19
+
+ JMP char11
+
+.char19
 
  STY LB005
+
  JSR ShowScreenBuffer-2
 
  JSR SetupRasterLines   \ Calculate the raster interrupt lines for switching
                         \ between the five character sets
 
  LDY LB005              \ ???
+
  LDX #0
+
  CLC
 
-.CB241
+.char20
 
- BCC CB259
- LDA screenStrip2+&01,X
- JMP CB259
+ BCC char26
 
- LDA screenStrip2+&27,X
- JMP CB259
+.char21
 
- LDA screenStrip2+&28,X
- JMP CB259
+ LDA screenStrip2+1,X
+ JMP char26
+
+.char22
+
+ LDA screenStrip2+39,X
+ JMP char26
+
+.char23
+
+ LDA screenStrip2+40,X
+ JMP char26
+
+.char24
 
  TYA
 
-.CB258
+.char25
 
  LDY screenStrip2,X
 
-.CB259
+.char26
 
  STA screenStrip2,X
 
-.CB25C
+.char27
 
  ADC #1
- STA screenStrip2+&01,X
+
+ STA screenStrip2+1,X
  ADC #1
- STA screenStrip2+&02,X
+ STA screenStrip2+2,X
  ADC #1
- STA screenStrip2+&03,X
+ STA screenStrip2+3,X
  ADC #1
- STA screenStrip2+&04,X
+ STA screenStrip2+4,X
  ADC #1
- STA screenStrip2+&05,X
+ STA screenStrip2+5,X
  ADC #1
- STA screenStrip2+&06,X
+ STA screenStrip2+6,X
  ADC #1
- STA screenStrip2+&07,X
+ STA screenStrip2+7,X
  ADC #1
- STA screenStrip2+&08,X
+ STA screenStrip2+8,X
  ADC #1
- STA screenStrip2+&09,X
+ STA screenStrip2+9,X
  ADC #1
- STA screenStrip2+&0A,X
+ STA screenStrip2+10,X
  ADC #1
- STA screenStrip2+&0B,X
+ STA screenStrip2+11,X
  ADC #1
- STA screenStrip2+&0C,X
+ STA screenStrip2+12,X
  ADC #1
- STA screenStrip2+&0D,X
+ STA screenStrip2+13,X
  ADC #1
- STA screenStrip2+&0E,X
+ STA screenStrip2+14,X
  ADC #1
- STA screenStrip2+&0F,X
+ STA screenStrip2+15,X
  ADC #1
- STA screenStrip2+&10,X
+ STA screenStrip2+16,X
  ADC #1
- STA screenStrip2+&11,X
+ STA screenStrip2+17,X
  ADC #1
- STA screenStrip2+&12,X
+ STA screenStrip2+18,X
  ADC #1
- STA screenStrip2+&13,X
+ STA screenStrip2+19,X
  ADC #1
- STA screenStrip2+&14,X
+ STA screenStrip2+20,X
  ADC #1
- STA screenStrip2+&15,X
+ STA screenStrip2+21,X
  ADC #1
- STA screenStrip2+&16,X
+ STA screenStrip2+22,X
  ADC #1
- STA screenStrip2+&17,X
+ STA screenStrip2+23,X
  ADC #1
- STA screenStrip2+&18,X
+ STA screenStrip2+24,X
  ADC #1
- STA screenStrip2+&19,X
+ STA screenStrip2+25,X
  ADC #1
- STA screenStrip2+&1A,X
+ STA screenStrip2+26,X
  ADC #1
- STA screenStrip2+&1B,X
+ STA screenStrip2+27,X
  ADC #1
- STA screenStrip2+&1C,X
+ STA screenStrip2+28,X
  ADC #1
- STA screenStrip2+&1D,X
+ STA screenStrip2+29,X
  ADC #1
- STA screenStrip2+&1E,X
+ STA screenStrip2+30,X
  ADC #1
- STA screenStrip2+&1F,X
+ STA screenStrip2+31,X
  ADC #1
- STA screenStrip2+&20,X
+ STA screenStrip2+32,X
  ADC #1
- STA screenStrip2+&21,X
+ STA screenStrip2+33,X
  ADC #1
- STA screenStrip2+&22,X
+ STA screenStrip2+34,X
  ADC #1
- STA screenStrip2+&23,X
+ STA screenStrip2+35,X
  ADC #1
- STA screenStrip2+&24,X
+ STA screenStrip2+36,X
  ADC #1
- STA screenStrip2+&25,X
+ STA screenStrip2+37,X
  ADC #1
- STA screenStrip2+&26,X
+ STA screenStrip2+38,X
  ADC #1
- STA screenStrip2+&27,X
+ STA screenStrip2+39,X
+
  TXA
  CLC
- ADC #&28
+ ADC #40
  TAX
- CPX #&C8
- BCS CB32B
- JMP CB241
 
-.CB32B
+ CPX #200
+ BCS char28
+
+ JMP char20
+
+.char28
 
  LDX #0
+
  CLC
 
-.CB32E
+.char29
 
- BCC CB346
- LDA screenStrip1+&01,X
- JMP CB346
+ BCC char35
 
- LDA screenStrip1+&27,X
- JMP CB346
+.char30
 
- LDA screenStrip1+&28,X
- JMP CB346
+ LDA screenStrip1+1,X
+ JMP char35
+
+.char31
+
+ LDA screenStrip1+39,X
+ JMP char35
+
+.char32
+
+ LDA screenStrip1+40,X
+ JMP char35
+
+.char33
 
  TYA
 
-.CB345
+.char34
 
  LDY screenStrip1,X
 
-.CB346
+.char35
 
  STA screenStrip1,X
 
-.CB349
+.char36
 
  ADC #1
- STA screenStrip1+&01,X
+
+ STA screenStrip1+1,X
  ADC #1
- STA screenStrip1+&02,X
+ STA screenStrip1+2,X
  ADC #1
- STA screenStrip1+&03,X
+ STA screenStrip1+3,X
  ADC #1
- STA screenStrip1+&04,X
+ STA screenStrip1+4,X
  ADC #1
- STA screenStrip1+&05,X
+ STA screenStrip1+5,X
  ADC #1
- STA screenStrip1+&06,X
+ STA screenStrip1+6,X
  ADC #1
- STA screenStrip1+&07,X
+ STA screenStrip1+7,X
  ADC #1
- STA screenStrip1+&08,X
+ STA screenStrip1+8,X
  ADC #1
- STA screenStrip1+&09,X
+ STA screenStrip1+9,X
  ADC #1
- STA screenStrip1+&0A,X
+ STA screenStrip1+10,X
  ADC #1
- STA screenStrip1+&0B,X
+ STA screenStrip1+11,X
  ADC #1
- STA screenStrip1+&0C,X
+ STA screenStrip1+12,X
  ADC #1
- STA screenStrip1+&0D,X
+ STA screenStrip1+13,X
  ADC #1
- STA screenStrip1+&0E,X
+ STA screenStrip1+14,X
  ADC #1
- STA screenStrip1+&0F,X
+ STA screenStrip1+15,X
  ADC #1
- STA screenStrip1+&10,X
+ STA screenStrip1+16,X
  ADC #1
- STA screenStrip1+&11,X
+ STA screenStrip1+17,X
  ADC #1
- STA screenStrip1+&12,X
+ STA screenStrip1+18,X
  ADC #1
- STA screenStrip1+&13,X
+ STA screenStrip1+19,X
  ADC #1
- STA screenStrip1+&14,X
+ STA screenStrip1+20,X
  ADC #1
- STA screenStrip1+&15,X
+ STA screenStrip1+21,X
  ADC #1
- STA screenStrip1+&16,X
+ STA screenStrip1+22,X
  ADC #1
- STA screenStrip1+&17,X
+ STA screenStrip1+23,X
  ADC #1
- STA screenStrip1+&18,X
+ STA screenStrip1+24,X
  ADC #1
- STA screenStrip1+&19,X
+ STA screenStrip1+25,X
  ADC #1
- STA screenStrip1+&1A,X
+ STA screenStrip1+26,X
  ADC #1
- STA screenStrip1+&1B,X
+ STA screenStrip1+27,X
  ADC #1
- STA screenStrip1+&1C,X
+ STA screenStrip1+28,X
  ADC #1
- STA screenStrip1+&1D,X
+ STA screenStrip1+29,X
  ADC #1
- STA screenStrip1+&1E,X
+ STA screenStrip1+30,X
  ADC #1
- STA screenStrip1+&1F,X
+ STA screenStrip1+31,X
  ADC #1
- STA screenStrip1+&20,X
+ STA screenStrip1+32,X
  ADC #1
- STA screenStrip1+&21,X
+ STA screenStrip1+33,X
  ADC #1
- STA screenStrip1+&22,X
+ STA screenStrip1+34,X
  ADC #1
- STA screenStrip1+&23,X
+ STA screenStrip1+35,X
  ADC #1
- STA screenStrip1+&24,X
+ STA screenStrip1+36,X
  ADC #1
- STA screenStrip1+&25,X
+ STA screenStrip1+37,X
  ADC #1
- STA screenStrip1+&26,X
+ STA screenStrip1+38,X
  ADC #1
- STA screenStrip1+&27,X
+ STA screenStrip1+39,X
+
  TXA
  CLC
- ADC #&28
+ ADC #40
  TAX
- CPX #&C8
- BCS CB418
- JMP CB32E
 
-.CB418
+ CPX #200
+ BCS char37
+
+ JMP char29
+
+.char37
 
  LDX #0
+
  CLC
 
-.CB41B
+.char38
 
- BCC CB433
- LDA screenStrip0+&01,X
- JMP CB433
+ BCC char44
 
- LDA screenStrip0+&27,X
- JMP CB433
+.char39
 
- LDA screenStrip0+&28,X
- JMP CB433
+ LDA screenStrip0+1,X
+ JMP char44
+
+.char40
+
+ LDA screenStrip0+39,X
+ JMP char44
+
+.char41
+
+ LDA screenStrip0+40,X
+ JMP char44
+
+.char42
 
  TYA
 
-.CB432
+.char43
 
  LDY screenStrip0,X
 
-.CB433
+.char44
 
  STA screenStrip0,X
 
-.CB436
+.char45
 
  ADC #1
- STA screenStrip0+&01,X
+
+ STA screenStrip0+1,X
  ADC #1
- STA screenStrip0+&02,X
+ STA screenStrip0+2,X
  ADC #1
- STA screenStrip0+&03,X
+ STA screenStrip0+3,X
  ADC #1
- STA screenStrip0+&04,X
+ STA screenStrip0+4,X
  ADC #1
- STA screenStrip0+&05,X
+ STA screenStrip0+5,X
  ADC #1
- STA screenStrip0+&06,X
+ STA screenStrip0+6,X
  ADC #1
- STA screenStrip0+&07,X
+ STA screenStrip0+7,X
  ADC #1
- STA screenStrip0+&08,X
+ STA screenStrip0+8,X
  ADC #1
- STA screenStrip0+&09,X
+ STA screenStrip0+9,X
  ADC #1
- STA screenStrip0+&0A,X
+ STA screenStrip0+10,X
  ADC #1
- STA screenStrip0+&0B,X
+ STA screenStrip0+11,X
  ADC #1
- STA screenStrip0+&0C,X
+ STA screenStrip0+12,X
  ADC #1
- STA screenStrip0+&0D,X
+ STA screenStrip0+13,X
  ADC #1
- STA screenStrip0+&0E,X
+ STA screenStrip0+14,X
  ADC #1
- STA screenStrip0+&0F,X
+ STA screenStrip0+15,X
  ADC #1
- STA screenStrip0+&10,X
+ STA screenStrip0+16,X
  ADC #1
- STA screenStrip0+&11,X
+ STA screenStrip0+17,X
  ADC #1
- STA screenStrip0+&12,X
+ STA screenStrip0+18,X
  ADC #1
- STA screenStrip0+&13,X
+ STA screenStrip0+19,X
  ADC #1
- STA screenStrip0+&14,X
+ STA screenStrip0+20,X
  ADC #1
- STA screenStrip0+&15,X
+ STA screenStrip0+21,X
  ADC #1
- STA screenStrip0+&16,X
+ STA screenStrip0+22,X
  ADC #1
- STA screenStrip0+&17,X
+ STA screenStrip0+23,X
  ADC #1
- STA screenStrip0+&18,X
+ STA screenStrip0+24,X
  ADC #1
- STA screenStrip0+&19,X
+ STA screenStrip0+25,X
  ADC #1
- STA screenStrip0+&1A,X
+ STA screenStrip0+26,X
  ADC #1
- STA screenStrip0+&1B,X
+ STA screenStrip0+27,X
  ADC #1
- STA screenStrip0+&1C,X
+ STA screenStrip0+28,X
  ADC #1
- STA screenStrip0+&1D,X
+ STA screenStrip0+29,X
  ADC #1
- STA screenStrip0+&1E,X
+ STA screenStrip0+30,X
  ADC #1
- STA screenStrip0+&1F,X
+ STA screenStrip0+31,X
  ADC #1
- STA screenStrip0+&20,X
+ STA screenStrip0+32,X
  ADC #1
- STA screenStrip0+&21,X
+ STA screenStrip0+33,X
  ADC #1
- STA screenStrip0+&22,X
+ STA screenStrip0+34,X
  ADC #1
- STA screenStrip0+&23,X
+ STA screenStrip0+35,X
  ADC #1
- STA screenStrip0+&24,X
+ STA screenStrip0+36,X
  ADC #1
- STA screenStrip0+&25,X
+ STA screenStrip0+37,X
  ADC #1
- STA screenStrip0+&26,X
+ STA screenStrip0+38,X
  ADC #1
- STA screenStrip0+&27,X
+ STA screenStrip0+39,X
+
  TXA
  CLC
- ADC #&28
+ ADC #40
  TAX
- CPX #&C8
- BCS CB505
- JMP CB41B
 
-.CB505
+ CPX #200
+ BCS char46
+
+ JMP char38
+
+.char46
 
  LDA #1
- LDX LB004
- CPX #&C8
- BCS CB530
- STA CB072+2,X
- STA CB15D+2,X
- STA CB258+2,X
- STA CB345+2,X
- STA CB432+2,X
- CPX #&C3
- BCS CB530
- STA CB076+1,X
- STA CB163+1,X
- STA CB25C+1,X
- STA CB349+1,X
- STA CB436+1,X
 
-.CB530
+ LDX LB004
+
+ CPX #200
+ BCS char47
+
+ STA char7+2,X
+ STA char16+2,X
+ STA char25+2,X
+ STA char34+2,X
+ STA char43+2,X
+
+ CPX #195
+ BCS char47
+
+ STA char9+1,X
+ STA char18+1,X
+ STA char27+1,X
+ STA char36+1,X
+ STA char45+1,X
+
+.char47
 
  LDX yScreenOffset
  LDA L3A60,X
  CLC
  ADC xScreenOffset
  STA L7FE8
+
  RTS
 
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be

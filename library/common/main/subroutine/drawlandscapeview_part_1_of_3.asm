@@ -50,10 +50,10 @@ IF _C64_VERSION
  LSR A
  ROR T
  PLP
- BPL C2640
+ BPL dlan1
  ORA #&F0
 
-.C2640
+.dlan1
 
  STA pitchAdjustment+1
  LDA T
@@ -173,10 +173,10 @@ ENDIF
                         \ tile corners
 
  BIT viewingArcRightYaw \ If bit 7 of the quadrant containing the right edge of
- BMI dlan2              \ the viewing arc is set, jump to dlan2
+ BMI dlan3              \ the viewing arc is set, jump to dlan3
 
- BVS dlan1              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to dlan1
+ BVS dlan2              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to dlan2
 
                         \ If we get here then:
                         \
@@ -199,9 +199,9 @@ ENDIF
  LDA zObject,X          \ where object #X is on tile (x, z)
  STA zTileViewer
 
- JMP dlan4              \ Jump to dlan4 to keep going
+ JMP dlan5              \ Jump to dlan5 to keep going
 
-.dlan1
+.dlan2
 
                         \ If we get here then:
                         \
@@ -242,15 +242,15 @@ ENDIF
  LDA xObject,X
  STA zTileViewer
 
- JMP dlan4              \ Jump to dlan4 to keep going
+ JMP dlan5              \ Jump to dlan5 to keep going
 
-.dlan2
+.dlan3
 
                         \ If we get here then bit 7 of the quadrant containing
                         \ the right edge of the viewing arc is set
 
- BVS dlan3              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to dlan3
+ BVS dlan4              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to dlan4
 
                         \ If we get here then:
                         \
@@ -294,9 +294,9 @@ ENDIF
  SBC zObject,X
  STA zTileViewer
 
- JMP dlan4              \ Jump to dlan4 to keep going
+ JMP dlan5              \ Jump to dlan5 to keep going
 
-.dlan3
+.dlan4
 
                         \ If we get here then:
                         \

@@ -63,7 +63,7 @@
                                             \ screenBufferRow0 = base address of
                                             \                    screen buffer
                                             \
-                                            \ 8 * 320 = the top row (row 0) of
+                                            \ 0 * 320 = the top row (row 0) of
                                             \           the 8-row screen buffer
                                             \
                                             \ -320 = - scrollScreen(Hi Lo)
