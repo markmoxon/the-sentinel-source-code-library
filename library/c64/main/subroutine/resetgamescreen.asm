@@ -69,7 +69,7 @@
  BNE setc3              \ numbers
 
  LDA #0                 \ Set &7FE8 = 0 ???
- STA L7FE8
+ STA prevStartCharacter
 
  RTS                    \ Return from the subroutine
 

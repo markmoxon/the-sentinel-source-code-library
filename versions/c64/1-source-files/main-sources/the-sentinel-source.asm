@@ -172,14 +172,14 @@ INCLUDE "library/c64/main/workspace/game_screen_memory.asm"
 
 \ ******************************************************************************
 \
-\       Name: L7FE8
+\       Name: prevStartCharacter
 \       Type: Variable
 \   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.L7FE8
+.prevStartCharacter
 
  SKIP 1
 
@@ -649,20 +649,21 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
 \ ******************************************************************************
 \
-\       Name: L3A60
+\       Name: startCharacter
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: The character number at the start of each character row in the
+\             character memory for the unscrolled game screen
 \
 \ ******************************************************************************
 
-.L3A60
+.startCharacter
 
- EQUB 0, 40, 80, 120, 160, 200  \ Start char number for each row in char screen?
- EQUB 0, 40, 80, 120, 160, 200
- EQUB 0, 40, 80, 120, 160, 200
- EQUB 0, 40, 80, 120, 160, 200
- EQUB 40
+ EQUB 0, 40, 80, 120, 160, 200  \ Rows 0 to 5
+ EQUB 0, 40, 80, 120, 160, 200  \ Rows 6 to 11
+ EQUB 0, 40, 80, 120, 160, 200  \ Rows 12 to 17
+ EQUB 0, 40, 80, 120, 160, 200  \ Rows 18 to 23
+ EQUB 40                        \ Row 24
 
  EQUB &00, &00, &00, &08, &00, &00, &00, &FE    \ These bytes appear to be
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ unused
@@ -3557,19 +3558,19 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 \ ******************************************************************************
 \
-\       Name: LB000
+\       Name: bccOffset
 \       Type: Variable
 \   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.LB000
+.bccOffset
 
- EQUB char3 - char2 - 2
- EQUB char4 - char2 - 2
- EQUB char6 - char2 - 2
- EQUB char5 - char2 - 2
+ EQUB char3 - char2 - 2 \ Direction 0 = BCC char3 (pan right, scroll left)
+ EQUB char4 - char2 - 2 \ Direction 1 = BCC char4 (pan left, scroll right)
+ EQUB char6 - char2 - 2 \ Direction 2 = BCC char6 (pan up, scroll down)
+ EQUB char5 - char2 - 2 \ Direction 3 = BCC char5 (pan down, scroll up)
 
 \ ******************************************************************************
 \
@@ -3586,14 +3587,15 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 \ ******************************************************************************
 \
-\       Name: LB005
+\       Name: yStoreCharacters
 \       Type: Variable
 \   Category: Graphics
-\    Summary: ???
+\    Summary: Temporary storage for the Y register in the ScrollCharacters
+\             routine
 \
 \ ******************************************************************************
 
-.LB005
+.yStoreCharacters
 
  EQUB 0      
 
@@ -3608,87 +3610,211 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
 .ScrollCharacters
 
- LDA xScreenOffset      \ ???
- ASL A
- ASL A
- ADC xScreenOffset
- EOR #&FF
- SEC
- ADC #200
- TAX
- STX LB004
+ LDA xScreenOffset      \ Set A = xScreenOffset * 5
+ ASL A                  \
+ ASL A                  \ The addition works because xScreenOffset < 40, so we
+ ADC xScreenOffset      \ know bit 6 is clear and the second ASL A will
+                        \ therefore clear the C flag for the addition to work
 
- CPX #200
- BCS char1
+ EOR #&FF               \ Set X = 200 + (~A + C)
+ SEC                    \       = 200 + (~A + 1)
+ ADC #200               \       = 200 - A
+ TAX                    \       = 200 - (xScreenOffset * 5)
+                        \       = (40 - xScreenOffset) * 5
+                        \
+                        \ xScreenOffset is in the range 0 to 39, so this sets
+                        \ X to a multiple of 5 in the range 5 to 200, where:
+                        \
+                        \   * X = 5 when xScreenOffset is 39
+                        \
+                        \   * X = 10 when xScreenOffset is 38
+                        \
+                        \   * X = 15 when xScreenOffset is 37
+                        \
+                        \   ...
+                        \
+                        \   * X = 190 when xScreenOffset is 2
+                        \
+                        \   * X = 195 when xScreenOffset is 1
+                        \
+                        \   * X = 200 when xScreenOffset is 0
+                        \
+                        \ We use this to modify the code below to implement a
+                        \ two-stage fill for each character set
 
- LDA #&D9
- STA char7+2,X
- STA char16+2,X
- STA char25+2,X
- STA char34+2,X
- STA char43+2,X
+ STX LB004              \ Store the result in LB004 so we can retrieve it later
 
- CPX #195
- BCS char1
+ CPX #200               \ If X >= 200 then jump to char1 to skip the following
+ BCS char1              \ code modifications, as we know xScreenOffset is 0 and
+                        \ we therefore don't need to modify the code to change
+                        \ the character number in column xScreenOffset
 
- LDA #0
- STA char9+1,X
- STA char18+1,X
- STA char27+1,X
- STA char36+1,X
- STA char45+1,X
+                        \ If we get here then C is in the range 5 to 195
+
+ LDA #217               \ Modify the operand of one of the ADC #1 instructions
+ STA char8+1-5,X        \ in the batch at char8 to ADC #217, at the following
+                        \ position:
+                        \
+                        \   * Modify the first ADC when xScreenOffset is 39
+                        \
+                        \   * Modify the second ADC when xScreenOffset is 38
+                        \
+                        \   * Modify the third ADC when xScreenOffset is 37
+                        \
+                        \   ...
+                        \
+                        \   * Modify the penultimate ADC when xScreenOffset is 2
+                        \
+                        \   * Modify the last ADC when xScreenOffset is 1
+                        \
+                        \ This works because X is a multiple of five, and each
+                        \ of the ADC/STA pairs in the batch at char8 takes up
+                        \ five bytes
+                        \
+                        \ To be more explicit, char8 is at address &B076, so
+                        \ when X = 5, the address calculation is this:
+                        \
+                        \   char8+1 - 5 + X = &B076 + 1 - 5 + 5
+                        \                   = &B077
+                        \                   = operand of first ADC at char8
+                        \
+                        \   char8+1 - 5 + 195 = &B076 + 1 - 5 + 196
+                        \                     = &B135
+                        \                     = operand of last ADC at char8
+
+ STA char16+1-5,X       \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char16
+
+ STA char24+1-5,X       \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char24
+
+ STA char32+1-5,X       \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char32
+
+ STA char40+1-5,X       \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char40
+
+ CPX #195               \ If X >= 195 then jump to char1 to skip the following
+ BCS char1              \ code modifications
+
+                        \ If we get here then C is in the range 5 to 190, so we
+                        \ didn't just modify the last ADC in the batch
+
+ LDA #0                 \ Modify the operand of the next ADC #1 instruction
+ STA char8+1,X          \ after the instruction that we modified above, changing
+                        \ the instruction to ADC #0
+
+ STA char16+1,X         \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char16
+
+ STA char24+1,X         \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char24
+
+ STA char32+1,X         \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char32
+
+ STA char40+1,X         \ Apply the same modification to the batch of ADC/STA
+                        \ instructions at char40
 
 .char1
 
- LDY lastPanKeyPressed
- LDA LB000,Y
- STA char2+1
- STA char11+1
- STA char20+1
- STA char29+1
- STA char38+1
+ LDY lastPanKeyPressed  \ Set Y to the direction of the last pan key that was
+                        \ pressed (which may not still be held down)
+                        \
+                        \ So this contains the direction of any scrolling that
+                        \ we still need to apply, as follows:
+                        \
+                        \   * 0 = pan right
+                        \
+                        \   * 1 = pan left
+                        \
+                        \   * 2 = pan up
+                        \
+                        \   * 3 = pan down
 
- LDX #40
- LDY L7FE8
+ LDA bccOffset,Y        \ Set A to the value from the bccOffset table for the
+                        \ scroll direction in Y, which we use to modify the
+                        \ destinations of the BCC instructions at char2, char10,
+                        \ char18, char26 and char34
+
+ STA char2+1            \ Modify the BCC instruction at char2
+
+ STA char10+1           \ Modify the BCC instruction at char10
+
+ STA char18+1           \ Modify the BCC instruction at char18
+
+ STA char26+1           \ Modify the BCC instruction at char26
+
+ STA char34+1           \ Modify the BCC instruction at char34
+
+                        \ We now populate all five screen strips with character
+                        \ numbers, starting with screen strip 4
+
+ LDX #40                \ ???
+
+ LDY prevStartCharacter \ Set Y to the character number that we stored at the
+                        \ scroll offset at (xScreenOffset, xScreenOffset) in the
+                        \ last call to ScrollCharacters ???
+
+ NOP                    \ ???
  NOP
- NOP
+
  CLC
 
 .char2
 
- BCC char8
+ BCC char7              \ This instruction is modified depending on the scroll
+                        \ direction, as follows:
+                        \
+                        \   * BCC char3 (pan right, scroll left)
+                        \
+                        \   * BCC char4 (pan left, scroll right)
+                        \
+                        \   * BCC char6 (pan up, scroll down)
+                        \
+                        \   * BCC char5 (pan down, scroll up)
+                        \
+                        \ The original value of BCC char7 is never used
 
 .char3
 
+                        \ The instruction at char2 branches here when we are
+                        \ panning right with the screen scrolling left
+
  LDA screenStrip4+1,X
- JMP char8
+ JMP char7
 
 .char4
 
+                        \ The instruction at char2 branches here when we are
+                        \ panning left with the screen scrolling right
+
  LDA screenStrip4+39,X
- JMP char8
+ JMP char7
 
 .char5
 
+                        \ The instruction at char2 branches here when we are
+                        \ panning down with the screen scrolling up
+
  LDA screenStrip4+40,X
- JMP char8
+ JMP char7
 
 .char6
 
+                        \ The instruction at char2 branches here when we are
+                        \ panning up with the screen scrolling down
+
  TYA
+ LDY screenStrip4,X
 
 .char7
 
- LDY screenStrip4,X
+ STA screenStrip4,X
 
 .char8
 
- STA screenStrip4,X
-
-.char9
-
  ADC #1
-
  STA screenStrip4+1,X
  ADC #1
  STA screenStrip4+2,X
@@ -3767,56 +3893,57 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
  ADC #1
  STA screenStrip4+39,X
 
- TXA
+ TXA                    \ Set X = X + 40
  CLC
  ADC #40
  TAX
 
- CPX #200
- BCS char10
+ CPX #200               \ If X >= 200 then jump to char9 to move on to the next
+ BCS char9              \ screen strip
 
- JMP char2
+ JMP char2              \ Otherwise loop back to char2 to populate the next row
+                        \ with character numbers
+
+.char9
+
+                        \ We now move on to populating screen strip 3 with
+                        \ character numbers
+
+ LDX #0
+
+ CLC
 
 .char10
 
- LDX #0
- CLC
+ BCC char15
 
 .char11
 
- BCC char17
+ LDA screenStrip3+1,X
+ JMP char15
 
 .char12
 
- LDA screenStrip3+1,X
- JMP char17
+ LDA screenStrip3+39,X
+ JMP char15
 
 .char13
 
- LDA screenStrip3+39,X
- JMP char17
+ LDA screenStrip3+40,X
+ JMP char15
 
 .char14
 
- LDA screenStrip3+40,X
- JMP char17
+ TYA
+ LDY screenStrip3,X
 
 .char15
 
- TYA
+ STA screenStrip3,X
 
 .char16
 
- LDY screenStrip3+&00,X
-
-.char17
-
- STA screenStrip3+&00,X
-
-.char18
-
  ADC #1
-
  STA screenStrip3+1,X
  ADC #1
  STA screenStrip3+2,X
@@ -3901,60 +4028,61 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
  TAX
 
  CPX #200
- BCS char19
+ BCS char17
 
- JMP char11
+ JMP char10
 
-.char19
+.char17
 
- STY LB005
+ STY yStoreCharacters   \ Store the value of Y in yStoreCharacters so we can
+                        \ retrieve it after the following subroutine calls
 
- JSR ShowScreenBuffer-2
+ JSR ShowScreenBuffer-2 \ ???
 
  JSR SetupRasterLines   \ Calculate the raster interrupt lines for switching
                         \ between the five character sets
 
- LDY LB005              \ ???
+ LDY yStoreCharacters   \ Retrieve the value of Y that we stored in
+                        \ yStoreCharacters, so it now contains ??? once again
 
- LDX #0
+                        \ We now move on to populating screen strip 2 with
+                        \ character numbers
+
+ LDX #0                 \ ???
 
  CLC
 
+.char18
+
+ BCC char23
+
+.char19
+
+ LDA screenStrip2+1,X
+ JMP char23
+
 .char20
 
- BCC char26
+ LDA screenStrip2+39,X
+ JMP char23
 
 .char21
 
- LDA screenStrip2+1,X
- JMP char26
+ LDA screenStrip2+40,X
+ JMP char23
 
 .char22
 
- LDA screenStrip2+39,X
- JMP char26
+ TYA
+ LDY screenStrip2,X
 
 .char23
 
- LDA screenStrip2+40,X
- JMP char26
+ STA screenStrip2,X
 
 .char24
 
- TYA
-
-.char25
-
- LDY screenStrip2,X
-
-.char26
-
- STA screenStrip2,X
-
-.char27
-
  ADC #1
-
  STA screenStrip2+1,X
  ADC #1
  STA screenStrip2+2,X
@@ -4039,51 +4167,50 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
  TAX
 
  CPX #200
- BCS char28
+ BCS char25
 
- JMP char20
+ JMP char18
 
-.char28
+.char25
+
+                        \ We now move on to populating screen strip 1 with
+                        \ character numbers
 
  LDX #0
 
  CLC
 
+.char26
+
+ BCC char31
+
+.char27
+
+ LDA screenStrip1+1,X
+ JMP char31
+
+.char28
+
+ LDA screenStrip1+39,X
+ JMP char31
+
 .char29
 
- BCC char35
+ LDA screenStrip1+40,X
+ JMP char31
 
 .char30
 
- LDA screenStrip1+1,X
- JMP char35
+ TYA
+ LDY screenStrip1,X
 
 .char31
 
- LDA screenStrip1+39,X
- JMP char35
+ STA screenStrip1,X
 
 .char32
 
- LDA screenStrip1+40,X
- JMP char35
-
-.char33
-
- TYA
-
-.char34
-
- LDY screenStrip1,X
-
-.char35
-
- STA screenStrip1,X
-
-.char36
-
  ADC #1
-
  STA screenStrip1+1,X
  ADC #1
  STA screenStrip1+2,X
@@ -4168,51 +4295,50 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
  TAX
 
  CPX #200
- BCS char37
+ BCS char33
 
- JMP char29
+ JMP char26
 
-.char37
+.char33
+
+                        \ We now move on to populating screen strip 0 with
+                        \ character numbers
 
  LDX #0
 
  CLC
 
+.char34
+
+ BCC char39
+
+.char35
+
+ LDA screenStrip0+1,X
+ JMP char39
+
+.char36
+
+ LDA screenStrip0+39,X
+ JMP char39
+
+.char37
+
+ LDA screenStrip0+40,X
+ JMP char39
+
 .char38
 
- BCC char44
+ TYA
+ LDY screenStrip0,X
 
 .char39
 
- LDA screenStrip0+1,X
- JMP char44
+ STA screenStrip0,X
 
 .char40
 
- LDA screenStrip0+39,X
- JMP char44
-
-.char41
-
- LDA screenStrip0+40,X
- JMP char44
-
-.char42
-
- TYA
-
-.char43
-
- LDY screenStrip0,X
-
-.char44
-
- STA screenStrip0,X
-
-.char45
-
  ADC #1
-
  STA screenStrip0+1,X
  ADC #1
  STA screenStrip0+2,X
@@ -4297,43 +4423,50 @@ INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
  TAX
 
  CPX #200
- BCS char46
+ BCS char41
 
- JMP char38
+ JMP char34
 
-.char46
+.char41
 
  LDA #1
 
- LDX LB004
+ LDX LB004              \ Set X = (40 - xScreenOffset) * 5
+                        \
+                        \ As we stored the result of this calculation at the
+                        \ start of the routine
 
  CPX #200
- BCS char47
+ BCS char42
 
- STA char7+2,X
- STA char16+2,X
- STA char25+2,X
- STA char34+2,X
- STA char43+2,X
+ STA char8+1-5,X
+ STA char16+1-5,X
+ STA char24+1-5,X
+ STA char32+1-5,X
+ STA char40+1-5,X
 
  CPX #195
- BCS char47
+ BCS char42
 
- STA char9+1,X
- STA char18+1,X
- STA char27+1,X
- STA char36+1,X
- STA char45+1,X
+ STA char8+1,X
+ STA char16+1,X
+ STA char24+1,X
+ STA char32+1,X
+ STA char40+1,X
 
-.char47
+.char42
 
- LDX yScreenOffset
- LDA L3A60,X
- CLC
- ADC xScreenOffset
- STA L7FE8
+ LDX yScreenOffset      \ Set A to the character number at the start of the
+ LDA startCharacter,X   \ yScreenOffset character row in the character memory
+                        \ for the unscrolled game screen
 
- RTS
+ CLC                    \ Add xScreenOffset to get the character number at the
+ ADC xScreenOffset      \ screen offset of (xScreenOffset, yScreenOffset)
+
+ STA prevStartCharacter \ Store the result in prevStartCharacter so we can fetch
+                        \ it in the next call to ScrollCharacter ???
+
+ RTS                    \ Return from the subroutine
 
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused
