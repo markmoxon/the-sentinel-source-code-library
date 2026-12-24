@@ -221,7 +221,7 @@
                         \
                         \   * Screen memory is from &5C00 to &5FFF
                         \
-                        \   * Character memory is from &6000 to 627FF
+                        \   * Character memory is from &6000 to &67FF
                         \
                         \ Screen memory consists of one byte per character block
                         \ with that byte giving the number of the character

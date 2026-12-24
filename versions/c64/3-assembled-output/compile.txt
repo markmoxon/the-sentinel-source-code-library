@@ -3661,7 +3661,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      7E58
 .screenStrip0
      7F20
-.prevStartCharacter
+.panUpStartChar
      7FE8
 .angle1Lo
      BC00
@@ -22187,7 +22187,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      B003   0C
 .LB004
      B004   00
-.yStoreCharacters
+.yStoreUpCharacter
      B005   00
 .ScrollCharacters
      B006   A5 94      LDA &94

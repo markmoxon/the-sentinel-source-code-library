@@ -31,3 +31,9 @@
 
  SKIP 40 * 5            \ Character numbers for screen strip 0
 
+.panUpStartChar
+
+ SKIP 1                 \ The character number to use as the new starting point
+                        \ in the next call to the ScrollCharacters routine, if
+                        \ we are panning up
+
