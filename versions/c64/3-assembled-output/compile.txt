@@ -22180,12 +22180,12 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      AFFD   00
      AFFE   FF
      AFFF   FF
-.bccOffset
+.branchOffset
      B000   00
      B001   06
      B002   12
      B003   0C
-.LB004
+.startOffset
      B004   00
 .yStoreUpCharacter
      B005   00

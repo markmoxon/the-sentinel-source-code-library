@@ -12,7 +12,10 @@
 .scrollScreenHi
 
  EQUB HI(+8)            \ Direction 0 = +8 (pan right, scroll left)
+
  EQUB HI(-8)            \ Direction 1 = -8 (pan left, scroll right)
+
  EQUB HI(-320)          \ Direction 2 = -320 (pan up, scroll down)
+
  EQUB HI(+320)          \ Direction 3 = +320 (pan down, scroll up)
 

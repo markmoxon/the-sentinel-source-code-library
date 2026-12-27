@@ -34,6 +34,6 @@
 .panUpStartChar
 
  SKIP 1                 \ The character number to use as the new starting point
-                        \ in the next call to the ScrollCharacters routine, if
-                        \ we are panning up
+                        \ in the next call to the ScrollCharacters routine, for
+                        \ when we are panning up
 
