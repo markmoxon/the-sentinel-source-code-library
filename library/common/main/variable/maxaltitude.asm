@@ -35,12 +35,14 @@
 IF _BBC_VERSION
 
  EQUB &AA, &14, &2E, &54, &41, &4B, &45, &20    \ These values are workspace
- EQUB &4C, &44, &58, &20, &50, &45, &52, &53    \ noise and have no meaning
+ EQUB &4C, &44, &58, &20, &50, &45, &52, &53    \ noise left over from the
+                                                \ assembly process
 
 ELIF _C64_VERSION
 
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise left over from the
+                                                \ assembly process
 
 ENDIF
 
@@ -49,19 +51,19 @@ ENDIF
 IF _BBC_VERSION
 
  EQUB &4F, &4E, &0D, &14, &B4, &22, &20, &20    \ These values are workspace
- EQUB &20, &20, &20, &20, &43, &50, &58, &20    \ noise and have no meaning
- EQUB &50, &4C, &41, &59, &45, &52, &49, &4E    \
- EQUB &44, &45, &58, &3A, &42, &4E, &45, &20    \ They actually contain snippets
- EQUB &74, &61, &6B, &31, &0D, &14, &BE, &1D    \ of the original source code
- EQUB &20, &20, &20, &20, &20, &20, &4C, &44
+ EQUB &20, &20, &20, &20, &43, &50, &58, &20    \ noise left over from the
+ EQUB &50, &4C, &41, &59, &45, &52, &49, &4E    \ assembly process
+ EQUB &44, &45, &58, &3A, &42, &4E, &45, &20    \
+ EQUB &74, &61, &6B, &31, &0D, &14, &BE, &1D    \ They actually contain snippets
+ EQUB &20, &20, &20, &20, &20, &20, &4C, &44    \ of the original source code
  EQUB &41, &20, &45, &4E, &45, &52, &47, &59
  EQUB &3A, &42, &45, &51, &20, &74, &61, &6B
 
 ELIF _C64_VERSION
 
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise left over from the
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ assembly process
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00

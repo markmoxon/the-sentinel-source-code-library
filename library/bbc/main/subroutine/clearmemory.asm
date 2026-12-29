@@ -50,11 +50,11 @@
  EQUB &20, &43, &46, &4C, &53, &48, &0D, &12    \ of memory is reused
  EQUB &D4, &05, &20, &0D, &12, &DE, &0D, &2E    \
  EQUB &65, &74, &73, &36, &20, &72, &74, &73    \ These values are workspace
- EQUB &0D, &12, &E8, &05, &20, &0D, &12, &F2    \ noise and have no meaning
- EQUB &05, &20, &0D, &12, &FC, &05, &20, &0D    \
- EQUB &13, &06, &05, &20, &0D, &13, &10, &05    \ They actually contain snippets
- EQUB &20, &0D, &13, &1A, &05, &20, &0D, &13    \ of the original source code
- EQUB &24, &05, &20, &0D, &13, &2E, &2A, &2E
+ EQUB &0D, &12, &E8, &05, &20, &0D, &12, &F2    \ noise left over from the
+ EQUB &05, &20, &0D, &12, &FC, &05, &20, &0D    \ assembly process
+ EQUB &13, &06, &05, &20, &0D, &13, &10, &05    \
+ EQUB &20, &0D, &13, &1A, &05, &20, &0D, &13    \ They actually contain snippets
+ EQUB &24, &05, &20, &0D, &13, &2E, &2A, &2E    \ of the original source code
  EQUB &4D, &49, &4E, &49, &20, &4C, &44, &41
  EQUB &23, &31, &32, &38, &3A, &53, &54, &41
  EQUB &20, &4D, &45, &41, &4E, &59, &2C, &58

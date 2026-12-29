@@ -63,19 +63,19 @@ ENDIF
 IF _BBC_VERSION
 
  EQUB &44, &58, &20, &45, &54, &45, &4D, &0D    \ These values are workspace
- EQUB &14, &3C, &05, &20, &0D, &14, &46, &23    \ noise and have no meaning
- EQUB &20, &20, &20, &20, &20, &20, &54, &59    \
- EQUB &41, &3A, &4A, &53, &52, &20, &45, &4D    \ They actually contain snippets
- EQUB &49, &52, &54, &45, &53, &54, &3A, &42    \ of the original source code
- EQUB &43, &43, &20, &6D, &65, &61, &32, &0D
+ EQUB &14, &3C, &05, &20, &0D, &14, &46, &23    \ noise left over from the
+ EQUB &20, &20, &20, &20, &20, &20, &54, &59    \ assembly process
+ EQUB &41, &3A, &4A, &53, &52, &20, &45, &4D    \
+ EQUB &49, &52, &54, &45, &53, &54, &3A, &42    \ They actually contain snippets
+ EQUB &43, &43, &20, &6D, &65, &61, &32, &0D    \ of the original source code
  EQUB &14, &50, &05, &20, &0D, &14, &5A, &1A
  EQUB &20, &20, &20, &20, &20, &20, &54, &59
 
 ELIF _C64_VERSION
 
- EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF    ; These values are workspace
- EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF    ; noise and have no meaning
- EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF    \ These values are workspace
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF    \ noise left over from the
+ EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF    \ assembly process
  EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
  EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF
  EQUB $00, $00, $FF, $FF, $00, $00, $FF, $FF

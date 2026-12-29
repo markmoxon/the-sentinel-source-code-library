@@ -21,9 +21,9 @@ IF _BBC_VERSION
 ELIF _C64_VERSION
 
  EQUB &D4, &9D          \ These values are workspace noise and have no meaning
- EQUB &4C, &0E
- EQUB &8C, &A8
- EQUB &F0, &FA
+ EQUB &4C, &0E          \
+ EQUB &8C, &A8          \ They actually contain part of the BBC Micro BASIC II
+ EQUB &F0, &FA          \ ROM, from address &9D37 to &9D3E
 
 ENDIF
 

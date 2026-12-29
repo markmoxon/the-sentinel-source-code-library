@@ -3,8 +3,7 @@
 \       Name: SetScreenMemory
 \       Type: Subroutine
 \   Category: Graphics
-\    Summary: Set up screen memory so that each page gets filled with character
-\             numbers 0, 1, 2, 3, 4, ... 252, 253, 254, 255
+\    Summary: Set up screen memory and clear the screen to a striped patten
 \
 \ ******************************************************************************
 
@@ -25,7 +24,30 @@
                         \ numbers within each page, so each page gets filled
                         \ with 0, 1, 2, 3, 4, ... 252, 253, 254, 255
                         \
-                        \ I don't know why ???
+                        \ On returning from this routine, the ConfigureMachine
+                        \ routine calls SetScreenAddresses, which sets screen
+                        \ memory to &5C00 to &5FFF and character memory to &6000
+                        \ to &67FF
+                        \
+                        \ By default, memory on the Commodore 64 is filled with
+                        \ alternating &FF, &FF and &00, &00 pairs, along with a
+                        \ sprinkling of other values
+                        \
+                        \ By this point we haven't changed anything memory at
+                        \ &6000, so this means all the character definitions in
+                        \ character memory consist of four lines of colour 3
+                        \ (which we set to light green in the ResetColourRAM
+                        \ routine) followed by four lines of background colour 0
+                        \ (which we set to blue above), so this clears the
+                        \ screen to a green/blue striped pattern with a light
+                        \ sprinkling of light green, blue and black dots
+                        \
+                        \ There's no reason for filling character memory with
+                        \ ascending character numbers to achieve this effect,
+                        \ but perhaps it's to confuse anyone trying to crack the
+                        \ code, as this is an echo of the scrolling routines for
+                        \ the landscape view, while having nothing to do with
+                        \ that part of the code at all
 
  LDX #0                 \ Set X to use as the offset into each page
 

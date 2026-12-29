@@ -13,8 +13,8 @@
 .objectYawAngle
 
  EQUB &00, &CE, &F8, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &12, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &12, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00

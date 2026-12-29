@@ -51,7 +51,8 @@
 .gkey2
 
  LDX gameKeys,Y         \ Set X to the internal key number for the Y-th key in
-                        \ the gameKeys table
+                        \ the gameKeys table, which contains the column and row
+                        \ for this key within the Commodore 64's keyboard matrix
 
  JSR ScanKeyboard       \ Scan the keyboard to see if this key is being pressed
 

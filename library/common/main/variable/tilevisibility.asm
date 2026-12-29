@@ -14,8 +14,8 @@
 IF _BBC_VERSION
 
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
@@ -33,8 +33,8 @@ IF _BBC_VERSION
 ELIF _C64_VERSION
 
  EQUB &B5, &B6, &B7, &B8, &B9, &BA, &BC, &BD    \ These values are workspace
- EQUB &BE, &BF, &C0, &C1, &C2, &C3, &C4, &C5    \ noise and have no meaning
- EQUB &C6, &C7, &C8, &C9, &CA, &CB, &CC, &CD
+ EQUB &BE, &BF, &C0, &C1, &C2, &C3, &C4, &C5    \ noise left over from the
+ EQUB &C6, &C7, &C8, &C9, &CA, &CB, &CC, &CD    \ assembly process
  EQUB &CE, &CF, &CF, &D0, &D1, &D2, &D3, &D4
  EQUB &D5, &D6, &D7, &D7, &D8, &D9, &DA, &DB
  EQUB &DC, &DC, &DD, &DE, &DF, &E0, &E0, &E1

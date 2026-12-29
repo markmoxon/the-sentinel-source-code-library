@@ -61,8 +61,8 @@
 .tileData
 
  EQUB &00, &00, &00, &00, &00, &00, &00, &27    \ These values are workspace
- EQUB &29, &20, &27, &29, &29, &27, &20, &00    \ noise and have no meaning
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &29, &20, &27, &29, &29, &27, &20, &00    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &29
  EQUB &29, &29, &29, &29, &29, &29, &20, &00

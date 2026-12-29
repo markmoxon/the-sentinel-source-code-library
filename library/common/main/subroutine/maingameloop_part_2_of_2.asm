@@ -116,21 +116,32 @@ ENDIF
 
 IF _C64_VERSION
 
- BEQ game7              \ ???
+ BEQ game7              \ If scrollCounter is zero there is no scrolling to do,
+                        \ so jump back to the start of part 2 to continue with
+                        \ progressing the gameplay
 
 ENDIF
 
 .game10
 
-IF _C64_VERSION
+IF _BBC_VERSION
+
+ LDA scrollCounter      \ Loop around until scrollCounter is zero, so this waits
+ BNE game10             \ until the interrupt handler has finished scrolling the
+                        \ landscape view, thus implementing the pan on-screen
+
+ELIF _C64_VERSION
 
  LDA performScroll      \ If bit 7 of performScroll is clear then we do not need
  BPL game12             \ to do a scroll of the landscape view, so jump to
                         \ game12 to skip the following
 
- JSR UpdateScreenOffset \ ???
+ JSR UpdateScreenOffset \ Update the screen and character offsets to implement
+                        \ the screen pan, and move the sights along with the pan
+                        \ if required
 
- JSR ScrollCharacters   \ ???
+ JSR ScrollCharacters   \ Scroll the landscape view by updating the character
+                        \ numbers in screen memory
 
  LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
  BMI game11             \ has not yet been activated at the start of the game,
@@ -146,11 +157,11 @@ IF _C64_VERSION
 
 .game12
 
-ENDIF
-
- LDA scrollCounter      \ Loop around until scrollCounter is zero, so this waits
- BNE game10             \ until the interrupt handler has finished scrolling the
+ LDA scrollCounter      \ Repeat the screen scrolling until scrollCounter is
+ BNE game10             \ zero, at which point we have finished scrolling the
                         \ landscape view, thus implementing the pan on-screen
+
+ENDIF
 
  BEQ game7              \ Jump back to the start of part 2 to continue with
                         \ progressing the gameplay (this BEQ is effectively a

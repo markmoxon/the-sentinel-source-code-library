@@ -33,19 +33,19 @@
 IF _BBC_VERSION
 
  EQUB &20, &20, &20, &53, &45, &43, &3A, &4A    \ These values are workspace
- EQUB &4D, &50, &20, &74, &61, &6B, &33, &0D    \ noise and have no meaning
- EQUB &14, &F0, &05, &20, &0D, &14, &FA, &05    \
- EQUB &20, &0D, &15, &04, &18, &2E, &74, &61    \ They actually contain snippets
- EQUB &6B, &31, &20, &54, &58, &41, &3A, &4A    \ of the original source code
- EQUB &53, &52, &20, &45, &4D, &49, &52, &50
+ EQUB &4D, &50, &20, &74, &61, &6B, &33, &0D    \ noise left over from the
+ EQUB &14, &F0, &05, &20, &0D, &14, &FA, &05    \ assembly process
+ EQUB &20, &0D, &15, &04, &18, &2E, &74, &61    \
+ EQUB &6B, &31, &20, &54, &58, &41, &3A, &4A    \ They actually contain snippets
+ EQUB &53, &52, &20, &45, &4D, &49, &52, &50    \ of the original source code
  EQUB &54, &0D, &15, &0E, &05, &20, &0D, &15
  EQUB &18, &1F, &20, &20, &20, &20, &20, &20
 
 ELIF _C64_VERSION
 
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These values are workspace
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise and have no meaning
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise left over from the
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ assembly process
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00

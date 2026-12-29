@@ -123,10 +123,10 @@ INCLUDE "library/c64/main/workspace/scanner_static.asm"
 
 INCLUDE "library/common/main/variable/tiledata.asm"
 
- EQUB &FF, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &C0, &C0, &C0, &C0, &04, &04, &04, &04    \ noise and have no meaning
- EQUB &00, &00, &00, &64, &00, &00, &00, &FF
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &FF, &00, &00, &00, &00, &00, &00, &00    \ These bytes appear to be
+ EQUB &C0, &C0, &C0, &C0, &04, &04, &04, &04    \ unused and contain workspace
+ EQUB &00, &00, &00, &64, &00, &00, &00, &FF    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &05, &00, &00, &00, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -440,10 +440,10 @@ INCLUDE "library/common/main/subroutine/finishlandscape.asm"
 INCLUDE "library/common/main/subroutine/maingameloop_part_2_of_2.asm"
 
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These bytes appear to be
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These values are workspace
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise and have no meaning
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused and contain workspace
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise left over from the
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ assembly process
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
@@ -462,10 +462,10 @@ INCLUDE "library/c64/main/subroutine/fillrowbuffers.asm"
 INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These bytes appear to be
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These values are workspace
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise and have no meaning
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused and contain workspace
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise left over from the
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ assembly process
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
@@ -485,9 +485,9 @@ INCLUDE "library/c64/main/subroutine/fillcolumnbuffers.asm"
 
 INCLUDE "library/c64/main/variable/rowtocharaddrlo.asm"
 
- EQUB &FF, &FF          \ These bytes appear to be unused
- EQUB &FF, &FF          \
- EQUB &FF, &FF          \ These values are workspace noise and have no meaning
+ EQUB &FF, &FF          \ These bytes appear to be unused and contain workspace
+ EQUB &FF, &FF          \ noise left over from the assembly process
+ EQUB &FF, &FF
  EQUB &FF
 
 INCLUDE "library/c64/main/variable/rowtocharaddrhi.asm"
@@ -499,18 +499,18 @@ INCLUDE "library/c64/main/variable/rowtocharaddrhi.asm"
 
 INCLUDE "library/c64/main/variable/rowstoduplicate.asm"
 
- EQUB &FF, &FF          \ These bytes appear to be unused
- EQUB &FF, &FF          \
- EQUB &FF, &FF          \ These values are workspace noise and have no meaning
+ EQUB &FF, &FF          \ These bytes appear to be unused and contain workspace
+ EQUB &FF, &FF          \ noise left over from the assembly process
+ EQUB &FF, &FF
  EQUB &FF
 
 INCLUDE "library/c64/main/variable/startcharacter.asm"
 
  EQUB &00, &00, &00, &08, &00, &00, &00, &FE    \ These bytes appear to be
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ unused
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &00    \ noise and have no meaning
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ unused and contain workspace
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -543,10 +543,10 @@ INCLUDE "library/common/main/variable/secretcodestash.asm"
 INCLUDE "library/c64/main/subroutine/entry.asm"
 
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These values are workspace
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise and have no meaning
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused and contain workspace
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise left over from the
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ assembly process
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
@@ -629,10 +629,10 @@ INCLUDE "library/common/main/subroutine/drawtitleobject.asm"
 INCLUDE "library/common/main/subroutine/playmusic.asm"
 
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These bytes appear to be
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These values are workspace
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise and have no meaning
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused and contain workspace
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise left over from the
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ assembly process
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
@@ -1935,10 +1935,10 @@ INCLUDE "library/c64/main/variable/keynumbertoascii.asm"
  EQUB &26, &2A, &2F, &33, &38, &3C, &41, &45
 
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These bytes appear to be
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These values are workspace
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise and have no meaning
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused and contain workspace
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise left over from the
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ assembly process
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
@@ -2080,10 +2080,10 @@ INCLUDE "library/common/main/variable/pixelbytecolour1.asm"
 
  EQUB 0
 
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These values are workspace
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise and have no meaning
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
- EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ These bytes appear to be
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ unused and contain workspace
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ noise left over from the
+ EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF    \ assembly process
  EQUB &FF, &00, &00, &FF, &FF, &00, &00, &FF
  EQUB &FF, &00, &00, &FF, &BF, &00, &00
 
@@ -2133,10 +2133,10 @@ INCLUDE "library/c64/main/subroutine/drawsights.asm"
 INCLUDE "library/c64/main/variable/xsightsspritehi.asm"
 
  EQUB &3F, &CF, &F3, &FC, &40, &10, &04, &01    \ These bytes appear to be
- EQUB &80, &20, &08, &02, &00, &00, &00, &FB    \ unused
- EQUB &02, &02, &02, &02, &02, &FB, &00, &00    \
- EQUB &00, &02, &02, &01, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &01, &02, &02, &80                   \ noise and have no meaning
+ EQUB &80, &20, &08, &02, &00, &00, &00, &FB    \ unused and contain workspace
+ EQUB &02, &02, &02, &02, &02, &FB, &00, &00    \ noise left over from the
+ EQUB &00, &02, &02, &01, &00, &00, &00, &00    \ assembly process
+ EQUB &00, &01, &02, &02, &80
 
 INCLUDE "library/c64/main/subroutine/removesights.asm"
 INCLUDE "library/common/main/variable/sightsmoveaddrlo.asm"
@@ -2147,10 +2147,9 @@ INCLUDE "library/c64/main/subroutine/setcolourram.asm"
 INCLUDE "library/c64/main/variable/screenmode.asm"
 
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These bytes appear to be
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ These values are workspace
- EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise and have no meaning
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ unused and contain workspace
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ noise left over from the
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00    \ assembly process
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
@@ -2175,27 +2174,29 @@ INCLUDE "library/c64/main/variable/screenmode.asm"
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
  EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
- EQUB &00, &FF, &FF, &00, &40, &FF, &FF, &B3
- EQUB &90, &B2, &00, &13, &53, &74, &72, &69
- EQUB &6E, &67, &20, &74, &6F, &6F, &20, &6C
- EQUB &6F, &6E, &67, &00, &20, &B2, &BD, &20
- EQUB &20, &9E, &A8, &D0, &6A, &18, &86, &37
- EQUB &A0, &00, &B1, &04, &65, &36, &B0, &DA
- EQUB &AA, &48, &A4, &36, &B9, &FF, &05, &9D
- EQUB &FF, &05, &CA, &88, &D0, &F6, &20, &CB
- EQUB &BD, &68, &85, &36, &A6, &37, &98, &F0
- EQUB &03, &20, &D1, &9D, &E0, &2B, &F0, &05
- EQUB &E0, &2D, &F0, &68, &60, &A8, &F0, &C4
- EQUB &30, &38, &20, &CE, &9D, &A8, &F0, &2F
- EQUB &30, &4C, &A0, &00, &18, &B1, &04, &65
- EQUB &2A, &85, &2A, &C8, &B1, &04, &65, &2B
- EQUB &85, &2B, &C8, &B1, &04, &65, &2C, &85
- EQUB &2C, &C8, &B1, &04, &65, &2D, &85, &2D
- EQUB &18, &A5, &04, &69, &04, &85, &04, &A9
- EQUB &40, &90, &C1, &E6, &05, &B0, &BD, &4C
- EQUB &0E, &8C, &20, &51, &BD, &20, &D1, &9D
- EQUB &A8, &F0, &F4, &86, &27, &30, &03, &20
- EQUB &BE, &A2, &20, &7E, &BD, &20, &00
+ EQUB &00, &FF, &FF, &00, &00, &FF, &FF, &00
+ EQUB &00, &FF, &FF, &00, &40, &FF, &FF
+
+ EQUB &B3, &90, &B2, &00, &13, &53, &74, &72    \ These bytes appear to be
+ EQUB &69, &6E, &67, &20, &74, &6F, &6F, &20    \ unused and contain workspace
+ EQUB &6C, &6F, &6E, &67, &00, &20, &B2, &BD    \ noise left over from the
+ EQUB &20, &20, &9E, &A8, &D0, &6A, &18, &86    \ assembly process
+ EQUB &37, &A0, &00, &B1, &04, &65, &36, &B0    \
+ EQUB &DA, &AA, &48, &A4, &36, &B9, &FF, &05    \ They actually contain part of
+ EQUB &9D, &FF, &05, &CA, &88, &D0, &F6, &20    \ the BBC Micro BASIC II ROM,
+ EQUB &CB, &BD, &68, &85, &36, &A6, &37, &98    \ from address &9C00 to &9C9F
+ EQUB &F0, &03, &20, &D1, &9D, &E0, &2B, &F0
+ EQUB &05, &E0, &2D, &F0, &68, &60, &A8, &F0
+ EQUB &C4, &30, &38, &20, &CE, &9D, &A8, &F0
+ EQUB &2F, &30, &4C, &A0, &00, &18, &B1, &04
+ EQUB &65, &2A, &85, &2A, &C8, &B1, &04, &65
+ EQUB &2B, &85, &2B, &C8, &B1, &04, &65, &2C
+ EQUB &85, &2C, &C8, &B1, &04, &65, &2D, &85
+ EQUB &2D, &18, &A5, &04, &69, &04, &85, &04
+ EQUB &A9, &40, &90, &C1, &E6, &05, &B0, &BD
+ EQUB &4C, &0E, &8C, &20, &51, &BD, &20, &D1
+ EQUB &9D, &A8, &F0, &F4, &86, &27, &30, &03
+ EQUB &20, &BE, &A2, &20, &7E, &BD, &20, &00
 
 INCLUDE "library/common/main/variable/objpointrange.asm"
 INCLUDE "library/common/main/variable/objpolygonrange.asm"
@@ -2208,13 +2209,13 @@ INCLUDE "library/common/main/variable/objmeanie.asm"
 INCLUDE "library/common/main/variable/enemyyawstep.asm"
 
  EQUB &30, &DF, &A5, &2D, &C5, &2C, &D0, &D6    \ These bytes appear to be
- EQUB &A8, &F0, &04, &C9, &FF, &D0, &CF, &45    \ unused
- EQUB &2B, &30, &CB, &20, &1D, &9E, &86, &27    \
- EQUB &A8, &F0, &DF, &30, &B5, &A5, &2D, &C5    \ These values are workspace
- EQUB &2C, &D0, &AC, &A8, &F0, &04, &C9, &FF    \ noise and have no meaning
- EQUB &D0, &A5, &45, &2B, &30, &A1, &A5, &2D
- EQUB &48, &20, &71, &AD, &A2, &39, &20, &44
- EQUB &BE, &20, &EA, &BD, &68, &45, &2D, &85
+ EQUB &A8, &F0, &04, &C9, &FF, &D0, &CF, &45    \ unused and contain workspace
+ EQUB &2B, &30, &CB, &20, &1D, &9E, &86, &27    \ noise left over from the
+ EQUB &A8, &F0, &DF, &30, &B5, &A5, &2D, &C5    \ assembly process
+ EQUB &2C, &D0, &AC, &A8, &F0, &04, &C9, &FF    \
+ EQUB &D0, &A5, &45, &2B, &30, &A1, &A5, &2D    \ They actually contain part of
+ EQUB &48, &20, &71, &AD, &A2, &39, &20, &44    \ the BBC Micro BASIC II ROM,
+ EQUB &BE, &20, &EA, &BD, &68, &45, &2D, &85    \ from address &9D3F to &9DDF
  EQUB &37, &20, &71, &AD, &A0, &00, &A2, &00
  EQUB &84, &3F, &84, &40, &46, &3A, &66, &39
  EQUB &90, &15, &18, &98, &65, &2A, &A8, &8A
@@ -2232,13 +2233,13 @@ INCLUDE "library/common/main/variable/enemyyawstep.asm"
 INCLUDE "library/common/main/variable/objpointyaw.asm"
 
  EQUB &A7, &20, &56, &A6, &A9, &FF, &D0, &9B    \ These bytes appear to be
- EQUB &20, &81, &A3, &20, &99, &A6, &D0, &DC    \ unused
- EQUB &98, &10, &03, &20, &E4, &A3, &A2, &00    \
- EQUB &A0, &00, &B9, &2A, &00, &48, &29, &0F    \ These values are workspace
- EQUB &95, &3F, &68, &4A, &4A, &4A, &4A, &E8    \ noise and have no meaning
- EQUB &95, &3F, &E8, &C8, &C0, &04, &D0, &EA
- EQUB &CA, &F0, &04, &B5, &3F, &F0, &F9, &B5
- EQUB &3F, &C9, &0A, &90, &02, &69, &06, &69
+ EQUB &20, &81, &A3, &20, &99, &A6, &D0, &DC    \ unused and contain workspace
+ EQUB &98, &10, &03, &20, &E4, &A3, &A2, &00    \ noise left over from the
+ EQUB &A0, &00, &B9, &2A, &00, &48, &29, &0F    \ assembly process
+ EQUB &95, &3F, &68, &4A, &4A, &4A, &4A, &E8    \
+ EQUB &95, &3F, &E8, &C8, &C0, &04, &D0, &EA    \ They actually contain part of
+ EQUB &CA, &F0, &04, &B5, &3F, &F0, &F9, &B5    \ the BBC Micro BASIC II ROM,
+ EQUB &3F, &C9, &0A, &90, &02, &69, &06, &69    \ from address &9E80 to &9F1F
  EQUB &30, &20, &66, &A0, &CA, &10, &F0, &60
  EQUB &10, &07, &A9, &2D, &85, &2E, &20, &66
  EQUB &A0, &A5, &30, &C9, &81, &B0, &4E, &20
@@ -2255,13 +2256,13 @@ INCLUDE "library/common/main/variable/objpointyaw.asm"
 INCLUDE "library/common/main/variable/objpointheight.asm"
 
  EQUB &98, &D0, &23, &A5, &37, &C9, &02, &F0    \ These bytes appear to be
- EQUB &06, &A9, &01, &C0, &FF, &D0, &17, &A9    \ unused
- EQUB &30, &20, &66, &A0, &A9, &2E, &20, &66    \
- EQUB &A0, &A9, &30, &E6, &49, &F0, &05, &20    \ These values are workspace
- EQUB &66, &A0, &D0, &F7, &A9, &80, &85, &4E    \ noise and have no meaning
- EQUB &20, &40, &A0, &C6, &4E, &D0, &05, &A9
- EQUB &2E, &20, &66, &A0, &C6, &38, &D0, &F0
- EQUB &A4, &37, &88, &F0, &18, &88, &F0, &11
+ EQUB &06, &A9, &01, &C0, &FF, &D0, &17, &A9    \ unused and contain workspace
+ EQUB &30, &20, &66, &A0, &A9, &2E, &20, &66    \ noise left over from the
+ EQUB &A0, &A9, &30, &E6, &49, &F0, &05, &20    \ assembly process
+ EQUB &66, &A0, &D0, &F7, &A9, &80, &85, &4E    \
+ EQUB &20, &40, &A0, &C6, &4E, &D0, &05, &A9    \ They actually contain part of
+ EQUB &2E, &20, &66, &A0, &C6, &38, &D0, &F0    \ the BBC Micro BASIC II ROM,
+ EQUB &A4, &37, &88, &F0, &18, &88, &F0, &11    \ from address &9FC0 to &A05F
  EQUB &A4, &36, &88, &B9, &00, &06, &C9, &30
  EQUB &F0, &F8, &C9, &2E, &F0, &01, &C8, &84
  EQUB &36, &A5, &49, &F0, &2A, &A9, &45, &20
@@ -2278,13 +2279,13 @@ INCLUDE "library/common/main/variable/objpointheight.asm"
 INCLUDE "library/common/main/variable/objpointdistance.asm"
 
  EQUB &03, &A3, &A5, &49, &30, &0B, &F0, &10    \ These bytes appear to be
- EQUB &20, &F4, &A1, &C6, &49, &D0, &F9, &F0    \ unused
- EQUB &07, &20, &4D, &A2, &E6, &49, &D0, &F9    \
- EQUB &20, &5C, &A6, &38, &A9, &FF, &60, &A5    \ These values are workspace
- EQUB &32, &85, &2D, &29, &80, &05, &31, &D0    \ noise and have no meaning
- EQUB &CC, &A5, &35, &85, &2A, &A5, &34, &85
- EQUB &2B, &A5, &33, &85, &2C, &A9, &40, &38
- EQUB &60, &20, &4B, &A1, &49, &FF, &38, &60
+ EQUB &20, &F4, &A1, &C6, &49, &D0, &F9, &F0    \ unused and contain workspace
+ EQUB &07, &20, &4D, &A2, &E6, &49, &D0, &F9    \ noise left over from the
+ EQUB &20, &5C, &A6, &38, &A9, &FF, &60, &A5    \ assembly process
+ EQUB &32, &85, &2D, &29, &80, &05, &31, &D0    \
+ EQUB &CC, &A5, &35, &85, &2A, &A5, &34, &85    \ They actually contain part of
+ EQUB &2B, &A5, &33, &85, &2C, &A9, &40, &38    \ the BBC Micro BASIC II ROM,
+ EQUB &60, &20, &4B, &A1, &49, &FF, &38, &60    \ from address &A100 to &A19F
  EQUB &C8, &B1, &19, &C9, &2D, &F0, &F2, &C9
  EQUB &2B, &D0, &03, &C8, &B1, &19, &C9, &3A
  EQUB &B0, &22, &E9, &2F, &90, &1E, &85, &4A
@@ -2301,13 +2302,13 @@ INCLUDE "library/common/main/variable/objpointdistance.asm"
 INCLUDE "library/common/main/variable/objpolygondata.asm"
 
  EQUB &1E, &A2, &46, &3E, &66, &3F, &66, &40    \ These bytes appear to be
- EQUB &66, &41, &66, &42, &60, &38, &A5, &30    \ unused
- EQUB &E9, &04, &85, &30, &B0, &02, &C6, &2F    \
- EQUB &20, &3F, &A2, &20, &08, &A2, &20, &3F    \ These values are workspace
- EQUB &A2, &20, &42, &A2, &20, &42, &A2, &20    \ noise and have no meaning
- EQUB &42, &A2, &20, &08, &A2, &A9, &00, &85
- EQUB &3E, &A5, &31, &85, &3F, &A5, &32, &85
- EQUB &40, &A5, &33, &85, &41, &A5, &34, &85
+ EQUB &66, &41, &66, &42, &60, &38, &A5, &30    \ unused and contain workspace
+ EQUB &E9, &04, &85, &30, &B0, &02, &C6, &2F    \ noise left over from the
+ EQUB &20, &3F, &A2, &20, &08, &A2, &20, &3F    \ assembly process
+ EQUB &A2, &20, &42, &A2, &20, &42, &A2, &20    \
+ EQUB &42, &A2, &20, &08, &A2, &A9, &00, &85    \ They actually contain part of
+ EQUB &3E, &A5, &31, &85, &3F, &A5, &32, &85    \ the BBC Micro BASIC II ROM,
+ EQUB &40, &A5, &33, &85, &41, &A5, &34, &85    \ from address &A240 to &A2DF
  EQUB &42, &A5, &35, &2A, &20, &08, &A2, &A9
  EQUB &00, &85, &3E, &85, &3F, &A5, &31, &85
  EQUB &40, &A5, &32, &85, &41, &A5, &33, &85
@@ -2324,13 +2325,13 @@ INCLUDE "library/common/main/variable/objpolygondata.asm"
 INCLUDE "library/common/main/variable/objpolygonaddrlo.asm"
 
  EQUB &06, &A9, &76, &D0, &02, &A9, &6C, &85    \ These bytes appear to be
- EQUB &4B, &A9, &04, &85, &4C, &A0, &00, &A5    \ unused
- EQUB &30, &91, &4B, &C8, &A5, &2E, &29, &80    \
- EQUB &85, &2E, &A5, &31, &29, &7F, &05, &2E    \ These values are workspace
- EQUB &91, &4B, &A5, &32, &C8, &91, &4B, &A5    \ noise and have no meaning
- EQUB &33, &C8, &91, &4B, &A5, &34, &C8, &91
- EQUB &4B, &60, &20, &F5, &A7, &A0, &04, &B1
- EQUB &4B, &85, &34, &88, &B1, &4B, &85, &33
+ EQUB &4B, &A9, &04, &85, &4C, &A0, &00, &A5    \ unused and contain workspace
+ EQUB &30, &91, &4B, &C8, &A5, &2E, &29, &80    \ noise left over from the
+ EQUB &85, &2E, &A5, &31, &29, &7F, &05, &2E    \ assembly process
+ EQUB &91, &4B, &A5, &32, &C8, &91, &4B, &A5    \
+ EQUB &33, &C8, &91, &4B, &A5, &34, &C8, &91    \ They actually contain part of
+ EQUB &4B, &60, &20, &F5, &A7, &A0, &04, &B1    \ the BBC Micro BASIC II ROM,
+ EQUB &4B, &85, &34, &88, &B1, &4B, &85, &33    \ from address &A380 to &A41F
  EQUB &88, &B1, &4B, &85, &32, &88, &B1, &4B
  EQUB &85, &2E, &88, &B1, &4B, &85, &30, &84
  EQUB &35, &84, &2F, &05, &2E, &05, &32, &05
@@ -2347,13 +2348,13 @@ INCLUDE "library/common/main/variable/objpolygonaddrlo.asm"
 INCLUDE "library/common/main/variable/objpolygonaddrhi.asm"
 
  EQUB &D0, &04, &E6, &31, &F0, &8A, &60, &20    \ These bytes appear to be
- EQUB &6C, &A4, &20, &B6, &A4, &4C, &6C, &A4    \ unused
- EQUB &20, &FD, &A4, &4C, &7E, &AD, &20, &4E    \
- EQUB &A3, &20, &8D, &A3, &A5, &3B, &85, &2E    \ These values are workspace
- EQUB &A5, &3C, &85, &2F, &A5, &3D, &85, &30    \ noise and have no meaning
- EQUB &A5, &3E, &85, &31, &A5, &3F, &85, &32
- EQUB &A5, &40, &85, &33, &A5, &41, &85, &34
- EQUB &A5, &42, &85, &35, &60, &20, &7E, &AD
+ EQUB &6C, &A4, &20, &B6, &A4, &4C, &6C, &A4    \ unused and contain workspace
+ EQUB &20, &FD, &A4, &4C, &7E, &AD, &20, &4E    \ noise left over from the
+ EQUB &A3, &20, &8D, &A3, &A5, &3B, &85, &2E    \ assembly process
+ EQUB &A5, &3C, &85, &2F, &A5, &3D, &85, &30    \
+ EQUB &A5, &3E, &85, &31, &A5, &3F, &85, &32    \ They actually contain part of
+ EQUB &A5, &40, &85, &33, &A5, &41, &85, &34    \ the BBC Micro BASIC II ROM,
+ EQUB &A5, &42, &85, &35, &60, &20, &7E, &AD    \ from address &A4C0 to &A55F
  EQUB &20, &4E, &A3, &F0, &F7, &20, &0B, &A5
  EQUB &4C, &5C, &A6, &20, &DA, &A1, &F0, &CC
  EQUB &A0, &00, &38, &A5, &30, &E5, &3D, &F0
@@ -2381,13 +2382,13 @@ INCLUDE "library/common/main/variable/xpolygonpointlo.asm"
 INCLUDE "library/common/main/variable/drawviewyawhi.asm"
 
  EQUB &20, &F5, &A7, &20, &00, &A5, &A9, &FF    \ These bytes appear to be
- EQUB &60, &7F, &5E, &5B, &D8, &AA, &80, &31    \ unused
- EQUB &72, &17, &F8, &06, &7A, &12, &38, &A5    \
- EQUB &0B, &88, &79, &0E, &9F, &F3, &7C, &2A    \ These values are workspace
- EQUB &AC, &3F, &B5, &86, &34, &01, &A2, &7A    \ noise and have no meaning
- EQUB &7F, &63, &8E, &37, &EC, &82, &3F, &FF
- EQUB &FF, &C1, &7F, &FF, &FF, &FF, &FF, &85
- EQUB &4D, &84, &4E, &20, &85, &A3, &A0, &00
+ EQUB &60, &7F, &5E, &5B, &D8, &AA, &80, &31    \ unused and contain workspace
+ EQUB &72, &17, &F8, &06, &7A, &12, &38, &A5    \ noise left over from the
+ EQUB &0B, &88, &79, &0E, &9F, &F3, &7C, &2A    \ assembly process
+ EQUB &AC, &3F, &B5, &86, &34, &01, &A2, &7A    \
+ EQUB &7F, &63, &8E, &37, &EC, &82, &3F, &FF    \ They actually contain part of
+ EQUB &FF, &C1, &7F, &FF, &FF, &FF, &FF, &85    \ the BBC Micro BASIC II ROM,
+ EQUB &4D, &84, &4E, &20, &85, &A3, &A0, &00    \ from address &A860 to &AA43
  EQUB &B1, &4D, &85, &48, &E6, &4D, &D0, &02
  EQUB &E6, &4E, &A5, &4D, &85, &4B, &A5, &4E
  EQUB &85, &4C, &20, &B5, &A3, &20, &F5, &A7
@@ -2580,10 +2581,10 @@ INCLUDE "library/common/main/variable/stripdata.asm"
 INCLUDE "library/common/main/variable/tilesataltitude.asm"
 
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These values are workspace
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise and have no meaning
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused and contain workspace
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise left over from the
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ assembly process
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
@@ -2599,19 +2600,18 @@ INCLUDE "library/common/main/variable/tilesataltitude.asm"
 INCLUDE "library/common/main/variable/maxaltitude.asm"
 
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These bytes appear to be
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ unused
-                                                \
-                                                \ These values are workspace
-                                                \ noise and have no meaning
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ unused and contain workspace
+                                                \ noise left over from the
+                                                \ assembly process
 
 INCLUDE "library/common/main/variable/xtilemaxaltitude.asm"
 INCLUDE "library/common/main/variable/ztilemaxaltitude.asm"
 
  EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ These bytes appear to be
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ unused
- EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \
- EQUB &FF, &FF, &00, &00, &FF, &BF, &00, &00    \ These values are workspace
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise and have no meaning
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ unused and contain workspace
+ EQUB &FF, &FF, &00, &00, &FF, &FF, &00, &00    \ noise left over from the
+ EQUB &FF, &FF, &00, &00, &FF, &BF, &00, &00    \ assembly process
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
@@ -2657,10 +2657,10 @@ INCLUDE "library/c64/main/subroutine/scrollcharacters_part_7_of_8.asm"
 INCLUDE "library/c64/main/subroutine/scrollcharacters_part_8_of_8.asm"
 
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These bytes appear to be
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ These values are workspace
- EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise and have no meaning
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ unused and contain workspace
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ noise left over from the
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF    \ assembly process
+ EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF
  EQUB &00, &00, &FF, &FF, &00, &00, &FF, &FF

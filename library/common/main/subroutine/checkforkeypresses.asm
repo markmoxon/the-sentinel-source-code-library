@@ -23,8 +23,9 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDX #&20               \ Scan the keyboard to see if function key f1 is being
- JSR ScanKeyboard       \ pressed ("Quit game")
+ LDX #4 << 3 + 0        \ Scan the keyboard to see if function key f1 is being
+ JSR ScanKeyboard       \ pressed ("Quit game") on column 0, row 4 of the
+                        \ keyboard matrix
 
 ENDIF
 
@@ -45,8 +46,9 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDX #&27               \ Scan the keyboard to see if SPACE is being pressed
- JSR ScanKeyboard       \ ("Toggle sights on/off")
+ LDX #4 << 3 + 7        \ Scan the keyboard to see if SPACE is being pressed
+ JSR ScanKeyboard       \ ("Toggle sights on/off") on column 7, row 4 of the
+                        \ keyboard matrix
 
 ENDIF
 

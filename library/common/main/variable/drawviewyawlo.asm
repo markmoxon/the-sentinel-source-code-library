@@ -18,8 +18,8 @@
 .drawViewYawLo
 
  EQUB &3B, &C1, &48, &D6, &5A, &DD, &69, &EB    \ These values are workspace
- EQUB &6B, &F3, &71, &EE, &73, &ED, &67, &E7    \ noise and have no meaning
- EQUB &5E, &D3, &50, &C3, &35, &AE, &1D, &8A
+ EQUB &6B, &F3, &71, &EE, &73, &ED, &67, &E7    \ noise left over from the
+ EQUB &5E, &D3, &50, &C3, &35, &AE, &1D, &8A    \ assembly process
  EQUB &FF, &6A, &D5, &44, &AC, &12, &77, &E2
  EQUB &1D, &A4, &2B, &B0, &35, &B8, &3B, &BC
  EQUB &46, &C6, &44, &C2, &3E, &B9, &32, &AB

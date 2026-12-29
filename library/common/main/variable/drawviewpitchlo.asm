@@ -18,8 +18,8 @@
 .drawViewPitchLo
 
  EQUB &6F, &70, &71, &73, &74, &75, &76, &78    \ These values are workspace
- EQUB &79, &7B, &7C, &7E, &7F, &81, &82, &84    \ noise and have no meaning
- EQUB &86, &87, &89, &8B, &8D, &8E, &90, &92
+ EQUB &79, &7B, &7C, &7E, &7F, &81, &82, &84    \ noise left over from the
+ EQUB &86, &87, &89, &8B, &8D, &8E, &90, &92    \ assembly process
  EQUB &95, &96, &98, &9A, &9C, &9E, &A0, &A2
  EQUB &73, &75, &76, &77, &78, &79, &7A, &7C
  EQUB &7D, &7E, &80, &82, &83, &84, &86, &88
