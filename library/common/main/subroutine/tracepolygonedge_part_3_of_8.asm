@@ -273,8 +273,8 @@ IF _BBC_VERSION
                         \ of the current position along the edge we are tracing
                         \
                         \ The original value of xPolygonRight+&9E is just
-                        \ workspace noise and has no meaning, as it is modified
-                        \ before we get here
+                        \ workspace noise left over from the assembly, and it is
+                        \ modified before we get here
 
 ELIF _C64_VERSION
 
@@ -289,8 +289,8 @@ ELIF _C64_VERSION
                         \ of the current position along the edge we are tracing
                         \
                         \ The original value of xPolygonLeft is just workspace
-                        \ noise and has no meaning, as it is modified before we
-                        \ get here
+                        \ noise left over from the assembly, and it is modified
+                        \ before we get here
 
 ENDIF
 

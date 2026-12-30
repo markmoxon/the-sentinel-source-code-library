@@ -13800,9 +13800,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CE5   00
 .yTextCursor
      8CE6   00
-.L8CE7
-     8CE7
 .keyToScan
+     8CE7
+.L8CE7
      8CE7   00
 .L8CE8
      8CE8   00

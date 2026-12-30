@@ -13,8 +13,8 @@
 
 IF _BBC_VERSION
 
- EQUB &00, &00          \ These values are workspace noise and have no meaning
- EQUB &00, &00
+ EQUB &00, &00          \ These values are workspace noise left over from the
+ EQUB &00, &00          \ assembly process
  EQUB &00, &FF
  EQUB &FF, &FF
  EQUB &FF, &FF
@@ -22,11 +22,11 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- EQUB &00, &00          \ These values are workspace noise and have no meaning
- EQUB &00, &00          \
- EQUB &00, &04          \ They actually contain part of the BBC Micro BASIC II
- EQUB &E5, &2A          \ ROM, from address &9CC6 to &9CCC
- EQUB &85, &2A
+ EQUB &00, &00          \ These values are workspace noise left over from the
+ EQUB &00, &00          \ assembly process
+ EQUB &00, &04          \
+ EQUB &E5, &2A          \ They actually contain part of the BBC Micro BASIC II
+ EQUB &85, &2A          \ ROM, from address &9CC6 to &9CCC
  EQUB &C8, &B1
 
 ENDIF

@@ -763,8 +763,8 @@ ELIF _C64_VERSION
                         \ set to &E000 in ResetScreenAddress and is not changed
                         \ again)
                         \
-                        \ The value shown here is workspace noise and has no
-                        \ no meaning
+                        \ The value &60C0 is workspace noise left over from the
+                        \ assembly process
 
 ENDIF
 

@@ -12,7 +12,10 @@
 
 IF _BBC_VERSION
 
- EQUW &DC93             \ This value is workspace noise and has no meaning
+ EQUW &DC93             \ This is the address of the default IRQ1 handler in the
+                        \ BBC Micro MOS, though this value gets overwritten by
+                        \ the current value of IRQ1V in the ConfigureMachine
+                        \ routine
 
 ELIF _C64_VERSION
 

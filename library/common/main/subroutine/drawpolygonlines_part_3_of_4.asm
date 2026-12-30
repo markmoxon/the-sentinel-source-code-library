@@ -100,9 +100,9 @@ IF _BBC_VERSION
                             \ end of the pixel byte and ending at pixel number X
                             \ within the byte
                             \
-                            \ The original value of edgePixelsRight+&3C is just
-                            \ workspace noise and has no meaning, it just sets
-                            \ the high byte to HI(edgePixelsRight)
+                            \ The low byte of the original edgePixelsRight+&3C
+                            \ operand is just workspace noise left over from the
+                            \ assembly
 
 ELIF _C64_VERSION
 
@@ -116,10 +116,6 @@ ELIF _C64_VERSION
                         \ the currently configured fill and edge colours, with
                         \ the edge pixels starting at the left end of the pixel
                         \ byte and ending at pixel number X within the byte
-                        \
-                        \ The original value of edgePixelsRight is just
-                        \ workspace noise and has no meaning, it just sets the
-                        \ high byte to HI(edgePixelsRight)
 
 ENDIF
 
@@ -189,9 +185,9 @@ IF _BBC_VERSION
                             \ number X within the byte and ending at the right
                             \ end of the pixel byte
                             \
-                            \ The original value of edgePixelsLeft+&3C is just
-                            \ workspace noise and has no meaning, it just sets
-                            \ the high byte to HI(edgePixelsLeft)
+                            \ The low byte of the original edgePixelsLeft+&3C
+                            \ operand is just workspace noise left over from the
+                            \ assembly
 
 ELIF _C64_VERSION
 
@@ -205,10 +201,6 @@ ELIF _C64_VERSION
                         \ for the currently configured fill and edge colours,
                         \ with the edge pixels starting at pixel number X within
                         \ the byte and ending at the right end of the pixel byte
-                        \
-                        \ The original value of edgePixelsLeft is just workspace
-                        \ noise and has no meaning, it just sets the high byte
-                        \ to HI(edgePixelsLeft)
 
 ENDIF
 

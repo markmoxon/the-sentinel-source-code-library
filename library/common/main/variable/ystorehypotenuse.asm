@@ -12,7 +12,8 @@
 
 IF _BBC_VERSION
 
- EQUB 65                \ This value is workspace noise and has no meaning
+ EQUB 65                \ This value is workspace noise left over from the
+                        \ assembly process
 
 ELIF _C64_VERSION
 
