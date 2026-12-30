@@ -73,8 +73,9 @@
  CLI                    \ Enable interrupts again
 
  LDA COLOUR_RAM         \ Set the 1000 bytes in colour RAM to the colour defined
- AND #%00000111         \ in bits 0 to 2 of the first byte in colour RAM ???
- JSR SetColourRAM
+ AND #%00000111         \ in bits 0 to 2 of the first byte in colour RAM, so
+ JSR SetColourRAM       \ this sets colour 3 for the whole screen to the colour
+                        \ defined in the first character block
 
  LDA #100               \ Set VIC register &12 to 100, so along with bit 7 of
  STA VIC+&12            \ VIC register &11, this sets the raster interrupt to be
@@ -129,8 +130,14 @@
  CLI                    \ Enable interrupts again
 
  LDA COLOUR_RAM         \ Set the 1000 bytes in colour RAM to the colour defined
- ORA #%00001000         \ in bits 0 to 2 of the first byte in colour RAM, plus 8
- JSR SetColourRAM       \ ???
+ ORA #%00001000         \ in bits 0 to 2 of the first byte in colour RAM, with
+ JSR SetColourRAM       \ bit 3 set to indicate that the characters in this
+                        \ screen mode are multicolour (so they have four colours
+                        \ as defined in the VIC registers and colour RAM, as
+                        \ opposed to being single colour characters)
+                        \
+                        \ So this sets colour 3 for the whole screen to the
+                        \ colour defined in the first character block
 
  LDA #5                 \ Set VIC register &26 to set sprite extra colour 2 to
  STA VIC+&26            \ the colour number in bits 0-3 (i.e. colour 5, green)

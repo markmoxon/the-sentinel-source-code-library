@@ -12889,7 +12889,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8697   C6 75      DEC &75
      8699   10 B1      BPL &864C
      869B   60         RTS
-.L869C
+.colour2
      869C   00
 .colourPalettes
      869D   06

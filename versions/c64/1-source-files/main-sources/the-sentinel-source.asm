@@ -587,14 +587,14 @@ INCLUDE "library/common/main/subroutine/setcolourpalette.asm"
 
 \ ******************************************************************************
 \
-\       Name: L869C
+\       Name: colour2
 \       Type: Variable
 \   Category: Graphics
 \    Summary: ???
 \
 \ ******************************************************************************
 
-.L869C
+.colour2
 
  EQUB 0
 
