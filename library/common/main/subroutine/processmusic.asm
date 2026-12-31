@@ -53,8 +53,8 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- STA soundData+28       \ Set the third parameter of sound data block #2 to A,
-                        \ to set the pitch ???
+ STA soundData+28       \ Set the fifth parameter of sound data block #3 to A,
+                        \ to set the pitch
 
 ENDIF
 
@@ -91,15 +91,13 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA soundData+24       \ Set A to the first parameter of sound data block #2,
-                        \ which contains the channel ???
+ LDA soundData+24       \ Set A to the first parameter of sound data block #3,
+                        \ which contains the channel
                         \
-                        \ This is in the form &1x for sound channel x, and it
-                        \ starts out at &12 for channel 2 ???
+                        \ This is in the range 0 to 2, and it starts out at 1
                         \
-                        \ Channels 1 to 3 are for tones, so we work our way
-                        \ through channels &11 to &13, playing each note on the
-                        \ next channel number ???
+                        \ We work our way through channels 0 to 2, playing each
+                        \ note on the next channel number
                         \
                         \ This plays the music with the last three notes being
                         \ sustained, which lets us play three-note chords as
@@ -139,8 +137,8 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- STA soundData+24       \ Set the first parameter of sound data block #2 to A,
-                        \ which sets the channel ???
+ STA soundData+24       \ Set the first parameter of sound data block #3 to A,
+                        \ which sets the channel
 
 ENDIF
 

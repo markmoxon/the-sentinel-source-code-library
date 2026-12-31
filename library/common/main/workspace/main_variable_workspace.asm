@@ -825,10 +825,18 @@ ENDIF
                         \ the sights, relative to the top-left corner of the
                         \ character block containing the top of the sights
 
+IF _BBC_VERSION
+
 .pixelByteToDither
 
  EQUB 0                 \ A random pixel byte in a character row in the screen
                         \ buffer to use when dithering an object to the screen
+
+ELIF _C64_VERSION
+
+ EQUB &00               \ This byte appears to be unused
+
+ENDIF
 
 .doNotCheckSecret
 

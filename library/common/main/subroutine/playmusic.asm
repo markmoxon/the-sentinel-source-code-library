@@ -37,8 +37,9 @@
 
 IF _C64_VERSION
 
- LDA #1                 \ ???
- STA soundData+24
+ LDA #1                 \ Set the first parameter of sound data block #3 (the
+ STA soundData+24       \ channel) to 1, so the first note we play will be on
+                        \ channel 1
 
 ENDIF
 

@@ -1528,9 +1528,10 @@ IF _C64_VERSION
  SKIP 1                 \ The y-coordinate of the sights to use when positioning
                         \ the sights sprite (in the range 0 to 256)
 
-.L009D
+.pixelByteToDither
 
- SKIP 1                 \ ???
+ SKIP 1                 \ A random pixel byte in a character row in the screen
+                        \ buffer to use when dithering an object to the screen
 
 .L009E
 
@@ -1544,13 +1545,27 @@ IF _C64_VERSION
 
  SKIP 2                 \ ???
 
-.randomGenerator2
+.randomGenerator2p1
 
- SKIP 2                 \ ???
+ SKIP 1                 \ The middle byte of the 24-bit generator in
+                        \ randomGenerator2(2 1 0) that's used when dithering
+                        \ the screen buffer onto the screen
+                        \
+                        \ randomGenerator2p1 is effectively randomGenerator2+1
+
+.randomGenerator2p2
+
+ SKIP 1                 \ The high byte of the 24-bit generator in
+                        \ randomGenerator2(2 1 0) that's used when dithering
+                        \ the screen buffer onto the screen
+                        \
+                        \ randomGenerator2p2 is effectively randomGenerator2+2
 
 .shiftGenerator2
 
- SKIP 3                 \ ???
+ SKIP 3                 \ The shifted random generator in shiftGenerator2(2 1 0)
+                        \ that's used when dithering the screen buffer onto the
+                        \ screen
 
 .angle1LoAddr
 

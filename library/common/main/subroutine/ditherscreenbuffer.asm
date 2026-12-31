@@ -106,6 +106,64 @@ IF _BBC_VERSION
 
  CLI                    \ Re-enable interrupts
 
+ELIF _C64_VERSION
+
+ LDA #96                \ Each inner loop of the dithering process updates 96
+ STA ditherInnerLoop    \ random pixels on-screen, so set the inner loop counter
+                        \ in ditherInnerLoop accordingly
+
+.dith4
+
+                        \ The following code is exactly like the GetRandomNumber
+                        \ routine, but it uses a different set of variables for
+                        \ the two generators
+                        \
+                        \ Let's call these variables randomGenerator2(2 1 0) and
+                        \ shiftGenerator2(2 1 0)
+                        \
+                        \ Note that randomGenerator2(2 1 0) is actually spread
+                        \ across three addresses, like this:
+                        \
+                        \   (randomGenerator2p2 randomGenerator2p1 randomGenerator2)
+                        \
+                        \ If you think of "randomGenerator2p" as a shorthand for
+                        \ "randomGenerator2+" then it should make more sense
+                        \
+                        \ The shiftGenerator2(2 1 0) variable is stored normally
+                        \ in three consecutive bytes in zero page
+
+ LDA randomGenerator2   \ Set shiftGenerator2(2 1 0) = randomGenerator2(2 1 0)
+ STA shiftGenerator2
+ LDA randomGenerator2p1   
+ STA shiftGenerator2+1
+ LDA randomGenerator2p2
+ STA shiftGenerator2+2
+
+ ASL shiftGenerator2    \ Shift shiftGenerator2(2 1 0) left by two places
+ ROL shiftGenerator2+1
+ ROL shiftGenerator2+2
+ ASL shiftGenerator2
+ ROL shiftGenerator2+1
+ ROL shiftGenerator2+2
+
+ LDA randomGenerator2   \ Set randomGenerator2(2 1 0) += shiftGenerator2(2 1 0)
+ CLC                    \
+ ADC shiftGenerator2    \ This also sets A to byte #2 of randomGenerator2, so we
+ STA randomGenerator2   \ can use this as the next random number
+ LDA randomGenerator2p1
+ ADC shiftGenerator2+1
+ STA randomGenerator2p1
+ LDA randomGenerator2p2
+ ADC shiftGenerator2+2
+ STA randomGenerator2p2
+
+ TAX                    \ Set X to the next random number
+
+ LDY randomGenerator2p1 \ Set ditherRandom to the second byte of the random
+ STY ditherRandom       \ number generator, so this is also a random number
+
+ENDIF
+
  CLC                    \ Set A = A + pixelByteToDither
  ADC pixelByteToDither  \
                         \ This sets A to a random value in the range 0 to 255
@@ -116,51 +174,6 @@ IF _BBC_VERSION
                         \ We don't care that pixelByteToDither isn't initialised
                         \ outside of the reset routine, as we want this to be
                         \ random
-
-ELIF _C64_VERSION
-
- LDA #96                \ Each inner loop of the dithering process updates 96
- STA ditherInnerLoop    \ random pixels on-screen, so set the inner loop counter
-                        \ in ditherInnerLoop accordingly
-
-.dith4
-
- LDA L87B0              \ ???
- STA shiftGenerator2
-
- LDA randomGenerator2   \ A bit like of GetRandomNumber
- STA shiftGenerator2+1
- LDA randomGenerator2+1
- STA shiftGenerator2+2
-
- ASL shiftGenerator2    \ Shift shiftGenerator(2 1 0) left by two places
- ROL shiftGenerator2+1
- ROL shiftGenerator2+2
- ASL shiftGenerator2
- ROL shiftGenerator2+1
- ROL shiftGenerator2+2
-
- LDA L87B0
- CLC
- ADC shiftGenerator2
- STA L87B0
- LDA randomGenerator2
- ADC shiftGenerator2+1
- STA randomGenerator2
- LDA randomGenerator2+1
- ADC shiftGenerator2+2
- STA randomGenerator2+1
-
-\ End GetRandomNumber
-
- TAX
- LDY randomGenerator2
- STY ditherRandom
-
- CLC
- ADC L009D
-
-ENDIF
 
  AND bitMaskDither      \ We set bitMaskDither above to a bit mask that has a
                         \ matching number of leading zeroes as the number of
@@ -181,17 +194,13 @@ ENDIF
 
 .dith5
 
-IF _BBC_VERSION
-
  STA pixelByteToDither  \ Set pixelByteToDither to the result in A, which is a
                         \ valid pixel byte number within the range of the pixel
                         \ bytes in the screen buffer row
 
+IF _C64_VERSION
 
-ELIF _C64_VERSION
-
- STA L009D              \ ???
- TXA
+ TXA                    \ ???
  LSR ditherRandom
  ROL A
  ROL A
@@ -368,7 +377,7 @@ ELIF _C64_VERSION
  LSR A
  STA L009E
  TAX
- LDA L009D
+ LDA pixelByteToDither
  ASL A
  ASL A
  ASL A
@@ -382,7 +391,7 @@ ELIF _C64_VERSION
  PLP
  ADC bufferRowAddrHi,X
  STA fromAddr+1
- LDA L009D
+ LDA pixelByteToDither
  CLC
  ADC xCharacterOffset
  CMP #&28

@@ -1165,7 +1165,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      009B
 .ySightsSprite
      009C
-.L009D
+.pixelByteToDither
      009D
 .L009E
      009E
@@ -1173,8 +1173,10 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      009F
 .L00A1
      00A1
-.randomGenerator2
+.randomGenerator2p1
      00A3
+.randomGenerator2p2
+     00A4
 .shiftGenerator2
      00A5
 .angle1LoAddr
@@ -3567,7 +3569,6 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      0CCA   80 7F
 .xSightsBrush
      0CCC   00
-.pixelByteToDither
      0CCD   00
 .doNotCheckSecret
      0CCE   00
@@ -13051,7 +13052,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      87AC   4C C1 86   JMP &86C1
 .dith10
      87AF   60         RTS
-.L87B0
+.randomGenerator2
      87B0   01
 .ShowGameOverScreen
      87B1   48         PHA
@@ -14043,7 +14044,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8E81   00
 .L8E82
      8E82   00
-.L8E83
+.soundChannel
      8E83   00
 .L8E84
      8E84   00

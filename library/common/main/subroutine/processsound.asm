@@ -59,7 +59,8 @@ ELIF _C64_VERSION
  BCC psou1              \ jump to psou1 to return from the subroutine without
                         \ making a sound
 
- STY soundData+52       \ ???
+ STY soundData+52       \ Set the fifth parameter of sound data block #6 (the
+                        \ pitch) to Y
 
  LDA #6                 \ Make sound #6 (game over)
  JSR MakeSound

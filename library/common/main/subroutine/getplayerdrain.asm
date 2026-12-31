@@ -179,7 +179,7 @@ ELIF _C64_VERSION
 
  LDX #1                 \ Otherwise we are not currently applying the music
  JSR FlushBuffer        \ sound effect, so call the FlushBuffer routine with
-                        \ X = 1 to flush the sound channel 2 buffer ???
+                        \ X = 1 to flush the sound channel 1 buffer
 
 ENDIF
 

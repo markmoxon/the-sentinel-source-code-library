@@ -105,8 +105,8 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA #170               \ Set the third parameter of sound data block #3 (the
- STA soundData+44       \ pitch) to 170 ???
+ LDA #170               \ Set the fifth parameter of sound data block #5 (the
+ STA soundData+44       \ pitch) to 170
 
 ENDIF
 
@@ -120,8 +120,8 @@ IF _BBC_VERSION
 
 ELIF _C64_VERSION
 
- LDA #144               \ Set the third parameter of sound data block #3 (the
- STA soundData+44       \ pitch) to 144 ???
+ LDA #144               \ Set the fifth parameter of sound data block #5 (the
+ STA soundData+44       \ pitch) to 144
 
 ENDIF
 
