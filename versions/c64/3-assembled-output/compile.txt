@@ -13457,9 +13457,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A66   55
      8A67   AA
      8A68   FF
-.L8A69
+.multiByteVDU
      8A69   00
-.L8A6A
+.multiByteVDUCount
      8A6A   00
 .HandleOSWRCH
      8A6B   8D EB 8C   STA &8CEB
