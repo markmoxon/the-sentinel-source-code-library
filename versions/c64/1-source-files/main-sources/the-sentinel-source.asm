@@ -658,23 +658,31 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 \ ******************************************************************************
 \
-\       Name: L8A65
+\       Name: colourPixelByte
 \       Type: Variable
 \   Category: Text
-\    Summary: ???
+\    Summary: A table that maps logical colours 0 to 3 to a four-pixel byte in
+\             that colour
 \
 \ ******************************************************************************
 
-.L8A65
+.colourPixelByte
 
- EQUB &00, &55, &AA, &FF
+ EQUB %00000000         \ Four pixels of colour 0
+
+ EQUB %01010101         \ Four pixels of colour 1
+
+ EQUB %10101010         \ Four pixels of colour 2
+
+ EQUB %11111111         \ Four pixels of colour 3
 
 \ ******************************************************************************
 \
 \       Name: multiByteVDU
 \       Type: Variable
 \   Category: Text
-\    Summary: ???
+\    Summary: The non-zero number of the multi-byte VDU command being processed
+\             by HandleOSWRCH (zero indicates no command is being processed)
 \
 \ ******************************************************************************
 
@@ -687,7 +695,8 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 \       Name: multiByteVDUCount
 \       Type: Variable
 \   Category: Text
-\    Summary: ???
+\    Summary: The number of arguments that have been processed in the multi-byte
+\             VDU command currently being processed by HandleOSWRCH
 \
 \ ******************************************************************************
 
@@ -697,7 +706,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 \ ******************************************************************************
 \
-\       Name: HandleOSWRCH
+\       Name: HandleOSWRCH (Part 1 of 6)
 \       Type: Subroutine
 \   Category: Text
 \    Summary: Implement the BBC Micro operating system's OSWRCH call to write a
@@ -728,33 +737,87 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
  JMP wrch11             \ Jump to wrch11 to print the character
 
+\ ******************************************************************************
+\
+\       Name: HandleOSWRCH (Part 2 of 6)
+\       Type: Subroutine
+\   Category: Text
+\    Summary: Process an in-progress multi-byte VDU command
+\
+\ ******************************************************************************
+
 .wrch1
 
-                        \ If we get here then we are in the process of writing a
-                        \ multi-byte VDU command and A contains the first byte
-                        \ of the VDU command, i.e. the command number
+                        \ If we get here then we are already in the process of
+                        \ writing a multi-byte VDU command (and this is not the
+                        \ first call to OSWRCH for this command)
+                        \
+                        \ At this point A contains the first byte of the VDU
+                        \ command, i.e. the command number
 
  INC multiByteVDUCount  \ Increment the value of multiByteVDUCount to indicate
-                        \ that we are about to write a new argument for the
+                        \ that we are about to write the next argument for the
                         \ in-progress multi-byte VDU command
 
  CMP #25                \ If this is not a VDU 25 command (move the graphics
  BNE wrch3              \ cursor), jump to wrch3 to keep checking
 
                         \ If we get here then we are in the process of writing a
-                        \ VDU 25 command of the form VDU 25, n, x; y; (where the
-                        \ semicolon indicates a 16-bit value)
+                        \ VDU 25 command of the form VDU 25, n, x; y;
+                        \
+                        \ This command sets the coordinates of the graphics
+                        \ cursor to (x, y)
+                        \
+                        \ The semicolon indicates a 16-bit value that is passed
+                        \ in two bytes, so the total number of argument bytes in
+                        \ the VDU command is five
+                        \
+                        \ The Commodore 64 version of The Sentinel only contains
+                        \ two VDU 25 commands:
+                        \
+                        \   * In vduShadowRear we use VDU 25, 0, 0; -4; to move
+                        \     the graphics cursor up the screen by one pixel, to
+                        \     print the rear character in drop shadow text
+                        \
+                        \   * In vduShadowFront we have VDU 25, 0, 0; 4; to move
+                        \     the graphics cursor back down the screen by one
+                        \     pixel, to print the front character in drop shadow
+                        \     text
+                        \
+                        \ Because VDU commands take arguments in BBC Micro
+                        \ screen units rather than pixels, the arguments -4 and
+                        \ 4 map onto one pixel, so together these give an offset
+                        \ of one vertical pixel between the front and rear
+                        \ characters
+                        \ 
+                        \ As these are the only two uses of the VDU 25 command,
+                        \ we can simplify this part of the handler by just
+                        \ looking at the sign of the last argument (i.e. the
+                        \ sign of the y-coordinate) and ignoring all the other
+                        \ arguments
+                        \
+                        \ Because the 4 and -4 are 16-bit values with the low
+                        \ byte first and then the high byte, we can simply check
+                        \ bit 7 of last of the five argument bytes, and that
+                        \ will give us the sign we need
 
- LDA multiByteVDUCount  \ ???
- CMP #5
- BNE wrch2
- LDA characterOSWRCH
- STA L8CB5
- JMP wrch9
+ LDA multiByteVDUCount  \ If multiByteVDUCount <> 5 then we have not yet
+ CMP #5                 \ recived all five arguments, so jump to wrch2 to return
+ BNE wrch2              \ from the OSWRCH call as we don't care what the first
+                        \ four arguments are
+
+ LDA characterOSWRCH    \ This is the last of the five argument bytes, so store
+ STA ySignVdu25         \ the value of the byte in ySignVdu25 so that when the
+                        \ sign is negative, we can print text up the screen by
+                        \ one pixel to implement the rear character in the drop
+                        \ shadow
+
+ JMP wrch9              \ Jump to wrch9 to finish processing the multi-byte VDU
+                        \ command and return from the OSWRCH call
 
 .wrch2
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch3
 
@@ -763,20 +826,35 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
                         \ If we get here then we are in the process of writing a
                         \ VDU 31 command of the form VDU 31, x, y
+                        \
+                        \ This command sets the coordinates of the text cursor
+                        \ to (x, y)
+                        \
+                        \ We implement this by updating the values of the
+                        \ xTextCursor and yTextCursor variables
 
- LDA multiByteVDUCount  \ ???
- CMP #2
- BEQ wrch4
- LDA characterOSWRCH
- ASL A
- STA xTextCursor
- JMP wrch10
+ LDA multiByteVDUCount  \ If multiByteVDUCount = 2 then we are processing the
+ CMP #2                 \ second argument, so jump to wrch4 to update the text
+ BEQ wrch4              \ cursor's y-coordinate
+
+ LDA characterOSWRCH    \ We are processing the first argument, so set the text
+ ASL A                  \ cursor's x-coordinate as follows:
+ STA xTextCursor        \
+                        \   xTextCursor = x * 2
+                        \
+                        \ We multiply the argument by 2 because each on-screen
+                        \ character is double-width and spans two character
+                        \ blocks
+
+ JMP wrch10             \ Jump to wrch10 to return from the OSWRCH call
 
 .wrch4
 
- LDA characterOSWRCH
- STA yTextCursor
- JMP wrch9
+ LDA characterOSWRCH    \ We are processing the second argument, so set the text
+ STA yTextCursor        \ cursor's y-coordinate in yTextCursor to the argument
+
+ JMP wrch9              \ Jump to wrch9 to finish processing the multi-byte VDU
+                        \ command and return from the OSWRCH call
 
 .wrch5
 
@@ -784,63 +862,119 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  BNE wrch8              \ colour), jump to wrch8 to keep checking
 
                         \ If we get here then we are in the process of writing a
-                        \ VDU 18 command of the form VDU 18, c, n
+                        \ VDU 18 command of the form VDU 18, 0, n
+                        \
+                        \ This command sets the foreground or background colour,
+                        \ depending on bit 7 of n (if bit 7 is clear then we
+                        \ set the foreground colour, if bit 7 is set then we set
+                        \ the background colour, where the colour is given in
+                        \ in bits 0 to 6 of the argument)
+                        \
+                        \ The first argument is always 0 in The Sentinel, as we
+                        \ only ever want to set colours to be plotted directly
+                        \ into the screen, rather than using OR or EOR, for
+                        \ example
 
- LDA multiByteVDUCount
- CMP #1
- BEQ wrch10
- LDX characterOSWRCH
- BPL wrch6
- TXA
- AND #&7F
+ LDA multiByteVDUCount  \ If multiByteVDUCount = 1 then we are processing the
+ CMP #1                 \ first argument, which we can ignore as we know it's
+ BEQ wrch10             \ zero, so jump to wrch10 to return from the OSWRCH call
+
+ LDX characterOSWRCH    \ We are processing the second argument, so set X to the
+                        \ colour number
+
+ BPL wrch6              \ If bit 7 of the colour number is clear then jump to
+                        \ wrch6 to set the foreground colour
+
+                        \ If we get here then bit 7 of the colour number is set,
+                        \ so we set the background colour to the colour number
+                        \ in bits 0 to 6
+
+ TXA                    \ Clear bit 7 of X to leave us with the colour number in
+ AND #%01111111         \ X, which we use for the background
  TAX
- LDA L8A65,X
- STA L8CB4
- LDX L8CAF
- CPX #5
- BNE wrch7
- STA L8CE4
- JMP wrch9
+
+ LDA colourPixelByte,X  \ Use the colourPixelByte table to set A to a four-pixel
+                        \ byte in colour X
+
+ STA graphicsForeground \ Set the graphics foreground colour to colour X
+
+ LDX printTextAtCursor  \ If printTextAtCursor is not 5 then we are printing
+ CPX #5                 \ text at the text cursor, so jump to wrch7 to finish
+ BNE wrch7              \ processing the multi-byte VDU command and return
+                        \ from the OSWRCH call
+
+ STA foregroundColour    \ We are printing text at the graphics cursor, so set
+                        \ foregroundColour to the graphics foreground colour ???
+
+ JMP wrch9              \ Jump to wrch9 to finish processing the multi-byte VDU
+                        \ command and return from the OSWRCH call
 
 .wrch6
 
- LDA L8A65,X
- STA L8CB3
- LDX L8CAF
- CPX #5
- BNE wrch7
- STA L8CE3
+ LDA colourPixelByte,X  \ Use the colourPixelByte table to set A to a four-pixel
+                        \ byte in colour X
+
+ STA graphicsBackground \ Set the graphics background colour to colour X
+
+ LDX printTextAtCursor  \ If printTextAtCursor is not 5 then we are printing
+ CPX #5                 \ text at the text cursor, so jump to wrch7 to finish
+ BNE wrch7              \ processing the multi-byte VDU command and return
+                        \ from the OSWRCH call
+
+ STA backgroundColour    \ We are printing text at the graphics cursor, so set
+                        \ backgroundColour to the graphics background colour ???
 
 .wrch7
 
- JMP wrch9
+ JMP wrch9              \ Jump to wrch9 to finish processing the multi-byte VDU
+                        \ command and return from the OSWRCH call
 
 .wrch8
 
  CMP #17                \ If this is not a VDU 17 command (set text background
- BNE wrch9              \ colour, jump to wrch9 to keep checking
+ BNE wrch9              \ colour), jump to wrch9 to finish processing the
+                        \ multi-byte VDU command and return from the OSWRCH call
 
                         \ If we get here then we are in the process of writing a
-                        \ VDU 17 command of the form VDU 17, c
+                        \ VDU 17 command of the form VDU 17, n
+                        \
+                        \ This command sets the text background colour, and bit
+                        \ 7 is set in the argument with the colour number in
+                        \ bits 0 to 6
 
- LDA characterOSWRCH
- AND #&7F
- TAX
- LDA L8A65,X
- STA L8CB2
- LDX L8CAF
- CPX #4
- BNE wrch9
- STA L8CE4
+ LDA characterOSWRCH    \ Set X to the argument with bit 7 clear to leave us
+ AND #%01111111         \ with the colour number in X, which we use for the
+ TAX                    \ background
+
+ LDA colourPixelByte,X  \ Use the colourPixelByte table to set A to a four-pixel
+                        \ byte in colour X
+
+ STA textBackground     \ Set the text background colour to colour X
+
+ LDX printTextAtCursor  \ If printTextAtCursor is not 4 then we are printing
+ CPX #4                 \ text at the graphics cursor, so skip the next
+ BNE wrch9              \ instruction
+
+ STA foregroundColour    \ We are printing text at the text cursor, so set
+                        \ foregroundColour to the text background colour ???
 
 .wrch9
 
- LDA #0
- STA multiByteVDU
+ LDA #0                 \ Set multiByteVDU to zero to indicate that we have 
+ STA multiByteVDU       \ finished processing the multi-byte VDU command
 
 .wrch10
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
+
+\ ******************************************************************************
+\
+\       Name: HandleOSWRCH (Part 3 of 6)
+\       Type: Subroutine
+\   Category: Text
+\    Summary: Process the first byte of a multi-byte VDU command
+\
+\ ******************************************************************************
 
 .wrch11
 
@@ -850,8 +984,8 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  CMP #31                \ If this is a VDU 31 command (move the text cursor),
  BEQ wrch12             \ jump to wrch12
 
- CMP #18                \ If this is a VDU 18 command (set the background
- BEQ wrch12             \ colour), jump to wrch12
+ CMP #18                \ If this is a VDU 18 command (set the foreground or
+ BEQ wrch12             \ background colour), jump to wrch12
 
  CMP #25                \ If this is a VDU 25 command (move the graphics
  BEQ wrch12             \ cursor), jump to wrch12
@@ -873,120 +1007,218 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  STA multiByteVDUCount  \ yet received any arguments of the multi-byte VDU
                         \ command
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
+
+\ ******************************************************************************
+\
+\       Name: HandleOSWRCH (Part 4 of 6)
+\       Type: Subroutine
+\   Category: Text
+\    Summary: Process a single byte VDU command
+\
+\ ******************************************************************************
 
 .wrch13
 
- CMP #9
- BNE wrch15
- LDA xTextCursor
- CLC
- ADC #2
- CMP #40
- BCC wrch14
- LDA #0
+ CMP #9                 \ If this is not a VDU 9 command, jump to wrch15 to keep
+ BNE wrch15             \ checking
+
+                        \ If we get here then we are processing a VDU 9 command
+                        \
+                        \ This command moves the text cursor forward one
+                        \ character position, which we can do by incrementing
+                        \ the x-coordinate of the text cursor (i.e. the column
+                        \ number)
+
+ LDA xTextCursor        \ Set A = xTextCursor + 2
+ CLC                    \
+ ADC #2                 \ We add 2 to xTextCursor because each on-screen
+                        \ character is double-width and spans two character
+                        \ blocks
+
+ CMP #40                \ If A >= 40 then we just moved the text cursor past
+ BCC wrch14             \ the right edge of the screen, so set A = 0 to wrap it
+ LDA #0                 \ around to the start of the character row
 
 .wrch14
 
- STA xTextCursor
+ STA xTextCursor        \ Set the x-coordinate of the text cursor to the updated
+                        \ value in A
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch15
 
- CMP #8
- BNE wrch18
- DEC xTextCursor
- DEC xTextCursor
- BPL wrch17
- DEC yTextCursor
- BPL wrch16
- LDA #24
- STA yTextCursor
+ CMP #8                 \ If this is not a VDU 8 command, jump to wrch18 to keep
+ BNE wrch18             \ checking
+
+                        \ If we get here then we are processing a VDU 8 command
+                        \
+                        \ This command moves the text cursor left by one
+                        \ character position, which we can do by decrementing
+                        \ the x-coordinate of the text cursor (i.e. the column
+                        \ number)
+                        \
+                        \ If the cursor was at the start of a character row then
+                        \ we move it to the end of the previous row
+
+ DEC xTextCursor        \ Decrement xTextCursor by 2
+ DEC xTextCursor        \
+                        \ We subtract 2 from xTextCursor because each on-screen
+                        \ character is double-width and spans two character
+                        \ blocks
+
+ BPL wrch17             \ If the result is positive then we have not gone past
+                        \ the left edge of the row, so jump to wrch17 to return
+                        \ from the OSWRCH call
+
+ DEC yTextCursor        \ If we get here then we have gone past the left edge of
+                        \ the row, so decrement the y-coordinate of the text
+                        \ cursor to move up by one row
+
+ BPL wrch16             \ If the result is positive then we have not gone past
+                        \ the top edge of the screen, so jump to wrch16 to skip
+                        \ the following
+
+ LDA #24                \ If we get here then we have gone past the top edge of
+ STA yTextCursor        \ the screen, so set yTextCursor to 24 to move the
+                        \ cursor to the bottom character row
 
 .wrch16
 
- LDA #38
- STA xTextCursor
+ LDA #38                \ Set xTextCursor to 38, which is the character at the
+ STA xTextCursor        \ end of the row above
 
 .wrch17
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch18
 
- CMP #&0A
- BNE wrch19
- JSR PrintLineFeed
+ CMP #10                \ If this is not a VDU 10 command, jump to wrch19 to
+ BNE wrch19             \ keep checking
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+                        \ If we get here then we are processing a VDU 10 command
+                        \
+                        \ This command prints a line feed, which moves the text
+                        \ cursor down by one row
+
+ JSR PrintLineFeed      \ Call PrintLineFeed to print a line feed
+
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch19
 
- CMP #&0D
- BNE wrch20
- LDA #0
- STA xTextCursor
+ CMP #13                \ If this is not a VDU 13 command, jump to wrch20 to
+ BNE wrch20             \ keep checking
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+                        \ If we get here then we are processing a VDU 13 command
+                        \
+                        \ This command prints a carriage return, which moves the
+                        \ text cursor to the start of the character row
+
+ LDA #0                 \ Set xTextCursor to 0, which is the character at the
+ STA xTextCursor        \ start of the current row
+
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch20
 
- CMP #&20
- BCS wrch23
- CMP #4
- BNE wrch21
- STA L8CAF
- LDA #0
- STA L8CB0
- LDA L8CB2
- STA L8CE4
- LDA L8CB1
- STA L8CE3
+ CMP #' '               \ If the character we are printing is either a printable
+ BCS wrch23             \ ASCII character, the delete character or a top-bit-set
+                        \ character, then jump to wrch23 to process it
+                        \
+                        \ The space character is the first printable character
+                        \ in ASCII, so this jumps when A is greater or equal to
+                        \ the ASCII code for space
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ CMP #4                 \ If this is not a VDU 4 command, jump to wrch21 to
+ BNE wrch21             \ keep checking
+
+                        \ If we get here then we are processing a VDU 4 command
+                        \
+                        \ This command causes text to be printed at the text
+                        \ cursor (as opposed to the graphics cursor)
+
+ STA printTextAtCursor  \ Set printTextAtCursor = 4 to configure printing at the
+                        \ text cursor
+
+ LDA #%00000000         \ ???
+ STA textMask
+
+ LDA textBackground
+ STA foregroundColour
+
+ LDA textForeground
+ STA backgroundColour
+
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch21
 
- CMP #5
- BNE wrch22
- STA L8CAF
- LDA #&FF
- STA L8CB0
- LDA L8CB4
- STA L8CE4
- LDA L8CB3
- STA L8CE3
+ CMP #5                 \ If this is not a VDU 5 command, jump to wrch22 to
+ BNE wrch22             \ keep checking
+
+                        \ If we get here then we are processing a VDU 5 command
+                        \
+                        \ This command causes text to be printed at the graphics
+                        \ cursor (as opposed to the text cursor)
+
+ STA printTextAtCursor  \ Set printTextAtCursor = 5 to configure printing at the
+                        \ graphics cursor
+
+ LDA #%11111111         \ ???
+ STA textMask
+
+ LDA graphicsForeground
+ STA foregroundColour
+
+ LDA graphicsBackground
+ STA backgroundColour
 
 .wrch22
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch23
 
- CMP #&7F
+                        \ If we get here then the character we are printing is
+                        \ either a printable ASCII character, the delete
+                        \ character or a top-bit-set character
+
+ CMP #127               \ ???
  BNE wrch24
+
  LDA #8
  JSR HandleOSWRCH
- LDA L8CB0
+ LDA textMask
  PHA
  LDA #0
- STA L8CB0
+ STA textMask
  LDA #&20
  JSR HandleOSWRCH
  PLA
- STA L8CB0
+ STA textMask
  LDA #8
  JSR HandleOSWRCH
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch24
 
- CMP #&80
+ CMP #128               \ ???
  BCC wrch25
 
- JMP wrch29             \ Jump to wrch29 to return from the OSWRCH call
+ JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
+
+\ ******************************************************************************
+\
+\       Name: HandleOSWRCH (Part 5 of 6)
+\       Type: Subroutine
+\   Category: Text
+\    Summary: Write a printable character to the screen
+\
+\ ******************************************************************************
 
 .wrch25
 
@@ -1038,9 +1270,22 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA L8CE1
  STA L00F4
  LDY #7
- BIT L8CB5
- BPL wrch26
- INC L00F4
+
+ BIT ySignVdu25         \ If bit 7 of ySignVdu25 is clear then we are not
+ BPL wrch26             \ printing the rear character of a drop shadow, so skip
+                        \ the following to leave the text y-coordinate alone
+
+                        \ If we get here then bit 7 of ySignVdu25 is set, so we
+                        \ recently wrote the following VDU command to move the
+                        \ graphics cursor:
+                        \
+                        \   VDU 25, 0, 0; -4;
+                        \
+                        \ So we are printing the rear character of a drop shadow
+                        \ and need to move the character up the screen by one
+                        \ pixel
+
+ INC L00F4              \ ???
  DEY
 
 .wrch26
@@ -1062,9 +1307,22 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  ADC #0
  STA L00F4+1
  LDY #7
- BIT L8CB5
- BPL wrch27
- DEY
+
+ BIT ySignVdu25         \ If bit 7 of ySignVdu25 is clear then we are not
+ BPL wrch27             \ printing the rear character of a drop shadow, so skip
+                        \ the following to leave the text y-coordinate alone
+
+                        \ If we get here then bit 7 of ySignVdu25 is set, so we
+                        \ recently wrote the following VDU command to move the
+                        \ graphics cursor:
+                        \
+                        \   VDU 25, 0, 0; -4;
+                        \
+                        \ So we are printing the rear character of a drop shadow
+                        \ and need to move the character up the screen by one
+                        \ pixel
+
+ DEY                    \ ???
 
 .wrch27
 
@@ -1085,6 +1343,15 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 .wrch28
 
  STA xTextCursor
+
+\ ******************************************************************************
+\
+\       Name: HandleOSWRCH (Part 6 of 6)
+\       Type: Subroutine
+\   Category: Text
+\    Summary: Return from the OSWRCH handler
+\
+\ ******************************************************************************
 
 .wrch29
 
@@ -1128,33 +1395,46 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 \
 \ ******************************************************************************
 
-.L8CAF
+.printTextAtCursor
 
- EQUB 4                 \ ???
+ EQUB 4                 \ A flag that controls whether we print text at the text
+                        \ cursor or the graphics cursor:
+                        \
+                        \   * 4 = print at text cursor (set by the VDU 4
+                        \         command)
+                        \
+                        \   * 5 = print at graphics cursor (set by the VDU 5
+                        \         command)
 
-.L8CB0
+.textMask
 
  EQUB 0                 \ ???
 
-.L8CB1
+.textForeground
 
  EQUB &FF               \ ???
 
-.L8CB2
+.textBackground
 
  EQUB 0                 \ ???
 
-.L8CB3
+.graphicsBackground
 
  EQUB &FF               \ ???
 
-.L8CB4
+.graphicsForeground
 
  EQUB 0                 \ ???
 
-.L8CB5
+.ySignVdu25
 
- EQUB 0                 \ ???
+ EQUB 0                 \ Bit 7 contains the sign of the y-coordinate argument
+                        \ to the most recent VDU 25 command
+                        \
+                        \ This is negative when printing the rear character in
+                        \ a drop shadow, in which case we decrement the pixel
+                        \ y-coordinate of the text to move it up the screen by
+                        \ one pixel
 
 \ ******************************************************************************
 \
@@ -1172,14 +1452,14 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
  EOR #&FF
  STA L8CE8
  AND (L00F4),Y
- AND L8CB0
+ AND textMask
  STA L8CE7
  LDA L8CE8
- AND L8CE4
+ AND foregroundColour
  ORA L8CE7
  STA L8CE7
  LDA L8CEE
- AND L8CE3
+ AND backgroundColour
  ORA L8CE7
  STA (L00F4),Y
  RTS
@@ -1203,11 +1483,11 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 
  EQUB 0                 \ ???
 
-.L8CE3
+.backgroundColour
 
  EQUB &FF               \ ???
 
-.L8CE4
+.foregroundColour
 
  EQUB 0                 \ ???
 

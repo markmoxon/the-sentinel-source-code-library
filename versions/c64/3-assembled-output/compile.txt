@@ -13452,7 +13452,7 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8A61   D0 E4      BNE &8A47
      8A63   60         RTS
      8A64   60
-.L8A65
+.colourPixelByte
      8A65   00
      8A66   55
      8A67   AA
@@ -13758,19 +13758,19 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CAC   F3
      8CAD   FC
      8CAE   FF
-.L8CAF
+.printTextAtCursor
      8CAF   04
-.L8CB0
+.textMask
      8CB0   00
-.L8CB1
+.textForeground
      8CB1   FF
-.L8CB2
+.textBackground
      8CB2   00
-.L8CB3
+.graphicsBackground
      8CB3   FF
-.L8CB4
+.graphicsForeground
      8CB4   00
-.L8CB5
+.ySignVdu25
      8CB5   00
 .PrintCharacterHalf
      8CB6   BD 9F 8C   LDA &8C9F,X
@@ -13793,9 +13793,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CE1   00
 .L8CE2
      8CE2   00
-.L8CE3
+.backgroundColour
      8CE3   FF
-.L8CE4
+.foregroundColour
      8CE4   00
 .xTextCursor
      8CE5   00
