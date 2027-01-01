@@ -122,9 +122,11 @@ ELIF _C64_VERSION
                         \ shiftGenerator2(2 1 0)
                         \
                         \ Note that randomGenerator2(2 1 0) is actually spread
-                        \ across three addresses, like this:
+                        \ across three addresses:
                         \
-                        \   (randomGenerator2p2 randomGenerator2p1 randomGenerator2)
+                        \   * High byte: randomGenerator2p2
+                        \   * Middle byte: randomGenerator2p1
+                        \   * Low byte: randomGenerator2
                         \
                         \ If you think of "randomGenerator2p" as a shorthand for
                         \ "randomGenerator2+" then it should make more sense
@@ -134,7 +136,7 @@ ELIF _C64_VERSION
 
  LDA randomGenerator2   \ Set shiftGenerator2(2 1 0) = randomGenerator2(2 1 0)
  STA shiftGenerator2
- LDA randomGenerator2p1   
+ LDA randomGenerator2p1
  STA shiftGenerator2+1
  LDA randomGenerator2p2
  STA shiftGenerator2+2

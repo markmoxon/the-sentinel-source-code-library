@@ -56,9 +56,9 @@
 
  LDA #0                 \ Set characterFont(1 0) =   characterFont * 8
  ASL characterFont      \                          + bbcMicroFont(1 0) - (1 0)
- ROL A                  
- ASL characterFont      
- ROL A                  
+ ROL A
+ ASL characterFont
+ ROL A
  ASL characterFont
  ROL A
  CLC

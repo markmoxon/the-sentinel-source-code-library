@@ -112,7 +112,7 @@ ELIF _C64_VERSION
  ASL A                  \
  ASL A                  \ starting with the low byte in X
  ADC #LO(soundData)
- TAX                    
+ TAX
 
 ENDIF
 

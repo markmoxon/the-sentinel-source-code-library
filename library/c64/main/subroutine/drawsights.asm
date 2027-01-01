@@ -44,7 +44,7 @@
  ROL xSightsSpriteHi
 
  CLC                    \ Set the following:
- ADC #14                \                         
+ ADC #14                \
                         \   (xSightsSpriteHi A) = (xSightsSpriteHi A) + 14
                         \                       = (xSightsSprite * 2) + 14
                         \                       = (xSightsSprite + 7) * 2

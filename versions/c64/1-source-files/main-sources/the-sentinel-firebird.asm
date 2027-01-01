@@ -207,7 +207,8 @@
 
  INX                    \ Increment the byte counter in X
 
- BNE rgma1              \ Loop back until we have 
+ BNE rgma1              \ Loop back until we have filled all four pages of
+                        \ colour RAM
 
  LDA #0                 \ Call the Kernal's LOAD function to load the GMA* file
  JSR KERNALLOAD         \ as follows:

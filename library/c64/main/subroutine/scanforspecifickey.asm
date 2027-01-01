@@ -26,7 +26,7 @@
 \                         * Bits 0-2 = column number on the keyboard matrix
 \
 \                         * Bits 3-5 = row number on the keyboard matrix
-\                       
+\
 \ ------------------------------------------------------------------------------
 \
 \ Returns:

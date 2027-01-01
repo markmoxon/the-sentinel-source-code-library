@@ -604,7 +604,7 @@ INCLUDE "library/common/main/subroutine/ditherscreenbuffer.asm"
 
 \ ******************************************************************************
 \
-\       Name: randomGenerator2 
+\       Name: randomGenerator2
 \       Type: Variable
 \   Category: Screen buffer
 \    Summary: The low byte of the 24-bit generator in randomGenerator2(2 1 0)
@@ -844,8 +844,8 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .wrch11
 
-                        \ We get here when multiByteVDU is zero and A contains the
-                        \ character we want to write
+                        \ We get here when multiByteVDU is zero and A contains
+                        \ the character we want to write
 
  CMP #31                \ If this is a VDU 31 command (move the text cursor),
  BEQ wrch12             \ jump to wrch12
@@ -1243,7 +1243,8 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 
 .characterOSWRCH
 
- EQUB 0                 \ The character being written in the HandleOSWRCH routine
+ EQUB 0                 \ The character being written in the HandleOSWRCH
+                        \ routine
 
 .xStoreOS
 

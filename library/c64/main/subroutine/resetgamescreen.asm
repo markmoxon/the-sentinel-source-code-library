@@ -64,7 +64,7 @@
                         \
                         \   screenStrip4 + (4 * 240)
                         \
-                        \ So that's what we use 
+                        \ So that's what we use
 
  LDX #40                \ Set X to use as the character number to insert into
                         \ screen memory, which iterates from 40 to 79

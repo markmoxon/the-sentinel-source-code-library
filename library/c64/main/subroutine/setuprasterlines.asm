@@ -47,7 +47,7 @@
                         \ the unscrolled screen)
 
  JMP strp3              \ Jump into the main loop at strp3 to start the
-                        \ calculation from raster line A and character set X = 0,
+                        \ calculation from raster line A and character set X,
                         \ with X iterating through 0, 4, 3, 2 and 1
 
 .strp1

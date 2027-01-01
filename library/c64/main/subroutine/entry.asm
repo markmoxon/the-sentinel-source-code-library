@@ -79,17 +79,17 @@
                         \ like this, where a dot is transparent and the numbers
                         \ 1 and 2 correspond to two different colours:
                         \
-                        \   00-02   . . . .  . 2 . .  . . . . 
-                        \   03-05   . . . .  . 1 . .  . . . . 
-                        \   06-08   . . . .  . 2 . .  . . . . 
-                        \   09-0B   . . . .  . 1 . .  . . . . 
-                        \   0C-0E   . . . .  . 2 . .  . . . . 
+                        \   00-02   . . . .  . 2 . .  . . . .
+                        \   03-05   . . . .  . 1 . .  . . . .
+                        \   06-08   . . . .  . 2 . .  . . . .
+                        \   09-0B   . . . .  . 1 . .  . . . .
+                        \   0C-0E   . . . .  . 2 . .  . . . .
                         \   0F-11   2 1 2 1  2 1 2 1  2 1 2 .
-                        \   12-14   . . . .  . 2 . .  . . . . 
-                        \   15-17   . . . .  . 1 . .  . . . . 
-                        \   18-1A   . . . .  . 2 . .  . . . . 
-                        \   1B-1D   . . . .  . 1 . .  . . . . 
-                        \   1E-20   . . . .  . 2 . .  . . . . 
+                        \   12-14   . . . .  . 2 . .  . . . .
+                        \   15-17   . . . .  . 1 . .  . . . .
+                        \   18-1A   . . . .  . 2 . .  . . . .
+                        \   1B-1D   . . . .  . 1 . .  . . . .
+                        \   1E-20   . . . .  . 2 . .  . . . .
                         \
                         \ The numbers down the left side correspond to the byte
                         \ numbers within the sprite definition (sprites have

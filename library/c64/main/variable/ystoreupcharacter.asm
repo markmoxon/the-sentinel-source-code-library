@@ -10,5 +10,5 @@
 
 .yStoreUpCharacter
 
- EQUB 0      
+ EQUB 0
 

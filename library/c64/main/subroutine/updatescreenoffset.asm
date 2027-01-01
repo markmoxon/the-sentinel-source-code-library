@@ -171,8 +171,8 @@
 
 .soff3
 
- STA xCharacterOffset   \ Store the value of A in xCharacterOffset, so we have the
-                        \ following:
+ STA xCharacterOffset   \ Store the value of A in xCharacterOffset, so we have
+                        \ the following:
                         \
                         \   * Pan right (so screen moves left):
                         \     xCharacterOffset = (xScreenOffset + 39) mod 40
@@ -294,8 +294,8 @@
 
 .soff8
 
- STA yCharacterOffset   \ Store the value of A in yCharacterOffset, so we have the
-                        \ following:
+ STA yCharacterOffset   \ Store the value of A in yCharacterOffset, so we have
+                        \ the following:
                         \
                         \   * Pan up (so screen moves down):
                         \     yCharacterOffset = yScreenOffset

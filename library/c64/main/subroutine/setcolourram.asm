@@ -4,7 +4,7 @@
 \       Type: Subroutine
 \   Category: Graphics
 \    Summary: Set the 1000 bytes of colour RAM at &D800 to the colour in A, to
-\             define logical colour 3 in multicolour text mode 
+\             define logical colour 3 in multicolour text mode
 \
 \ ******************************************************************************
 
