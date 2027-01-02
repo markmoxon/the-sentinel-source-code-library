@@ -712,6 +712,36 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 \    Summary: Implement the BBC Micro operating system's OSWRCH call to write a
 \             character
 \
+\ ------------------------------------------------------------------------------
+\
+\ Arguments:
+\
+\   A                   The character to write:
+\
+\                         * A VDU command number from the range of supported
+\                           commands:
+\
+\                           * 4 = print text at the text cursor
+\                           * 5 = print text at the graphics cursor
+\                           * 8 = move the text cursor left by one character
+\                           * 9 = move the text cursor right by one character
+\                           * 10 = print a line feed
+\                           * 13 = print a carriage return
+\                           * 17 = set the text background colour
+\                           * 18 = set the graphics foreground/background colour
+\                           * 25 = move the graphics cursor
+\                           * 31 = move the text cursor
+\
+\                           Other VDU commands in the range 0 to 31 are ignored
+\
+\                         * An argument for an multi-byte VDU command that has
+\                           already been started with a previous call to OSWRCH
+\                           (i.e. a VDU 17, 18, 25 or 31 command)
+\
+\                         * A printable ASCII character in the range 32 to 126
+\
+\                         * The delete character, 127
+\
 \ ******************************************************************************
 
 .HandleOSWRCH
@@ -896,15 +926,16 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA colourPixelByte,X  \ Use the colourPixelByte table to set A to a four-pixel
                         \ byte in colour X
 
- STA graphicsForeground \ Set the graphics foreground colour to colour X
+ STA graphicsBackground \ Set the graphics foreground colour to colour X
 
  LDX printTextAtCursor  \ If printTextAtCursor is not 5 then we are printing
  CPX #5                 \ text at the text cursor, so jump to wrch7 to finish
  BNE wrch7              \ processing the multi-byte VDU command and return
                         \ from the OSWRCH call
 
- STA foregroundColour    \ We are printing text at the graphics cursor, so set
-                        \ foregroundColour to the graphics foreground colour ???
+ STA backgroundColour   \ We are printing text at the graphics cursor, so set
+                        \ the background colour that we use when drawing the
+                        \ text to the graphics background colour
 
  JMP wrch9              \ Jump to wrch9 to finish processing the multi-byte VDU
                         \ command and return from the OSWRCH call
@@ -914,15 +945,16 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  LDA colourPixelByte,X  \ Use the colourPixelByte table to set A to a four-pixel
                         \ byte in colour X
 
- STA graphicsBackground \ Set the graphics background colour to colour X
+ STA graphicsForeground \ Set the graphics foreground colour to colour X
 
  LDX printTextAtCursor  \ If printTextAtCursor is not 5 then we are printing
  CPX #5                 \ text at the text cursor, so jump to wrch7 to finish
  BNE wrch7              \ processing the multi-byte VDU command and return
                         \ from the OSWRCH call
 
- STA backgroundColour    \ We are printing text at the graphics cursor, so set
-                        \ backgroundColour to the graphics background colour ???
+ STA foregroundColour   \ We are printing text at the graphics cursor, so set
+                        \ the foreground colour that we use when drawing the
+                        \ text to the graphics foreground colour
 
 .wrch7
 
@@ -955,8 +987,9 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  CPX #4                 \ text at the graphics cursor, so skip the next
  BNE wrch9              \ instruction
 
- STA foregroundColour    \ We are printing text at the text cursor, so set
-                        \ foregroundColour to the text background colour ???
+ STA backgroundColour   \ We are printing text at the text cursor, so set
+                        \ the background colour that we use when drawing the
+                        \ text to the text background colour
 
 .wrch9
 
@@ -1143,14 +1176,17 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  STA printTextAtCursor  \ Set printTextAtCursor = 4 to configure printing at the
                         \ text cursor
 
- LDA #%00000000         \ ???
- STA textMask
+ LDA #%00000000         \ Set textMask to eight clear bits so when we write text
+ STA textMask           \ to the screen, we overwrite any existing content on
+                        \ the screen
 
- LDA textBackground
- STA foregroundColour
+ LDA textBackground     \ We are printing text at the text cursor, so set the
+ STA backgroundColour   \ background colour that we that we use when drawing the
+                        \ text to the text background colour
 
- LDA textForeground
- STA backgroundColour
+ LDA textForeground     \ We are printing text at the text cursor, so set the
+ STA foregroundColour   \ foreground colour that we that we use when drawing the
+                        \ text to the text foreground colour
 
  JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
@@ -1167,14 +1203,17 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  STA printTextAtCursor  \ Set printTextAtCursor = 5 to configure printing at the
                         \ graphics cursor
 
- LDA #%11111111         \ ???
- STA textMask
+ LDA #%11111111         \ Set textMask to eight set bits so when we write text
+ STA textMask           \ to the screen, we merge it with any existing content
+                        \ on the screen
 
- LDA graphicsForeground
- STA foregroundColour
+ LDA graphicsBackground \ We are printing text at the graphics cursor, so set
+ STA backgroundColour   \ the background colour that we that we use when drawing
+                        \ the text to the graphics background colour
 
- LDA graphicsBackground
- STA backgroundColour
+ LDA graphicsForeground \ We are printing text at the graphics cursor, so set
+ STA foregroundColour   \ the foreground colour that we that we use when drawing
+                        \ the text to the graphics foreground colour
 
 .wrch22
 
@@ -1186,28 +1225,51 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
                         \ either a printable ASCII character, the delete
                         \ character or a top-bit-set character
 
- CMP #127               \ ???
- BNE wrch24
+ CMP #127               \ If this is not the delete character, jump to wrch24 ro
+ BNE wrch24             \ keep checking
 
- LDA #8
- JSR HandleOSWRCH
- LDA textMask
- PHA
- LDA #0
- STA textMask
- LDA #&20
- JSR HandleOSWRCH
- PLA
- STA textMask
- LDA #8
- JSR HandleOSWRCH
+                        \ If we get here then we are printing a delete character
+                        \ so we need to move the text cursor to the left and
+                        \ clear the contents of that character block
+
+ LDA #8                 \ Call HandleOSWRCH with A = 8 to perform a VDU 8
+ JSR HandleOSWRCH       \ command, which moves the text cursor left by one
+                        \ character position
+
+ LDA textMask           \ Store the current value of textMask on the stack so we
+ PHA                    \ can restore it after we delete the character block at
+                        \ the text cursor
+
+ LDA #%00000000         \ Set textMask to eight clear bits so when we write the
+ STA textMask           \ space character to the screen, we overwrite any
+                        \ existing content on the screen, thus deleting the text
+                        \ under the text cursor
+
+ LDA #' '               \ Print a space character to erase the contents of the
+ JSR HandleOSWRCH       \ screen beneath the text cursor
+
+ PLA                    \ Retrieve the value of textMask that we stored on the
+ STA textMask           \ stack above
+
+ LDA #8                 \ Printing the space will have moved the text cursor to
+ JSR HandleOSWRCH       \ the right, so call HandleOSWRCH with A = 8 to perform
+                        \ a second VDU 8 command, which moves the text cursor
+                        \ left by one character position once again
 
  JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
 .wrch24
 
- CMP #128               \ ???
- BCC wrch25
+                        \ If we get here then the character we are printing is
+                        \ either a printable ASCII character or a top-bit-set
+                        \ character
+
+ CMP #128               \ If this is a printable ASCII character then jump to
+ BCC wrch25             \ part 5 to print the character on-screen
+
+                        \ If we get here then the character we are printing is
+                        \ a top-bit-set character, which we don't need to
+                        \ support, so we just ignore the OSWRCH calll
 
  JMP wrch29             \ Jump to part 6 to return from the OSWRCH call
 
@@ -1398,7 +1460,7 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 .printTextAtCursor
 
  EQUB 4                 \ A flag that controls whether we print text at the text
-                        \ cursor or the graphics cursor:
+                        \ cursor or the graphics cursor
                         \
                         \   * 4 = print at text cursor (set by the VDU 4
                         \         command)
@@ -1408,23 +1470,38 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 
 .textMask
 
- EQUB 0                 \ ???
+ EQUB %00000000         \ A mask to apply to existing screen contents when
+                        \ drawing text on-screen in OSWRCH
+                        \
+                        \   * Set to %00000000 when printing at the text cursor,
+                        \     so the new text overwrites the screen contents
+                        \
+                        \   * Set to %11111111 when printing at the graphics
+                        \     cursor, so the new text merges with the screen
+                        \     contents
 
 .textForeground
 
- EQUB &FF               \ ???
+ EQUB %11111111         \ The text foreground colour as a four-pixel byte
+                        \
+                        \ Because the text foreground colour is always colour 3,
+                        \ this value is hard-coded and isn't changed by a VDU
+                        \ command
 
 .textBackground
 
- EQUB 0                 \ ???
-
-.graphicsBackground
-
- EQUB &FF               \ ???
+ EQUB %00000000         \ The text background colour as a four-pixel byte, which
+                        \ is set by the VDU 17 command
 
 .graphicsForeground
 
- EQUB 0                 \ ???
+ EQUB %11111111         \ The graphics foreground colour as a four-pixel byte,
+                        \ which is set by the VDU 18 command
+
+.graphicsBackground
+
+ EQUB %00000000         \ The graphics background colour as a four-pixel byte,
+                        \ which is set by the VDU 18 command
 
 .ySignVdu25
 
@@ -1452,14 +1529,20 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
  EOR #&FF
  STA L8CE8
  AND (L00F4),Y
- AND textMask
+
+ AND textMask           \ If we are printing text at the text cursor then this
+                        \ line will set A to zero
+                        \
+                        \ If we are printing text at the graphics cursor then
+                        \ line will leave A alone
+
  STA L8CE7
  LDA L8CE8
- AND foregroundColour
+ AND backgroundColour
  ORA L8CE7
  STA L8CE7
  LDA L8CEE
- AND backgroundColour
+ AND foregroundColour
  ORA L8CE7
  STA (L00F4),Y
  RTS
@@ -1483,13 +1566,15 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 
  EQUB 0                 \ ???
 
-.backgroundColour
-
- EQUB &FF               \ ???
-
 .foregroundColour
 
- EQUB 0                 \ ???
+ EQUB &FF               \ The foreground colour that we use when drawing text in
+                        \ OSWRCH
+
+.backgroundColour
+
+ EQUB 0                 \ The background colour that we use when drawing text in
+                        \ OSWRCH
 
 .xTextCursor
 

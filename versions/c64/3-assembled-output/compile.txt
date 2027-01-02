@@ -13766,9 +13766,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CB1   FF
 .textBackground
      8CB2   00
-.graphicsBackground
-     8CB3   FF
 .graphicsForeground
+     8CB3   FF
+.graphicsBackground
      8CB4   00
 .ySignVdu25
      8CB5   00
@@ -13793,9 +13793,9 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CE1   00
 .L8CE2
      8CE2   00
-.backgroundColour
-     8CE3   FF
 .foregroundColour
+     8CE3   FF
+.backgroundColour
      8CE4   00
 .xTextCursor
      8CE5   00
