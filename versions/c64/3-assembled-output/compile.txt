@@ -1197,7 +1197,7 @@ Saving file 'versions/c64/3-assembled-output/gma2.bin'
      00F0
 .osword10Block
      00F2
-.L00F4
+.screenBitmap
      00F4
 .osword7Block
      00F6
@@ -13789,10 +13789,8 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CDB   0D E7 8C   ORA &8CE7
      8CDE   91 F4      STA (&F4),Y
      8CE0   60         RTS
-.L8CE1
-     8CE1   00
-.L8CE2
-     8CE2   00
+.characterNumber
+     8CE1   00 00
 .foregroundColour
      8CE3   FF
 .backgroundColour
@@ -13803,10 +13801,8 @@ Saving file 'versions/c64/3-assembled-output/gma3.unprot.bin'
      8CE6   00
 .keyToScan
      8CE7
-.L8CE7
-     8CE7   00
-.L8CE8
-     8CE8   00
+.characterRow
+     8CE7   00 00
      8CE9   00
      8CEA   00
 .characterOSWRCH

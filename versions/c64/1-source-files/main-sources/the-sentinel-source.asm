@@ -1284,54 +1284,104 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 
 .wrch25
 
- STA characterFont
- LDA #0
+                        \ If we get here then we print the character in A to the
+                        \ screen at the position of the text cursor, using the
+                        \ character definitions in bbcMicroFont
+
+                        \ We start by calculating the offset of the character
+                        \ into the bbcMicroFont font where the character
+                        \ definition lies
+                        \
+                        \ Each character in the font takes up eight bytes, so
+                        \ we start by multiplying characterFont by 8 to get an
+                        \ offset we can use:
+                        \
+                        \   characterFont * 8
+                        \
+                        \ The font at bbcMicroFont starts with the space
+                        \ character, which is ASCII 32, so this means we need to
+                        \ subtract 32 * 8 = 256 bytes to get the offset into the
+                        \ bbcMicroFont table:
+                        \
+                        \   characterFont * 8 - 256
+                        \
+                        \ Finally we add the address of bbcMicroFont to the
+                        \ result to get the address of the character definition,
+                        \ like this:
+                        \
+                        \   bbcMicroFont(1 0) + characterFont * 8 - 256
+                        \
+                        \ which simplifies to this, as (1 0) = 256:
+                        \
+                        \   characterFont * 8 + bbcMicroFont(1 0) - (1 0)
+                        \
+                        \ so that's what we calculate now, putting the address
+                        \ in characterFont(1 0)
+                        \
+                        \ Note that the low byte of bbcMicroFont(1 0) is zero as
+                        \ the character set starts on a page boundary, so we can
+                        \ omit the low byte from the calculation
+
+ STA characterFont      \ Set the following:
+ LDA #0                 \
+ ASL characterFont      \   characterFont(1 0) =   characterFont * 8
+ ROL A                  \                        + bbcMicroFont(1 0) - (1 0)
  ASL characterFont
  ROL A
  ASL characterFont
  ROL A
- ASL characterFont
- ROL A
  CLC
- ADC #&80
- STA &00F1
- LDA yTextCursor
- ASL A
- ASL A
- CLC
- ADC yTextCursor
- STA L8CE7
- LDA #0
- ASL L8CE7
+ ADC #HI(bbcMicroFont-1)
+ STA characterFont+1
+
+ LDA yTextCursor        \ Set the following:
+ ASL A                  \
+ ASL A                  \   characterRow(1 0) = (yTextCursor * 5) * 8
+ CLC                    \                     = yTextCursor * 40
+ ADC yTextCursor        \
+ STA characterRow       \ There are 40 character in each character row, so this
+ LDA #0                 \ calculates the character number at the start of the
+ ASL characterRow       \ row containing the text cursor, if we count character
+ ROL A                  \ numbers sequentially from the top-left of the screen
+ ASL characterRow
  ROL A
- ASL L8CE7
+ ASL characterRow
  ROL A
- ASL L8CE7
- ROL A
- STA L8CE8
- LDA L8CE7
- CLC
- ADC xTextCursor
- STA L8CE1
- STA osword10Block
- LDA L8CE8
- ADC #0
- STA L8CE2
- ADC #&CC
- STA osword10Block+1
- LDA L8CE2
- ASL L8CE1
- ROL A
- ASL L8CE1
- ROL A
- ASL L8CE1
- ROL A
- CLC
- ADC #&E0
- STA L00F4+1
- LDA L8CE1
- STA L00F4
- LDY #7
+ STA characterRow+1
+
+ LDA characterRow       \ Set the following:
+ CLC                    \
+ ADC xTextCursor        \   characterNumber(1 0) =   characterRow(1 0)
+ STA characterNumber    \                          + xTextCursor
+ STA osword10Block      \
+ LDA characterRow+1     \ This calculates the number of the character at the
+ ADC #0                 \ text cursor, if we count character numbers
+ STA characterNumber+1  \ sequentially from the top-left of the screen
+
+ ADC #&CC               \ Set the following:
+ STA osword10Block+1    \
+                        \   osword10Block(1 0) = characterNumber(1 0) + &CC00
+                        \
+                        \ For multicolour bitmap mode, the screen's colour data
+                        \ is stored in screen RAM from &CC00 to &CFFF (as
+                        \ configured in the SetScreenMode routine), so this sets
+                        \ osword10Block(1 0) to the address of the colour data
+                        \ for the character we want to print
+
+ LDA characterNumber+1  \ Set the following:
+ ASL characterNumber    \
+ ROL A                  \   screenBitmap(1 0) = characterNumber(1 0) * 8 + &E000
+ ASL characterNumber    \
+ ROL A                  \ For multicolour bitmap mode, the screen's bitmap is
+ ASL characterNumber    \ stored in the top of memory from &E000 to &FFFF (as
+ ROL A                  \ configured in the SetScreenMode routine), so this sets
+ CLC                    \ screenBitmap(1 0) to the address of the screen bitmap
+ ADC #&E0               \ for the character we want to print
+ STA screenBitmap+1
+ LDA characterNumber
+ STA screenBitmap
+
+ LDY #7                 \ ???
 
  BIT ySignVdu25         \ If bit 7 of ySignVdu25 is clear then we are not
  BPL wrch26             \ printing the rear character of a drop shadow, so skip
@@ -1347,7 +1397,7 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
                         \ and need to move the character up the screen by one
                         \ pixel
 
- INC L00F4              \ ???
+ INC screenBitmap              \ ???
  DEY
 
 .wrch26
@@ -1361,13 +1411,13 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
  JSR PrintCharacterHalf
  DEY
  BPL wrch26
- LDA L00F4
+ LDA screenBitmap
  CLC
  ADC #8
- STA L00F4
- LDA L00F4+1
+ STA screenBitmap
+ LDA screenBitmap+1
  ADC #0
- STA L00F4+1
+ STA screenBitmap+1
  LDY #7
 
  BIT ySignVdu25         \ If bit 7 of ySignVdu25 is clear then we are not
@@ -1416,6 +1466,10 @@ INCLUDE "library/c64/main/subroutine/setscreenmemory.asm"
 \ ******************************************************************************
 
 .wrch29
+
+                        \ The BBC Micro OSWRCH call preserves the contents of
+                        \ the A, X and Y registers, so we need to restore them
+                        \ for code that relies on this
 
  LDA characterOSWRCH    \ Restore the value of A from characterOSWRCH that we
                         \ stored at the start of the routine, so that it's
@@ -1527,8 +1581,8 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
  LDA L8C9F,X            \ ???
  STA L8CEE
  EOR #&FF
- STA L8CE8
- AND (L00F4),Y
+ STA characterRow+1
+ AND (screenBitmap),Y
 
  AND textMask           \ If we are printing text at the text cursor then this
                         \ line will set A to zero
@@ -1536,15 +1590,15 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
                         \ If we are printing text at the graphics cursor then
                         \ line will leave A alone
 
- STA L8CE7
- LDA L8CE8
+ STA characterRow
+ LDA characterRow+1
  AND backgroundColour
- ORA L8CE7
- STA L8CE7
+ ORA characterRow
+ STA characterRow
  LDA L8CEE
  AND foregroundColour
- ORA L8CE7
- STA (L00F4),Y
+ ORA characterRow
+ STA (screenBitmap),Y
  RTS
 
 \ ******************************************************************************
@@ -1558,13 +1612,11 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
 \
 \ ******************************************************************************
 
-.L8CE1
+.characterNumber
 
- EQUB 0                 \ ???
-
-.L8CE2
-
- EQUB 0                 \ ???
+ EQUW 0                 \ The 16-bit character number of the character at the
+                        \ text cursor in OSWRCH, if we count character numbers
+                        \ sequentially from the top-left of the screen
 
 .foregroundColour
 
@@ -1591,18 +1643,17 @@ INCLUDE "library/c64/main/subroutine/printlinefeed.asm"
  SKIP 0                 \ The key being scanned for in the OSRDCH routine
                         \
                         \ This variable shares the same memory location as
-                        \ L8CE7
+                        \ characterRow
 
-.L8CE7
+.characterRow
 
- EQUB 0                 \ ???
+ EQUW 0                 \ The 16-bit character number at the start of the row
+                        \ containing the text cursor in OSWRCH, if we count
+                        \ character numbers sequentially from the top-left of
+                        \ the screen
                         \
                         \ This variable shares the same memory location as
                         \ keyToScan
-
-.L8CE8
-
- EQUB 0                 \ ???
 
  EQUB &00, &00          \ These bytes appear to be unused
 

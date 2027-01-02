@@ -51,8 +51,12 @@
                         \
                         \   characterFont * 8 + bbcMicroFont(1 0) - (1 0)
                         \
-                        \ so that's what wwe calculate now, putting the address
+                        \ so that's what we calculate now, putting the address
                         \ in characterFont(1 0)
+                        \
+                        \ Note that the low byte of bbcMicroFont(1 0) is zero as
+                        \ the character set starts on a page boundary, so we can
+                        \ omit the low byte from the calculation
 
  LDA #0                 \ Set characterFont(1 0) =   characterFont * 8
  ASL characterFont      \                          + bbcMicroFont(1 0) - (1 0)

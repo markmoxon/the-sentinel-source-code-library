@@ -4,7 +4,7 @@
 \       Type: Variable
 \   Category: text
 \    Summary: The character definitions from the BBC Micro's operating system
-\             ROM
+\             ROM (this table must start on a page boundary for OSWRCH to work)
 \
 \ ******************************************************************************
 

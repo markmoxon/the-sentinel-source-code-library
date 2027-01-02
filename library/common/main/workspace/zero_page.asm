@@ -1618,7 +1618,7 @@ IF _C64_VERSION
  SKIP 2                 \ The address of the parameter block passed to the
                         \ OSWORD 10 call, as implemented in HandleOSWORD10
 
-.L00F4
+.screenBitmap
 
  SKIP 2                 \ ???
 
